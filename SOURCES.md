@@ -1025,6 +1025,14 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** Un único rastreo (sin tendencia); solo respuestas 200 con texto; muestra aleatoria dentro de los hosts que Common Crawl puede rastrear; los recuentos de abuso son cotas inferiores; no mide si los sistemas de IA leen o usan los archivos.
 - **Nivel:** B. **Consulta:** 2026-12-21.
 
+### S113 — Submit product feeds (OpenAI Commerce)
+- **Autor / organización:** OpenAI for Developers
+- **Fecha:** Sin fecha visible
+- **URL:** https://developers.openai.com/commerce/guides/submit-product-feeds
+- **Respalda:** Las empresas pueden enviar, tras verificar su identidad, un feed de productos que sigue el esquema de OpenAI (campos obligatorios, item_id estable) por carga manual, URL HTTPS o SFTP; el feed aporta datos estructurados de catálogo para el descubrimiento de productos y la web o el plugin del comercio comprueba la oferta vigente cuando el cliente actúa.
+- **Limitaciones:** No indica frecuencia de actualización ni criterios de ordenación; no afirma que el envío garantice aparecer. Documentación cambiante.
+- **Nivel:** A. **Consulta:** 2026-12-21 (copia almacenada del 2026-12-20).
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.
