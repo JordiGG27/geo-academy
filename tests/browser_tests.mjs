@@ -1,7 +1,8 @@
 // Pruebas en navegador (solo desarrollo). Requiere playwright-core y axe-core.
-// Uso: node tests/browser_tests.mjs <url_base> <ruta_node_modules> <dir_capturas>
+// Uso: node tests/browser_tests.mjs <url_base> <ruta_node_modules> <dir_capturas> [<dir_dist>]
+// Con <dir_dist>, se prueban además todas las lecciones y exámenes publicados.
 import { createRequire } from "module";
-const [,, BASE, NM, SHOTS] = process.argv;
+const [,, BASE, NM, SHOTS, DIST] = process.argv;
 const require = createRequire(NM + "/");
 const { chromium } = require("playwright-core");
 const fs = require("fs");
@@ -12,6 +13,19 @@ function ok(name, cond, detail = "") { results.push(`${cond ? "PASA" : "FALLA"} 
 
 const LESSON = "modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/";
 const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
+// Descubrir lecciones y exámenes publicados
+const QUIZ_PAGES = [];
+if (DIST) {
+  for (const m of fs.readdirSync(DIST + "/modulos")) {
+    for (const l of fs.readdirSync(`${DIST}/modulos/${m}`)) {
+      if (fs.existsSync(`${DIST}/modulos/${m}/${l}/index.html`)) QUIZ_PAGES.push(`modulos/${m}/${l}/`);
+    }
+  }
+  for (const e of fs.readdirSync(DIST + "/evaluaciones")) {
+    if (fs.existsSync(`${DIST}/evaluaciones/${e}/index.html`)) QUIZ_PAGES.push(`evaluaciones/${e}/`);
+  }
+  for (const q of QUIZ_PAGES) if (!PAGES.includes(q)) PAGES.push(q);
+}
 
 const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 const axeCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, bypassCSP: true });
@@ -152,6 +166,63 @@ await page.click(".repeat-btn");
 const firstAuto = await page.$(".q-card:has(.q-options)");
 await firstAuto.$eval(".q-actions button", b => b.click());
 ok("Comprobar sin responder pide respuesta", (await firstAuto.$eval(".q-feedback-mount", e => e.textContent)).includes("Responde antes"));
+
+// 5b. Claves de respuesta de todas las evaluaciones publicadas
+for (const qp of QUIZ_PAGES) {
+  await page.goto(BASE + qp, { waitUntil: "load" });
+  if (!(await page.$("#quiz-data"))) continue;
+  const s2 = await answerAll(true);
+  ok(`Claves correctas: ${qp}`, s2.includes("10,0") && s2.includes("100 %"), s2.replace(/\s+/g, " ").slice(0, 120));
+}
+
+// 5c. Componentes interactivos de lección
+for (const qp of QUIZ_PAGES) {
+  await page.goto(BASE + qp, { waitUntil: "load" });
+  for (const w of await page.$$(".widget-mount")) {
+    const id = await w.getAttribute("data-widget");
+    const type = await page.$eval(`#wdata-${id}`, e => JSON.parse(e.textContent).type);
+    if (type === "classifier") {
+      const data = await page.$eval(`#wdata-${id}`, e => JSON.parse(e.textContent));
+      const sets = await w.$$("fieldset.w-class-item");
+      for (let i = 0; i < sets.length; i++) await sets[i].$eval(`input[value="${data.items[i].answer}"]`, x => x.click());
+      await w.$eval(".w-actions .btn-primary", b => b.click());
+      const r = await w.$eval(".w-result", e => e.innerText);
+      ok(`Clasificador ${id}: todo correcto`, r.includes(`${data.items.length} de ${data.items.length}`), r.slice(0, 60));
+      await w.$eval(".w-actions .btn-secondary", b => b.click());
+      ok(`Clasificador ${id}: reiniciar limpia`, (await w.$eval(".w-result", e => e.innerText)) === "");
+    } else if (type === "bars") {
+      const nb = await w.$$eval(".bar-btn", b => b.length);
+      await w.$eval(".bar-btn", b => b.click());
+      const det = await w.$eval(".w-detail", e => e.innerText);
+      const views = await w.$$(".w-filters .chip");
+      if (views.length > 1) await views[views.length - 1].click();
+      ok(`Lector ${id}: barras, detalle y vistas`, nb > 1 && det.length > 20 && (await views[views.length - 1].getAttribute("aria-pressed")) === "true");
+    } else if (type === "timeline") {
+      const total = await w.$$eval(".w-tl-item", l => l.length);
+      const chips = await w.$$(".w-filters .chip");
+      await chips[1].click();
+      const vis = await w.$$eval(".w-tl-item", l => l.filter(x => !x.hidden).length);
+      ok(`Línea temporal ${id}: el filtro reduce hitos`, vis > 0 && vis < total, `${vis}/${total}`);
+    } else if (type === "compare") {
+      const total = await w.$$eval("tbody tr", l => l.length);
+      const chips = await w.$$(".w-filters .chip");
+      await chips[1].click();
+      const vis = await w.$$eval("tbody tr", l => l.filter(x => !x.hidden).length);
+      ok(`Comparador ${id}: el filtro reduce filas`, vis > 0 && vis < total, `${vis}/${total}`);
+    } else if (type === "estimator") {
+      const inputs = await w.$$("input[type=number]");
+      await inputs[0].fill("40000"); await inputs[1].fill("3"); await inputs[2].fill("25");
+      const boxes = await w.$$("input[type=checkbox]");
+      for (const b of boxes) await b.uncheck();
+      await boxes[0].check();
+      const txt = await w.$eval(".w-result", e => e.innerText);
+      const d = await page.$eval(`#wdata-${id}`, e => JSON.parse(e.textContent));
+      const exp = Math.round(40000 * 0.25 * 0.03 * d.scenarios[0].reduction / 100).toLocaleString("es-ES");
+      ok(`Estimador ${id}: cálculo correcto`, txt.includes("1200") || txt.includes("1.200"), `esperado ${exp} perdidos`);
+      ok(`Estimador ${id}: clics perdidos = ${exp}`, txt.includes(exp));
+    }
+  }
+}
 
 // 6. Sin almacenamiento ni cookies
 const writes = await page.evaluate(() => window.__storageWrites);

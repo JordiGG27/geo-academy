@@ -1,5 +1,17 @@
 # CHANGELOG.md
 
+## [0.3.0] — 2026-12-21
+### Añadido
+- Módulo 1 completo: lecciones 1.1–1.7 con las 26 secciones, 6 diagramas SVG nuevos, fragmentos de código ejecutados y 7 bancos de preguntas.
+- Examen del módulo 1 (15 preguntas, 30 min) en `evaluaciones/modulo-01/`, enlazado desde el módulo y la página de evaluaciones.
+- Componentes interactivos ligeros (`{{widget:id}}`): línea temporal filtrable, clasificador de afirmaciones por nivel de evidencia, gráfico de barras de resultados del estudio GEO, comparador SEO/GEO y estimador de impacto en clics.
+- `src/devtools/svgkit.py` y `diagrams_m01.py` para generar diagramas accesibles.
+- Fuentes S015–S030 (estudios de comportamiento y tráfico, documentación oficial de Google, OpenAI y Microsoft) y glosario ampliado a 34 términos.
+- Pruebas: validación de las claves de respuesta de todas las evaluaciones y pruebas de los componentes interactivos.
+
+### Cambiado
+- Los bloques `<pre>` son enfocables con teclado (accesibilidad de regiones desplazables).
+
 ## [0.2.0] — 2026-12-21
 ### Añadido
 - Generador estático `src/build.py` (Python, solo desarrollo) con plantillas Jinja2 y Markdown ampliado (recuadros, desplegables, preguntas intercaladas, enlaces al glosario, incrustaciones).

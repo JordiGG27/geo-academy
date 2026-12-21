@@ -131,6 +131,153 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** Resultados de 2021; los modelos de embeddings han mejorado desde entonces.
 - **Nivel:** B. **Consulta:** 2026-12-21.
 
+
+### Añadidas para el módulo 1
+
+### S015 — Google users are less likely to click on links when an AI summary appears in the results
+- **Autores:** Pew Research Center
+- **Organización:** Pew Research Center (Short Reads)
+- **Fecha:** 2025-07-22
+- **URL:** https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
+- **Respalda:** Los usuarios hicieron clic en un resultado tradicional en el 8 % de las visitas con resumen de IA frente al 15 % sin él; solo el 1 % pulsó un enlace dentro del resumen; el 18 % de las búsquedas mostró resumen; las consultas largas o en forma de pregunta lo muestran con más frecuencia.
+- **Limitaciones:** Un mes de datos, solo EE. UU., panel de 900 personas que aceptaron compartir su navegación. No distingue sectores ni tipo de resultado. Fuente secundaria (short read) del informe completo.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S016 — Update: AI Overviews Reduce Clicks by 58%
+- **Autores:** Ryan Law, Xibeijia Guan
+- **Organización:** Ahrefs (blog)
+- **Fecha:** 2026-02-04
+- **URL:** https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/
+- **Respalda:** El CTR medio de la posición 1 en palabras clave con AI Overview fue un 58 % inferior al previsto sin AI Overview. Un estudio anterior (abril de 2025, mismo método, un año de diferencia) estimó un 34,5 %.
+- **Limitaciones:** Empresa que vende herramientas SEO. Solo escritorio. El contrafactual supone que las palabras clave con AIO habrían seguido la tendencia de las que no lo tienen. Metodología no revisada por pares.
+- **Nivel:** B (fuente con interés comercial). **Consulta:** 2026-12-21.
+
+### S017 — AIO Impact on Google CTR: September 2025 Update
+- **Autores:** Tracy McDonald
+- **Organización:** Seer Interactive
+- **Fecha:** 2025-11-04
+- **URL:** https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update
+- **Respalda:** En consultas con AI Overview el CTR orgánico cayó un 61 % (1,76 % → 0,61 %) y el de pago un 68 %. En el tercer trimestre de 2025 las marcas citadas en el AIO tuvieron un CTR orgánico mayor que las no citadas (0,70 % frente a 0,52 %).
+- **Limitaciones:** Agencia; muestra de sus clientes. Solo consultas informacionales. Los propios autores advierten que la citación no prueba causalidad. El artículo contiene alguna cifra inconsistente entre secciones.
+- **Nivel:** B (fuente con interés comercial). **Consulta:** 2026-12-21.
+
+### S018 — 2024 Zero-Click Search Study: For every 1,000 US Google Searches, only 374 clicks go to the Open Web. In the EU, it's 360.
+- **Autores:** Rand Fishkin
+- **Organización:** SparkToro, con datos de panel de Datos (Semrush)
+- **Fecha:** 2024-07-01
+- **URL:** https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/
+- **Respalda:** El 58,5 % de las búsquedas en EE. UU. y el 59,7 % en la UE terminaron sin clic (2024). Por cada 1.000 búsquedas, 374 clics van a la web abierta en EE. UU. y 360 en la UE.
+- **Limitaciones:** Panel que no representa perfectamente a la población; cobertura mínima de iOS; datos móviles solo de enero a mayo de 2024; anterior a la generalización de AI Overviews en Europa.
+- **Nivel:** B (fuente con interés comercial). **Consulta:** 2026-12-21.
+
+### S019 — Generative AI in Search: Let Google do the searching for you
+- **Autores:** Elizabeth Reid (VP, Search)
+- **Organización:** Google (blog oficial)
+- **Fecha:** 2024-05-14
+- **URL:** https://blog.google/products/search/generative-ai-google-search-may-2024/
+- **Respalda:** Fecha y alcance del lanzamiento de AI Overviews; uso de un modelo Gemini personalizado para Search. Google afirma que los enlaces incluidos en AI Overviews reciben más clics que si la página apareciera como resultado tradicional.
+- **Limitaciones:** Comunicado corporativo: las afirmaciones sobre clics y satisfacción no van acompañadas de datos verificables (esas afirmaciones son nivel D hasta que se publiquen datos).
+- **Nivel:** A (fuente con interés comercial). **Consulta:** 2026-12-21.
+
+### S020 — Supercharging Search with generative AI
+- **Autores:** Elizabeth Reid
+- **Organización:** Google (blog oficial)
+- **Fecha:** 2023-05-10
+- **URL:** https://blog.google/products/search/generative-ai-search/
+- **Respalda:** SGE se lanzó como experimento de Search Labs en EE. UU., en inglés, con resúmenes generados, enlaces para profundizar y un modo conversacional.
+- **Limitaciones:** Comunicado corporativo; describe un experimento que luego evolucionó a AI Overviews.
+- **Nivel:** A (fuente con interés comercial). **Consulta:** 2026-12-21.
+
+### S021 — AI in Search: Going beyond information to intelligence
+- **Autores:** Elizabeth Reid
+- **Organización:** Google (blog oficial)
+- **Fecha:** 2025-05-20
+- **URL:** https://blog.google/products/search/google-search-ai-mode-update/
+- **Respalda:** AI Mode se despliega en EE. UU. sin necesidad de Labs; query fan-out consiste en dividir la pregunta en subtemas y lanzar muchas consultas simultáneas; Deep Search puede lanzar cientos de búsquedas.
+- **Limitaciones:** Comunicado corporativo; no detalla cómo se seleccionan las fuentes.
+- **Nivel:** A (fuente con interés comercial). **Consulta:** 2026-12-21.
+
+### S022 — Introducing ChatGPT search
+- **Autores:** OpenAI
+- **Organización:** OpenAI
+- **Fecha:** 2024-10-31
+- **URL:** https://openai.com/index/introducing-chatgpt-search/
+- **Respalda:** ChatGPT search responde con enlaces a fuentes web; usa un GPT-4o ajustado; se apoya en proveedores de búsqueda de terceros y en contenido de socios editoriales; cualquier web puede aparecer si permite el acceso de su rastreador.
+- **Limitaciones:** Describe el lanzamiento de 2024; el producto ha cambiado después (OpenAI remite a su centro de ayuda). No explica cómo se eligen las fuentes.
+- **Nivel:** A (fuente con interés comercial). **Consulta:** 2026-12-21.
+
+### S023 — Introducing ChatGPT
+- **Autores:** OpenAI
+- **Organización:** OpenAI
+- **Fecha:** 2022-11-30
+- **URL:** https://openai.com/index/chatgpt/
+- **Respalda:** Fecha de lanzamiento de ChatGPT; OpenAI reconoce que a veces produce respuestas plausibles pero incorrectas.
+- **Limitaciones:** Describe la versión de 2022.
+- **Nivel:** A (fuente con interés comercial). **Consulta:** 2026-12-21.
+
+### S024 — Reinventing search with a new AI-powered Microsoft Bing and Edge, your copilot for the web
+- **Autores:** Yusuf Mehdi
+- **Organización:** Microsoft (blog oficial)
+- **Fecha:** 2023-02-07
+- **URL:** https://blogs.microsoft.com/blog/2023/02/07/reinventing-search-with-a-new-ai-powered-microsoft-bing-and-edge-your-copilot-for-the-web/
+- **Respalda:** El nuevo Bing combina búsqueda y chat con un modelo de OpenAI personalizado (modelo Prometheus) y cita sus fuentes.
+- **Limitaciones:** Comunicado corporativo; la estimación de que «la mitad de las consultas quedan sin respuesta» es de Microsoft y no está verificada.
+- **Nivel:** A (fuente con interés comercial). **Consulta:** 2026-12-21.
+
+### S025 — Introducing the Knowledge Graph: things, not strings
+- **Autores:** Amit Singhal
+- **Organización:** Google (blog oficial)
+- **Fecha:** 2012-05-16
+- **URL:** https://blog.google/products/search/introducing-knowledge-graph-things-not/
+- **Respalda:** El Knowledge Graph modela entidades del mundo real y sus relaciones («things, not strings»); en su lanzamiento tenía más de 500 millones de objetos y más de 3.500 millones de hechos.
+- **Limitaciones:** Cifras de 2012.
+- **Nivel:** A (fuente con interés comercial). **Consulta:** 2026-12-21.
+
+### S026 — A reintroduction to Google’s featured snippets
+- **Autores:** Danny Sullivan
+- **Organización:** Google (blog oficial)
+- **Fecha:** 2018-01-30
+- **URL:** https://blog.google/products/search/reintroduction-googles-featured-snippets/
+- **Respalda:** Los featured snippets se introdujeron en enero de 2014; Google reconoce errores por no ponderar suficientemente la autoridad de las fuentes y que «nunca serán absolutamente perfectos».
+- **Limitaciones:** Texto de 2018.
+- **Nivel:** A (fuente con interés comercial). **Consulta:** 2026-12-21.
+
+### S027 — Q2 earnings call: CEO’s remarks
+- **Autores:** Sundar Pichai
+- **Organización:** Alphabet / Google (blog oficial)
+- **Fecha:** 2025-07-23
+- **URL:** https://blog.google/inside-google/message-ceo/alphabet-earnings-q2-2025/
+- **Respalda:** AI Overviews supera los 2.000 millones de usuarios mensuales en más de 200 países y territorios y 40 idiomas; AI Mode supera los 100 millones de usuarios activos mensuales en EE. UU. e India; AI Overviews impulsa más de un 10 % de consultas en los tipos de consulta que lo muestran.
+- **Limitaciones:** Cifras declaradas por la empresa, sin metodología pública (A como declaración oficial, no como medición independiente).
+- **Nivel:** A (fuente con interés comercial). **Consulta:** 2026-12-21.
+
+### S028 — How People Use ChatGPT
+- **Autores:** Aaron Chatterji, Thomas Cunningham, David J. Deming, Zoe Hitzig, Christopher Ong, Carl Yan Shan, Kevin Wadman
+- **Organización:** NBER Working Paper 34255
+- **Fecha:** 2025-09
+- **URL:** https://www.nber.org/papers/w34255
+- **Respalda:** Alrededor del 70 % del uso no está relacionado con el trabajo; guía práctica, búsqueda de información y escritura suman cerca del 80 % de las conversaciones; «preguntar» representa cerca del 49 % de los mensajes.
+- **Limitaciones:** Working paper (no revisado por pares en el momento de la consulta) con autores de OpenAI; solo planes de consumo; clasificaciones automáticas.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S029 — Perplexity AI
+- **Autores:** Colaboradores de Wikipedia
+- **Organización:** Wikipedia (fuente secundaria)
+- **Fecha:** Consulta 2026-12-21
+- **URL:** https://en.wikipedia.org/wiki/Perplexity_AI
+- **Respalda:** Perplexity se fundó en agosto de 2022 y lanzó su motor de respuestas el 7 de diciembre de 2022 (según artículos de TechCrunch citados).
+- **Limitaciones:** Fuente secundaria editable. Solo se usa para la fecha de lanzamiento; no se ha consultado la fuente primaria.
+- **Nivel:** C. **Consulta:** 2026-12-21.
+
+### S030 — Search generative AI control (Search Console Help)
+- **Autores:** Google
+- **Organización:** Google Search Console (ayuda oficial)
+- **Fecha:** Desplegado a todos los sitios el 2026-08-31
+- **URL:** https://support.google.com/webmasters/answer/16908024
+- **Respalda:** Con «Excluir», los enlaces y el contenido del sitio no aparecen en AI Overviews, AI Mode ni en las funciones generativas de Discover y no se usan para generar respuestas; no afecta al ranking ni a la inclusión en el resto de Search. No afecta al entrenamiento: para eso está Google-Extended.
+- **Limitaciones:** Control específico de Google; no afecta a otros motores. Documentación cambiante.
+- **Nivel:** A (fuente con interés comercial). **Consulta:** 2026-12-21.
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.

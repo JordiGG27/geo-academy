@@ -38,7 +38,10 @@ def flow(name: str, title: str, desc: str, steps: list[tuple[str, str]], hl: tup
     bw = (W - 20 - gap * (cols - 1)) / cols
     chars = max(10, int(bw / 7.2))
     lines = [_wrap(b, chars) for _, b in steps]
-    bh = 64 + 16 * max(len(x) for x in lines)
+    tchars = max(8, int(bw / 9.0))
+    tlines = [_wrap(t, tchars) for t, _ in steps]
+    tmax = max(len(x) for x in tlines)
+    bh = 64 + 18 * (tmax - 1) + 16 * max(len(x) for x in lines)
     rows = (n + per_row - 1) // per_row
     top = 34 if caption_top else 14
     rh = bh + 40
@@ -56,9 +59,11 @@ def flow(name: str, title: str, desc: str, steps: list[tuple[str, str]], hl: tup
         s.append(f'<rect class="{cls}" x="{x:.1f}" y="{y}" width="{bw:.1f}" height="{bh}" rx="10"/>')
         cx = x + bw / 2
         s.append(f'<text class="dg-step" x="{cx:.1f}" y="{y+22}" text-anchor="middle">{i+1}</text>')
-        s.append(f'<text class="dg-title" x="{cx:.1f}" y="{y+44}" text-anchor="middle">{_e(t)}</text>')
+        for k, tl in enumerate(tlines[i]):
+            s.append(f'<text class="dg-title" x="{cx:.1f}" y="{y+44+18*k}" text-anchor="middle">{_e(tl)}</text>')
+        off = 18 * (len(tlines[i]) - 1)
         for k, ln in enumerate(lines[i]):
-            s.append(f'<text class="dg-small" x="{cx:.1f}" y="{y+64+16*k}" text-anchor="middle">{_e(ln)}</text>')
+            s.append(f'<text class="dg-small" x="{cx:.1f}" y="{y+64+off+16*k}" text-anchor="middle">{_e(ln)}</text>')
         if i < n - 1:
             r2, c2 = divmod(i + 1, per_row)
             if r2 == r:
@@ -82,22 +87,22 @@ def stack(name: str, title: str, desc: str, layers: list[tuple[str, str]], hl: t
     top = 16
     h = top + n * (lh + gap) + 10
     s = _head(name, title, desc, h)
-    x0, bw = 120, W - 260
+    x0, bw = 40, W - 200
     for i, (t, d) in enumerate(reversed(layers)):
         idx = n - 1 - i
         y = top + i * (lh + gap)
         inset = idx * 14
         cls = "dg-box-hl" if idx in hl else "dg-box"
         s.append(f'<rect class="{cls}" x="{x0+inset}" y="{y}" width="{bw-2*inset}" height="{lh}" rx="8"/>')
-        s.append(f'<text class="dg-title" x="{W/2-70+0:.1f}" y="{y+22}" text-anchor="middle">{_e(t)}</text>')
-        s.append(f'<text class="dg-small" x="{W/2-70+0:.1f}" y="{y+40}" text-anchor="middle">{_e(d)}</text>')
-    ax = W - 110
+        s.append(f'<text class="dg-title" x="{x0+bw/2:.1f}" y="{y+22}" text-anchor="middle">{_e(t)}</text>')
+        s.append(f'<text class="dg-small" x="{x0+bw/2:.1f}" y="{y+40}" text-anchor="middle">{_e(d)}</text>')
+    ax = W - 120
     s.append(f'<line class="dg-arrow" x1="{ax}" y1="{h-14}" x2="{ax}" y2="{top+4}" marker-end="url(#{name}-arr)"/>')
     if side_top:
-        for k, ln in enumerate(_wrap(side_top, 14)):
+        for k, ln in enumerate(_wrap(side_top, 11)):
             s.append(f'<text class="dg-label" x="{ax+10}" y="{top+16+16*k}">{_e(ln)}</text>')
     if side_bottom:
-        lines = _wrap(side_bottom, 14)
+        lines = _wrap(side_bottom, 11)
         for k, ln in enumerate(lines):
             s.append(f'<text class="dg-label" x="{ax+10}" y="{h-14-16*(len(lines)-1-k)}">{_e(ln)}</text>')
     s.append("</svg>")

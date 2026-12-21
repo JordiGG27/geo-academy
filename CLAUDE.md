@@ -28,7 +28,7 @@ python3 src/build.py                          # genera dist/ (--strict: los avis
 sh src/devtools/curriculum/regen.sh           # regenera data/curriculum.json, GEO_CURRICULUM.md y la tabla de CONTENT_STATUS.md
 python3 tests/check_links.py                  # enlaces y anclas internas, recursos externos
 (cd dist && python3 -m http.server 8765 &)    # servidor local
-node tests/browser_tests.mjs http://127.0.0.1:8765/ <node_modules> <carpeta capturas>
+node tests/browser_tests.mjs http://127.0.0.1:8765/ <node_modules> <carpeta capturas> dist   # 4.º argumento: prueba todas las lecciones y exámenes
 ```
 Las pruebas de navegador necesitan `playwright-core` y `axe-core` en una carpeta `node_modules` (se instalan fuera del repo, p. ej. `/tmp/pw`) y Chrome en `/usr/bin/google-chrome`.
 
@@ -44,7 +44,9 @@ Las pruebas de navegador necesitan `playwright-core` y `axe-core` en una carpeta
 - Bloques: `:::tipo Título` … `:::`. Tipos de recuadro: concepto, ejemplo, advertencia, `evidencia A|B|C|D`, error, hipotesis, aplicacion, ejercicio, mito, sencillo, tecnico, analogia, simulacion, info. Desplegables: solucion, pista, alternativa, faq. Anidar con más dos puntos (`::::pista`).
 - `:::pregunta` … `?>>` … `:::`: pregunta intercalada con respuesta razonada desplegable.
 - `[[id-termino|texto]]`: enlace al glosario con definición emergente.
-- Incrustaciones: `{{sim:id}}`, `{{svg:nombre}}` (de `src/content/diagrams/`), `{{ia}}`, `{{quiz}}`.
+- Incrustaciones: `{{sim:id}}`, `{{svg:nombre}}` (de `src/content/diagrams/`), `{{ia}}`, `{{quiz}}`, `{{widget:id}}` (componente interactivo ligero definido en `src/content/widgets/<id>.json`; tipos `timeline`, `classifier`, `bars`, `compare`, `estimator`; lógica en `static/assets/js/widgets.js`).
+- Diagramas SVG: se generan con `src/devtools/svgkit.py` (funciones `flow`, `stack`, `columns`) desde scripts por módulo (`src/devtools/diagrams_m01.py`; ejecútalo desde `src/devtools`).
+- Exámenes de módulo: `src/quizzes/exams/modulo-XX.json` (mismo formato que las preguntas de lección más `minutes` e `intro`); se publican en `evaluaciones/modulo-XX/` y se enlazan desde el módulo.
 
 ## Contenido y rigor
 - Fuente única del programa: `data/curriculum.json` (generado desde `src/devtools/curriculum/curriculum_data.py`).
@@ -66,4 +68,4 @@ Las pruebas de navegador necesitan `playwright-core` y `axe-core` en una carpeta
 ## Estado de las decisiones
 - Programa formativo y especificaciones visuales/funcionales: recibidos (2026-12-21).
 - Tema claro por defecto, conmutador a oscuro sin persistencia (decisión de Jordi).
-- Lección piloto 3.2 (BM25) entregada: **esperar la revisión de Jordi antes de producir lecciones en serie.**
+- Lección piloto 3.2 (BM25) entregada. Jordi pidió (2026-12-21) avanzar por fases sin esperar revisión: producir módulo a módulo y preguntar solo decisiones imprescindibles.

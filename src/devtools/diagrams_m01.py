@@ -24,10 +24,10 @@ save("m01-estudio-geo", flow(
 
 save("m01-evolucion", flow(
     "m01c", "Evolución de la unidad de resultado en la búsqueda",
-    "Cinco etapas: lista de diez enlaces, fragmentos destacados con respuesta extraída de una página, paneles de conocimiento basados en entidades, resúmenes generados con varias fuentes y conversación multi-turno con subconsultas.",
+    "Cinco etapas: lista de diez enlaces, paneles de conocimiento basados en entidades (2012), fragmentos destacados con respuesta extraída de una página (2014), resúmenes generados con varias fuentes y conversación multi-turno con subconsultas.",
     [("Diez enlaces", "el usuario lee y compara"),
-     ("Fragmento destacado", "una página responde (2014)"),
      ("Panel de entidad", "Knowledge Graph (2012)"),
+     ("Fragmento destacado", "una página responde (2014)"),
      ("Resumen generativo", "varias fuentes sintetizadas (2023-2024)"),
      ("Conversación", "multi-turno, subconsultas (2025)")],
     hl=(3, 4)))
@@ -46,7 +46,7 @@ save("m01-funnel", columns(
     "m01e", "Funnel lineal frente a recorrido no lineal con asistentes",
     "Dos columnas. Funnel clásico: descubrimiento en buscador, visita a varias webs, comparación propia, contacto. Recorrido con asistentes: la consulta conversacional devuelve una lista corta de opciones, el usuario pregunta por comparativas y objeciones sin visitar webs, valida en la web o en reseñas solo las finalistas y contacta; parte del recorrido no deja rastro en la analítica.",
     [("Funnel clásico (simplificado)", ["Búsqueda genérica en Google", "Visita a varias webs", "Comparación propia (pestañas, hojas de cálculo)", "Contacto o compra", "La analítica ve la mayoría de pasos"]),
-     ("Recorrido con asistentes (observado y en estudio)", ["Pregunta conversacional con contexto", "El asistente propone una lista corta", "Preguntas de seguimiento sin visitar webs", "Validación solo de finalistas (web, reseñas)", "Contacto: la analítica solo ve el final"])],
+     ("Recorrido con asistentes", ["Pregunta conversacional con contexto", "El asistente propone una lista corta", "Preguntas de seguimiento sin visitar webs", "Validación solo de finalistas (web, reseñas)", "Contacto: la analítica solo ve el final"])],
     hl=(1,)))
 
 save("m01-triaje", flow(

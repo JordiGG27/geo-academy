@@ -1,0 +1,38 @@
+{
+ "type": "estimator",
+ "title": "Estimador de escenarios: clics en riesgo por respuestas generativas",
+ "badge": "Escenarios, no previsión",
+ "intro": "Introduce datos de un grupo de consultas (por ejemplo, las informacionales de un cliente) y elige qué estudios usar como escenarios. El cálculo es: impresiones × % con resumen × CTR × reducción del escenario.",
+ "fields": {
+  "impressions": {
+   "label": "Impresiones mensuales del grupo de consultas",
+   "value": 50000,
+   "hint": "Search Console, últimos 28 días o media mensual."
+  },
+  "ctr": {
+   "label": "CTR actual del grupo (%)",
+   "value": 2.5,
+   "hint": "Clics ÷ impresiones del mismo grupo."
+  },
+  "share": {
+   "label": "% de esas consultas que muestran resumen generativo",
+   "value": 30,
+   "hint": "Estimación propia por muestreo; sin dato, prueba varios valores."
+  }
+ },
+ "scenarios": [
+  {
+   "label": "Ahrefs, abril de 2025: −34,5 % en el CTR de la posición 1 (escritorio)",
+   "reduction": 34.5
+  },
+  {
+   "label": "Pew Research, marzo de 2025: del 15 % al 8 % de visitas con clic (≈ −47 %)",
+   "reduction": 46.7
+  },
+  {
+   "label": "Ahrefs, diciembre de 2025: −58 % en el CTR de la posición 1 (escritorio)",
+   "reduction": 58
+  }
+ ],
+ "caveat": "Cada estudio mide algo distinto (CTR de la posición 1 en escritorio, proporción de visitas con clic en un panel), en otro país, periodo y tipo de consulta. Aplicarlos a un cliente es una extrapolación para dimensionar un riesgo, no una previsión. No incluye clics desde los enlaces del propio resumen ni efectos de marca."
+}

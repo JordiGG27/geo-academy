@@ -212,6 +212,7 @@ class Renderer:
         out = mdp.convert(text)
         out = wrap_code(out)
         out = wrap_tables(out)
+        out = out.replace("<pre>", '<pre tabindex="0">')
         return out, (getattr(mdp, "toc_tokens", []) if toc else [])
 
     def inline(self, text: str) -> str:
@@ -290,6 +291,15 @@ class Site:
             l["next"] = avail[i + 1] if i + 1 < len(avail) else None
         self.total_minutes = sum(b["minutes"] for b in self.blocks) + sum(c["minutes"] for c in self.cur["cumulative"])
         self.avail_count = len(avail)
+        # Exámenes (módulo, bloque, inicial, final): src/quizzes/exams/<id>.json
+        self.exams = {}
+        for p in sorted((SRC / "quizzes" / "exams").glob("*.json")):
+            ex = json.loads(p.read_text(encoding="utf-8"))
+            ex["url"] = f"evaluaciones/{ex['id']}/"
+            ex["n"] = len(ex["questions"])
+            self.exams[ex["id"]] = ex
+        for m in self.modules:
+            m["exam"] = self.exams.get(f"modulo-{m['id']:02d}")
 
 
 # ----------------------------------------------------------------- render
@@ -419,6 +429,13 @@ def main() -> int:
             render(f"simuladores/{sim['id']}/", "simulator.html", sim["title"], "simulators", sim=sim, intro=intro_h,
                    lessons_l=[x for x in s.lessons if x["code"] in sim.get("lessons", [])],
                    search={"t": sim["title"], "k": "Simulador", "x": sim["summary"]})
+    for ex in s.exams.values():
+        rx = Renderer(s.glossary, rel_root(ex["url"]))
+        quiz = load_quiz_data(json.loads(json.dumps(ex)), rx, s)
+        mod = next((m for m in s.modules if m.get("exam") is ex), None)
+        render(ex["url"], "exam.html", ex["title"], "evaluations", exam=ex, quiz=quiz, module=mod,
+               intro=rx.md(ex.get("intro", ""))[0],
+               search={"t": ex["title"], "k": "Evaluación", "x": ex.get("intro", "")})
     render("evaluaciones/", "evaluations.html", "Evaluaciones", "evaluations",
            search={"t": "Evaluaciones", "k": "Página", "x": "exámenes evaluación inicial módulo bloque acumulativa examen final"})
     render("plantillas/", "templates.html", "Plantillas", "templates", search={"t": "Plantillas", "k": "Página", "x": "plantillas descargables auditoría csv"})
@@ -456,7 +473,14 @@ def load_quiz(qid: str, r: Renderer, s: Site) -> dict | None:
     if not p.exists():
         warn(f"Quiz inexistente: {qid}")
         return None
-    q = json.loads(p.read_text(encoding="utf-8"))
+    return load_quiz_data(json.loads(p.read_text(encoding="utf-8")), r, s)
+
+
+def load_quiz_data(q: dict, r: Renderer, s: Site) -> dict:
+    for item in q["questions"]:
+        for c in item.get("concepts", []):
+            if c not in s.glossary:
+                warn(f"Concepto sin glosario en pregunta {q['id']}/{item['id']}: {c}")
     lessons_by_code = {l["code"]: l for l in s.lessons}
 
     def h(t):

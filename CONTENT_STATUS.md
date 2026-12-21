@@ -2,7 +2,7 @@
 
 > Planificación de módulos y lecciones de GEO Academy y seguimiento de su desarrollo.
 > **Última actualización:** 2026-12-21
-> **Resumen:** 20 módulos y 158 lecciones planificadas. **1 lección completa (3.2, piloto).** Ningún módulo está completo.
+> **Resumen:** 20 módulos y 158 lecciones planificadas. **8 lecciones completas: módulo 1 entero (1.1–1.7, con examen de módulo de 15 preguntas) y la 3.2 (piloto).** Módulos completos: M01. El resto, en desarrollo progresivo (fase 7).
 
 ## Leyenda de estados
 
@@ -61,13 +61,13 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | Código | Lección | Duración | Interactivo | Estado | Fuentes verificadas | 26 secciones | Revisión |
 |---|---|---|---|---|---|---|---|
 | **M01** | **Introducción al Generative Engine Optimization** | | | | | | |
-| 1.1 | Qué es el GEO: definición, origen y terminología | 35 min | — | Planificada | No | 0/26 | — |
-| 1.2 | La investigación original: GEO (Aggarwal et al., KDD 2024) | 1 h 00 min | Sí | Planificada | No | 0/26 | — |
-| 1.3 | Evolución de los motores: buscadores, motores de respuesta y búsqueda conversacional | 35 min | Sí | Planificada | No | 0/26 | — |
-| 1.4 | Búsquedas sin clic, comportamiento del consumidor e impacto en el tráfico orgánico | 45 min | Sí | Planificada | No | 0/26 | — |
-| 1.5 | Descubrimiento de marcas y cambios en el funnel de adquisición | 35 min | — | Planificada | No | 0/26 | — |
-| 1.6 | SEO y GEO: qué cambia y qué sigue siendo válido | 40 min | Sí | Planificada | No | 0/26 | — |
-| 1.7 | Mercado, oportunidades, limitaciones y falsas promesas | 35 min | Sí | Planificada | No | 0/26 | — |
+| 1.1 | Qué es el GEO: definición, origen y terminología | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 1.2 | La investigación original: GEO (Aggarwal et al., KDD 2024) | 1 h 00 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 1.3 | Evolución de los motores: buscadores, motores de respuesta y búsqueda conversacional | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 1.4 | Búsquedas sin clic, comportamiento del consumidor e impacto en el tráfico orgánico | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 1.5 | Descubrimiento de marcas y cambios en el funnel de adquisición | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 1.6 | SEO y GEO: qué cambia y qué sigue siendo válido | 40 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 1.7 | Mercado, oportunidades, limitaciones y falsas promesas | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | M01-EV | Evaluación del módulo 1 | 30 min | Sí | Planificada | No | — | — |
 | **M02** | **Funcionamiento de los modelos de lenguaje** | | | | | | |
 | 2.1 | IA generativa y modelos de lenguaje | 35 min | — | Planificada | No | 0/26 | — |

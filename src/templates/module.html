@@ -26,6 +26,6 @@
     {% endfor %}
   </ol>
   <h2>Evaluación del módulo</h2>
-  {% if module.evalMinutes %}<p>Examen de {{ module.evalMinutes }} minutos con preguntas situacionales, interpretación de datos e identificación de errores. <span class="tag tag-muted">en preparación</span></p>{% else %}<p>Este módulo se evalúa mediante la rúbrica del proyecto final.</p>{% endif %}
+  {% if module.evalMinutes %}<p>Examen de {{ module.evalMinutes }} minutos con preguntas situacionales, interpretación de datos e identificación de errores. {% if module.exam %}<a class="btn btn-primary btn-small" href="{{ root }}{{ module.exam.url }}">Hacer el examen del módulo</a>{% else %}<span class="tag tag-muted">en preparación</span>{% endif %}</p>{% else %}<p>Este módulo se evalúa mediante la rúbrica del proyecto final.</p>{% endif %}
 </div>
 {% endblock %}

@@ -419,5 +419,12 @@ LEVELS = {"I": "Intermedio", "A": "Avanzado", "E": "Experto"}
 
 # Estado de desarrollo por lección: código -> (estado, fuentes verificadas, secciones, fecha de revisión)
 STATUS = {
+ "1.1": ("Completa", "Sí", "26/26", "2026-12-21"),
+ "1.2": ("Completa", "Sí", "26/26", "2026-12-21"),
+ "1.3": ("Completa", "Sí", "26/26", "2026-12-21"),
+ "1.4": ("Completa", "Sí", "26/26", "2026-12-21"),
+ "1.5": ("Completa", "Sí", "26/26", "2026-12-21"),
+ "1.6": ("Completa", "Sí", "26/26", "2026-12-21"),
+ "1.7": ("Completa", "Sí", "26/26", "2026-12-21"),
  "3.2": ("Completa (piloto, pendiente de revisión de Jordi)", "Sí", "26/26", "2026-12-21"),
 }

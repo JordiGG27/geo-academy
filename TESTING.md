@@ -1,5 +1,15 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-21: versión 0.3.0 (módulo 1 completo)
+
+- `python3 src/build.py --strict`: 0 avisos; 8 lecciones disponibles, 106 entradas en el índice de búsqueda.
+- `python3 tests/check_links.py`: 44 páginas, 3087 enlaces internos y anclas correctos; ningún recurso externo.
+- `node tests/browser_tests.mjs … dist`: **171 de 171 comprobaciones superadas.** Además de lo descrito en 0.2.0:
+  - axe-core sin infracciones (claro y oscuro) en las 7 lecciones de M01 y el examen del módulo.
+  - Claves de respuesta de todos los bancos (l1-1 … l1-7, 3.2 y examen M01): responder todo correcto da 10,0 y 100 %.
+  - Componentes: el clasificador marca aciertos y errores; las barras cambian de vista; la línea temporal filtra; el comparador filtra filas; el estimador recalcula (escenarios 34,5 / 46,7 / 58 %).
+- Comprobaciones manuales: fragmentos de Python de 1.1, 1.2 (PAWC 0.392/0.123/0.235), 1.3, 1.4 (diferencias en diferencias −47,2 / −10,9 / −36,3), 1.5, 1.6 y 1.7 ejecutados y salidas iguales al texto; intervalo de Wilson del ejercicio 1.5 recalculado (4–23 %); capturas de los 6 diagramas nuevos revisadas (sin recortes ni solapes).
+
 ## 2026-12-21: versión 0.2.0 (plataforma base + lección piloto 3.2)
 
 Entorno: Chrome estable (headless) con playwright-core, axe-core 4.x, servidor `python3 -m http.server` sobre `dist/`. Ventana de escritorio 1366×900 y móvil 390×844.
