@@ -387,9 +387,14 @@ def main() -> int:
                   "lesson": f"Lección {l['code']}. {l['title']}", "objectives": [plain(o) for o in objectives],
                   "concepts": [c["term"] for c in concepts]}
         sims = [s.sims[x] for x in r.sims if x in s.sims]
+        sim_scripts = []
+        for sm in sims:
+            for dep in sm.get("deps", []) + [sm["id"]]:
+                if dep not in sim_scripts:
+                    sim_scripts.append(dep)
         render(l["url"], "lesson.html", l["title"], "lesson", lesson=l, fm=fm, body=body_html, toc=toc, quiz=quiz,
                objectives=objectives, intro=summary_intro, evidence=evidence, sources=srcs, concepts=concepts,
-               prereq=prereq, related=related, term_data=term_data, ia_ctx=ia_ctx, sims=sims, flags=r.flags,
+               prereq=prereq, related=related, term_data=term_data, ia_ctx=ia_ctx, sims=sims, sim_scripts=sim_scripts, flags=r.flags,
                search={"t": l["title"], "k": "Lección " + l["code"], "x": plain(body_html)[:4000]})
 
     # --- módulos y bloques

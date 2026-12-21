@@ -1,0 +1,36 @@
+<svg viewBox="0 0 780 166" role="img" aria-labelledby="m03c-t m03c-d" xmlns="http://www.w3.org/2000/svg">
+<title id="m03c-t">Búsqueda híbrida con fusión de rankings</title>
+<desc id="m03c-d">Cuatro pasos: la consulta se envía en paralelo a un índice léxico (BM25 o dispersa aprendida) y a un índice vectorial denso; cada uno devuelve su lista; las listas se fusionan, por ejemplo con Reciprocal Rank Fusion, y el resultado pasa a la fase de reranking o al modelo.</desc>
+<defs><marker id="m03c-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-box" x="10.0" y="14" width="128.0" height="112" rx="10"/>
+<text class="dg-step" x="74.0" y="36" text-anchor="middle">1</text>
+<text class="dg-title" x="74.0" y="58" text-anchor="middle">Consulta</text>
+<text class="dg-small" x="74.0" y="78" text-anchor="middle">texto del usuario</text>
+<text class="dg-small" x="74.0" y="94" text-anchor="middle">o subconsulta</text>
+<line class="dg-arrow" x1="140.0" y1="70.0" x2="164.0" y2="70.0" marker-end="url(#m03c-arr)"/>
+<rect class="dg-box" x="168.0" y="14" width="128.0" height="112" rx="10"/>
+<text class="dg-step" x="232.0" y="36" text-anchor="middle">2</text>
+<text class="dg-title" x="232.0" y="58" text-anchor="middle">Léxica</text>
+<text class="dg-small" x="232.0" y="78" text-anchor="middle">BM25 o SPLADE:</text>
+<text class="dg-small" x="232.0" y="94" text-anchor="middle">coincidencia de</text>
+<text class="dg-small" x="232.0" y="110" text-anchor="middle">términos</text>
+<line class="dg-arrow" x1="298.0" y1="70.0" x2="322.0" y2="70.0" marker-end="url(#m03c-arr)"/>
+<rect class="dg-box" x="326.0" y="14" width="128.0" height="112" rx="10"/>
+<text class="dg-step" x="390.0" y="36" text-anchor="middle">3</text>
+<text class="dg-title" x="390.0" y="58" text-anchor="middle">Densa</text>
+<text class="dg-small" x="390.0" y="78" text-anchor="middle">embeddings +</text>
+<text class="dg-small" x="390.0" y="94" text-anchor="middle">vecinos más</text>
+<text class="dg-small" x="390.0" y="110" text-anchor="middle">cercanos</text>
+<line class="dg-arrow" x1="456.0" y1="70.0" x2="480.0" y2="70.0" marker-end="url(#m03c-arr)"/>
+<rect class="dg-box-hl" x="484.0" y="14" width="128.0" height="112" rx="10"/>
+<text class="dg-step" x="548.0" y="36" text-anchor="middle">4</text>
+<text class="dg-title" x="548.0" y="58" text-anchor="middle">Fusión</text>
+<text class="dg-small" x="548.0" y="78" text-anchor="middle">RRF: suma de 1/(k</text>
+<text class="dg-small" x="548.0" y="94" text-anchor="middle">+ posición)</text>
+<line class="dg-arrow" x1="614.0" y1="70.0" x2="638.0" y2="70.0" marker-end="url(#m03c-arr)"/>
+<rect class="dg-box" x="642.0" y="14" width="128.0" height="112" rx="10"/>
+<text class="dg-step" x="706.0" y="36" text-anchor="middle">5</text>
+<text class="dg-title" x="706.0" y="58" text-anchor="middle">Candidatos</text>
+<text class="dg-small" x="706.0" y="78" text-anchor="middle">hacia reranking o</text>
+<text class="dg-small" x="706.0" y="94" text-anchor="middle">contexto</text>
+</svg>

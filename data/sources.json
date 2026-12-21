@@ -984,5 +984,299 @@
    "M15"
   ],
   "accessed": "2026-12-21"
+ },
+ {
+  "id": "S051",
+  "short": "Manning et al., 2008",
+  "title": "Introduction to Information Retrieval",
+  "authors": "Christopher D. Manning, Prabhakar Raghavan, Hinrich Schütze",
+  "organization": "Cambridge University Press (edición en línea en nlp.stanford.edu)",
+  "date": "2008",
+  "url": "https://nlp.stanford.edu/IR-book/",
+  "category": "Recuperación de información",
+  "evidence": "A",
+  "commercial": false,
+  "summary": "Manual de referencia de recuperación de información, con edición en línea.",
+  "supports": "Definiciones de índice invertido, listas de postings, consultas booleanas, precisión, exhaustividad y evaluación de sistemas de recuperación.",
+  "limitations": "Anterior a la recuperación neuronal y a los LLM; no cubre búsqueda densa ni RAG.",
+  "modules": [
+   "M03",
+   "M15"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S052",
+  "short": "Karpukhin et al., 2020 (DPR)",
+  "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+  "authors": "Vladimir Karpukhin, Barlas Oğuz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, Wen-tau Yih",
+  "organization": "Facebook AI, University of Washington, Princeton University (EMNLP 2020)",
+  "date": "2020-04-10 (v1) · 2020-05-02 (v2)",
+  "url": "https://arxiv.org/abs/2004.04906",
+  "category": "Recuperación de información",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Recuperación densa con dos codificadores (bi-encoder) para pasajes y preguntas.",
+  "supports": "Un recuperador denso entrenado con pocos pares pregunta-pasaje supera a un sistema Lucene-BM25 fuerte en un 9–19 % absoluto de exactitud de recuperación top-20 en varios conjuntos de preguntas de dominio abierto.",
+  "limitations": "Evaluado en preguntas de dominio abierto sobre Wikipedia; BEIR (S014) mostró después que los modelos densos generalizan peor fuera de su dominio.",
+  "modules": [
+   "M03"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S053",
+  "short": "Malkov y Yashunin, 2016 (HNSW)",
+  "title": "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs",
+  "authors": "Yu. A. Malkov, D. A. Yashunin",
+  "organization": "arXiv (versión de revista en IEEE, no consultada)",
+  "date": "2016-03-30 (v1)",
+  "url": "https://arxiv.org/abs/1603.09320",
+  "category": "Recuperación de información",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Algoritmo HNSW de búsqueda aproximada de vecinos más cercanos.",
+  "supports": "HNSW organiza los vectores en capas de grafos de proximidad y busca desde la capa superior, con un coste que escala de forma logarítmica; supera a métodos abiertos anteriores.",
+  "limitations": "Resultados de rendimiento de la época; las bases de datos vectoriales actuales combinan HNSW con otras técnicas (cuantización, filtros).",
+  "modules": [
+   "M03"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S054",
+  "short": "Formal et al., 2021 (SPLADE)",
+  "title": "SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking",
+  "authors": "Thibault Formal, Benjamin Piwowarski, Stéphane Clinchant",
+  "organization": "Naver Labs Europe, Sorbonne Université (SIGIR 2021, artículo corto)",
+  "date": "2021-07-12",
+  "url": "https://arxiv.org/abs/2107.05720",
+  "category": "Recuperación de información",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Recuperación dispersa aprendida: representaciones léxicas con expansión de términos.",
+  "supports": "Un modelo puede aprender representaciones dispersas (pesos por término, con expansión) competitivas con los métodos densos y dispersos del estado del arte, manteniendo un índice invertido.",
+  "limitations": "Artículo corto; resultados sobre MS MARCO y TREC de la época.",
+  "modules": [
+   "M03"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S055",
+  "short": "Cormack et al., 2009 (RRF)",
+  "title": "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods",
+  "authors": "Gordon V. Cormack, Charles L. A. Clarke, Stefan Büttcher",
+  "organization": "University of Waterloo, Google (SIGIR 2009)",
+  "date": "2009-07",
+  "url": "https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf",
+  "category": "Recuperación de información",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Método de fusión de rankings por posición recíproca.",
+  "supports": "RRF puntúa cada documento con la suma de 1/(k + posición) en cada lista; k = 60 se fijó en un estudio piloto («no era crítico»); la fusión supera a cada sistema individual y a Condorcet en las colecciones TREC evaluadas.",
+  "limitations": "Evaluado con sistemas TREC y LETOR 3 de 2009; la mejora no está garantizada si una de las listas es de mala calidad.",
+  "modules": [
+   "M03"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S056",
+  "short": "Nogueira y Cho, 2019",
+  "title": "Passage Re-ranking with BERT",
+  "authors": "Rodrigo Nogueira, Kyunghyun Cho",
+  "organization": "New York University (arXiv)",
+  "date": "2019-01-13 (v1) · 2020-04-14 (v5)",
+  "url": "https://arxiv.org/abs/1901.04085",
+  "category": "Recuperación de información",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Reranking de pasajes con BERT como cross-encoder.",
+  "supports": "Un BERT que lee consulta y pasaje juntos para reordenar candidatos mejoró el estado del arte en MS MARCO un 27 % relativo en MRR@10 y obtuvo el mejor resultado en TREC-CAR.",
+  "limitations": "Preprint; el coste computacional de un cross-encoder impide aplicarlo a toda la colección, solo a candidatos.",
+  "modules": [
+   "M03"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S057",
+  "short": "Anthropic, 2024 (Contextual Retrieval)",
+  "title": "Introducing Contextual Retrieval",
+  "authors": "Anthropic",
+  "organization": "Anthropic (blog de ingeniería)",
+  "date": "2024-09-19",
+  "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+  "category": "Recuperación de información",
+  "evidence": "B",
+  "commercial": true,
+  "summary": "Técnica de recuperación que antepone a cada fragmento un contexto generado sobre el documento.",
+  "supports": "En sus pruebas, añadir 50–100 tokens de contexto a cada fragmento redujo la tasa de fallos de recuperación top-20 un 35 % (embeddings), un 49 % (con BM25 contextual) y un 67 % (con reranking); con bases de conocimiento menores de unos 200.000 tokens puede bastar con incluir todo en el prompt.",
+  "limitations": "Resultados del propio proveedor sobre sus conjuntos de datos; no revisado por pares; describe un sistema RAG propio, no cómo recupera Claude en la web.",
+  "modules": [
+   "M03",
+   "M09"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S058",
+  "short": "Chen et al., 2023 (Dense X Retrieval)",
+  "title": "Dense X Retrieval: What Retrieval Granularity Should We Use?",
+  "authors": "Tong Chen, Hongwei Wang, Sihao Chen, Wenhao Yu, Kaixin Ma, Xinran Zhao, Hongming Zhang, Dong Yu",
+  "organization": "University of Washington, Tencent AI Lab, University of Pennsylvania (arXiv)",
+  "date": "2023-12-11 (v1) · 2024-10-04 (v3)",
+  "url": "https://arxiv.org/abs/2312.06648",
+  "category": "Recuperación de información",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Comparación de unidades de recuperación: documento, pasaje, frase y proposición.",
+  "supports": "La unidad de recuperación influye en el rendimiento; indexar proposiciones (enunciados atómicos y autocontenidos) supera al índice por pasajes y mejora la respuesta con presupuesto de cómputo fijo.",
+  "limitations": "Evaluado en preguntas de dominio abierto; la segmentación en proposiciones requiere un modelo adicional.",
+  "modules": [
+   "M03",
+   "M09"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S059",
+  "short": "Gao et al., 2022 (HyDE)",
+  "title": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+  "authors": "Luyu Gao, Xueguang Ma, Jimmy Lin, Jamie Callan",
+  "organization": "Carnegie Mellon University, University of Waterloo (arXiv)",
+  "date": "2022-12-20",
+  "url": "https://arxiv.org/abs/2212.10496",
+  "category": "Recuperación de información",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "HyDE: generar un documento hipotético y usar su embedding para buscar documentos reales.",
+  "supports": "Un modelo genera un documento hipotético para la consulta (puede contener errores) y su embedding recupera documentos reales parecidos; supera a Contriever sin supervisión y se acerca a recuperadores ajustados.",
+  "limitations": "Preprint; depende de que el modelo generador conozca el dominio.",
+  "modules": [
+   "M03"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S060",
+  "short": "Ma et al., 2023 (Rewrite-Retrieve-Read)",
+  "title": "Query Rewriting for Retrieval-Augmented Large Language Models",
+  "authors": "Xinbei Ma, Yeyun Gong, Pengcheng He, Hai Zhao, Nan Duan",
+  "organization": "Shanghai Jiao Tong University, Microsoft (arXiv)",
+  "date": "2023-05-23 (v1) · 2023-10-23 (v3)",
+  "url": "https://arxiv.org/abs/2305.14283",
+  "category": "Recuperación de información",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Reescribir la consulta antes de recuperar en sistemas RAG.",
+  "supports": "Un paso de reescritura de la consulta (rewrite-retrieve-read), incluso con un modelo pequeño entrenado con refuerzo, mejora de forma consistente la respuesta en QA de dominio abierto y de opción múltiple usando un buscador web.",
+  "limitations": "Preprint; no describe la reescritura de ningún producto comercial.",
+  "modules": [
+   "M03"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S061",
+  "short": "Yao et al., 2022 (ReAct)",
+  "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+  "authors": "Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao",
+  "organization": "Princeton University, Google Research (ICLR 2023)",
+  "date": "2022-10-06 (v1) · 2023-03-10 (v3)",
+  "url": "https://arxiv.org/abs/2210.03629",
+  "category": "Recuperación de información",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Agentes que alternan razonamiento y acciones (por ejemplo, búsquedas).",
+  "supports": "Alternar pasos de razonamiento con acciones sobre una herramienta externa (una API de Wikipedia) reduce alucinaciones y propagación de errores en HotpotQA y FEVER frente al razonamiento sin acciones.",
+  "limitations": "Herramientas y tareas de investigación; los agentes comerciales usan variantes no publicadas.",
+  "modules": [
+   "M03",
+   "M16"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S062",
+  "short": "OpenAI, 2025 (deep research)",
+  "title": "Introducing deep research",
+  "authors": "OpenAI",
+  "organization": "OpenAI",
+  "date": "2025-02-02 (con actualizaciones posteriores)",
+  "url": "https://openai.com/index/introducing-deep-research/",
+  "category": "Recuperación de información",
+  "evidence": "A",
+  "commercial": true,
+  "summary": "Presentación oficial de deep research en ChatGPT.",
+  "supports": "Deep research es un agente que investiga en varios pasos, consulta cientos de fuentes, tarda entre 5 y 30 minutos y devuelve un informe con citas; OpenAI reconoce que puede alucinar, que le cuesta distinguir información autorizada de rumores y que calibra mal su confianza.",
+  "limitations": "Comunicación del propio proveedor; las cifras de rendimiento son evaluaciones internas; el producto cambia.",
+  "modules": [
+   "M03",
+   "M04"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S063",
+  "short": "Liu, Zhang y Liang, 2023",
+  "title": "Evaluating Verifiability in Generative Search Engines",
+  "authors": "Nelson F. Liu, Tianyi Zhang, Percy Liang",
+  "organization": "Stanford University (Findings of EMNLP 2023)",
+  "date": "2023-04-19 (v1) · 2023-10-23 (v2)",
+  "url": "https://arxiv.org/abs/2304.09848",
+  "category": "Motores generativos",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Auditoría humana de la verificabilidad de cuatro buscadores generativos.",
+  "supports": "En Bing Chat, NeevaAI, perplexity.ai y YouChat, solo el 51,5 % de las frases generadas estaban plenamente respaldadas por sus citas, y solo el 74,5 % de las citas respaldaban la frase asociada.",
+  "limitations": "Sistemas de 2023, varios ya desaparecidos o muy cambiados; las cifras no describen los productos actuales.",
+  "modules": [
+   "M03",
+   "M04",
+   "M15"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S064",
+  "short": "Gao et al., 2023 (ALCE)",
+  "title": "Enabling Large Language Models to Generate Text with Citations",
+  "authors": "Tianyu Gao, Howard Yen, Jiatong Yu, Danqi Chen",
+  "organization": "Princeton University (EMNLP 2023)",
+  "date": "2023-05-24 (v1) · 2023-10-31 (v2)",
+  "url": "https://arxiv.org/abs/2305.14627",
+  "category": "Motores generativos",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Banco de pruebas ALCE para evaluar respuestas con citas.",
+  "supports": "Propone métricas automáticas de fluidez, corrección y calidad de las citas; en ELI5, incluso los mejores modelos carecen de respaldo completo en sus citas la mitad de las veces.",
+  "limitations": "Modelos de 2023; métricas automáticas basadas en un modelo de inferencia (NLI).",
+  "modules": [
+   "M03"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S065",
+  "short": "Jaźwińska y Chandrasekar, 2025 (Tow Center)",
+  "title": "AI Search Has a Citation Problem",
+  "authors": "Klaudia Jaźwińska, Aisvarya Chandrasekar",
+  "organization": "Tow Center for Digital Journalism, Columbia Journalism Review",
+  "date": "2025-03-06",
+  "url": "https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php",
+  "category": "Motores generativos",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Estudio periodístico de la atribución de noticias en 8 buscadores con IA.",
+  "supports": "Con 1.600 consultas (extractos de 10 artículos de 20 editores), los 8 buscadores con IA atribuyeron mal la noticia en más del 60 % de los casos en conjunto (Perplexity 37 %, Grok 3 94 %); más de la mitad de las respuestas de Gemini y Grok 3 citaron URL inventadas o rotas.",
+  "limitations": "Tarea concreta (identificar el artículo original de un extracto), no búsquedas generales; productos de marzo de 2025.",
+  "modules": [
+   "M03",
+   "M04",
+   "M15"
+  ],
+  "accessed": "2026-12-21"
  }
 ]

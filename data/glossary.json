@@ -21,7 +21,8 @@
    "3.2"
   ],
   "sources": [
-   "S010"
+   "S010",
+   "S051"
   ]
  },
  {
@@ -43,7 +44,8 @@
    "3.2"
   ],
   "sources": [
-   "S010"
+   "S010",
+   "S051"
   ]
  },
  {
@@ -322,7 +324,8 @@
    "3.4"
   ],
   "sources": [
-   "S014"
+   "S014",
+   "S055"
   ]
  },
  {
@@ -347,7 +350,8 @@
    "3.8"
   ],
   "sources": [
-   "S004"
+   "S004",
+   "S046"
   ]
  },
  {
@@ -369,7 +373,8 @@
    "3.7"
   ],
   "sources": [
-   "S014"
+   "S014",
+   "S056"
   ]
  },
  {
@@ -415,7 +420,9 @@
    "9.1"
   ],
   "sources": [
-   "S004"
+   "S004",
+   "S057",
+   "S058"
   ]
  },
  {
@@ -755,10 +762,13 @@
   ],
   "lessons": [
    "1.2",
-   "1.6"
+   "1.6",
+   "3.10"
   ],
   "sources": [
-   "S001"
+   "S001",
+   "S063",
+   "S065"
   ]
  },
  {
@@ -898,7 +908,8 @@
    "busqueda-semantica"
   ],
   "lessons": [
-   "2.3"
+   "2.3",
+   "3.3"
   ],
   "sources": [
    "S035",
@@ -921,7 +932,8 @@
    "embedding"
   ],
   "lessons": [
-   "2.3"
+   "2.3",
+   "3.3"
   ],
   "sources": [
    "S036"
@@ -1180,10 +1192,330 @@
    "citacion"
   ],
   "lessons": [
-   "2.8"
+   "2.8",
+   "3.8"
   ],
   "sources": [
    "S046"
+  ]
+ },
+ {
+  "id": "precision-exhaustividad",
+  "term": "Precisión y exhaustividad",
+  "en": "Precision and recall",
+  "aliases": [
+   "precisión",
+   "exhaustividad",
+   "recall",
+   "cobertura"
+  ],
+  "simple": "Dos medidas de calidad de una búsqueda: la precisión es qué parte de lo recuperado es relevante; la exhaustividad, qué parte de lo relevante se ha recuperado.",
+  "technical": "Precisión = relevantes recuperados / recuperados. Exhaustividad (recall) = relevantes recuperados / relevantes totales. Suelen moverse en sentidos opuestos; para rankings se calculan en un corte (precisión@k, recall@k).",
+  "example": "De 10 resultados, 6 son relevantes (precisión 60 %); existían 12 relevantes (exhaustividad 50 %).",
+  "application": "En RAG importa sobre todo la exhaustividad de la primera fase: lo que no se recupera no puede citarse.",
+  "related": [
+   "ndcg",
+   "recuperacion-informacion",
+   "reranking"
+  ],
+  "lessons": [
+   "3.1",
+   "3.4"
+  ],
+  "sources": [
+   "S051"
+  ]
+ },
+ {
+  "id": "ndcg",
+  "term": "nDCG",
+  "en": "Normalized Discounted Cumulative Gain",
+  "aliases": [
+   "DCG",
+   "ganancia acumulada descontada"
+  ],
+  "simple": "Medida de la calidad de un ranking que premia tener los documentos más relevantes en las primeras posiciones.",
+  "technical": "DCG@k suma la ganancia de cada resultado (a menudo 2^rel − 1) dividida por log2(posición + 1); nDCG divide por el DCG del orden ideal, de modo que vale entre 0 y 1. Admite relevancia graduada (0–3).",
+  "example": "Un ranking con el documento más relevante en la posición 1 obtiene más nDCG@3 que otro que lo coloca tercero.",
+  "application": "Es la métrica principal de BEIR y de muchos estudios de recuperación; útil para comparar configuraciones en experimentos propios.",
+  "related": [
+   "precision-exhaustividad",
+   "reranking"
+  ],
+  "lessons": [
+   "3.4",
+   "3.7"
+  ],
+  "sources": [
+   "S014",
+   "S051"
+  ]
+ },
+ {
+  "id": "recuperacion-densa",
+  "term": "Recuperación densa",
+  "en": "Dense retrieval",
+  "aliases": [
+   "dense retrieval",
+   "búsqueda vectorial",
+   "DPR"
+  ],
+  "simple": "Buscar comparando embeddings de la consulta y de los pasajes, en lugar de comparar palabras.",
+  "technical": "Un bi-encoder convierte consulta y pasajes en vectores; se recuperan los pasajes más cercanos (coseno o producto escalar) con búsqueda aproximada de vecinos. DPR superó a BM25 en preguntas de dominio abierto, pero los modelos densos generalizan peor fuera de su dominio (BEIR).",
+  "example": "La consulta «fábrica de quesos» recupera un artículo sobre «plantas lácteas» sin palabras en común.",
+  "application": "Explica por qué el contenido puede recuperarse por significado y no solo por palabras clave, y por qué los códigos y nombres exactos siguen necesitando búsqueda léxica.",
+  "related": [
+   "embedding",
+   "bi-encoder",
+   "busqueda-hibrida",
+   "ann"
+  ],
+  "lessons": [
+   "3.3",
+   "3.4"
+  ],
+  "sources": [
+   "S052",
+   "S014"
+  ]
+ },
+ {
+  "id": "bi-encoder",
+  "term": "Bi-encoder",
+  "en": "Bi-encoder",
+  "aliases": [
+   "codificador dual",
+   "dual encoder"
+  ],
+  "simple": "Modelo que convierte la consulta y cada documento en vectores por separado, para poder compararlos muy rápido.",
+  "technical": "Los vectores de los documentos se calculan una vez y se indexan; en la consulta solo se codifica la pregunta. Es la arquitectura de DPR y Sentence-BERT. Es rápido pero menos preciso que un cross-encoder, que lee ambos textos juntos.",
+  "example": "Indexar 10 millones de pasajes con su embedding y buscar los 100 más cercanos a cada consulta.",
+  "application": "Es la primera fase habitual de la recuperación semántica en sistemas RAG.",
+  "related": [
+   "cross-encoder",
+   "recuperacion-densa",
+   "embedding"
+  ],
+  "lessons": [
+   "3.3",
+   "3.7"
+  ],
+  "sources": [
+   "S052",
+   "S036"
+  ]
+ },
+ {
+  "id": "cross-encoder",
+  "term": "Cross-encoder",
+  "en": "Cross-encoder",
+  "aliases": [
+   "reranker neuronal"
+  ],
+  "simple": "Modelo que lee la consulta y un pasaje a la vez y devuelve una puntuación de relevancia; se usa para reordenar pocos candidatos.",
+  "technical": "Concatena consulta y pasaje en una sola entrada del Transformer, de modo que la atención relaciona ambos textos. No permite precalcular nada, por lo que solo se aplica a decenas o cientos de candidatos. Nogueira y Cho (2019) lo aplicaron con BERT al reranking de pasajes.",
+  "example": "Reordenar los 100 candidatos de BM25 y quedarse con los 10 mejores.",
+  "application": "El reranking lee el pasaje entero frente a la pregunta: un pasaje que responde de forma directa tiene ventaja.",
+  "related": [
+   "reranking",
+   "bi-encoder"
+  ],
+  "lessons": [
+   "3.7"
+  ],
+  "sources": [
+   "S056"
+  ]
+ },
+ {
+  "id": "ann",
+  "term": "Búsqueda aproximada de vecinos (ANN)",
+  "en": "Approximate nearest neighbor search",
+  "aliases": [
+   "ANN",
+   "HNSW",
+   "vecinos más cercanos"
+  ],
+  "simple": "Técnicas para encontrar muy rápido los vectores más parecidos a uno dado, aceptando algún error a cambio de velocidad.",
+  "technical": "Comparar la consulta con millones de vectores uno a uno es caro. Estructuras como HNSW (grafos jerárquicos de pequeño mundo navegable) encuentran casi siempre los vecinos correctos con un coste que crece de forma aproximadamente logarítmica. Los parámetros de construcción y búsqueda equilibran exhaustividad y velocidad.",
+  "example": "Una base de datos vectorial con un índice HNSW devuelve los 20 pasajes más cercanos en milisegundos.",
+  "application": "Explica por qué la recuperación densa puede perder algún resultado relevante sin que nadie lo note.",
+  "related": [
+   "base-datos-vectorial",
+   "recuperacion-densa"
+  ],
+  "lessons": [
+   "3.3"
+  ],
+  "sources": [
+   "S053"
+  ]
+ },
+ {
+  "id": "base-datos-vectorial",
+  "term": "Base de datos vectorial",
+  "en": "Vector database",
+  "aliases": [
+   "vector store",
+   "índice vectorial"
+  ],
+  "simple": "Sistema que guarda embeddings y permite buscar los más parecidos a una consulta, normalmente con filtros por metadatos.",
+  "technical": "Combina un índice ANN (por ejemplo, HNSW) con almacenamiento de metadatos y filtros. Muchos motores de búsqueda clásicos han añadido campos vectoriales, por lo que la frontera con los motores de texto es difusa.",
+  "example": "Un chatbot de soporte que busca en los manuales de un fabricante guardados como vectores.",
+  "application": "Útil en proyectos de RAG propios del cliente (lección 3.8) y para auditar cómo se recupera su contenido.",
+  "related": [
+   "ann",
+   "recuperacion-densa",
+   "rag"
+  ],
+  "lessons": [
+   "3.3"
+  ],
+  "sources": [
+   "S053"
+  ]
+ },
+ {
+  "id": "busqueda-dispersa-aprendida",
+  "term": "Recuperación dispersa aprendida",
+  "en": "Learned sparse retrieval",
+  "aliases": [
+   "SPLADE",
+   "sparse retrieval"
+  ],
+  "simple": "Búsqueda por términos en la que un modelo decide qué palabras representan un texto y con qué peso, incluidas palabras que no aparecen en él.",
+  "technical": "Modelos como SPLADE generan, para cada texto, pesos sobre el vocabulario con expansión de términos; el resultado sigue siendo disperso y se busca con un índice invertido, pero capta parte de la semántica.",
+  "example": "El pasaje sobre «quesería» recibe también peso en «queso» y «lácteo».",
+  "application": "Difumina la frontera entre búsqueda léxica y semántica: no conviene asumir que «léxica» significa coincidencia literal.",
+  "related": [
+   "busqueda-lexica",
+   "busqueda-hibrida",
+   "bm25"
+  ],
+  "lessons": [
+   "3.4"
+  ],
+  "sources": [
+   "S054"
+  ]
+ },
+ {
+  "id": "rrf",
+  "term": "Reciprocal Rank Fusion (RRF)",
+  "en": "Reciprocal Rank Fusion",
+  "aliases": [
+   "fusión de rankings",
+   "fusión por posición recíproca"
+  ],
+  "simple": "Forma sencilla de combinar varias listas de resultados sumando, para cada documento, 1/(k + su posición) en cada lista.",
+  "technical": "RRF(d) = Σ 1/(k + r(d)), con k = 60 en el artículo original (Cormack et al., 2009). Solo usa posiciones, por lo que no necesita normalizar puntuaciones de sistemas distintos. Muy usada en búsqueda híbrida.",
+  "example": "Un documento 1.º en BM25 y 3.º en densa suma 1/61 + 1/63 ≈ 0,0323.",
+  "application": "Explica por qué aparecer en varias listas (léxica, densa, varias subconsultas) favorece a un documento.",
+  "related": [
+   "busqueda-hibrida",
+   "query-fan-out"
+  ],
+  "lessons": [
+   "3.4"
+  ],
+  "sources": [
+   "S055"
+  ]
+ },
+ {
+  "id": "query-rewriting",
+  "term": "Reescritura de consultas",
+  "en": "Query rewriting",
+  "aliases": [
+   "reformulación de consultas",
+   "query reformulation"
+  ],
+  "simple": "Transformar la pregunta del usuario en una o varias consultas más claras antes de buscar.",
+  "technical": "En sistemas RAG, un modelo reescribe la consulta (resolviendo referencias al historial, eliminando ruido o añadiendo términos) y después se recupera con la versión reescrita. Ma et al. (2023) lo formalizan como rewrite-retrieve-read.",
+  "example": "«¿Y cuánto cuesta?» se reescribe como «precio válvula de bola sanitaria DN25».",
+  "application": "Las consultas que llegan al índice no son las que escribe el usuario: la investigación de consultas debe incluir sus reformulaciones probables.",
+  "related": [
+   "query-fan-out",
+   "hyde"
+  ],
+  "lessons": [
+   "3.6"
+  ],
+  "sources": [
+   "S060"
+  ]
+ },
+ {
+  "id": "hyde",
+  "term": "HyDE (documento hipotético)",
+  "en": "Hypothetical Document Embeddings",
+  "aliases": [
+   "documento hipotético"
+  ],
+  "simple": "Técnica que pide a un modelo una respuesta inventada a la consulta y busca documentos reales parecidos a esa respuesta.",
+  "technical": "El documento hipotético puede contener errores, pero su embedding se parece más al de los documentos relevantes que el de una consulta corta (Gao et al., 2022).",
+  "example": "Para «por qué gotean las válvulas», el modelo escribe un párrafo sobre juntas y limpieza que sirve para buscar.",
+  "application": "Los pasajes que se parecen a una buena respuesta (directos, completos) son los que este tipo de técnica encuentra.",
+  "related": [
+   "query-rewriting",
+   "recuperacion-densa"
+  ],
+  "lessons": [
+   "3.6"
+  ],
+  "sources": [
+   "S059"
+  ]
+ },
+ {
+  "id": "agentic-rag",
+  "term": "RAG agéntico",
+  "en": "Agentic RAG",
+  "aliases": [
+   "búsqueda agéntica",
+   "búsqueda multipaso",
+   "deep research"
+  ],
+  "simple": "Sistema en el que el modelo decide qué buscar, lee resultados, decide si necesita más búsquedas y repite hasta poder responder.",
+  "technical": "Alterna razonamiento y acciones (búsquedas, abrir URL, herramientas), como en ReAct (Yao et al., 2022). Productos como deep research de OpenAI ejecutan este bucle durante minutos y consultan cientos de fuentes.",
+  "example": "Un informe sobre proveedores de válvulas que combina decenas de búsquedas y páginas leídas.",
+  "application": "Cada iteración es una nueva oportunidad de recuperación; las páginas que resuelven subpreguntas concretas pueden entrar en distintos pasos.",
+  "related": [
+   "rag",
+   "query-fan-out"
+  ],
+  "lessons": [
+   "3.9"
+  ],
+  "sources": [
+   "S061",
+   "S062"
+  ]
+ },
+ {
+  "id": "verificabilidad",
+  "term": "Verificabilidad (atribución)",
+  "en": "Verifiability / attribution",
+  "aliases": [
+   "atribución",
+   "citation recall",
+   "citation precision"
+  ],
+  "simple": "Que cada afirmación de una respuesta generada esté respaldada por la fuente que cita.",
+  "technical": "Liu et al. (2023) la miden con dos cifras: qué parte de las frases está plenamente respaldada por sus citas (citation recall) y qué parte de las citas respalda la frase asociada (citation precision).",
+  "example": "Una respuesta cita tu página, pero la frase que la acompaña dice algo que tu página no dice.",
+  "application": "Base de la auditoría de citas: no basta con contar menciones, hay que comprobar qué se atribuye a la marca.",
+  "related": [
+   "citacion",
+   "grounding",
+   "alucinacion"
+  ],
+  "lessons": [
+   "3.10"
+  ],
+  "sources": [
+   "S063",
+   "S064"
   ]
  }
 ]

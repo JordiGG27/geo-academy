@@ -461,6 +461,143 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** Específico de un producto y de sus planes; las funciones cambian con frecuencia.
 - **Nivel:** A. **Consulta:** 2026-12-21.
 
+### Añadidas para el módulo 3
+
+### S051 — Introduction to Information Retrieval
+- **Autores:** Christopher D. Manning, Prabhakar Raghavan, Hinrich Schütze
+- **Organización:** Cambridge University Press (edición en línea en nlp.stanford.edu)
+- **Fecha:** 2008
+- **URL:** https://nlp.stanford.edu/IR-book/
+- **Respalda:** Definiciones de índice invertido, listas de postings, consultas booleanas, precisión, exhaustividad y evaluación de sistemas de recuperación.
+- **Limitaciones:** Anterior a la recuperación neuronal y a los LLM; no cubre búsqueda densa ni RAG.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S052 — Dense Passage Retrieval for Open-Domain Question Answering
+- **Autores:** Vladimir Karpukhin, Barlas Oğuz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, Wen-tau Yih
+- **Organización:** Facebook AI, University of Washington, Princeton University (EMNLP 2020)
+- **Fecha:** 2020-04-10 (v1) · 2020-05-02 (v2)
+- **URL:** https://arxiv.org/abs/2004.04906
+- **Respalda:** Un recuperador denso entrenado con pocos pares pregunta-pasaje supera a un sistema Lucene-BM25 fuerte en un 9–19 % absoluto de exactitud de recuperación top-20 en varios conjuntos de preguntas de dominio abierto.
+- **Limitaciones:** Evaluado en preguntas de dominio abierto sobre Wikipedia; BEIR (S014) mostró después que los modelos densos generalizan peor fuera de su dominio.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S053 — Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs
+- **Autores:** Yu. A. Malkov, D. A. Yashunin
+- **Organización:** arXiv (versión de revista en IEEE, no consultada)
+- **Fecha:** 2016-03-30 (v1)
+- **URL:** https://arxiv.org/abs/1603.09320
+- **Respalda:** HNSW organiza los vectores en capas de grafos de proximidad y busca desde la capa superior, con un coste que escala de forma logarítmica; supera a métodos abiertos anteriores.
+- **Limitaciones:** Resultados de rendimiento de la época; las bases de datos vectoriales actuales combinan HNSW con otras técnicas (cuantización, filtros).
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S054 — SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking
+- **Autores:** Thibault Formal, Benjamin Piwowarski, Stéphane Clinchant
+- **Organización:** Naver Labs Europe, Sorbonne Université (SIGIR 2021, artículo corto)
+- **Fecha:** 2021-07-12
+- **URL:** https://arxiv.org/abs/2107.05720
+- **Respalda:** Un modelo puede aprender representaciones dispersas (pesos por término, con expansión) competitivas con los métodos densos y dispersos del estado del arte, manteniendo un índice invertido.
+- **Limitaciones:** Artículo corto; resultados sobre MS MARCO y TREC de la época.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S055 — Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods
+- **Autores:** Gordon V. Cormack, Charles L. A. Clarke, Stefan Büttcher
+- **Organización:** University of Waterloo, Google (SIGIR 2009)
+- **Fecha:** 2009-07
+- **URL:** https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf
+- **Respalda:** RRF puntúa cada documento con la suma de 1/(k + posición) en cada lista; k = 60 se fijó en un estudio piloto («no era crítico»); la fusión supera a cada sistema individual y a Condorcet en las colecciones TREC evaluadas.
+- **Limitaciones:** Evaluado con sistemas TREC y LETOR 3 de 2009; la mejora no está garantizada si una de las listas es de mala calidad.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S056 — Passage Re-ranking with BERT
+- **Autores:** Rodrigo Nogueira, Kyunghyun Cho
+- **Organización:** New York University (arXiv)
+- **Fecha:** 2019-01-13 (v1) · 2020-04-14 (v5)
+- **URL:** https://arxiv.org/abs/1901.04085
+- **Respalda:** Un BERT que lee consulta y pasaje juntos para reordenar candidatos mejoró el estado del arte en MS MARCO un 27 % relativo en MRR@10 y obtuvo el mejor resultado en TREC-CAR.
+- **Limitaciones:** Preprint; el coste computacional de un cross-encoder impide aplicarlo a toda la colección, solo a candidatos.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S057 — Introducing Contextual Retrieval
+- **Autores:** Anthropic
+- **Organización:** Anthropic (blog de ingeniería)
+- **Fecha:** 2024-09-19
+- **URL:** https://www.anthropic.com/engineering/contextual-retrieval
+- **Respalda:** En sus pruebas, añadir 50–100 tokens de contexto a cada fragmento redujo la tasa de fallos de recuperación top-20 un 35 % (embeddings), un 49 % (con BM25 contextual) y un 67 % (con reranking); con bases de conocimiento menores de unos 200.000 tokens puede bastar con incluir todo en el prompt.
+- **Limitaciones:** Resultados del propio proveedor sobre sus conjuntos de datos; no revisado por pares; describe un sistema RAG propio, no cómo recupera Claude en la web.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S058 — Dense X Retrieval: What Retrieval Granularity Should We Use?
+- **Autores:** Tong Chen, Hongwei Wang, Sihao Chen, Wenhao Yu, Kaixin Ma, Xinran Zhao, Hongming Zhang, Dong Yu
+- **Organización:** University of Washington, Tencent AI Lab, University of Pennsylvania (arXiv)
+- **Fecha:** 2023-12-11 (v1) · 2024-10-04 (v3)
+- **URL:** https://arxiv.org/abs/2312.06648
+- **Respalda:** La unidad de recuperación influye en el rendimiento; indexar proposiciones (enunciados atómicos y autocontenidos) supera al índice por pasajes y mejora la respuesta con presupuesto de cómputo fijo.
+- **Limitaciones:** Evaluado en preguntas de dominio abierto; la segmentación en proposiciones requiere un modelo adicional.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S059 — Precise Zero-Shot Dense Retrieval without Relevance Labels
+- **Autores:** Luyu Gao, Xueguang Ma, Jimmy Lin, Jamie Callan
+- **Organización:** Carnegie Mellon University, University of Waterloo (arXiv)
+- **Fecha:** 2022-12-20
+- **URL:** https://arxiv.org/abs/2212.10496
+- **Respalda:** Un modelo genera un documento hipotético para la consulta (puede contener errores) y su embedding recupera documentos reales parecidos; supera a Contriever sin supervisión y se acerca a recuperadores ajustados.
+- **Limitaciones:** Preprint; depende de que el modelo generador conozca el dominio.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S060 — Query Rewriting for Retrieval-Augmented Large Language Models
+- **Autores:** Xinbei Ma, Yeyun Gong, Pengcheng He, Hai Zhao, Nan Duan
+- **Organización:** Shanghai Jiao Tong University, Microsoft (arXiv)
+- **Fecha:** 2023-05-23 (v1) · 2023-10-23 (v3)
+- **URL:** https://arxiv.org/abs/2305.14283
+- **Respalda:** Un paso de reescritura de la consulta (rewrite-retrieve-read), incluso con un modelo pequeño entrenado con refuerzo, mejora de forma consistente la respuesta en QA de dominio abierto y de opción múltiple usando un buscador web.
+- **Limitaciones:** Preprint; no describe la reescritura de ningún producto comercial.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S061 — ReAct: Synergizing Reasoning and Acting in Language Models
+- **Autores:** Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao
+- **Organización:** Princeton University, Google Research (ICLR 2023)
+- **Fecha:** 2022-10-06 (v1) · 2023-03-10 (v3)
+- **URL:** https://arxiv.org/abs/2210.03629
+- **Respalda:** Alternar pasos de razonamiento con acciones sobre una herramienta externa (una API de Wikipedia) reduce alucinaciones y propagación de errores en HotpotQA y FEVER frente al razonamiento sin acciones.
+- **Limitaciones:** Herramientas y tareas de investigación; los agentes comerciales usan variantes no publicadas.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S062 — Introducing deep research
+- **Autores:** OpenAI
+- **Organización:** OpenAI
+- **Fecha:** 2025-02-02 (con actualizaciones posteriores)
+- **URL:** https://openai.com/index/introducing-deep-research/
+- **Respalda:** Deep research es un agente que investiga en varios pasos, consulta cientos de fuentes, tarda entre 5 y 30 minutos y devuelve un informe con citas; OpenAI reconoce que puede alucinar, que le cuesta distinguir información autorizada de rumores y que calibra mal su confianza.
+- **Limitaciones:** Comunicación del propio proveedor; las cifras de rendimiento son evaluaciones internas; el producto cambia.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S063 — Evaluating Verifiability in Generative Search Engines
+- **Autores:** Nelson F. Liu, Tianyi Zhang, Percy Liang
+- **Organización:** Stanford University (Findings of EMNLP 2023)
+- **Fecha:** 2023-04-19 (v1) · 2023-10-23 (v2)
+- **URL:** https://arxiv.org/abs/2304.09848
+- **Respalda:** En Bing Chat, NeevaAI, perplexity.ai y YouChat, solo el 51,5 % de las frases generadas estaban plenamente respaldadas por sus citas, y solo el 74,5 % de las citas respaldaban la frase asociada.
+- **Limitaciones:** Sistemas de 2023, varios ya desaparecidos o muy cambiados; las cifras no describen los productos actuales.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S064 — Enabling Large Language Models to Generate Text with Citations
+- **Autores:** Tianyu Gao, Howard Yen, Jiatong Yu, Danqi Chen
+- **Organización:** Princeton University (EMNLP 2023)
+- **Fecha:** 2023-05-24 (v1) · 2023-10-31 (v2)
+- **URL:** https://arxiv.org/abs/2305.14627
+- **Respalda:** Propone métricas automáticas de fluidez, corrección y calidad de las citas; en ELI5, incluso los mejores modelos carecen de respaldo completo en sus citas la mitad de las veces.
+- **Limitaciones:** Modelos de 2023; métricas automáticas basadas en un modelo de inferencia (NLI).
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S065 — AI Search Has a Citation Problem
+- **Autores:** Klaudia Jaźwińska, Aisvarya Chandrasekar
+- **Organización:** Tow Center for Digital Journalism, Columbia Journalism Review
+- **Fecha:** 2025-03-06
+- **URL:** https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php
+- **Respalda:** Con 1.600 consultas (extractos de 10 artículos de 20 editores), los 8 buscadores con IA atribuyeron mal la noticia en más del 60 % de los casos en conjunto (Perplexity 37 %, Grok 3 94 %); más de la mitad de las respuestas de Gemini y Grok 3 citaron URL inventadas o rotas.
+- **Limitaciones:** Tarea concreta (identificar el artículo original de un extracto), no búsquedas generales; productos de marzo de 2025.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.
@@ -470,8 +607,8 @@ Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL,
 | P01 | ~~Vaswani et al., «Attention Is All You Need» (NeurIPS 2017, arXiv:1706.03762)~~ → verificada como S031 | M02 Transformer |
 | P02 | ~~Lewis et al., «Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks» (NeurIPS 2020, arXiv:2005.11401)~~ → verificada como S046 | M03 RAG |
 | P03 | ~~Robertson y Zaragoza (2009)~~ → verificada como S010 | M03 BM25 |
-| P04 | Karpukhin et al., «Dense Passage Retrieval for Open-Domain Question Answering» (EMNLP 2020) | M03 dense retrieval |
-| P05 | Cormack et al., «Reciprocal Rank Fusion…» (SIGIR 2009) | M03 hybrid search |
+| P04 | ~~Karpukhin et al., «Dense Passage Retrieval…» (EMNLP 2020)~~ → verificada como S052 | M03 dense retrieval |
+| P05 | ~~Cormack et al., «Reciprocal Rank Fusion…» (SIGIR 2009)~~ → verificada como S055 | M03 hybrid search |
 | P06 | ~~Sennrich et al., BPE para traducción neuronal (ACL 2016)~~ → verificada como S032 | M02 tokenización |
 | P07 | ~~Liu et al., «Lost in the Middle» (TACL 2024)~~ → verificada como S043 | M02 contexto largo |
 | P08 | ~~Ouyang et al., InstructGPT / RLHF (2022)~~ → verificada como S039 | M02 postentrenamiento |

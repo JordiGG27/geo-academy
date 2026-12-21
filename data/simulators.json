@@ -10,13 +10,83 @@
   "intro": "Introduce una consulta, edita los documentos de ejemplo y ajusta los parámetros. El simulador calcula la puntuación BM25 con la fórmula de Lucene/Elasticsearch y muestra el desglose de cada término.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** la fórmula BM25 y la variante de IDF de Lucene (log(1 + (N − n + 0,5)/(n + 0,5))), con k1 y b como parámetros.\n\n**Simplificado:** el análisis de texto (minúsculas, eliminación de acentos y signos, palabras vacías opcionales y un stemming muy básico). Un motor real usa analizadores lingüísticos más completos, índices invertidos sobre millones de documentos y combina BM25 con otras señales. Ningún motor generativo comercial ha documentado que use exactamente esta configuración.\n:::"
  },
  {
+  "id": "indice-invertido",
+  "title": "Constructor de índice invertido",
+  "lessons": [
+   "3.1"
+  ],
+  "summary": "Construye un índice invertido con documentos editables, lanza consultas AND/OR y calcula precisión y exhaustividad.",
+  "intro": "Edita los documentos, cambia la consulta y el operador, y marca qué documentos son relevantes. El simulador muestra el índice invertido completo, las listas de cada término y la precisión y exhaustividad del resultado.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** la estructura de índice invertido (término → documentos con su frecuencia), la intersección (AND) y la unión (OR) de listas, y las fórmulas de precisión y exhaustividad (Manning et al., 2008).\n\n**Simplificado:** el análisis de texto (minúsculas, sin acentos, palabras vacías y un stemming de plurales muy básico), la ausencia de posiciones, compresión y ranking. Un buscador real indexa miles de millones de documentos y ordena los resultados; aquí solo se filtran.\n:::",
+  "available": true,
+  "deps": [
+   "ir-core"
+  ]
+ },
+ {
+  "id": "recuperacion",
+  "title": "Búsqueda léxica, densa e híbrida (RRF)",
+  "available": true,
+  "lessons": [
+   "3.4",
+   "3.3"
+  ],
+  "summary": "Compara BM25, búsqueda densa y su fusión (RRF o combinación lineal) sobre 5 consultas con juicios de relevancia y nDCG@3.",
+  "intro": "Elige una consulta y compara las tres listas. Cambia el método de fusión, k y el peso α, y observa cuándo la fusión mejora al mejor sistema individual y cuándo no.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** la fórmula BM25 (k1 = 1,2; b = 0,75; IDF de Lucene), la similitud coseno, la fórmula de Reciprocal Rank Fusion (Cormack et al., 2009) y el cálculo de nDCG y recall.\n\n**Simplificado:** el corpus tiene 9 pasajes ficticios; los vectores «densos» tienen 7 dimensiones con significado escritas a mano (un embedding real tiene cientos o miles, sin significado individual, y lo calcula un modelo); los juicios de relevancia son del autor. Una sola consulta no sirve para decidir qué método es mejor.\n:::",
+  "deps": [
+   "ir-core"
+  ]
+ },
+ {
+  "id": "chunking",
+  "title": "Simulador de chunking",
+  "available": true,
+  "lessons": [
+   "3.5"
+  ],
+  "summary": "Divide un documento por tamaño fijo, frases o secciones, con solapamiento y contexto, y comprueba si el mejor fragmento contiene la respuesta.",
+  "intro": "Elige una consulta y una estrategia de fragmentación. Observa qué fragmento gana con BM25, si contiene la respuesta completa y si nombra el producto. Después activa «Anteponer título y sección».\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** las estrategias de fragmentación habituales (tamaño fijo con solapamiento, por frases, por secciones) y la idea de añadir contexto del documento a cada fragmento antes de indexarlo, descrita por Anthropic como Contextual Retrieval (2024). El ranking usa BM25.\n\n**Simplificado:** el tamaño se mide en palabras (los sistemas reales usan tokens, normalmente cientos); el contexto añadido es un texto fijo (título y sección), no uno generado por un modelo; el documento es ficticio y muy corto.\n:::",
+  "deps": [
+   "ir-core"
+  ]
+ },
+ {
+  "id": "consultas",
+  "title": "Simulador de transformación de consultas",
+  "lessons": [
+   "3.6"
+  ],
+  "summary": "Reescritura, descomposición, fan-out y documento hipotético: cuántas consultas se lanzan y qué aspectos de la necesidad cubren.",
+  "intro": "Elige una pregunta conversacional y activa técnicas de transformación. Cada técnica añade consultas que se ejecutan contra el índice; el panel muestra qué aspectos de la necesidad quedan cubiertos y a qué coste (número de consultas).\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** las técnicas existen y están documentadas: reescritura (Ma et al., 2023), documento hipotético (HyDE, Gao et al., 2022) y query fan-out, que Google describe para AI Mode y AI Overviews. La recuperación usa BM25 real.\n\n**Simplificado:** las consultas transformadas están escritas a mano; en un sistema real las genera un modelo y no son públicas. HyDE original usa búsqueda densa; aquí el documento hipotético se usa como consulta léxica. No reproduce el fan-out de ningún producto.\n:::",
+  "available": true,
+  "deps": [
+   "ir-core"
+  ]
+ },
+ {
+  "id": "reranking",
+  "title": "Simulador de reranking en dos fases",
+  "available": true,
+  "lessons": [
+   "3.7"
+  ],
+  "summary": "Primera fase híbrida y segunda fase de reranking con frescura y diversidad por dominio: qué pasajes llegan al contexto.",
+  "intro": "La primera fase recupera candidatos; la segunda los reordena. Cambia el número de candidatos, el peso de la frescura y la diversidad por dominio, y observa qué pasajes entrarían en el contexto del modelo.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** la arquitectura en dos fases (recuperación barata de candidatos y reordenación con un modelo más costoso que lee consulta y pasaje juntos, como el cross-encoder de Nogueira y Cho, 2019) y la fusión RRF de la primera fase.\n\n**Simplificado:** las puntuaciones del «cross-encoder» están asignadas a mano; la frescura es una función lineal inventada (1 hoy, 0 a los 4 años, con fecha de referencia 2026-12-21); el límite por dominio es una regla de ejemplo. Ningún motor publica sus señales de reranking.\n:::",
+  "deps": [
+   "ir-core"
+  ]
+ },
+ {
   "id": "rag",
-  "title": "Simulador RAG",
-  "available": false,
+  "title": "Simulador de pipeline RAG",
+  "available": true,
   "lessons": [
    "3.8"
   ],
-  "summary": "Consulta, selección de documentos, relevancia, construcción del contexto y respuesta generada por plantillas."
+  "summary": "De la consulta a la respuesta citada: recuperación, reranking, presupuesto de contexto y respuesta generada por plantillas.",
+  "intro": "Sigue una pregunta por las cuatro fases de un sistema RAG. Cambia el número de candidatos, el presupuesto de tokens, el reranking y la instrucción de responder solo con el contexto, y observa qué fuentes llegan a citarse.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** la arquitectura RAG (Lewis et al., 2020): recuperar pasajes, añadirlos al contexto y generar una respuesta condicionada a ellos; el límite de contexto; las citas a pasajes numerados.\n\n**Simplificado:** **la respuesta la construyen plantillas, no un modelo de lenguaje**: se usan frases preparadas de los pasajes relevantes según juicios del autor. El cálculo de tokens es aproximado (1 token ≈ 4 caracteres). El corpus es ficticio. Un modelo real puede ignorar pasajes, mezclar información o citar mal (lección 3.10).\n:::",
+  "deps": [
+   "ir-core"
+  ]
  },
  {
   "id": "tokenizacion",
@@ -59,33 +129,6 @@
   ],
   "summary": "Temperatura, top-k y top-p aplicados a una distribución de candidatos; genera 1 o 100 respuestas y observa la variabilidad.",
   "intro": "Ajusta la temperatura, top-k y top-p y genera respuestas. La tabla de 100 respuestas muestra por qué una sola consulta a un motor generativo no basta para medir visibilidad.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** el cálculo de softmax con temperatura y los filtros top-k y top-p (nucleus sampling, Holtzman et al.), aplicados en el orden temperatura → top-k → top-p, habitual en bibliotecas abiertas.\n\n**Simplificado:** solo hay 6 candidatos para un único paso, con logits inventados; las marcas son ficticias. Un modelo real elige entre decenas de miles de tokens en cada paso y una respuesta tiene cientos de pasos. Cada proveedor puede aplicar los filtros de otra forma, y los productos de consumo no muestran sus parámetros.\n:::"
- },
- {
-  "id": "chunking",
-  "title": "Simulador de chunking",
-  "available": false,
-  "lessons": [
-   "3.5"
-  ],
-  "summary": "Tamaño de fragmento y solapamiento aplicados a un documento."
- },
- {
-  "id": "recuperacion",
-  "title": "Recuperación léxica, semántica e híbrida",
-  "available": false,
-  "lessons": [
-   "3.4"
-  ],
-  "summary": "Diferencias entre los tres enfoques con datos educativos."
- },
- {
-  "id": "reranking",
-  "title": "Simulador de reranking",
-  "available": false,
-  "lessons": [
-   "3.7"
-  ],
-  "summary": "Orden inicial frente a reordenación con criterios educativos."
  },
  {
   "id": "entidades",
