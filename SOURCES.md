@@ -1016,6 +1016,15 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** Trata accesibilidad, no motores de búsqueda: la relación con la extracción de pasajes es una inferencia (nivel C).
 - **Nivel:** A. **Consulta:** 2026-12-21.
 
+### S112 — A Content Analysis of llms.txt Files from the July 2026 Crawl Archive
+- **Autores:** Malte Ostendorff
+- **Organización:** Common Crawl Foundation (sin ánimo de lucro)
+- **Fecha:** 2026-08-31
+- **URL:** https://commoncrawl.org/blog/a-content-analysis-of-llms-txt-files-from-the-july-2026-crawl-archive
+- **Respalda:** De 6.563.125 URL de llms.txt o llms-full.txt intentadas, el 69,8 % devolvió 404 y el 19,61 % 200 (de ellas, el 40,36 % era HTML); el 68,27 % de los archivos procede de plantillas (Wix, 41,34 % del corpus); el 49,90 % tiene la forma completa de la propuesta (H1, resumen en cita y secciones de enlaces) y el 22,56 % no contiene enlaces; el 6,59 % incluye lenguaje de políticas que la especificación no contempla; se detectaron casos de instrucciones dirigidas a modelos (inyección), con 4 casos graves confirmados.
+- **Limitaciones:** Un único rastreo (sin tendencia); solo respuestas 200 con texto; muestra aleatoria dentro de los hosts que Common Crawl puede rastrear; los recuentos de abuso son cotas inferiores; no mide si los sistemas de IA leen o usan los archivos.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.
