@@ -1,0 +1,580 @@
+{
+ "id": "modulo-06",
+ "title": "Examen del Módulo 6. Entidades y SEO semántico",
+ "kind": "module",
+ "minutes": 30,
+ "intro": "Dieciséis preguntas que integran las ocho lecciones del módulo: entidades frente a palabras clave, NER y entity linking, Knowledge Graphs y RDF, Wikidata y Wikipedia, identidad digital, autoría, clusters y prominencia, y el taller de mapa de entidades, con un caso integrador con rúbrica. Hazlo sin apuntes y repasa después las lecciones que te indique el resumen. No se guarda ningún resultado.",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Un cliente tiene estas palabras clave: «válvula de bola DN50», «válvula esférica 2 pulgadas», «VB-50». ¿Cuál es la decisión de arquitectura correcta?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Una página principal para la entidad VB-50 que recoja las tres formas de nombrarla.",
+     "correct": true,
+     "why": "Son alias de la misma entidad."
+    },
+    {
+     "id": "b",
+     "text": "Tres páginas, una por variante.",
+     "correct": false,
+     "why": "Fragmenta la entidad y compite."
+    },
+    {
+     "id": "c",
+     "text": "Una página para cada variante con volumen superior a 50.",
+     "correct": false,
+     "why": "El volumen no cambia que sea la misma entidad."
+    },
+    {
+     "id": "d",
+     "text": "Ninguna página: basta con marcado.",
+     "correct": false,
+     "why": "El marcado no sustituye al contenido."
+    }
+   ],
+   "explanation": "Lección 6.1.",
+   "concepts": [
+    "entidad"
+   ],
+   "lessons": [
+    "6.1"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q2",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Según los estudios S047 y S048, los modelos responden peor sobre entidades poco populares y la recuperación ayuda sobre todo en ellas.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": true,
+     "why": "Correcto (B)."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": false,
+     "why": "Es lo que muestran S047 y S048."
+    }
+   ],
+   "explanation": "Lección 6.1.",
+   "concepts": [
+    "conocimiento-parametrico"
+   ],
+   "lessons": [
+    "6.1"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena las fases del entity linking.",
+   "items": [
+    "Detectar la mención",
+    "Generar candidatas con un diccionario de nombres",
+    "Ordenar por popularidad, contexto y coherencia",
+    "Enlazar o devolver NIL"
+   ],
+   "explanation": "Lección 6.2 (S124).",
+   "concepts": [
+    "entity-linking"
+   ],
+   "lessons": [
+    "6.2"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "En el simulador de desambiguación, con pesos por defecto, «Atlas, fabricante de válvulas, presenta su nuevo catálogo.» enlaza con la empresa (0,35). ¿Qué ocurre si eliminas «fabricante de válvulas»?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Queda NIL: la empresa baja a 0,13 y la cordillera gana con 0,15, ambas por debajo de 0,30.",
+     "correct": true,
+     "why": "Comprobado en el simulador."
+    },
+    {
+     "id": "b",
+     "text": "Sigue enlazando con la empresa.",
+     "correct": false,
+     "why": "Pierde el contexto."
+    },
+    {
+     "id": "c",
+     "text": "Enlaza con el titán.",
+     "correct": false,
+     "why": "Su popularidad es menor que la de la cordillera."
+    },
+    {
+     "id": "d",
+     "text": "El NER deja de detectar «Atlas».",
+     "correct": false,
+     "why": "La detección no depende del contexto."
+    }
+   ],
+   "explanation": "Lección 6.2.",
+   "concepts": [
+    "entity-linking"
+   ],
+   "lessons": [
+    "6.2"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q5",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué afirmaciones sobre RDF y schema.org son correctas? Marca todas.",
+   "options": [
+    {
+     "id": "a",
+     "text": "El sujeto de una tripleta no puede ser un literal.",
+     "correct": true,
+     "why": "S116."
+    },
+    {
+     "id": "b",
+     "text": "Un grafo RDF es un conjunto: una tripleta repetida cuenta una vez.",
+     "correct": true,
+     "why": "S116."
+    },
+    {
+     "id": "c",
+     "text": "Los tipos de schema.org forman una jerarquía con herencia múltiple.",
+     "correct": true,
+     "why": "S131."
+    },
+    {
+     "id": "d",
+     "text": "El predicado puede ser un literal.",
+     "correct": false,
+     "why": "Es un IRI."
+    },
+    {
+     "id": "e",
+     "text": "schema.org no tiene relación con RDF.",
+     "correct": false,
+     "why": "Su modelo deriva de RDF Schema (S131)."
+    }
+   ],
+   "explanation": "Lección 6.3.",
+   "concepts": [
+    "tripleta",
+    "ontologia"
+   ],
+   "lessons": [
+    "6.3"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Para qué sirve la Knowledge Graph Search API en una auditoría?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Para comprobar, en solo lectura, si la marca existe como entidad y con qué tipo.",
+     "correct": true,
+     "why": "S114."
+    },
+    {
+     "id": "b",
+     "text": "Para crear la entidad de la marca.",
+     "correct": false,
+     "why": "Es de solo lectura."
+    },
+    {
+     "id": "c",
+     "text": "Para saber qué fuentes citará un motor generativo.",
+     "correct": false,
+     "why": "No documentado."
+    },
+    {
+     "id": "d",
+     "text": "Para corregir el panel de conocimiento.",
+     "correct": false,
+     "why": "Eso se hace reclamando el panel (S115)."
+    }
+   ],
+   "explanation": "Lección 6.3.",
+   "concepts": [
+    "knowledge-graph"
+   ],
+   "lessons": [
+    "6.3"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Un fabricante tiene registro mercantil y dos artículos en prensa sectorial independientes, pero ningún artículo en Wikipedia. ¿Qué criterio de Wikidata puede cumplir?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Entidad claramente identificable descrita con referencias serias y públicamente disponibles.",
+     "correct": true,
+     "why": "Criterio 2 (S117)."
+    },
+    {
+     "id": "b",
+     "text": "Enlace a un proyecto Wikimedia.",
+     "correct": false,
+     "why": "No lo tiene."
+    },
+    {
+     "id": "c",
+     "text": "Necesidad estructural.",
+     "correct": false,
+     "why": "No es el caso típico."
+    },
+    {
+     "id": "d",
+     "text": "Ninguno: Wikidata solo admite empresas cotizadas.",
+     "correct": false,
+     "why": "No existe esa regla."
+    }
+   ],
+   "explanation": "Lección 6.4.",
+   "concepts": [
+    "wikidata"
+   ],
+   "lessons": [
+    "6.4"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q8",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Una agencia que edita Wikipedia para su cliente debe declarar la relación porque los Términos de Uso de Wikimedia lo exigen para las contribuciones remuneradas.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": true,
+     "why": "Correcto (S118)."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": false,
+     "why": "Sí lo exigen (S118)."
+    }
+   ],
+   "explanation": "Lección 6.4.",
+   "concepts": [
+    "wikidata"
+   ],
+   "lessons": [
+    "6.4"
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "En una matriz de coherencia, el directorio sectorial dice «Terrassa» y la Entity Home «Sabadell». ¿Qué haces primero?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Confirmar con los datos maestros cuál es correcto y corregir la fuente equivocada.",
+     "correct": true,
+     "why": "El objetivo es que todas digan lo correcto."
+    },
+    {
+     "id": "b",
+     "text": "Cambiar la web para que coincida con el directorio.",
+     "correct": false,
+     "why": "Sin comprobar, podrías propagar el error."
+    },
+    {
+     "id": "c",
+     "text": "Ignorarlo: es solo formato.",
+     "correct": false,
+     "why": "Es un dato distinto."
+    },
+    {
+     "id": "d",
+     "text": "Añadir el directorio al sameAs.",
+     "correct": false,
+     "why": "No resuelve la discrepancia."
+    }
+   ],
+   "explanation": "Lección 6.5.",
+   "concepts": [
+    "entity-home"
+   ],
+   "lessons": [
+    "6.5"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q10",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué debe contener sameAs según schema.org?",
+   "options": [
+    {
+     "id": "a",
+     "text": "URL de páginas de referencia que identifican sin ambigüedad a la entidad.",
+     "correct": true,
+     "why": "S122."
+    },
+    {
+     "id": "b",
+     "text": "Todas las páginas que mencionan a la marca.",
+     "correct": false,
+     "why": "Eso no identifica."
+    },
+    {
+     "id": "c",
+     "text": "Las URL de los competidores.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "La URL canónica de la propia página.",
+     "correct": false,
+     "why": "Eso es url o canonical."
+    }
+   ],
+   "explanation": "Lección 6.5.",
+   "concepts": [
+    "sameas"
+   ],
+   "lessons": [
+    "6.5"
+   ]
+  },
+  {
+   "id": "q11",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué dice Google sobre E-E-A-T y autoría (S123, S120)? Marca todas las correctas.",
+   "options": [
+    {
+     "id": "a",
+     "text": "E-E-A-T no es un factor de clasificación específico.",
+     "correct": true,
+     "why": "S123."
+    },
+    {
+     "id": "b",
+     "text": "La confianza es el aspecto más importante.",
+     "correct": true,
+     "why": "S123."
+    },
+    {
+     "id": "c",
+     "text": "Cada autor va en su propio campo author.",
+     "correct": true,
+     "why": "S120."
+    },
+    {
+     "id": "d",
+     "text": "Existe una puntuación de autor que se puede consultar.",
+     "correct": false,
+     "why": "No documentado."
+    },
+    {
+     "id": "e",
+     "text": "author.name debe incluir el cargo.",
+     "correct": false,
+     "why": "Solo el nombre."
+    }
+   ],
+   "explanation": "Lección 6.6.",
+   "concepts": [
+    "eeat"
+   ],
+   "lessons": [
+    "6.6"
+   ]
+  },
+  {
+   "id": "q12",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "En S126, ¿qué rasgos permitían predecir la prominencia de una entidad mejor que la línea base?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Número de menciones y posición de la primera mención, entre otros (F1 62,0 frente a 46,2).",
+     "correct": true,
+     "why": "S126."
+    },
+    {
+     "id": "b",
+     "text": "El número de enlaces externos.",
+     "correct": false,
+     "why": "No era un rasgo del estudio."
+    },
+    {
+     "id": "c",
+     "text": "La autoridad del dominio.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "El marcado schema.org.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "Lección 6.7.",
+   "concepts": [
+    "prominencia-entidad"
+   ],
+   "lessons": [
+    "6.7"
+   ]
+  },
+  {
+   "id": "q13",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada afirmación con su nivel de evidencia.",
+   "pairs": [
+    {
+     "left": "Google desaconseja páginas para variaciones de fan-out",
+     "right": "A"
+    },
+    {
+     "left": "Prominencia predecible con menciones y posición",
+     "right": "B"
+    },
+    {
+     "left": "La coherencia entre fuentes mejora el reconocimiento por motores generativos",
+     "right": "C"
+    },
+    {
+     "left": "Existe una puntuación de autoridad temática de los motores",
+     "right": "D"
+    }
+   ],
+   "explanation": "Lecciones 6.5 y 6.7.",
+   "concepts": [
+    "topic-cluster",
+    "prominencia-entidad"
+   ],
+   "lessons": [
+    "6.5",
+    "6.7"
+   ]
+  },
+  {
+   "id": "q14",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "En el plan del simulador de entidades, una entidad tiene grado 0. ¿Qué significa?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Es una entidad suelta: falta una relación, sobra o es un contenido sin conexión.",
+     "correct": true,
+     "why": "Requiere decisión."
+    },
+    {
+     "id": "b",
+     "text": "Es la entidad más importante.",
+     "correct": false,
+     "why": "Al contrario."
+    },
+    {
+     "id": "c",
+     "text": "Es un error de sintaxis.",
+     "correct": false,
+     "why": "La línea es válida."
+    },
+    {
+     "id": "d",
+     "text": "Debe tener la URL de la portada.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "Lección 6.8.",
+   "concepts": [
+    "entidad"
+   ],
+   "lessons": [
+    "6.8"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q15",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Ningún proveedor de motores generativos documenta que aplique entity linking explícito ni que consulte el Knowledge Graph para elegir qué citar.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": true,
+     "why": "Correcto: ambas afirmaciones son de nivel D."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": false,
+     "why": "Es lo que constata el módulo."
+    }
+   ],
+   "explanation": "Lecciones 6.2 y 6.3.",
+   "concepts": [
+    "entity-linking",
+    "knowledge-graph"
+   ],
+   "lessons": [
+    "6.2",
+    "6.3"
+   ]
+  },
+  {
+   "id": "q16",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Caso integrador. Clínica Dental Ejemplo (Valencia) tiene: nombre escrito de tres formas en perfiles, fecha de apertura distinta en dos directorios, artículos firmados «Redacción», dos páginas sobre «implantes» y otra sobre «implantes dentales precio», y ninguna ficha de profesionales. Propón un plan de seis acciones ordenadas con el nivel de evidencia de lo que esperas de cada una.",
+   "model": "1) Datos maestros y Entity Home con frase de identidad y datos verificables (A para Organization según S119; C para el efecto en motores generativos). 2) Organization con sameAs a perfiles vigentes y corrección de nombre y fecha en perfiles y directorios (C). 3) Fichas de profesionales con número de colegiado y ProfilePage; artículos firmados por el profesional real con author según S120 (A como práctica documentada; D como efecto en IA). 4) Consolidar las páginas de implantes en una página principal de la entidad «implantes dentales» con el precio orientativo como sección (A: S004 desaconseja páginas por variación; consolidación es SEO consolidado). 5) Mapa de entidades: clínica, sedes, tratamientos, profesionales; enlaces que expresen relaciones; JSON-LD con @id estables (C). 6) Medir antes y después (módulo 15), sin prometer aparición en motores generativos.",
+   "rubric": [
+    "Empieza por datos maestros o Entity Home.",
+    "Incluye corrección de fuentes externas.",
+    "Incluye autoría real y fichas.",
+    "Consolida páginas de implantes.",
+    "Asigna niveles de evidencia razonables.",
+    "No promete apariciones."
+   ],
+   "explanation": "Integra el módulo.",
+   "concepts": [
+    "entity-home",
+    "eeat",
+    "topic-cluster",
+    "sameas"
+   ],
+   "lessons": [
+    "6.5",
+    "6.6",
+    "6.7",
+    "6.8"
+   ]
+  }
+ ]
+}

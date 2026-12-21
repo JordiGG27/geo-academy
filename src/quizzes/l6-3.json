@@ -1,0 +1,306 @@
+{
+ "id": "l6-3",
+ "title": "Evaluación de la lección 6.3",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "Según RDF 1.1 (S116), ¿qué puede ser el objeto de una tripleta?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Un IRI, un literal o un nodo en blanco.",
+     "correct": true,
+     "why": "S116."
+    },
+    {
+     "id": "b",
+     "text": "Solo un IRI.",
+     "correct": false,
+     "why": "También literales y nodos en blanco."
+    },
+    {
+     "id": "c",
+     "text": "Solo un literal.",
+     "correct": false,
+     "why": "También IRIs."
+    },
+    {
+     "id": "d",
+     "text": "Cualquier cosa salvo un nodo en blanco.",
+     "correct": false,
+     "why": "Los nodos en blanco son válidos."
+    }
+   ],
+   "explanation": "El sujeto no puede ser literal; el objeto sí.",
+   "concepts": [
+    "tripleta"
+   ],
+   "lessons": [
+    "6.3"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Un grafo RDF que contiene dos veces la misma tripleta tiene dos afirmaciones distintas.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No: un grafo RDF es un conjunto; la repetición cuenta una vez (S116)."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto."
+    }
+   ],
+   "explanation": "Es la razón del aviso de duplicado en el simulador.",
+   "concepts": [
+    "tripleta"
+   ],
+   "lessons": [
+    "6.3"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada parte de la tripleta «VB-50 — material — acero inoxidable 316» con su papel.",
+   "pairs": [
+    {
+     "left": "Sujeto",
+     "right": "VB-50"
+    },
+    {
+     "left": "Predicado",
+     "right": "material"
+    },
+    {
+     "left": "Objeto literal",
+     "right": "acero inoxidable 316"
+    }
+   ],
+   "explanation": "El objeto es un valor, no otra entidad.",
+   "concepts": [
+    "tripleta"
+   ],
+   "lessons": [
+    "6.3"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué significa que una propiedad de schema.org tenga un rango?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Indica qué tipos se esperan como valor de la propiedad.",
+     "correct": true,
+     "why": "S131 (rangeIncludes)."
+    },
+    {
+     "id": "b",
+     "text": "Indica en qué páginas se puede usar.",
+     "correct": false,
+     "why": "Eso no lo define el rango."
+    },
+    {
+     "id": "c",
+     "text": "Es la puntuación que da Google a la propiedad.",
+     "correct": false,
+     "why": "No existe tal cosa."
+    },
+    {
+     "id": "d",
+     "text": "Indica cuántas veces puede repetirse.",
+     "correct": false,
+     "why": "No es eso."
+    }
+   ],
+   "explanation": "Dominio: dónde se usa; rango: qué valor espera.",
+   "concepts": [
+    "ontologia"
+   ],
+   "lessons": [
+    "6.3"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Un cliente quiere usar la Knowledge Graph Search API para corregir la descripción de su panel de conocimiento. ¿Qué le dices?",
+   "options": [
+    {
+     "id": "a",
+     "text": "La API es de solo lectura: sirve para comprobar si existe una entidad y con qué tipo, no para editarla.",
+     "correct": true,
+     "why": "S114."
+    },
+    {
+     "id": "b",
+     "text": "Puede enviar la corrección con una petición POST.",
+     "correct": false,
+     "why": "No hay escritura."
+    },
+    {
+     "id": "c",
+     "text": "La API sustituye a Search Console para estas tareas.",
+     "correct": false,
+     "why": "No tiene relación."
+    },
+    {
+     "id": "d",
+     "text": "La API solo funciona con Wikidata.",
+     "correct": false,
+     "why": "Consulta el Knowledge Graph de Google."
+    }
+   ],
+   "explanation": "Diagnóstico sí, gestión no.",
+   "concepts": [
+    "knowledge-graph"
+   ],
+   "lessons": [
+    "6.3"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q6",
+   "type": "multiple",
+   "label": "Identificación de errores",
+   "prompt": "El ejemplo con errores del simulador muestra cuatro avisos. ¿Cuáles son errores reales del modelo RDF o del formato? Marca todos los correctos.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Un sujeto escrito como literal entre comillas.",
+     "correct": true,
+     "why": "El sujeto debe ser IRI o nodo en blanco."
+    },
+    {
+     "id": "b",
+     "text": "Una tripleta duplicada.",
+     "correct": true,
+     "why": "Se cuenta una vez."
+    },
+    {
+     "id": "c",
+     "text": "Líneas sin sujeto, predicado y objeto.",
+     "correct": true,
+     "why": "No son tripletas."
+    },
+    {
+     "id": "d",
+     "text": "Una entidad con dos relaciones distintas.",
+     "correct": false,
+     "why": "Es perfectamente válido."
+    }
+   ],
+   "explanation": "Los tres primeros son los avisos del simulador.",
+   "concepts": [
+    "tripleta"
+   ],
+   "lessons": [
+    "6.3"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "En el fragmento de código de la lección, ¿por qué `schema:manufacturer` va del producto a la empresa?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Porque la propiedad está definida en el producto y su valor es el fabricante.",
+     "correct": true,
+     "why": "Dominio Product, rango Organization."
+    },
+    {
+     "id": "b",
+     "text": "Por convención arbitraria del ejemplo.",
+     "correct": false,
+     "why": "Sigue la definición de schema.org."
+    },
+    {
+     "id": "c",
+     "text": "Porque las empresas no pueden ser sujeto.",
+     "correct": false,
+     "why": "Pueden serlo en otras tripletas."
+    },
+    {
+     "id": "d",
+     "text": "Porque así ocupa menos.",
+     "correct": false,
+     "why": "No es el motivo."
+    }
+   ],
+   "explanation": "Comprueba siempre el sentido de una propiedad.",
+   "concepts": [
+    "ontologia"
+   ],
+   "lessons": [
+    "6.3"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q8",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Google documenta que los motores generativos consultan su Knowledge Graph para decidir qué fuentes citar.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No hay tal documentación (D)."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto."
+    }
+   ],
+   "explanation": "Mantén separadas la evidencia A sobre el Knowledge Graph y la especulación sobre su uso.",
+   "concepts": [
+    "knowledge-graph"
+   ],
+   "lessons": [
+    "6.3"
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Escribe 6 tripletas que describan un despacho de abogados ficticio (organización, una socia, dos áreas de práctica, una ciudad, un artículo) y señala una relación que no expresarías en el marcado público.",
+   "model": "Despacho Ejemplo | tipo | LegalService; Despacho Ejemplo | ubicado en | Bilbao; Laura Ejemplo | trabaja para | Despacho Ejemplo; Despacho Ejemplo | ofrece | Compraventa de empresas; Despacho Ejemplo | ofrece | Pactos de socios; Guía de due diligence | autora | Laura Ejemplo. No expresaría en el marcado «es el mejor despacho de Bilbao»: es una valoración, no un hecho, y no hay propiedad adecuada.",
+   "rubric": [
+    "Tipos coherentes.",
+    "Relaciones en el sentido correcto.",
+    "Usa al menos una relación Person–Organization.",
+    "Identifica una afirmación no apta para marcado."
+   ],
+   "explanation": "Modelado aplicado.",
+   "concepts": [
+    "tripleta",
+    "ontologia"
+   ],
+   "lessons": [
+    "6.3"
+   ]
+  }
+ ]
+}

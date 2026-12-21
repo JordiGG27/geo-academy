@@ -1986,5 +1986,272 @@
    "S091",
    "S100"
   ]
+ },
+ {
+  "id": "entidad",
+  "term": "Entidad",
+  "en": "Entity",
+  "aliases": [
+   "cosa"
+  ],
+  "simple": "Algo identificable (empresa, persona, producto, lugar, concepto) con tipo, atributos y relaciones, independiente de las palabras con que se nombre.",
+  "technical": "En los grafos de conocimiento, una entidad tiene un identificador estable, una o varias clases y relaciones con otras entidades. Google presentó su Knowledge Graph en 2012 como el paso de «strings» a «things».",
+  "example": "Válvulas Ejemplo, S.L. (Organization) fabrica Válvula de bola DN50 (Product).",
+  "application": "Base del trabajo semántico: describir la empresa y su oferta como entidades coherentes en la web propia y en fuentes externas.",
+  "related": [
+   "knowledge-graph",
+   "entity-linking",
+   "tripleta"
+  ],
+  "lessons": [
+   "6.1"
+  ],
+  "sources": [
+   "S025",
+   "S116"
+  ]
+ },
+ {
+  "id": "ner",
+  "term": "Reconocimiento de entidades nombradas",
+  "en": "Named Entity Recognition (NER)",
+  "aliases": [
+   "NER"
+  ],
+  "simple": "Tarea que localiza en un texto los nombres de personas, organizaciones, lugares y otras entidades, y les asigna una categoría.",
+  "technical": "Se resuelve como etiquetado de secuencias; los modelos neuronales (por ejemplo BiLSTM-CRF) alcanzaron el estado del arte sin rasgos diseñados a mano. Reconocer no es lo mismo que desambiguar: NER dice «esto es una organización», no cuál.",
+  "example": "En «Atlas amplía su fábrica de Sabadell», NER marca «Atlas» como organización y «Sabadell» como lugar.",
+  "application": "Revisa cómo se nombran la marca y sus productos: nombres coherentes facilitan el reconocimiento.",
+  "related": [
+   "entity-linking",
+   "entidad"
+  ],
+  "lessons": [
+   "6.2"
+  ],
+  "sources": [
+   "S125"
+  ]
+ },
+ {
+  "id": "entity-linking",
+  "term": "Entity linking (desambiguación de entidades)",
+  "en": "Entity linking / Named Entity Disambiguation",
+  "aliases": [
+   "desambiguación",
+   "NED"
+  ],
+  "simple": "Proceso que asocia una mención del texto a la entidad concreta de una base de conocimiento, eligiendo entre homónimos.",
+  "technical": "Fases: generación de candidatos (diccionario de nombres), ordenación por popularidad previa, similitud de contexto y coherencia con otras entidades, y NIL si ninguna convence.",
+  "example": "«Atlas» puede ser una cordillera, un titán, un libro de mapas o una empresa; el contexto y las entidades vecinas deciden.",
+  "application": "Marcas con nombres comunes necesitan contexto explícito (sector, ubicación, productos) para no confundirse con la opción más popular.",
+  "related": [
+   "ner",
+   "entidad",
+   "knowledge-graph"
+  ],
+  "lessons": [
+   "6.2"
+  ],
+  "sources": [
+   "S124"
+  ]
+ },
+ {
+  "id": "tripleta",
+  "term": "Tripleta (RDF)",
+  "en": "Triple",
+  "aliases": [
+   "RDF",
+   "sujeto-predicado-objeto"
+  ],
+  "simple": "Unidad mínima de un grafo de conocimiento: sujeto, predicado (relación) y objeto.",
+  "technical": "En RDF, el sujeto es un IRI o un nodo en blanco, el predicado un IRI y el objeto un IRI, un literal o un nodo en blanco; un grafo RDF es un conjunto de tripletas.",
+  "example": "Válvulas Ejemplo · fabrica · Válvula de bola DN50.",
+  "application": "Ayuda a pensar los datos estructurados (JSON-LD también se puede expresar como tripletas).",
+  "related": [
+   "entidad",
+   "ontologia",
+   "knowledge-graph"
+  ],
+  "lessons": [
+   "6.3"
+  ],
+  "sources": [
+   "S116"
+  ]
+ },
+ {
+  "id": "ontologia",
+  "term": "Ontología",
+  "en": "Ontology",
+  "aliases": [
+   "vocabulario"
+  ],
+  "simple": "Modelo formal de las clases de cosas de un dominio, sus propiedades y cómo se relacionan.",
+  "technical": "Define clases y jerarquías (Organization ⊃ Corporation), propiedades con dominio y rango y, en lenguajes como OWL, restricciones e inferencias. Schema.org es un vocabulario compartido con un alcance más práctico.",
+  "example": "En schema.org, Product tiene la propiedad manufacturer cuyo valor es una Organization.",
+  "application": "Elegir el tipo más específico y las propiedades correctas al marcar entidades.",
+  "related": [
+   "tripleta",
+   "entidad"
+  ],
+  "lessons": [
+   "6.3"
+  ],
+  "sources": [
+   "S116"
+  ]
+ },
+ {
+  "id": "wikidata",
+  "term": "Wikidata",
+  "en": "Wikidata",
+  "aliases": [],
+  "simple": "Base de conocimiento libre y colaborativa de la Fundación Wikimedia con datos estructurados sobre millones de entidades.",
+  "technical": "Cada elemento tiene un identificador Q, etiquetas en varios idiomas y declaraciones (propiedad, valor, calificadores y referencias). Un elemento es admisible si tiene un enlace a un proyecto Wikimedia, describe una entidad identificable con referencias serias y públicas, o cubre una necesidad estructural.",
+  "example": "Un elemento Q para una empresa con su sitio web oficial, sede y fecha de fundación referenciadas.",
+  "application": "Solo cuando la entidad cumple los criterios y respetando las normas de conflicto de interés.",
+  "related": [
+   "entidad",
+   "knowledge-graph"
+  ],
+  "lessons": [
+   "6.4"
+  ],
+  "sources": [
+   "S117",
+   "S128"
+  ]
+ },
+ {
+  "id": "entity-home",
+  "term": "Entity Home",
+  "en": "Entity Home",
+  "aliases": [
+   "página principal de la entidad"
+  ],
+  "simple": "Página de referencia del sitio propio que define una entidad y desde la que se enlazan sus perfiles y fuentes.",
+  "technical": "Término profesional (no oficial de ningún buscador) para la página que concentra la descripción canónica de la entidad, su marcado y sus enlaces sameAs.",
+  "example": "La página «Quiénes somos» de una empresa con datos legales, sede, historia, marcado Organization y enlaces a perfiles oficiales.",
+  "application": "Elegir una única página por entidad y mantenerla coherente con el resto de fuentes.",
+  "related": [
+   "sameas",
+   "entidad"
+  ],
+  "lessons": [
+   "6.5"
+  ],
+  "sources": [
+   "S119"
+  ]
+ },
+ {
+  "id": "sameas",
+  "term": "sameAs",
+  "en": "sameAs",
+  "aliases": [],
+  "simple": "Propiedad de schema.org que enlaza una entidad con páginas de referencia que indican su identidad sin ambigüedad.",
+  "technical": "Definida como «URL de una página web de referencia que indica sin ambigüedad la identidad del elemento». Google la menciona en Organization y como alternativa a author.url.",
+  "example": "Organization con sameAs hacia su perfil de LinkedIn, su elemento de Wikidata y su registro mercantil.",
+  "application": "Enlaza solo perfiles oficiales que representen a la misma entidad.",
+  "related": [
+   "entity-home",
+   "entidad"
+  ],
+  "lessons": [
+   "6.5",
+   "6.6"
+  ],
+  "sources": [
+   "S122",
+   "S119",
+   "S120"
+  ]
+ },
+ {
+  "id": "eeat",
+  "term": "E-E-A-T",
+  "en": "Experience, Expertise, Authoritativeness, Trust",
+  "aliases": [
+   "EEAT"
+  ],
+  "simple": "Marco de Google para describir contenido fiable: experiencia, conocimiento, autoridad y confianza.",
+  "technical": "Google indica que E-E-A-T no es un factor de clasificación específico, aunque usa una mezcla de factores para identificar contenido con buen E-E-A-T; la confianza es lo más importante.",
+  "example": "Un artículo técnico firmado por una ingeniera con ficha de autor, credenciales y fuentes citadas.",
+  "application": "Autoría verificable, transparencia y fuentes; sin inventar perfiles.",
+  "related": [
+   "entidad"
+  ],
+  "lessons": [
+   "6.6"
+  ],
+  "sources": [
+   "S123"
+  ]
+ },
+ {
+  "id": "prominencia-entidad",
+  "term": "Prominencia de una entidad",
+  "en": "Entity salience",
+  "aliases": [
+   "salience"
+  ],
+  "simple": "Medida de cuánto trata un documento sobre una entidad concreta, frente a entidades solo mencionadas.",
+  "technical": "Dunietz y Gillick (2014) la definieron como tarea de clasificación; rasgos como el número de menciones y la posición de la primera mención la predicen mejor que «aparece en la primera frase».",
+  "example": "En una ficha de producto, el producto debería ser la entidad más prominente; la marca y la norma, secundarias.",
+  "application": "Que la entidad principal de cada página sea clara (título, primeras frases, menciones).",
+  "related": [
+   "entidad",
+   "topic-cluster"
+  ],
+  "lessons": [
+   "6.7"
+  ],
+  "sources": [
+   "S126",
+   "S127"
+  ]
+ },
+ {
+  "id": "topic-cluster",
+  "term": "Topic cluster",
+  "en": "Topic cluster",
+  "aliases": [
+   "clúster temático",
+   "página pilar"
+  ],
+  "simple": "Grupo de páginas sobre un tema organizado alrededor de una página pilar y enlazado entre sí.",
+  "technical": "Práctica de arquitectura de contenidos; la relación entre clústeres y la idea de «autoridad temática» es una hipótesis profesional, sin documentación de los buscadores fuera de casos concretos.",
+  "example": "Página pilar sobre válvulas industriales enlazada con guías de selección, normas y fichas.",
+  "application": "Organizar cobertura y enlazado interno; no prometer «autoridad temática» automática.",
+  "related": [
+   "prominencia-entidad",
+   "coocurrencia"
+  ],
+  "lessons": [
+   "6.7"
+  ],
+  "sources": []
+ },
+ {
+  "id": "coocurrencia",
+  "term": "Coocurrencia de entidades",
+  "en": "Entity co-occurrence",
+  "aliases": [],
+  "simple": "Aparición conjunta de dos entidades en un mismo documento o pasaje.",
+  "technical": "Las estadísticas de coocurrencia se usan para medir relación entre entidades (por ejemplo en la coherencia del entity linking). Que aparecer junto a ciertas entidades mejore la visibilidad de una marca es una hipótesis.",
+  "example": "Una marca que aparece con frecuencia junto a «válvula de bola» y «ATEX» en fuentes del sector.",
+  "application": "Útil para analizar cómo se describe la marca en fuentes externas; no para rellenar textos con entidades.",
+  "related": [
+   "entity-linking",
+   "topic-cluster"
+  ],
+  "lessons": [
+   "6.7"
+  ],
+  "sources": [
+   "S124"
+  ]
  }
 ]

@@ -1,0 +1,306 @@
+{
+ "id": "l6-8",
+ "title": "Evaluación de la lección 6.8",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena los pasos del taller.",
+   "items": [
+    "Inventario de entidades",
+    "Asignar tipos de schema.org",
+    "Escribir relaciones",
+    "Detectar centros y huecos",
+    "Definir páginas principales",
+    "Enlaces internos y marcado"
+   ],
+   "explanation": "Seis pasos del taller.",
+   "concepts": [
+    "entidad"
+   ],
+   "lessons": [
+    "6.8"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "En el simulador, «Certificación ISO 9001» aparece como entidad suelta. ¿Qué haces?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Decidir si existe una relación real (p. ej., la empresa está certificada) y escribirla, o mencionarla solo en la Entity Home.",
+     "correct": true,
+     "why": "Una entidad suelta exige una decisión."
+    },
+    {
+     "id": "b",
+     "text": "Crear una página propia para ella.",
+     "correct": false,
+     "why": "No sin contenido útil."
+    },
+    {
+     "id": "c",
+     "text": "Ignorarla.",
+     "correct": false,
+     "why": "Hay que decidir."
+    },
+    {
+     "id": "d",
+     "text": "Marcarla en JSON-LD aunque la página no la muestre.",
+     "correct": false,
+     "why": "Contra S133."
+    }
+   ],
+   "explanation": "Resolver huecos.",
+   "concepts": [
+    "entidad"
+   ],
+   "lessons": [
+    "6.8"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q3",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Por qué deben usarse los mismos @id para la misma entidad en todas las plantillas?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Porque el @id identifica el nodo y permite unir la misma entidad entre páginas (S129).",
+     "correct": true,
+     "why": "Es la base del grafo."
+    },
+    {
+     "id": "b",
+     "text": "Porque Google penaliza los @id distintos.",
+     "correct": false,
+     "why": "No documentado."
+    },
+    {
+     "id": "c",
+     "text": "Porque el @id es el título de la página.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "Porque es obligatorio en Organization.",
+     "correct": false,
+     "why": "Organization no tiene obligatorias."
+    }
+   ],
+   "explanation": "Identificadores estables.",
+   "concepts": [
+    "tripleta"
+   ],
+   "lessons": [
+    "6.8"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada relación del mapa con la propiedad de schema.org y su sentido.",
+   "pairs": [
+    {
+     "left": "Válvulas Ejemplo fabrica VB-50",
+     "right": "VB-50 → manufacturer → Válvulas Ejemplo"
+    },
+    {
+     "left": "Válvulas Ejemplo ofrece mantenimiento",
+     "right": "Mantenimiento → provider → Válvulas Ejemplo"
+    },
+    {
+     "left": "Marta trabaja para Válvulas Ejemplo",
+     "right": "Marta → worksFor → Válvulas Ejemplo"
+    },
+    {
+     "left": "La guía trata sobre la VB-50",
+     "right": "Guía → about → VB-50"
+    }
+   ],
+   "explanation": "Dominio y rango (S131).",
+   "concepts": [
+    "tripleta"
+   ],
+   "lessons": [
+    "6.8"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "El código genera 6 enlaces internos a partir de 3 relaciones. ¿Por qué?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Porque cada relación se convierte en un enlace en ambos sentidos.",
+     "correct": true,
+     "why": "3 × 2."
+    },
+    {
+     "id": "b",
+     "text": "Porque cuenta también los enlaces externos.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "c",
+     "text": "Porque hay 6 entidades.",
+     "correct": false,
+     "why": "Hay 4."
+    },
+    {
+     "id": "d",
+     "text": "Por un error del código.",
+     "correct": false,
+     "why": "Es intencionado."
+    }
+   ],
+   "explanation": "Lee el código.",
+   "concepts": [
+    "entidad"
+   ],
+   "lessons": [
+    "6.8"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q6",
+   "type": "multiple",
+   "label": "Identificación de errores",
+   "prompt": "¿Qué errores detectas en este plan? Marca todos los correctos.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Una página para «válvula esférica 2 pulgadas» y otra para «válvula de bola DN50».",
+     "correct": true,
+     "why": "Variantes de la misma entidad."
+    },
+    {
+     "id": "b",
+     "text": "@id distinto para la organización en la ficha de producto y en la de empresa.",
+     "correct": true,
+     "why": "Rompe la unión."
+    },
+    {
+     "id": "c",
+     "text": "Anclaje «ver más» en todos los enlaces relacionados.",
+     "correct": true,
+     "why": "No expresa la relación."
+    },
+    {
+     "id": "d",
+     "text": "Ficha de la directora técnica enlazada desde sus guías.",
+     "correct": false,
+     "why": "Es correcto."
+    }
+   ],
+   "explanation": "Errores típicos.",
+   "concepts": [
+    "entidad",
+    "topic-cluster"
+   ],
+   "lessons": [
+    "6.8"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q7",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Un mapa de entidades bien implementado garantiza que el cliente aparezca en AI Overviews.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "Ninguna técnica lo garantiza."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto."
+    }
+   ],
+   "explanation": "El beneficio esperado es orden y menos ambigüedad (C).",
+   "concepts": [
+    "entidad"
+   ],
+   "lessons": [
+    "6.8"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Una relación «usada en: Industria química» no tiene propiedad específica en schema.org. ¿Cómo se trata?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Se expresa en el contenido y en los enlaces; en el marcado solo si existe una propiedad adecuada.",
+     "correct": true,
+     "why": "No inventar propiedades."
+    },
+    {
+     "id": "b",
+     "text": "Se inventa la propiedad usedIn.",
+     "correct": false,
+     "why": "Nadie la entendería."
+    },
+    {
+     "id": "c",
+     "text": "Se elimina del mapa.",
+     "correct": false,
+     "why": "Es útil para la arquitectura."
+    },
+    {
+     "id": "d",
+     "text": "Se pone en el meta keywords.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "El mapa es más rico que el marcado.",
+   "concepts": [
+    "tripleta"
+   ],
+   "lessons": [
+    "6.8"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Describe los cinco entregables del taller que presentarías a un cliente y para qué sirve cada uno.",
+   "model": "1) Mapa de entidades validado: base común con el cliente. 2) Tabla de arquitectura (entidad, tipo, URL, estado): decide qué crear, mantener o consolidar. 3) Plan de enlazado (origen, destino, relación, anclaje): instrucciones al equipo de contenidos o desarrollo. 4) Diseño del grafo de marcado (convención @id, propiedades por plantilla): instrucciones de implementación técnica. 5) Lista de decisiones sobre entidades sueltas y destinos no declarados: deja trazabilidad.",
+   "rubric": [
+    "Cinco entregables.",
+    "Utilidad de cada uno.",
+    "Incluye marcado con @id.",
+    "Incluye decisiones sobre huecos."
+   ],
+   "explanation": "Entregables profesionales.",
+   "concepts": [
+    "entidad",
+    "entity-home"
+   ],
+   "lessons": [
+    "6.8"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Knowledge Graphs: tripletas, RDF y ontologías · GEO Academy</title>
+<meta name="description" content="Lección 6.3. Knowledge Graphs: tripletas, RDF y ontologías — GEO Academy">
+<link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="stylesheet" href="../../../assets/css/highlight.css">
+</head>
+<body class="page-lesson" data-root="../../../">
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><!-- Iconos Lucide (ISC License), ver LICENSE-lucide.txt -->
+<symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol>
+<symbol id="i-clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol>
+<symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol>
+<symbol id="i-book-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /> <path d="m8 13 4-7 4 7" /> <path d="M9.1 11h5.7" /></symbol>
+<symbol id="i-file-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-message-square-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+</svg>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <button type="button" class="icon-btn nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg></button>
+  <a class="brand" href="../../../">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="bm-bg"/><path d="M9 16a7 7 0 1 0 7-7" class="bm-line"/><circle cx="16" cy="16" r="2.6" class="bm-dot"/><path d="M16 9v4M23 16h-4" class="bm-line"/></svg>
+    <span class="brand-name">GEO Academy</span>
+  </a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog" aria-controls="search-dialog">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg><span class="search-trigger-text">Buscar en la formación</span><kbd>/</kbd>
+  </button>
+  <button type="button" class="icon-btn theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro" title="Cambiar entre modo claro y oscuro">
+    <span class="theme-icon-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></span><span class="theme-icon-light"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span>
+  </button>
+</header>
+
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-house"></use></svg><span>Inicio</span></a></li>
+    <li><a class="nav-link" href="../../../programa/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>Programa formativo</span></a></li>
+  </ul>
+  <p class="nav-heading">Bloques</p>
+  <ul class="nav-list nav-tree">
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B1</span><span>Fundamentos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b1-fundamentos-geo/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M01</span><span>Introducción al Generative Engine Optimization</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m01-introduccion-generative-engine-optimization/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-1-geo-definicion-origen-terminologia/"><span class="nav-code">1.1</span><span>Qué es el GEO: definición, origen y terminología</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-2-investigacion-original-geo-aggarwal-et/"><span class="nav-code">1.2</span><span>La investigación original: GEO (Aggarwal et al., KDD 2024)</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-3-evolucion-motores-buscadores-motores-respuesta/"><span class="nav-code">1.3</span><span>Evolución de los motores: buscadores, motores de respuesta y búsqueda conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-4-busquedas-sin-clic-comportamiento-consumidor/"><span class="nav-code">1.4</span><span>Búsquedas sin clic, comportamiento del consumidor e impacto en el tráfico orgánico</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-5-descubrimiento-marcas-cambios-funnel-adquisicion/"><span class="nav-code">1.5</span><span>Descubrimiento de marcas y cambios en el funnel de adquisición</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-6-seo-geo-cambia-sigue-siendo/"><span class="nav-code">1.6</span><span>SEO y GEO: qué cambia y qué sigue siendo válido</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-7-mercado-oportunidades-limitaciones-falsas-promesas/"><span class="nav-code">1.7</span><span>Mercado, oportunidades, limitaciones y falsas promesas</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M02</span><span>Funcionamiento de los modelos de lenguaje</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"><span class="nav-code">2.1</span><span>IA generativa y modelos de lenguaje</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-2-tokens-tokenizacion/"><span class="nav-code">2.2</span><span>Tokens y tokenización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-3-embeddings-vectores-espacios-semanticos/"><span class="nav-code">2.3</span><span>Embeddings, vectores y espacios semánticos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-4-arquitectura-transformer-mecanismo-atencion/"><span class="nav-code">2.4</span><span>Arquitectura Transformer y mecanismo de atención</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-5-preentrenamiento-fine-tuning-postentrenamiento/"><span class="nav-code">2.5</span><span>Preentrenamiento, fine-tuning y postentrenamiento</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-6-inferencia-decodificacion-temperatura-variabilidad/"><span class="nav-code">2.6</span><span>Inferencia: decodificación, temperatura y variabilidad</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-7-ventana-contexto-memoria-contexto-conversacional/"><span class="nav-code">2.7</span><span>Ventana de contexto, memoria y contexto conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-8-conocimiento-parametrico-informacion-recuperada-alucinaciones/"><span class="nav-code">2.8</span><span>Conocimiento paramétrico, información recuperada y alucinaciones</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-9-entrenamiento-indexacion-implicaciones-geo/"><span class="nav-code">2.9</span><span>Entrenamiento frente a indexación: implicaciones para el GEO</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M03</span><span>Recuperación de información y RAG</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m03-recuperacion-informacion-rag/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-1-fundamentos-information-retrieval-rastreo-indexacion/"><span class="nav-code">3.1</span><span>Fundamentos de Information Retrieval: rastreo, indexación y recuperación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"><span class="nav-code">3.2</span><span>Búsqueda léxica: TF-IDF y BM25</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-3-busqueda-semantica-dense-retrieval-similitud/"><span class="nav-code">3.3</span><span>Búsqueda semántica: dense retrieval, similitud coseno y vector databases</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-4-sparse-dense-hybrid-search/"><span class="nav-code">3.4</span><span>Sparse, dense y hybrid search</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-5-chunking-passage-retrieval/"><span class="nav-code">3.5</span><span>Chunking y passage retrieval</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-6-transformacion-consultas-rewriting-decomposition-fan-out/"><span class="nav-code">3.6</span><span>Transformación de consultas: rewriting, decomposition, fan-out y multi-query</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-7-seleccion-documentos-reranking/"><span class="nav-code">3.7</span><span>Selección de documentos y reranking</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-8-rag-construccion-contexto-grounding-generacion/"><span class="nav-code">3.8</span><span>RAG: construcción del contexto, grounding y generación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-9-agentic-rag-busqueda-multi-paso/"><span class="nav-code">3.9</span><span>Agentic RAG y búsqueda multi-paso</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-10-citacion-atribucion-limites-sistemas-comerciales/"><span class="nav-code">3.10</span><span>Citación, atribución y límites de los sistemas comerciales</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M04</span><span>Ecosistema de motores generativos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m04-ecosistema-motores-generativos/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-1-marco-analisis-plataformas/"><span class="nav-code">4.1</span><span>Marco de análisis de plataformas</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-2-chatgpt/"><span class="nav-code">4.2</span><span>ChatGPT</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-3-google-ai-overviews-ai-mode/"><span class="nav-code">4.3</span><span>Google AI Overviews y AI Mode</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-4-gemini/"><span class="nav-code">4.4</span><span>Gemini</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-5-claude/"><span class="nav-code">4.5</span><span>Claude</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-6-perplexity/"><span class="nav-code">4.6</span><span>Perplexity</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-7-microsoft-copilot-bing/"><span class="nav-code">4.7</span><span>Microsoft Copilot y Bing</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-8-grok-otros-motores-relevantes/"><span class="nav-code">4.8</span><span>Grok y otros motores relevantes</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-9-matriz-comparativa-laboratorio-variabilidad/"><span class="nav-code">4.9</span><span>Matriz comparativa y laboratorio de variabilidad</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block" open>
+        <summary><span class="nav-num">B2</span><span>Optimización técnica y semántica</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b2-optimizacion-tecnica-semantica/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M05</span><span>SEO técnico aplicado al GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m05-seo-tecnico-aplicado-geo/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-1-arquitectura-web-rastreo-profundidad-enlazado/"><span class="nav-code">5.1</span><span>Arquitectura web, rastreo, profundidad y enlazado interno</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-2-control-acceso-robots-txt-meta/"><span class="nav-code">5.2</span><span>Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"><span class="nav-code">5.3</span><span>Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-4-paginacion-navegacion-facetada-parametros-url/"><span class="nav-code">5.4</span><span>Paginación, navegación facetada y parámetros de URL</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/"><span class="nav-code">5.5</span><span>Renderizado JavaScript: SSR, CSR y qué ven los crawlers</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-6-html-semantico-accesibilidad-jerarquia-encabezados/"><span class="nav-code">5.6</span><span>HTML semántico, accesibilidad y jerarquía de encabezados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-7-seo-internacional-hreflang-webs-multilingues/"><span class="nav-code">5.7</span><span>SEO internacional: hreflang y webs multilingües</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-8-infraestructura-cdn-cache-firewalls-waf/"><span class="nav-code">5.8</span><span>Infraestructura: CDN, caché, firewalls, WAF y Cloudflare</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-9-crawlers-ia-entrenamiento-busqueda-recuperacion/"><span class="nav-code">5.9</span><span>Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-10-analisis-logs/"><span class="nav-code">5.10</span><span>Análisis de logs</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-11-llms-txt-llms-full-txt-especificacion/"><span class="nav-code">5.11</span><span>llms.txt y llms-full.txt: especificación y estado real de adopción</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-12-mcp-apis-publicas-feeds-rendimiento/"><span class="nav-code">5.12</span><span>MCP, APIs públicas, feeds y rendimiento web</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-13-checklist-tecnico-geo-validacion/"><span class="nav-code">5.13</span><span>Checklist técnico GEO y validación</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module" open>
+              <summary><span class="nav-num">M06</span><span>Entidades y SEO semántico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m06-entidades-seo-semantico/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-1-entidad-entidades-palabras-clave/"><span class="nav-code">6.1</span><span>Qué es una entidad: entidades frente a palabras clave</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/"><span class="nav-code">6.2</span><span>NER, entity linking y desambiguación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson is-current" href="../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/" aria-current="page"><span class="nav-code">6.3</span><span>Knowledge Graphs: tripletas, RDF y ontologías</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-4-wikidata-wikipedia/"><span class="nav-code">6.4</span><span>Wikidata y Wikipedia</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-5-identidad-digital-entity-home-consolidacion/"><span class="nav-code">6.5</span><span>Identidad digital: Entity Home, consolidación y desambiguación de marca</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-6-entidades-autor-organizacion/"><span class="nav-code">6.6</span><span>Entidades de autor y de organización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-7-topic-clusters-autoridad-tematica-coocurrencia/"><span class="nav-code">6.7</span><span>Topic clusters, autoridad temática y coocurrencia</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-8-taller-mapa-entidades-empresa-traslado/"><span class="nav-code">6.8</span><span>Taller: mapa de entidades de una empresa y traslado a la arquitectura</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M07</span><span>Datos estructurados</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m07-datos-estructurados/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.1</span><span>Schema.org y formatos: JSON-LD, Microdata y RDFa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.2</span><span>Grafos de datos estructurados: @id, @graph, sameAs, mainEntity y mainEntityOfPage<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.3</span><span>Tipos corporativos: Organization, LocalBusiness, ProfessionalService, Person, WebSite y WebPage<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.4</span><span>Tipos de contenido: Article, BlogPosting, FAQPage, BreadcrumbList e ItemList<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.5</span><span>Tipos comerciales: Product, Offer, Service, Review, AggregateRating y SoftwareApplication<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.6</span><span>Validación: válido, elegible y beneficioso no son lo mismo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.7</span><span>Implementación en WordPress y comercio electrónico<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.8</span><span>Relación real entre datos estructurados y GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.9</span><span>Laboratorio: generador de JSON-LD<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M08</span><span>Investigación de prompts</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m08-investigacion-prompts/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.1</span><span>Keyword research frente a prompt research<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.2</span><span>Tipología de intenciones conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.3</span><span>Jobs to Be Done y customer journey como generadores de prompts<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.4</span><span>Universos de prompts: construcción y agrupación temática<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.5</span><span>Priorización comercial y limitaciones de los datos de volumen<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.6</span><span>Muestreo representativo y diseño de baterías de prompts<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.7</span><span>Universos de ejemplo por sector<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M09</span><span>Estrategia de contenidos GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m09-estrategia-contenidos-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.1</span><span>Cómo se recuperan fragmentos: answer-first y contenidos autocontenidos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.2</span><span>Claridad, precisión, jerarquía semántica y formatos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.3</span><span>Datos cuantitativos, estadísticas, citas y fuentes primarias<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.4</span><span>Information gain, experiencia de primera mano y estudios propios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.5</span><span>Cobertura temática, content gaps y actualización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.6</span><span>Autoría, transparencia y contenidos generados con IA<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.7</span><span>Tipologías: servicios, fichas de producto, categorías, comparativas, guías de compra y casos de éxito<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.8</span><span>Contenidos multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.9</span><span>Optimización de contenidos existentes: antes y después<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.10</span><span>Sobreoptimización y nivel de evidencia de cada mejora<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B3</span><span>Estrategia y aplicación sectorial</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b3-estrategia-aplicacion-sectorial/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M10</span><span>Autoridad y reputación digital</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m10-autoridad-reputacion-digital/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.1</span><span>E-E-A-T: qué es y qué no es<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.2</span><span>Autoridad temática, autoridad de marca y métricas de terceros<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.3</span><span>Enlaces, brand mentions y menciones sin enlace<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.4</span><span>Corroboración y fuentes externas: earned media, directorios, asociaciones y medios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.5</span><span>Reseñas, foros, comunidades, Reddit, YouTube y LinkedIn<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.6</span><span>Wikipedia y Wikidata en una estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.7</span><span>Consistencia corporativa y análisis de fuentes externas de competidores<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.8</span><span>Metodología GEO off-page completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M11</span><span>GEO local</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m11-geo-local/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.1</span><span>SEO local aplicado a motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.2</span><span>Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.3</span><span>NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.4</span><span>Reseñas, reputación y personalización geográfica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.5</span><span>Medición de visibilidad local en motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.6</span><span>Casos prácticos: clínica, despacho de abogados, restaurante y empresa de servicios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M12</span><span>GEO para comercio electrónico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m12-geo-comercio-electronico/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.1</span><span>Descubrimiento de productos y búsquedas transaccionales conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.2</span><span>Datos de producto: Product, Offer, GTIN, MPN, SKU, atributos y variantes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.3</span><span>Google Merchant Center, feeds, precios, disponibilidad y políticas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.4</span><span>Reseñas, reputación del vendedor, guías de compra y categorías<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.5</span><span>Agentic commerce: agentes de compra y protocolos emergentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.6</span><span>Implementación en WooCommerce, PrestaShop y Shopify<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.7</span><span>Medición de conversiones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M13</span><span>GEO para empresas B2B e industriales</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.1</span><span>Particularidades B2B: ciclos largos, comité de compra y búsquedas técnicas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.2</span><span>Consultas sobre fabricantes, proveedores y recomendaciones industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.3</span><span>Documentación técnica: fichas, especificaciones, certificaciones, normativas, capacidades y catálogos PDF<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.4</span><span>Contenidos para ingenieros y para responsables de compras; sectores de aplicación y comparativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.5</span><span>Casos de éxito y autoridad en nichos especializados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.6</span><span>Mercados internacionales y estrategias multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.7</span><span>Captación de leads y medición comercial<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.8</span><span>Estrategias para fabricantes, distribuidores y servicios industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.9</span><span>Casos: empresas industriales españolas con distinta madurez digital<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B4</span><span>Medición e investigación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b4-medicion-e-investigacion/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M14</span><span>Análisis de competencia GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m14-analisis-competencia-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.1</span><span>Competidores GEO frente a competidores SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.2</span><span>Análisis de menciones, citaciones y recomendaciones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.3</span><span>Dominios y URLs citados, fuentes externas, cobertura temática, entidades y reputación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.4</span><span>Matrices competitivas, oportunidades y priorización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M15</span><span>Medición y analítica GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m15-medicion-analitica-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.1</span><span>Marco de métricas: AI Visibility, Mention Rate, Citation Rate, Recommendation Rate y Share of Voice<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.2</span><span>Presencia por plataforma, intención y temática; orden, sentimiento y precisión<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.3</span><span>Variabilidad y muestreo: repeticiones, tamaño de muestra e intervalos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.4</span><span>Variables de contexto y sesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.5</span><span>Tráfico procedente de IA en GA4<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.6</span><span>Search Console y análisis de logs para medición<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.7</span><span>Herramientas de seguimiento: Ahrefs Brand Radar y alternativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.8</span><span>Dashboards en Looker Studio y reporting<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M16</span><span>Automatización, APIs y MCP</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m16-automatizacion-apis-mcp/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.1</span><span>Arquitecturas de automatización GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.2</span><span>APIs de modelos de lenguaje y de búsqueda<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.3</span><span>APIs de herramientas SEO y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.4</span><span>Model Context Protocol y agentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.5</span><span>Pipeline de monitorización: extracción de menciones y citaciones y clasificación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.6</span><span>Almacenamiento, comparación histórica e informes; n8n y Make<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.7</span><span>Seguridad, protección de datos y prompt injection<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M17</span><span>Investigación científica y experimentación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m17-investigacion-cientifica-experimentacion/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.1</span><span>Lectura crítica de la investigación sobre GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.2</span><span>Diseño experimental: hipótesis, variables y grupos de control<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.3</span><span>Estadística aplicada: tamaño de muestra, significación y repetibilidad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.4</span><span>Sesgos, factores de confusión, correlación y causalidad; límites de los benchmarks<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.5</span><span>Catálogo de experimentos GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.6</span><span>Laboratorio: diseñador de experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B5</span><span>Aplicación profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b5-aplicacion-profesional/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M18</span><span>Auditoría GEO profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m18-auditoria-geo-profesional/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.1</span><span>Metodología y fases; análisis del negocio, objetivos y público<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.2</span><span>Universo de prompts, visibilidad inicial y análisis de plataformas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.3</span><span>SEO técnico y accesibilidad para crawlers<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.4</span><span>Contenidos, semántica, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.5</span><span>Autoridad externa, reputación, presencia local y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.6</span><span>Registro de hallazgos: confirmados, oportunidades e hipótesis<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.7</span><span>Priorización, roadmap, KPIs y validación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.8</span><span>Auditoría de ejemplo completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M19</span><span>Comercialización de servicios GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m19-comercializacion-servicios-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.1</span><span>Definición del servicio, alcance e integración con SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.2</span><span>Tres modalidades: auditoría inicial, servicio recurrente y SEO+GEO avanzado<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.3</span><span>Estimación de horas, costes y presupuestos orientativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.4</span><span>Equipo, procesos internos, documentación y entregables<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.5</span><span>Propuesta comercial, argumentación, cliente adecuado y riesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.6</span><span>Reporting y retorno<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M20</span><span>Proyecto final</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m20-proyecto-final/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.1</span><span>Brief del proyecto, elección de empresa y reglas de trabajo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.2</span><span>Fase 1: diagnóstico, investigación de prompts y benchmark competitivo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.3</span><span>Fase 2: auditoría técnica, análisis semántico, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.4</span><span>Fase 3: optimización de contenidos y estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.5</span><span>Fase 4: medición, dashboard, automatización y experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.6</span><span>Fase 5: roadmap 30/60/90/180, recursos y presentación ejecutiva<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.7</span><span>Rúbrica de evaluación y solución orientativa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+  <p class="nav-heading">Recursos</p>
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../simuladores/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flask-conical"></use></svg><span>Simuladores</span></a></li>
+    <li><a class="nav-link" href="../../../evaluaciones/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard-check"></use></svg><span>Evaluaciones</span></a></li>
+    <li><a class="nav-link" href="../../../biblioteca/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-library"></use></svg><span>Biblioteca</span></a></li>
+    <li><a class="nav-link" href="../../../glosario/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-a"></use></svg><span>Glosario</span></a></li>
+    <li><a class="nav-link" href="../../../plantillas/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-down"></use></svg><span>Plantillas</span></a></li>
+    <li><a class="nav-link" href="../../../proyecto-final/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg><span>Proyecto final</span></a></li>
+  </ul>
+  <p class="nav-legend"><span class="pending-dot" aria-hidden="true"></span> Lección en preparación</p>
+</nav>  <div class="sidebar-backdrop" hidden></div>
+  <main id="contenido" class="main" tabindex="-1">
+<article class="lesson">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <ol>
+      <li><a href="../../../">Inicio</a></li>
+      <li><a href="../../../bloques/b2-optimizacion-tecnica-semantica/">Bloque 2</a></li>
+      <li><a href="../../../modulos/m06-entidades-seo-semantico/">Módulo 6</a></li>
+      <li aria-current="page">Lección 6.3</li>
+    </ol>
+  </nav>
+  <header class="lesson-head">
+    <p class="eyebrow">Bloque 2 · Optimización técnica y semántica &nbsp;/&nbsp; Módulo 6 · Entidades y SEO semántico</p>
+    <h1><span class="lesson-code">6.3</span> Knowledge Graphs: tripletas, RDF y ontologías</h1>
+    <ul class="meta-chips" aria-label="Datos de la lección">
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span><strong>45 min</strong> · teoría 30 min, práctica 15 min</span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg><span>Dificultad: <strong>Experto</strong></span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"></use></svg><span>Revisada el <time datetime="2026-12-21">2026-12-21</time></span></li>
+    </ul>
+<p class="lead">Un Knowledge Graph es un conjunto de afirmaciones del tipo sujeto–predicado–objeto. Esta lección explica la tripleta, el modelo RDF, qué es una ontología y cómo encaja schema.org; qué se sabe del Knowledge Graph de Google y qué permite su API; y cómo modelar una empresa como grafo antes de escribir una línea de marcado.</p>  </header>
+
+  <section class="lesson-frame" aria-labelledby="objetivos">
+    <div class="frame-col">
+      <h2 id="objetivos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg> Objetivos de aprendizaje</h2>
+      <ul class="check-list"><li>Describir una tripleta RDF y distinguir IRI, literal y nodo en blanco.</li><li>Explicar qué es una ontología y cómo schema.org define tipos, propiedades, dominios y rangos.</li><li>Resumir qué documenta Google sobre su Knowledge Graph y sobre la Knowledge Graph Search API.</li><li>Modelar una empresa como grafo y hacerle consultas por patrón.</li></ul>
+    </div>
+    <div class="frame-col">
+      <h2 id="conocimientos-previos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"></use></svg> Conocimientos previos</h2>
+      <ul class="plain-list">
+<li>Lecciones 6.1 (entidades) y 6.2 (entity linking).</li><li><a href="../../../modulos/m06-entidades-seo-semantico/6-1-entidad-entidades-palabras-clave/">6.1 Qué es una entidad: entidades frente a palabras clave</a></li><li><a href="../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/">6.2 NER, entity linking y desambiguación</a></li>      </ul>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2 id="introduccion">Introducción</h2>
+<p>En la lección 6.1 vimos que una entidad tiene atributos y relaciones. Para que una máquina las procese hace falta un formato común. El más extendido en la web es RDF: todo se expresa como <strong>tripletas</strong> (sujeto, predicado, objeto). Un conjunto de tripletas es un grafo, y un grafo grande y curado sobre el mundo es un <a class="term" href="../../../glosario/#knowledge-graph" data-term="knowledge-graph">Knowledge Graph</a>.</p>
+<p>Esta lección no pretende convertirte en ingeniero de datos. El objetivo es que sepas modelar el negocio de un cliente como grafo, porque ese modelo es la base del marcado (módulo 7), de la arquitectura (lección 6.8) y de la coherencia en fuentes externas (lección 6.5).</p>
+<aside class="callout callout-sencillo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightbulb"></use></svg><span>Explicación sencilla</span></p>
+<p><p class="callout-title">En una frase</p></p>
+<p>Un grafo de conocimiento es una lista de frases muy simples del tipo «Válvulas Ejemplo — fabrica — Válvula de bola DN50», donde cada cosa tiene un identificador único.</p>
+</aside>
+<h2 id="desarrollo-teorico">Desarrollo teórico</h2>
+<h3 id="tripleta">La tripleta</h3>
+<p>Según la recomendación RDF 1.1 del W3C (S116):</p>
+<ul>
+<li>El <strong>sujeto</strong> es un IRI (identificador global, normalmente una URL) o un nodo en blanco (una cosa sin identificador global).</li>
+<li>El <strong>predicado</strong> es siempre un IRI: la relación también está identificada.</li>
+<li>El <strong>objeto</strong> es un IRI, un <strong>literal</strong> (un valor: texto, número, fecha, con su tipo de dato y, si es texto, su idioma) o un nodo en blanco.</li>
+<li>Un grafo RDF es un <strong>conjunto</strong> de tripletas: la misma tripleta repetida cuenta una vez.</li>
+</ul>
+<figure class="diagram"><svg viewBox="0 0 780 150" role="img" aria-labelledby="m06c-t m06c-d" xmlns="http://www.w3.org/2000/svg">
+<title id="m06c-t">Una tripleta: sujeto, predicado y objeto</title>
+<desc id="m06c-d">Tres elementos en fila: el sujeto (una entidad, identificada con un IRI), el predicado (la relación, también un IRI) y el objeto (otra entidad o un valor literal como una fecha o un texto). Un grafo RDF es un conjunto de tripletas.</desc>
+<defs><marker id="m06c-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-box" x="10.0" y="14" width="233.3" height="96" rx="10"/>
+<text class="dg-step" x="126.7" y="36" text-anchor="middle">1</text>
+<text class="dg-title" x="126.7" y="58" text-anchor="middle">Sujeto</text>
+<text class="dg-small" x="126.7" y="78" text-anchor="middle">Válvulas Ejemplo (IRI)</text>
+<line class="dg-arrow" x1="245.3" y1="62.0" x2="269.3" y2="62.0" marker-end="url(#m06c-arr)"/>
+<rect class="dg-box-hl" x="273.3" y="14" width="233.3" height="96" rx="10"/>
+<text class="dg-step" x="390.0" y="36" text-anchor="middle">2</text>
+<text class="dg-title" x="390.0" y="58" text-anchor="middle">Predicado</text>
+<text class="dg-small" x="390.0" y="78" text-anchor="middle">fabrica (IRI)</text>
+<line class="dg-arrow" x1="508.7" y1="62.0" x2="532.7" y2="62.0" marker-end="url(#m06c-arr)"/>
+<rect class="dg-box" x="536.7" y="14" width="233.3" height="96" rx="10"/>
+<text class="dg-step" x="653.3" y="36" text-anchor="middle">3</text>
+<text class="dg-title" x="653.3" y="58" text-anchor="middle">Objeto</text>
+<text class="dg-small" x="653.3" y="78" text-anchor="middle">Válvula de bola DN50 (IRI o</text>
+<text class="dg-small" x="653.3" y="94" text-anchor="middle">literal)</text>
+</svg>
+</figure>
+
+<p>Una <a class="term" href="../../../glosario/#tripleta" data-term="tripleta">tripleta</a> como «VB-50 — material — "acero inoxidable 316"» tiene un literal como objeto. «VB-50 — fabricante — Válvulas Ejemplo» tiene otra entidad: así se forman los caminos del grafo.</p>
+<h3 id="ontologias-vocabularios">Ontologías y vocabularios</h3>
+<p>Una <a class="term" href="../../../glosario/#ontologia" data-term="ontologia">ontología</a> define qué tipos de cosas existen y qué relaciones son válidas entre ellas. schema.org es un vocabulario de este tipo: sus tipos forman una jerarquía con herencia múltiple (Product es un Thing; LocalBusiness es a la vez Organization y Place) y cada propiedad declara en qué tipos se usa (dominio) y qué tipos espera como valor (rango) (S131). El modelo deriva de RDF Schema.</p>
+<p>Para el SEO, esto tiene una consecuencia práctica: elegir propiedades de schema.org es elegir predicados. Si la relación que quieres expresar no existe, no la inventes en el marcado público; exprésala en el texto.</p>
+<h3 id="knowledge-graph-google">El Knowledge Graph de Google</h3>
+<p>Google lo presentó en 2012 (S025). Su documentación de ayuda explica que los hechos proceden de fuentes públicas, datos con licencia e información aportada por propietarios de contenido, que se actualiza sobre todo de forma automática y que los paneles aparecen cuando hay información suficiente (S115). No publica qué fuentes pesan más ni cómo se resuelven los conflictos.</p>
+<p>La <strong>Knowledge Graph Search API</strong> permite buscar entidades por nombre y devuelve resultados con tipos de schema.org en JSON-LD. Es de solo lectura, no apta para servicios críticos y devuelve entidades sueltas, no grafos; para datos de grafo, Google remite a los volcados de Wikidata (S114). Sirve para comprobar si una marca aparece como entidad y con qué tipo; no sirve para crearla ni corregirla.</p>
+<aside class="callout callout-pregunta">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pregunta para reflexionar</span></p>
+<p class="callout-title">¿Qué aporta la API a una auditoría GEO?</p>
+<details class="reveal reveal-respuesta">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Ver respuesta razonada</span></summary>
+<p>Un dato verificable: si existe una entidad del Knowledge Graph con el nombre de la marca, con qué tipo y con qué descripción. Si la marca no aparece o aparece un homónimo, sabes que la desambiguación (lección 6.2) depende aún más del contexto. Lo que no aporta es una relación demostrada con las respuestas de los motores generativos (D).</p>
+</details>
+</aside>
+<h3 id="wikidata-como-grafo-abierto">Wikidata como grafo abierto</h3>
+<p>Wikidata es una base de conocimiento colaborativa y multilingüe que gestiona datos factuales de Wikipedia (S128). Es un grafo consultable por cualquiera, y por eso aparece en muchas cadenas de datos. La lección 6.4 trata cuándo tiene sentido que una empresa esté en ella.</p>
+<h2 id="explicacion-tecnica-avanzada">Explicación técnica avanzada</h2>
+<h3 id="iris-identificar-lugar-nombrar">IRIs: identificar en lugar de nombrar</h3>
+<p>Un IRI como <code>https://valvulas.example/#organizacion</code> identifica la empresa sin depender del nombre. En JSON-LD se escribe con <code>@id</code> (S129). Si todas las páginas del sitio usan el mismo <code>@id</code> para la empresa, los nodos de cada página se pueden unir en un solo grafo. Es la base de la lección 6.8 y del módulo 7.</p>
+<h3 id="consultas-patron">Consultas por patrón</h3>
+<p>SPARQL, el lenguaje de consulta de RDF, trabaja con <strong>patrones de tripleta</strong>: tripletas en las que sujeto, predicado u objeto pueden ser variables. Un conjunto de patrones forma un <em>basic graph pattern</em> (S130). «¿Qué productos de Válvulas Ejemplo cumplen ATEX?» son dos patrones encadenados: <code>?p fabricante VE</code> y <code>?p cumple ATEX</code>.</p>
+<h3 id="literales-tipo">Literales con tipo</h3>
+<p>«1987» como texto y 1987 como año son literales distintos. RDF asocia a cada literal un tipo de dato y, si es texto, una etiqueta de idioma (S116). En schema.org esto se traduce en usar formatos como ISO 8601 para fechas.</p>
+<h3 id="serializaciones">Serializaciones</h3>
+<p>El mismo grafo puede escribirse en Turtle, N-Triples, RDF/XML o JSON-LD. Google admite JSON-LD, Microdata y RDFa y, en general, recomienda JSON-LD (S132); el módulo 7 lo desarrolla. En el simulador de esta lección puedes exportar tu grafo a N-Triples para ver la forma «IRI IRI objeto .» de cada línea.</p>
+<h2 id="diagramas-visualizaciones">Diagramas y visualizaciones</h2>
+<figure class="diagram"><svg viewBox="0 0 780 150" role="img" aria-labelledby="m06c-t m06c-d" xmlns="http://www.w3.org/2000/svg">
+<title id="m06c-t">Una tripleta: sujeto, predicado y objeto</title>
+<desc id="m06c-d">Tres elementos en fila: el sujeto (una entidad, identificada con un IRI), el predicado (la relación, también un IRI) y el objeto (otra entidad o un valor literal como una fecha o un texto). Un grafo RDF es un conjunto de tripletas.</desc>
+<defs><marker id="m06c-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-box" x="10.0" y="14" width="233.3" height="96" rx="10"/>
+<text class="dg-step" x="126.7" y="36" text-anchor="middle">1</text>
+<text class="dg-title" x="126.7" y="58" text-anchor="middle">Sujeto</text>
+<text class="dg-small" x="126.7" y="78" text-anchor="middle">Válvulas Ejemplo (IRI)</text>
+<line class="dg-arrow" x1="245.3" y1="62.0" x2="269.3" y2="62.0" marker-end="url(#m06c-arr)"/>
+<rect class="dg-box-hl" x="273.3" y="14" width="233.3" height="96" rx="10"/>
+<text class="dg-step" x="390.0" y="36" text-anchor="middle">2</text>
+<text class="dg-title" x="390.0" y="58" text-anchor="middle">Predicado</text>
+<text class="dg-small" x="390.0" y="78" text-anchor="middle">fabrica (IRI)</text>
+<line class="dg-arrow" x1="508.7" y1="62.0" x2="532.7" y2="62.0" marker-end="url(#m06c-arr)"/>
+<rect class="dg-box" x="536.7" y="14" width="233.3" height="96" rx="10"/>
+<text class="dg-step" x="653.3" y="36" text-anchor="middle">3</text>
+<text class="dg-title" x="653.3" y="58" text-anchor="middle">Objeto</text>
+<text class="dg-small" x="653.3" y="78" text-anchor="middle">Válvula de bola DN50 (IRI o</text>
+<text class="dg-small" x="653.3" y="94" text-anchor="middle">literal)</text>
+</svg>
+</figure>
+
+<div class="sim-mount" data-sim="knowledge-graph"><p class="noscript-note">Este simulador necesita JavaScript.</p></div>
+
+<p>Qué observar en el simulador:</p>
+<ul>
+<li>El ejemplo del fabricante tiene 20 tripletas: 8 entidades, 8 relaciones entre entidades y 4 literales (los «tipo» asignan clases y no se dibujan como aristas).</li>
+<li>La consulta <code>Válvulas Ejemplo | fabrica | ?</code> devuelve los dos productos; <code>? | cumple | ATEX</code> devuelve solo la válvula de bola.</li>
+<li>El ejemplo con errores muestra cuatro errores: un sujeto literal, una tripleta duplicada y dos líneas sin tres partes.</li>
+</ul>
+<h2 id="ejemplos">Ejemplos</h2>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Fabricante industrial (simulación educativa)</p></p>
+<p>Grafo mínimo: Organization (Válvulas Ejemplo) — fabrica → Product (VB-50) — cumple → Concept (ATEX); Organization — sede → Place (Sabadell); Person (Marta Ruiz) — trabaja para → Organization; Article (Guía de selección) — trata sobre → Product. Cada nodo es candidato a una página principal y cada arista a un enlace interno con contexto.</p>
+</aside>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Clínica dental (simulación educativa)</p></p>
+<p>Organization (Clínica Dental Ejemplo) — ofrece → Service (Implantes); Person (Dr. Pablo Ejemplo) — trabaja para → Organization y — especialista en → Service; atributo literal: número de colegiado. El grafo muestra que el profesional conecta la clínica con el servicio: su ficha es un nodo importante.</p>
+</aside>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Despacho profesional (simulación educativa)</p></p>
+<p>El despacho tiene socios (Person), áreas de práctica (Service) y publicaciones (Article). Si un área no tiene ni socio ni artículo que la conecte, es un nodo aislado: probablemente un servicio que la web anuncia pero no respalda.</p>
+</aside>
+<h2 id="aplicaciones-profesionales">Aplicaciones profesionales</h2>
+<aside class="callout callout-aplicacion">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg><span>Aplicación profesional</span></p>
+<p><p class="callout-title">Modelo de entidades antes del marcado</p></p>
+<ol>
+<li>Inventario de entidades (lección 6.1) con su tipo de schema.org.</li>
+<li>Tripletas de relaciones con predicados existentes (manufacturer, offers, worksFor, about, address…).</li>
+<li>Atributos como literales con formato normalizado (fechas ISO, teléfonos internacionales).</li>
+<li>Un IRI estable por entidad (<code>https://dominio/#organizacion</code>, URL de la ficha del producto…).</li>
+<li>Revisión: entidades sin tipo, nodos aislados, relaciones inventadas.</li>
+</ol>
+<p>El resultado es el documento de diseño del marcado del módulo 7 y del enlazado interno de la lección 6.8.</p>
+</aside>
+<h2 id="ejemplos-implementacion">Ejemplos de implementación</h2>
+<ol>
+<li><strong>Hoja de tripletas</strong> compartida con el cliente (sujeto, predicado, objeto, fuente del dato).</li>
+<li><strong>Columna «fuente del dato»</strong>: de dónde sale cada afirmación (registro mercantil, ficha técnica, web). Prepara la coherencia de la lección 6.5.</li>
+<li><strong>Consulta de la Knowledge Graph Search API</strong> con el nombre de la marca para registrar si hay entidad y con qué tipo (solo lectura, S114).</li>
+<li><strong>Exportación a JSON-LD</strong> con <code>@id</code> comunes (lección 6.8).</li>
+</ol>
+<h2 id="fragmentos-codigo">Fragmentos de código</h2>
+<p>Un grafo como conjunto de tripletas y consultas por patrón (la idea de SPARQL) sin librerías externas. Datos ficticios. Código ejecutado; la salida se muestra debajo.</p>
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code><span class="c1"># Grafo como conjunto de tripletas y consultas por patrón (idea de SPARQL), sin librerías externas</span>
+<span class="n">G</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="p">(</span><span class="s2">"ve:ValvulasEjemplo"</span><span class="p">,</span> <span class="s2">"rdf:type"</span><span class="p">,</span> <span class="s2">"schema:Organization"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"ve:VB50"</span><span class="p">,</span> <span class="s2">"schema:manufacturer"</span><span class="p">,</span> <span class="s2">"ve:ValvulasEjemplo"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"ve:VM100"</span><span class="p">,</span> <span class="s2">"schema:manufacturer"</span><span class="p">,</span> <span class="s2">"ve:ValvulasEjemplo"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"ve:VB50"</span><span class="p">,</span> <span class="s2">"rdf:type"</span><span class="p">,</span> <span class="s2">"schema:Product"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"ve:VM100"</span><span class="p">,</span> <span class="s2">"rdf:type"</span><span class="p">,</span> <span class="s2">"schema:Product"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"ve:VB50"</span><span class="p">,</span> <span class="s2">"ve:cumple"</span><span class="p">,</span> <span class="s2">"ve:ATEX"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"ve:VB50"</span><span class="p">,</span> <span class="s2">"schema:material"</span><span class="p">,</span> <span class="s1">'"acero inoxidable 316"'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"ve:VM100"</span><span class="p">,</span> <span class="s2">"schema:material"</span><span class="p">,</span> <span class="s1">'"fundición dúctil"'</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="n">G</span><span class="o">.</span><span class="n">add</span><span class="p">((</span><span class="s2">"ve:VB50"</span><span class="p">,</span> <span class="s2">"ve:cumple"</span><span class="p">,</span> <span class="s2">"ve:ATEX"</span><span class="p">))</span>  <span class="c1"># duplicada: un grafo es un conjunto</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Tripletas:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">G</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">patron</span><span class="p">(</span><span class="n">s</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">o</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">G</span> <span class="k">if</span> <span class="p">(</span><span class="n">s</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">s</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">p</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">p</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">o</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">t</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="n">o</span><span class="p">))</span>
+
+<span class="c1"># ¿Qué productos fabrica Válvulas Ejemplo que cumplan ATEX? (dos patrones encadenados)</span>
+<span class="n">fabricados</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">patron</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="s2">"schema:manufacturer"</span><span class="p">,</span> <span class="n">o</span><span class="o">=</span><span class="s2">"ve:ValvulasEjemplo"</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fabricados:"</span><span class="p">,</span> <span class="n">fabricados</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fabricados y ATEX:"</span><span class="p">,</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">fabricados</span> <span class="k">if</span> <span class="n">patron</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="s2">"ve:cumple"</span><span class="p">,</span> <span class="s2">"ve:ATEX"</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Material de cada producto:"</span><span class="p">,</span> <span class="p">{</span><span class="n">s</span><span class="p">:</span> <span class="n">o</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">patron</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="s2">"schema:material"</span><span class="p">)})</span>
+</code></pre></div></div>
+
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code>Tripletas: 8
+Fabricados: ['ve:VB50', 've:VM100']
+Fabricados y ATEX: ['ve:VB50']
+Material de cada producto: {'ve:VB50': '"acero inoxidable 316"', 've:VM100': '"fundición dúctil"'}
+</code></pre></div></div>
+
+<p><code>ve:cumple</code> es un predicado propio del ejemplo: schema.org no tiene una propiedad específica para «cumple la norma ATEX», y en el marcado público se expresaría con propiedades existentes o en el texto. <code>schema:manufacturer</code> va del producto al fabricante porque así está definida la propiedad.</p>
+<h2 id="comparativas">Comparativas</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Knowledge Graph de Google</th>
+<th>Wikidata</th>
+<th>Grafo propio del sitio (JSON-LD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quién lo edita</td>
+<td>Google (automático en su mayoría, S115)</td>
+<td>Comunidad (S128)</td>
+<td>El propietario del sitio</td>
+</tr>
+<tr>
+<td>Acceso</td>
+<td>API de solo lectura (S114)</td>
+<td>Abierto, consultable</td>
+<td>Público en el HTML</td>
+</tr>
+<tr>
+<td>Control de la empresa</td>
+<td>Indirecto (fuentes, reclamación del panel)</td>
+<td>Limitado por políticas (lección 6.4)</td>
+<td>Total</td>
+</tr>
+<tr>
+<td>Uso por motores generativos</td>
+<td>No documentado (D)</td>
+<td>No documentado de forma específica</td>
+<td>Lectura del HTML documentada solo de forma general</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Serialización</th>
+<th>Uso típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JSON-LD</td>
+<td>Datos estructurados en páginas web (S129)</td>
+</tr>
+<tr>
+<td>Turtle</td>
+<td>Edición humana, definición de vocabularios</td>
+</tr>
+<tr>
+<td>N-Triples</td>
+<td>Intercambio y volcados línea a línea</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="errores-habituales">Errores habituales</h2>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Inventar predicados en el marcado público</p></p>
+<p>schema.org define qué propiedades existen y dónde se usan (S131). Una propiedad inventada no la entiende nadie.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Invertir el sentido de una relación</p></p>
+<p><code>manufacturer</code> va del producto a la empresa, no al revés. Comprueba el dominio y el rango.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Poner datos como texto libre</p></p>
+<p>«Fundada en el año mil novecientos ochenta y siete» no es un literal útil; usa un valor normalizado.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Tratar la Knowledge Graph Search API como herramienta de gestión</p></p>
+<p>Es de solo lectura (S114). Para corregir un panel de conocimiento existe otro procedimiento (lección 6.5).</p>
+</aside>
+<h2 id="mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</h2>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Los motores generativos consultan el Knowledge Graph para decidir qué citar»</p></p>
+<p>No hay documentación pública de ese mecanismo (D).</p>
+</aside>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Con datos estructurados entras en el Knowledge Graph»</p></p>
+<p>Google documenta que el marcado Organization ayuda a desambiguar (S119) y que los hechos proceden de muchas fuentes (S115). No hay un procedimiento documentado de alta por marcado.</p>
+</aside>
+<h2 id="ejercicio-practico">Ejercicio práctico</h2>
+<aside class="callout callout-ejercicio">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pencil"></use></svg><span>Ejercicio</span></p>
+<p><p class="callout-title">Grafo de un cliente en el simulador</p></p>
+<p>Abre el simulador y sustituye el ejemplo por un negocio de tu cartera (con nombres ficticios si es necesario).</p>
+<ol>
+<li>Escribe al menos 12 tripletas con 5 tipos distintos.</li>
+<li>Haz dos consultas por patrón que respondan preguntas reales de clientes.</li>
+<li>Revisa el panel de calidad: ¿hay entidades sin tipo o aisladas? Corrígelas.</li>
+<li>Exporta a N-Triples y señala qué predicados tienen equivalente en schema.org.</li>
+</ol>
+<details class="reveal reveal-solucion">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Solución razonada</span></summary>
+<p>Criterios de una buena respuesta:
+- Tipos coherentes con schema.org (Organization, Product o Service, Person, Place, Article).
+- Relaciones en el sentido correcto y con predicados que existen o que se pueden traducir a schema.org.
+- Atributos como literales normalizados.
+- Ninguna entidad aislada sin justificación: una entidad aislada es un contenido sin conexión.
+- Consultas útiles: «¿qué servicios ofrece la sede de Valencia?», «¿qué profesional trata implantes?».</p>
+</details>
+</aside>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Un grafo RDF es un conjunto de tripletas sujeto–predicado–objeto con IRIs, literales y nodos en blanco (S116, A).</li>
+<li>schema.org es una ontología con tipos jerárquicos y propiedades con dominio y rango (S131, A).</li>
+<li>El Knowledge Graph de Google combina fuentes públicas, datos con licencia e información de propietarios (S115); su API es de solo lectura (S114).</li>
+<li>Modelar el negocio como grafo antes del marcado evita relaciones inventadas y prepara la arquitectura y el enlazado.</li>
+<li>No hay documentación de que los motores generativos consulten el Knowledge Graph para elegir fuentes (D).</li>
+</ul>
+
+    <h2 id="evaluacion">Preguntas de evaluación</h2>
+    <p>Responde y comprueba cada pregunta. Verás por qué la respuesta correcta lo es y por qué fallan las alternativas. Nada de lo que respondas se guarda: al recargar la página, la evaluación empieza de cero.</p>
+    <div class="quiz-mount" data-quiz="page"></div>
+
+    <h2 id="profundizar-ia">Profundizar con IA (opcional)</h2>
+    <div class="ia-mount"></div>
+
+    <h2 id="conceptos-fundamentales">Conceptos fundamentales</h2>
+    <dl class="concept-list">
+      <div><dt><a href="../../../glosario/#tripleta">Tripleta (RDF)</a></dt><dd>Unidad mínima de un grafo de conocimiento: sujeto, predicado (relación) y objeto.</dd></div>
+      <div><dt><a href="../../../glosario/#ontologia">Ontología</a></dt><dd>Modelo formal de las clases de cosas de un dominio, sus propiedades y cómo se relacionan.</dd></div>
+      <div><dt><a href="../../../glosario/#knowledge-graph">Knowledge Graph</a></dt><dd>Base de conocimiento de Google que representa entidades (personas, lugares, empresas, conceptos) y las relaciones entre ellas.</dd></div>
+      <div><dt><a href="../../../glosario/#entidad">Entidad</a></dt><dd>Algo identificable (empresa, persona, producto, lugar, concepto) con tipo, atributos y relaciones, independiente de las palabras con que se nombre.</dd></div>
+    </dl>
+
+    <h2 id="nivel-evidencia">Nivel de evidencia de las afirmaciones principales</h2>
+    <div class="table-wrap" tabindex="0">
+      <table class="evidence-table">
+        <thead><tr><th scope="col">Afirmación</th><th scope="col">Nivel</th><th scope="col">Tipo</th><th scope="col">Fuentes</th></tr></thead>
+        <tbody>
+          <tr><td>Un grafo RDF es un conjunto de tripletas; el sujeto es un IRI o un nodo en blanco, el predicado un IRI y el objeto un IRI, un literal o un nodo en blanco.</td><td><span class="evidence-badge ev-A">A</span></td><td>Recomendación W3C</td><td><a href="#fuente-S116">W3C, 2014 (RDF 1.1 Concepts)</a></td></tr>
+          <tr><td>Los tipos de schema.org forman una jerarquía con herencia múltiple y las propiedades declaran dominios y rangos esperados; el modelo deriva de RDF Schema.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial (Schema.org)</td><td><a href="#fuente-S131">Schema.org (modelo de datos)</a></td></tr>
+          <tr><td>Los hechos del Knowledge Graph de Google proceden de fuentes públicas, datos con licencia e información de propietarios de contenido, y se actualizan mayoritariamente de forma automática.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial (Google)</td><td><a href="#fuente-S115">Google, ayuda de paneles de conocimiento</a></td></tr>
+          <tr><td>La Knowledge Graph Search API es de solo lectura, devuelve entidades individuales y no sirve para dar de alta ni corregir entidades.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial (Google)</td><td><a href="#fuente-S114">Google, 2024 (Knowledge Graph Search API)</a></td></tr>
+          <tr><td>Los motores generativos consultan el Knowledge Graph de Google para elegir fuentes que citar.</td><td><span class="evidence-badge ev-D">D</span></td><td>Sin documentación pública</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend-evidence"><span class="evidence-badge ev-A">A</span> Confirmado oficialmente · <span class="evidence-badge ev-B">B</span> Respaldado por evidencia empírica · <span class="evidence-badge ev-C">C</span> Hipótesis razonable · <span class="evidence-badge ev-D">D</span> Especulación o evidencia insuficiente</p>
+
+    <h2 id="fuentes">Fuentes bibliográficas</h2>
+    <ol class="source-list">
+      <li id="fuente-S116">
+        <p class="src-title"><a href="https://www.w3.org/TR/rdf11-concepts/" rel="noopener noreferrer" target="_blank">RDF 1.1 Concepts and Abstract Syntax<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Richard Cyganiak, David Wood, Markus Lanthaler (eds.) · W3C · 2014-02-25 (Recomendación W3C) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Un grafo RDF es un conjunto de tripletas; cada tripleta tiene sujeto (IRI o nodo en blanco), predicado (IRI) y objeto (IRI, literal o nodo en blanco); los literales tienen forma léxica y tipo de dato (y etiqueta de idioma si son cadenas con idioma).</p>
+        <p><strong>Limitaciones:</strong> Especificación del modelo de datos, sin relación directa con buscadores. La página consultada no menciona RDF 1.2.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S130">
+        <p class="src-title"><a href="https://www.w3.org/TR/sparql11-query/" rel="noopener noreferrer" target="_blank">SPARQL 1.1 Query Language<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Steve Harris, Andy Seaborne (eds.) · W3C · 2013-03-21 (Recomendación W3C) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> RDF es un formato de grafo dirigido y etiquetado; la mayoría de las consultas SPARQL contienen un conjunto de patrones de tripleta (basic graph pattern), que son como tripletas RDF en las que sujeto, predicado u objeto pueden ser variables.</p>
+        <p><strong>Limitaciones:</strong> Lenguaje de consulta; no describe cómo consultan sus grafos los buscadores ni los motores generativos.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S131">
+        <p class="src-title"><a href="https://schema.org/docs/datamodel.html" rel="noopener noreferrer" target="_blank">Data model (Schema.org)<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Schema.org · Schema.org · V30.1 (2026-09-16) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Los tipos de schema.org forman una jerarquía con herencia múltiple; cada propiedad tiene uno o más tipos como dominio y como rango (domainIncludes, rangeIncludes); el modelo deriva de RDF Schema y la representación canónica está en RDF/Turtle.</p>
+        <p><strong>Limitaciones:</strong> Describe el vocabulario, no su uso por buscadores; la página indica que es la versión de desarrollo.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S129">
+        <p class="src-title"><a href="https://www.w3.org/TR/2020/REC-json-ld11-20200716/" rel="noopener noreferrer" target="_blank">JSON-LD 1.1<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Gregg Kellogg, Pierre-Antoine Champin, Dave Longley (eds.) · W3C · 2020-07-16 (Recomendación W3C) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> JSON-LD 1.1 es un formato basado en JSON para serializar Linked Data; @context define los nombres abreviados, @id identifica nodos con IRI o nodos en blanco, @type fija el tipo de un nodo o el tipo de dato de un valor y @graph expresa un grafo.</p>
+        <p><strong>Limitaciones:</strong> Especificación de formato; no dice qué propiedades usan los buscadores ni con qué efecto.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S132">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" rel="noopener noreferrer" target="_blank">Intro to How Structured Data Markup Works<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google Search Central · 2025-12-10 (última actualización) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Google admite JSON-LD, Microdata y RDFa y, en general, recomienda JSON-LD si la configuración del sitio lo permite; recomienda comprobar el marcado con la prueba de resultados enriquecidos durante el desarrollo.</p>
+        <p><strong>Limitaciones:</strong> Trata de resultados enriquecidos en la Búsqueda; no describe el uso del marcado en funciones de IA.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S025">
+        <p class="src-title"><a href="https://blog.google/products/search/introducing-knowledge-graph-things-not/" rel="noopener noreferrer" target="_blank">Introducing the Knowledge Graph: things, not strings<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Amit Singhal · Google (blog oficial) · 2012-05-16 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> El Knowledge Graph modela entidades del mundo real y sus relaciones («things, not strings»); en su lanzamiento tenía más de 500 millones de objetos y más de 3.500 millones de hechos.</p>
+        <p><strong>Limitaciones:</strong> Cifras de 2012.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S114">
+        <p class="src-title"><a href="https://developers.google.com/knowledge-graph" rel="noopener noreferrer" target="_blank">Google Knowledge Graph Search API<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google for Developers · 2024-04-26 (última actualización) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> La API permite buscar entidades del Knowledge Graph de Google con tipos de schema.org en JSON-LD; es de solo lectura, no apta como servicio crítico, devuelve entidades individuales y no grafos de entidades interconectadas (para datos de grafo remite a los volcados de Wikidata); se está migrando a Cloud Enterprise Knowledge Graph.</p>
+        <p><strong>Limitaciones:</strong> No informa de cómo se construye el Knowledge Graph ni de su uso en la Búsqueda o en funciones de IA.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S115">
+        <p class="src-title"><a href="https://support.google.com/knowledgepanel/answer/9787176" rel="noopener noreferrer" target="_blank">How Google&#39;s Knowledge Graph works<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Knowledge Panel Help · Sin fecha visible · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Los hechos del Knowledge Graph proceden de fuentes que recopilan información factual, incluidas fuentes públicas, datos con licencia e información de los propietarios de contenido; las actualizaciones son mayoritariamente automáticas; los paneles aparecen automáticamente cuando hay suficiente información en la web abierta; los representantes oficiales pueden reclamar un panel y sugerir cambios; cualquiera puede enviar comentarios.</p>
+        <p><strong>Limitaciones:</strong> No detalla qué fuentes ni con qué peso; no trata los motores generativos.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S119">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/appearance/structured-data/organization" rel="noopener noreferrer" target="_blank">Organization structured data<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google Search Central · Google for Developers · 2026-09-08 (última actualización) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> El marcado Organization ayuda a Google a desambiguar la organización; algunas propiedades (iso6523Code, naics) actúan internamente y otras (logo) en elementos visuales como el panel de conocimiento; no hay propiedades obligatorias; recomendadas: address, alternateName, contactPoint, description, duns, email, foundingDate, globalLocationNumber, iso6523Code, legalName, leiCode, logo, naics, name, numberOfEmployees, sameAs, taxID, telephone, url, vatID, entre otras; se coloca en la página de inicio o en una página que describa la organización; Google no garantiza que se muestren funciones basadas en datos estructurados.</p>
+        <p><strong>Limitaciones:</strong> Documenta la Búsqueda de Google; no el uso por otros motores ni por funciones generativas.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S128">
+        <p class="src-title"><a href="https://research.google/pubs/wikidata-a-free-collaborative-knowledge-base/" rel="noopener noreferrer" target="_blank">Wikidata: A Free Collaborative Knowledgebase<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Denny Vrandečić, Markus Krötzsch · Communications of the ACM, 57, pp. 78–85 · 2014 · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> Presenta Wikidata como base de conocimiento colaborativa y multilingüe («una Wikipedia para datos») que gestiona la información factual de Wikipedia, y describe sus decisiones de diseño y su modelo de datos.</p>
+        <p><strong>Limitaciones:</strong> Descripción de 2014; el proyecto y sus políticas han evolucionado. Consultado el resumen.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+    </ol>
+
+    <h2 id="fecha-revision">Fecha de última revisión</h2>
+    <p>Contenido revisado el <time datetime="2026-12-21">2026-12-21</time>. Esta lección contiene información de <strong>caducidad baja</strong>.</p>
+
+    <h2 id="relacionadas">Contenidos relacionados</h2>
+    <ul class="related-list">
+<li><a href="../../../modulos/m06-entidades-seo-semantico/6-5-identidad-digital-entity-home-consolidacion/">6.5 Identidad digital: Entity Home, consolidación y desambiguación de marca</a></li><li><a href="../../../modulos/m06-entidades-seo-semantico/6-8-taller-mapa-entidades-empresa-traslado/">6.8 Taller: mapa de entidades de una empresa y traslado a la arquitectura</a></li><li>7.1 Schema.org y formatos: JSON-LD, Microdata y RDFa <span class="tag tag-muted">en preparación</span></li><li><a href="../../../simuladores/knowledge-graph/">Simulador: Editor de tripletas y Knowledge Graph</a> (versión a pantalla completa)</li>    </ul>
+  </div>
+
+  <nav class="pager" aria-label="Lecciones anterior y siguiente">
+<a class="pager-link prev" href="../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/" rel="prev"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg><span><small>Anterior</small>6.2 NER, entity linking y desambiguación</span></a><a class="pager-link next" href="../../../modulos/m06-entidades-seo-semantico/6-4-wikidata-wikipedia/" rel="next"><span><small>Siguiente</small>6.4 Wikidata y Wikipedia</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></a>  </nav>
+</article>
+<script type="application/json" id="page-terms">{"entidad": {"def": "Algo identificable (empresa, persona, producto, lugar, concepto) con tipo, atributos y relaciones, independiente de las palabras con que se nombre.", "term": "Entidad"}, "knowledge-graph": {"def": "Base de conocimiento de Google que representa entidades (personas, lugares, empresas, conceptos) y las relaciones entre ellas.", "term": "Knowledge Graph"}, "ontologia": {"def": "Modelo formal de las clases de cosas de un dominio, sus propiedades y c\u00f3mo se relacionan.", "term": "Ontolog\u00eda"}, "tripleta": {"def": "Unidad m\u00ednima de un grafo de conocimiento: sujeto, predicado (relaci\u00f3n) y objeto.", "term": "Tripleta (RDF)"}}</script>
+<script type="application/json" id="ia-context">{"block": "Optimizaci\u00f3n t\u00e9cnica y sem\u00e1ntica", "concepts": ["Tripleta (RDF)", "Ontolog\u00eda", "Knowledge Graph", "Entidad"], "course": "GEO Academy", "lesson": "Lecci\u00f3n 6.3. Knowledge Graphs: tripletas, RDF y ontolog\u00edas", "module": "M\u00f3dulo 6. Entidades y SEO sem\u00e1ntico", "objectives": ["Describir una tripleta RDF y distinguir IRI, literal y nodo en blanco.", "Explicar qu\u00e9 es una ontolog\u00eda y c\u00f3mo schema.org define tipos, propiedades, dominios y rangos.", "Resumir qu\u00e9 documenta Google sobre su Knowledge Graph y sobre la Knowledge Graph Search API.", "Modelar una empresa como grafo y hacerle consultas por patr\u00f3n."]}</script>
+<script type="application/json" id="quiz-data">{"id": "l6-3", "questions": [{"concepts": ["tripleta"], "explanation": "\u003cp\u003eEl sujeto no puede ser literal; el objeto s\u00ed.\u003c/p\u003e", "id": "q1", "label": "Concepto", "lessonLinks": [{"available": true, "title": "6.3 Knowledge Graphs: tripletas, RDF y ontolog\u00edas", "url": "../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/"}], "lessons": ["6.3"], "options": [{"correct": true, "id": "a", "text": "Un IRI, un literal o un nodo en blanco.", "why": "S116."}, {"correct": false, "id": "b", "text": "Solo un IRI.", "why": "Tambi\u00e9n literales y nodos en blanco."}, {"correct": false, "id": "c", "text": "Solo un literal.", "why": "Tambi\u00e9n IRIs."}, {"correct": false, "id": "d", "text": "Cualquier cosa salvo un nodo en blanco.", "why": "Los nodos en blanco son v\u00e1lidos."}], "prompt": "\u003cp\u003eSeg\u00fan RDF 1.1 (S116), \u00bfqu\u00e9 puede ser el objeto de una tripleta?\u003c/p\u003e", "review": [{"term": "Tripleta (RDF)", "url": "../../../glosario/#tripleta"}], "type": "single"}, {"concepts": ["tripleta"], "explanation": "\u003cp\u003eEs la raz\u00f3n del aviso de duplicado en el simulador.\u003c/p\u003e", "id": "q2", "label": "Verdadero o falso", "lessonLinks": [{"available": true, "title": "6.3 Knowledge Graphs: tripletas, RDF y ontolog\u00edas", "url": "../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/"}], "lessons": ["6.3"], "options": [{"correct": false, "id": "v", "text": "Verdadero", "why": "No: un grafo RDF es un conjunto; la repetici\u00f3n cuenta una vez (S116)."}, {"correct": true, "id": "f", "text": "Falso", "why": "Correcto."}], "prompt": "\u003cp\u003eUn grafo RDF que contiene dos veces la misma tripleta tiene dos afirmaciones distintas.\u003c/p\u003e", "review": [{"term": "Tripleta (RDF)", "url": "../../../glosario/#tripleta"}], "type": "truefalse"}, {"concepts": ["tripleta"], "explanation": "\u003cp\u003eEl objeto es un valor, no otra entidad.\u003c/p\u003e", "id": "q3", "label": "Asociaci\u00f3n de conceptos", "lessonLinks": [{"available": true, "title": "6.3 Knowledge Graphs: tripletas, RDF y ontolog\u00edas", "url": "../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/"}], "lessons": ["6.3"], "pairs": [{"left": "Sujeto", "right": "VB-50"}, {"left": "Predicado", "right": "material"}, {"left": "Objeto literal", "right": "acero inoxidable 316"}], "prompt": "\u003cp\u003eAsocia cada parte de la tripleta \u00abVB-50 \u2014 material \u2014 acero inoxidable 316\u00bb con su papel.\u003c/p\u003e", "review": [{"term": "Tripleta (RDF)", "url": "../../../glosario/#tripleta"}], "type": "match"}, {"concepts": ["ontologia"], "explanation": "\u003cp\u003eDominio: d\u00f3nde se usa; rango: qu\u00e9 valor espera.\u003c/p\u003e", "id": "q4", "label": "Concepto", "lessonLinks": [{"available": true, "title": "6.3 Knowledge Graphs: tripletas, RDF y ontolog\u00edas", "url": "../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/"}], "lessons": ["6.3"], "options": [{"correct": true, "id": "a", "text": "Indica qu\u00e9 tipos se esperan como valor de la propiedad.", "why": "S131 (rangeIncludes)."}, {"correct": false, "id": "b", "text": "Indica en qu\u00e9 p\u00e1ginas se puede usar.", "why": "Eso no lo define el rango."}, {"correct": false, "id": "c", "text": "Es la puntuaci\u00f3n que da Google a la propiedad.", "why": "No existe tal cosa."}, {"correct": false, "id": "d", "text": "Indica cu\u00e1ntas veces puede repetirse.", "why": "No es eso."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 significa que una propiedad de schema.org tenga un rango?\u003c/p\u003e", "review": [{"term": "Ontolog\u00eda", "url": "../../../glosario/#ontologia"}], "type": "single"}, {"concepts": ["knowledge-graph"], "explanation": "\u003cp\u003eDiagn\u00f3stico s\u00ed, gesti\u00f3n no.\u003c/p\u003e", "id": "q5", "kind": "case", "label": "Caso pr\u00e1ctico", "lessonLinks": [{"available": true, "title": "6.3 Knowledge Graphs: tripletas, RDF y ontolog\u00edas", "url": "../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/"}], "lessons": ["6.3"], "options": [{"correct": true, "id": "a", "text": "La API es de solo lectura: sirve para comprobar si existe una entidad y con qu\u00e9 tipo, no para editarla.", "why": "S114."}, {"correct": false, "id": "b", "text": "Puede enviar la correcci\u00f3n con una petici\u00f3n POST.", "why": "No hay escritura."}, {"correct": false, "id": "c", "text": "La API sustituye a Search Console para estas tareas.", "why": "No tiene relaci\u00f3n."}, {"correct": false, "id": "d", "text": "La API solo funciona con Wikidata.", "why": "Consulta el Knowledge Graph de Google."}], "prompt": "\u003cp\u003eUn cliente quiere usar la Knowledge Graph Search API para corregir la descripci\u00f3n de su panel de conocimiento. \u00bfQu\u00e9 le dices?\u003c/p\u003e", "review": [{"term": "Knowledge Graph", "url": "../../../glosario/#knowledge-graph"}], "type": "single"}, {"concepts": ["tripleta"], "explanation": "\u003cp\u003eLos tres primeros son los avisos del simulador.\u003c/p\u003e", "id": "q6", "kind": "error", "label": "Identificaci\u00f3n de errores", "lessonLinks": [{"available": true, "title": "6.3 Knowledge Graphs: tripletas, RDF y ontolog\u00edas", "url": "../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/"}], "lessons": ["6.3"], "options": [{"correct": true, "id": "a", "text": "Un sujeto escrito como literal entre comillas.", "why": "El sujeto debe ser IRI o nodo en blanco."}, {"correct": true, "id": "b", "text": "Una tripleta duplicada.", "why": "Se cuenta una vez."}, {"correct": true, "id": "c", "text": "L\u00edneas sin sujeto, predicado y objeto.", "why": "No son tripletas."}, {"correct": false, "id": "d", "text": "Una entidad con dos relaciones distintas.", "why": "Es perfectamente v\u00e1lido."}], "prompt": "\u003cp\u003eEl ejemplo con errores del simulador muestra cuatro avisos. \u00bfCu\u00e1les son errores reales del modelo RDF o del formato? Marca todos los correctos.\u003c/p\u003e", "review": [{"term": "Tripleta (RDF)", "url": "../../../glosario/#tripleta"}], "type": "multiple"}, {"concepts": ["ontologia"], "explanation": "\u003cp\u003eComprueba siempre el sentido de una propiedad.\u003c/p\u003e", "id": "q7", "kind": "data", "label": "Interpretaci\u00f3n de datos", "lessonLinks": [{"available": true, "title": "6.3 Knowledge Graphs: tripletas, RDF y ontolog\u00edas", "url": "../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/"}], "lessons": ["6.3"], "options": [{"correct": true, "id": "a", "text": "Porque la propiedad est\u00e1 definida en el producto y su valor es el fabricante.", "why": "Dominio Product, rango Organization."}, {"correct": false, "id": "b", "text": "Por convenci\u00f3n arbitraria del ejemplo.", "why": "Sigue la definici\u00f3n de schema.org."}, {"correct": false, "id": "c", "text": "Porque las empresas no pueden ser sujeto.", "why": "Pueden serlo en otras tripletas."}, {"correct": false, "id": "d", "text": "Porque as\u00ed ocupa menos.", "why": "No es el motivo."}], "prompt": "\u003cp\u003eEn el fragmento de c\u00f3digo de la lecci\u00f3n, \u00bfpor qu\u00e9 \u003ccode\u003eschema:manufacturer\u003c/code\u003e va del producto a la empresa?\u003c/p\u003e", "review": [{"term": "Ontolog\u00eda", "url": "../../../glosario/#ontologia"}], "type": "single"}, {"concepts": ["knowledge-graph"], "explanation": "\u003cp\u003eMant\u00e9n separadas la evidencia A sobre el Knowledge Graph y la especulaci\u00f3n sobre su uso.\u003c/p\u003e", "id": "q8", "label": "Verdadero o falso", "lessonLinks": [{"available": true, "title": "6.3 Knowledge Graphs: tripletas, RDF y ontolog\u00edas", "url": "../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/"}], "lessons": ["6.3"], "options": [{"correct": false, "id": "v", "text": "Verdadero", "why": "No hay tal documentaci\u00f3n (D)."}, {"correct": true, "id": "f", "text": "Falso", "why": "Correcto."}], "prompt": "\u003cp\u003eGoogle documenta que los motores generativos consultan su Knowledge Graph para decidir qu\u00e9 fuentes citar.\u003c/p\u003e", "review": [{"term": "Knowledge Graph", "url": "../../../glosario/#knowledge-graph"}], "type": "truefalse"}, {"concepts": ["tripleta", "ontologia"], "explanation": "\u003cp\u003eModelado aplicado.\u003c/p\u003e", "id": "q9", "label": "Pregunta abierta", "lessonLinks": [{"available": true, "title": "6.3 Knowledge Graphs: tripletas, RDF y ontolog\u00edas", "url": "../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/"}], "lessons": ["6.3"], "model": "\u003cp\u003eDespacho Ejemplo | tipo | LegalService; Despacho Ejemplo | ubicado en | Bilbao; Laura Ejemplo | trabaja para | Despacho Ejemplo; Despacho Ejemplo | ofrece | Compraventa de empresas; Despacho Ejemplo | ofrece | Pactos de socios; Gu\u00eda de due diligence | autora | Laura Ejemplo. No expresar\u00eda en el marcado \u00abes el mejor despacho de Bilbao\u00bb: es una valoraci\u00f3n, no un hecho, y no hay propiedad adecuada.\u003c/p\u003e", "prompt": "\u003cp\u003eEscribe 6 tripletas que describan un despacho de abogados ficticio (organizaci\u00f3n, una socia, dos \u00e1reas de pr\u00e1ctica, una ciudad, un art\u00edculo) y se\u00f1ala una relaci\u00f3n que no expresar\u00edas en el marcado p\u00fablico.\u003c/p\u003e", "review": [{"term": "Tripleta (RDF)", "url": "../../../glosario/#tripleta"}, {"term": "Ontolog\u00eda", "url": "../../../glosario/#ontologia"}], "rubric": ["Tipos coherentes.", "Relaciones en el sentido correcto.", "Usa al menos una relaci\u00f3n Person\u2013Organization.", "Identifica una afirmaci\u00f3n no apta para marcado."], "type": "open"}], "title": "Evaluaci\u00f3n de la lecci\u00f3n 6.3"}</script>    <footer class="site-footer">
+      <p><strong>GEO Academy</strong> · Formación profesional avanzada en Generative Engine Optimization.</p>
+      <p>Formación abierta y gratuita. Sin cuentas, sin cookies, sin seguimiento: no se guarda ningún progreso ni resultado. <a href="../../../acerca/">Metodología, evidencia y privacidad</a>.</p>
+      <p class="muted">Versión 0.8.0. Las afirmaciones sobre plataformas indican su fecha de consulta y pueden quedar desactualizadas.</p>
+    </footer>
+  </main>
+<aside class="toc" aria-labelledby="toc-title">
+  <p id="toc-title" class="toc-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg> En esta lección</p>
+  <ol>
+    <li><a href="#objetivos">Objetivos y conocimientos previos</a></li>
+<li><a href="#introduccion">Introducción</a>
+    </li><li><a href="#desarrollo-teorico">Desarrollo teórico</a>
+<ol><li><a href="#tripleta">La tripleta</a></li><li><a href="#ontologias-vocabularios">Ontologías y vocabularios</a></li><li><a href="#knowledge-graph-google">El Knowledge Graph de Google</a></li><li><a href="#wikidata-como-grafo-abierto">Wikidata como grafo abierto</a></li></ol>    </li><li><a href="#explicacion-tecnica-avanzada">Explicación técnica avanzada</a>
+<ol><li><a href="#iris-identificar-lugar-nombrar">IRIs: identificar en lugar de nombrar</a></li><li><a href="#consultas-patron">Consultas por patrón</a></li><li><a href="#literales-tipo">Literales con tipo</a></li><li><a href="#serializaciones">Serializaciones</a></li></ol>    </li><li><a href="#diagramas-visualizaciones">Diagramas y visualizaciones</a>
+    </li><li><a href="#ejemplos">Ejemplos</a>
+    </li><li><a href="#aplicaciones-profesionales">Aplicaciones profesionales</a>
+    </li><li><a href="#ejemplos-implementacion">Ejemplos de implementación</a>
+    </li><li><a href="#fragmentos-codigo">Fragmentos de código</a>
+    </li><li><a href="#comparativas">Comparativas</a>
+    </li><li><a href="#errores-habituales">Errores habituales</a>
+    </li><li><a href="#mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</a>
+    </li><li><a href="#ejercicio-practico">Ejercicio práctico</a>
+    </li><li><a href="#resumen">Resumen</a>
+    </li>    <li><a href="#evaluacion">Preguntas de evaluación</a></li>
+    <li><a href="#profundizar-ia">Profundizar con IA</a></li>
+    <li><a href="#conceptos-fundamentales">Conceptos fundamentales</a></li>
+    <li><a href="#nivel-evidencia">Nivel de evidencia</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+  </ol>
+</aside>
+</div>
+
+<div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 id="search-title" class="visually-hidden">Buscar</h2>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <input type="search" id="search-input" placeholder="Busca lecciones, conceptos, fuentes…" autocomplete="off" spellcheck="false" aria-describedby="search-help" aria-controls="search-results">
+      <button type="button" class="icon-btn search-close" aria-label="Cerrar búsqueda"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+    </div>
+    <p id="search-help" class="search-help">La búsqueda funciona en tu navegador. Usa ↑ ↓ para moverte y Intro para abrir.</p>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Resultados"></ul>
+  </div>
+</div>
+<script src="../../../assets/js/core.js" defer></script>
+<script src="../../../assets/js/glossary-tips.js" defer></script>
+<script src="../../../assets/js/quiz.js" defer></script><script src="../../../assets/js/ai-prompt.js" defer></script>
+<script src="../../../assets/js/sim/graph-core.js" defer></script><script src="../../../assets/js/sim/knowledge-graph.js" defer></script></body>
+</html>

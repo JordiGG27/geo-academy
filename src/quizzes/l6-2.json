@@ -1,0 +1,310 @@
+{
+ "id": "l6-2",
+ "title": "Evaluación de la lección 6.2",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué hace el entity linking que no hace el NER?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Asigna cada mención a una entidad concreta de una base de conocimiento, o a NIL.",
+     "correct": true,
+     "why": "S124."
+    },
+    {
+     "id": "b",
+     "text": "Detecta qué fragmentos del texto son nombres.",
+     "correct": false,
+     "why": "Eso es NER."
+    },
+    {
+     "id": "c",
+     "text": "Clasifica el sentimiento del texto.",
+     "correct": false,
+     "why": "No es su tarea."
+    },
+    {
+     "id": "d",
+     "text": "Traduce el nombre a otros idiomas.",
+     "correct": false,
+     "why": "No es su tarea."
+    }
+   ],
+   "explanation": "NER encuentra; el entity linking identifica.",
+   "concepts": [
+    "ner",
+    "entity-linking"
+   ],
+   "lessons": [
+    "6.2"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena las fases clásicas del entity linking (S124).",
+   "items": [
+    "Detectar la mención en el texto",
+    "Generar candidatos con un diccionario de nombres",
+    "Ordenar candidatos por popularidad, contexto y coherencia",
+    "Decidir enlace o NIL según el umbral"
+   ],
+   "explanation": "Es la secuencia descrita en la revisión de Shen, Wang y Han.",
+   "concepts": [
+    "entity-linking"
+   ],
+   "lessons": [
+    "6.2"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada rasgo con lo que mide.",
+   "pairs": [
+    {
+     "left": "Popularidad previa",
+     "right": "Frecuencia con la que un nombre se refiere a cada entidad"
+    },
+    {
+     "left": "Similitud de contexto",
+     "right": "Parecido entre las palabras de alrededor y la candidata"
+    },
+    {
+     "left": "Coherencia",
+     "right": "Encaje con las demás entidades del texto"
+    },
+    {
+     "left": "NIL",
+     "right": "Ninguna candidata es suficientemente buena"
+    }
+   ],
+   "explanation": "S124.",
+   "concepts": [
+    "entity-linking"
+   ],
+   "lessons": [
+    "6.2"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "En el simulador, «Atlas presenta su nuevo catálogo.» da NIL. ¿Por qué?",
+   "options": [
+    {
+     "id": "a",
+     "text": "La empresa solo tiene una palabra de contexto y la cordillera, que gana por popularidad, no llega al umbral.",
+     "correct": true,
+     "why": "0,13 frente a 0,15, ambos por debajo de 0,30."
+    },
+    {
+     "id": "b",
+     "text": "Atlas no está en la base de conocimiento.",
+     "correct": false,
+     "why": "Hay cuatro candidatas."
+    },
+    {
+     "id": "c",
+     "text": "El NER no detecta «Atlas».",
+     "correct": false,
+     "why": "Sí lo detecta."
+    },
+    {
+     "id": "d",
+     "text": "Porque falta el marcado Organization.",
+     "correct": false,
+     "why": "El simulador no usa marcado."
+    }
+   ],
+   "explanation": "Contexto pobre: gana la popularidad, y ni siquiera con margen suficiente.",
+   "concepts": [
+    "entity-linking"
+   ],
+   "lessons": [
+    "6.2"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q5",
+   "type": "multiple",
+   "label": "Caso práctico",
+   "prompt": "Una pyme se llama igual que una montaña famosa. ¿Qué medidas aportan contexto distintivo? Marca todas las correctas.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Usar el nombre completo con sector y ciudad en la primera mención de cada página.",
+     "correct": true,
+     "why": "Mejora contexto."
+    },
+    {
+     "id": "b",
+     "text": "Mencionar entidades relacionadas (ciudad, productos, clientes) cerca de la marca.",
+     "correct": true,
+     "why": "Mejora coherencia."
+    },
+    {
+     "id": "c",
+     "text": "Repetir el nombre corto en todos los titulares.",
+     "correct": false,
+     "why": "Sin contexto, gana la montaña."
+    },
+    {
+     "id": "d",
+     "text": "Mantener la misma frase de identidad en perfiles externos.",
+     "correct": true,
+     "why": "Coherencia entre fuentes (lección 6.5)."
+    },
+    {
+     "id": "e",
+     "text": "Comprar enlaces con el nombre de la marca como ancla.",
+     "correct": false,
+     "why": "Riesgo de spam; no aporta contexto."
+    }
+   ],
+   "explanation": "Contexto y coherencia son los rasgos que la marca controla.",
+   "concepts": [
+    "entity-linking",
+    "coocurrencia"
+   ],
+   "lessons": [
+    "6.2"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q6",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "OpenAI, Google, Perplexity y Anthropic documentan que sus motores generativos aplican entity linking explícito a las páginas que recuperan.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No hay documentación pública de ello (nivel D)."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto."
+    }
+   ],
+   "explanation": "La lógica es comparable; el procedimiento no está documentado.",
+   "concepts": [
+    "entity-linking"
+   ],
+   "lessons": [
+    "6.2"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Para qué sirve analizar las páginas de un cliente con la API de entidades de Google Cloud Natural Language?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Para auditar qué entidades detecta un sistema de Google en el texto, con qué tipo, prominencia y, si puede, a qué entidad las enlaza.",
+     "correct": true,
+     "why": "S127."
+    },
+    {
+     "id": "b",
+     "text": "Para saber exactamente cómo interpreta la página Google AI Overviews.",
+     "correct": false,
+     "why": "Es otra herramienta; no hay equivalencia documentada."
+    },
+    {
+     "id": "c",
+     "text": "Para dar de alta la empresa en el Knowledge Graph.",
+     "correct": false,
+     "why": "La API solo analiza."
+    },
+    {
+     "id": "d",
+     "text": "Para medir el posicionamiento.",
+     "correct": false,
+     "why": "No mide posiciones."
+    }
+   ],
+   "explanation": "Diagnóstico, no simulación del motor.",
+   "concepts": [
+    "ner"
+   ],
+   "lessons": [
+    "6.2"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Identificación de errores",
+   "prompt": "Un consultor afirma: «Con un elemento en Wikidata, ningún sistema confundirá la marca». ¿Qué respondes?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Añade la marca a los candidatos de muchos sistemas, pero sin contexto en el texto puede seguir ganando el homónimo popular.",
+     "correct": true,
+     "why": "La ordenación sigue dependiendo de popularidad y contexto."
+    },
+    {
+     "id": "b",
+     "text": "Es cierto: Wikidata tiene prioridad sobre el contexto.",
+     "correct": false,
+     "why": "No hay tal prioridad."
+    },
+    {
+     "id": "c",
+     "text": "Wikidata no tiene relación con el entity linking.",
+     "correct": false,
+     "why": "Las bases abiertas alimentan diccionarios de candidatos."
+    },
+    {
+     "id": "d",
+     "text": "Solo funciona si se paga una cuota.",
+     "correct": false,
+     "why": "Wikidata es abierta."
+    }
+   ],
+   "explanation": "Estar en la base es necesario para enlazar, no suficiente para ganar.",
+   "concepts": [
+    "entity-linking",
+    "wikidata"
+   ],
+   "lessons": [
+    "6.2"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Redacta la frase de identidad de una clínica de fisioterapia llamada «Clínica Equilibrio» en Valencia y explica qué rasgo de desambiguación refuerza cada parte.",
+   "model": "«Clínica Equilibrio es un centro de fisioterapia y rehabilitación vestibular en Valencia (Ruzafa), dirigido por la fisioterapeuta Ana Ejemplo.» Tipo y especialidad aportan contexto frente al concepto «equilibrio»; la ciudad y el barrio aportan coherencia con entidades de lugar; el nombre de la profesional añade una entidad relacionada verificable.",
+   "rubric": [
+    "Incluye tipo, especialidad y ubicación.",
+    "Relaciona partes con contexto y coherencia.",
+    "Usa datos ficticios o del caso.",
+    "No promete resultados."
+   ],
+   "explanation": "Aplicación directa a un negocio local.",
+   "concepts": [
+    "entity-linking"
+   ],
+   "lessons": [
+    "6.2"
+   ]
+  }
+ ]
+}

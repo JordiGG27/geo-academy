@@ -1,19 +1,19 @@
 # PROJECT_STATUS.md: estado técnico
 
-**Última actualización:** 2026-12-21 · **Versión:** 0.7.0
+**Última actualización:** 2026-12-21 · **Versión:** 0.8.0
 
 ## Estado general
-Desarrollo por fases según la petición de Jordi (2026-12-21). Fases 1–5 (arquitectura, diseño, inicio/navegación/buscador, módulos y lecciones, ejercicios y evaluaciones) **hechas y probadas**. Fase 6 (primer módulo completo) **hecha y probada**: M01 con 7 lecciones y examen. **Fase 7 en curso**: M02–M05 terminados, más la evaluación inicial y la evaluación acumulativa del Bloque 1 (v0.7.0). Siguiente: M06 (entidades y SEO semántico).
+Desarrollo por fases según la petición de Jordi (2026-12-21). Fases 1–5 (arquitectura, diseño, inicio/navegación/buscador, módulos y lecciones, ejercicios y evaluaciones) **hechas y probadas**. Fase 6 (primer módulo completo) **hecha y probada**: M01 con 7 lecciones y examen. **Fase 7 en curso**: M02–M06 terminados, más la evaluación inicial y la evaluación acumulativa del Bloque 1 (v0.8.0). Siguiente: M07 (datos estructurados). Jordi pidió (2026-12-21 20:30) no publicar una versión parcial: el `geo-academy.zip` final se generará con `src/devtools/package.sh` cuando estén los 20 módulos y todo lo pendiente.
 
 | Fase | Estado |
 |---|---|
 | 1–5 Plataforma | Hechas y probadas |
 | 6 Módulo 1 | Hecho y probado (7/7 lecciones, examen de 15 preguntas) |
-| 7 Resto de módulos | En curso: M01–M05 completos (48 de 158 lecciones). Quedan 110 lecciones (M06–M20) |
-| 8 Simuladores | 15 de 24 (los 11 anteriores + analizador de robots.txt, comparador de renderizado, analizador de logs y checklist técnico GEO) + 10 componentes interactivos ligeros |
-| 9 Biblioteca, glosario, plantillas | Biblioteca 113 fuentes, glosario 83 términos; plantillas pendientes |
+| 7 Resto de módulos | En curso: M01–M06 completos (56 de 158 lecciones). Quedan 102 lecciones (M07–M20) |
+| 8 Simuladores | 18 de 25 (los 15 anteriores + desambiguación de entidades, editor de Knowledge Graph y mapa de entidades) + 10 componentes interactivos ligeros |
+| 9 Biblioteca, glosario, plantillas | Biblioteca 133 fuentes, glosario 95 términos; plantillas pendientes |
 | 10 Proyecto final | Enunciado publicado; materiales pendientes |
-| 11–13 Revisión, pruebas finales, paquete | Pendientes (hay ZIP intermedio por versión) |
+| 11–13 Revisión, pruebas finales, paquete | Pendientes. Paquete preparado y probado (`src/devtools/package.sh` + `publicacion/README.md`); se generará al final |
 
 | Área | Estado |
 |---|---|
@@ -26,12 +26,12 @@ Desarrollo por fases según la petición de Jordi (2026-12-21). Fases 1–5 (arq
 | Plantilla de lección (26 secciones, índice lateral, anterior/siguiente) | Hecha y probada con la 3.2 |
 | Recuadros (concepto, ejemplo, advertencia, evidencia, error, hipótesis, aplicación, ejercicio, solución, mito, pista, FAQ…) | Hechos y probados |
 | «Profundizar con IA» (generador local de prompts, sin API) | Hecho y probado |
-| Motor de evaluaciones (8 tipos, nota sobre 10, repetir, sin guardar) | Hecho y probado en 48 lecciones (431 preguntas), 5 exámenes de módulo, la evaluación inicial y la del Bloque 1 |
+| Motor de evaluaciones (8 tipos, nota sobre 10, repetir, sin guardar) | Hecho y probado en 56 lecciones (503 preguntas), 6 exámenes de módulo, la evaluación inicial y la del Bloque 1 |
 | Componentes interactivos (`{{widget:id}}`: línea temporal, clasificador, barras, comparador, estimador) | Hechos y probados |
-| Glosario (83 términos) con búsqueda, filtro A–Z y definiciones emergentes | Hecho y probado |
-| Biblioteca (113 fuentes) con búsqueda y filtros | Hecha y probada |
-| Simuladores | 15 de 24 publicados (BM25, tokenización BPE, similitud/embeddings, atención, muestreo, índice invertido, búsqueda híbrida, chunking, transformación de consultas, reranking, pipeline RAG, robots.txt, renderizado, logs, checklist técnico). Los 6 del M03 comparten `sim/ir-core.js` declarado en `deps`. Los otros 9 se listan como «en preparación» |
-| Exámenes de módulo | M01–M05 hechos y probados; resto pendiente con sus módulos |
+| Glosario (95 términos) con búsqueda, filtro A–Z y definiciones emergentes | Hecho y probado |
+| Biblioteca (133 fuentes) con búsqueda y filtros | Hecha y probada |
+| Simuladores | 18 de 25 publicados (BM25, tokenización BPE, similitud/embeddings, atención, muestreo, índice invertido, búsqueda híbrida, chunking, transformación de consultas, reranking, pipeline RAG, robots.txt, renderizado, logs, checklist técnico, desambiguación, Knowledge Graph, mapa de entidades). Los 6 del M03 comparten `sim/ir-core.js` y los 2 de grafos `sim/graph-core.js`, declarados en `deps`. Los otros 7 se listan como «en preparación» |
+| Exámenes de módulo | M01–M06 hechos y probados; resto pendiente con sus módulos |
 | Evaluaciones inicial, acumulativas de bloque y final | Inicial (12 preguntas) y Bloque 1 (16) hechas y probadas; B2–B4 y final pendientes |
 | Plantillas descargables | Página índice; archivos pendientes (F8) |
 | Proyecto final | Página con el enunciado; materiales pendientes (F8) |
@@ -53,7 +53,7 @@ dist/            sitio generado, listo para publicar
 ```
 
 ## Métricas de la salida
-- 104 páginas HTML. Tamaño de `dist/` ≈ 14 MB en disco (sobre todo fuentes y Chart.js).
+- 116 páginas HTML. Tamaño de `dist/` ≈ 15 MB en disco (sobre todo fuentes y Chart.js).
 - Página de lección ≈ 196 KB sin comprimir, de los que ≈ 60 KB son el menú lateral con las 158 lecciones. Con gzip del servidor baja mucho; si hiciera falta, el menú se puede cargar como JS compartido.
 
 ## Limitaciones conocidas
@@ -62,7 +62,7 @@ dist/            sitio generado, listo para publicar
 - No se ha probado en Safari ni en dispositivos iOS reales (solo Chrome de escritorio y emulación móvil).
 
 ## Próximos pasos
-1. Fase 7: M06 (entidades y SEO semántico) y M07 (datos estructurados), después la evaluación acumulativa del Bloque 2 al terminar M09. Revisar las fichas de plataformas del M04 y las lecciones 5.9 y 5.11 (caducidad alta) antes del 2027-03-21.
+1. Fase 7: M07 (datos estructurados), M08 y M09, después la evaluación acumulativa del Bloque 2 al terminar M09. Revisar las fichas de plataformas del M04 y las lecciones 5.9 y 5.11 (caducidad alta) antes del 2027-03-21.
 2. Seguir con B3–B5 módulo a módulo, cada uno con fuentes verificadas, diagramas, preguntas y examen.
 3. Fase 8: 9 simuladores restantes a medida que los módulos los necesiten.
 4. Fases 9–13: plantillas, proyecto final, evaluación final, revisión científica, pruebas finales y ZIP definitivo.

@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>NER, entity linking y desambiguación · GEO Academy</title>
+<meta name="description" content="Lección 6.2. NER, entity linking y desambiguación — GEO Academy">
+<link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="stylesheet" href="../../../assets/css/highlight.css">
+</head>
+<body class="page-lesson" data-root="../../../">
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><!-- Iconos Lucide (ISC License), ver LICENSE-lucide.txt -->
+<symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol>
+<symbol id="i-clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol>
+<symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol>
+<symbol id="i-book-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /> <path d="m8 13 4-7 4 7" /> <path d="M9.1 11h5.7" /></symbol>
+<symbol id="i-file-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-message-square-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+</svg>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <button type="button" class="icon-btn nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg></button>
+  <a class="brand" href="../../../">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="bm-bg"/><path d="M9 16a7 7 0 1 0 7-7" class="bm-line"/><circle cx="16" cy="16" r="2.6" class="bm-dot"/><path d="M16 9v4M23 16h-4" class="bm-line"/></svg>
+    <span class="brand-name">GEO Academy</span>
+  </a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog" aria-controls="search-dialog">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg><span class="search-trigger-text">Buscar en la formación</span><kbd>/</kbd>
+  </button>
+  <button type="button" class="icon-btn theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro" title="Cambiar entre modo claro y oscuro">
+    <span class="theme-icon-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></span><span class="theme-icon-light"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span>
+  </button>
+</header>
+
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-house"></use></svg><span>Inicio</span></a></li>
+    <li><a class="nav-link" href="../../../programa/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>Programa formativo</span></a></li>
+  </ul>
+  <p class="nav-heading">Bloques</p>
+  <ul class="nav-list nav-tree">
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B1</span><span>Fundamentos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b1-fundamentos-geo/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M01</span><span>Introducción al Generative Engine Optimization</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m01-introduccion-generative-engine-optimization/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-1-geo-definicion-origen-terminologia/"><span class="nav-code">1.1</span><span>Qué es el GEO: definición, origen y terminología</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-2-investigacion-original-geo-aggarwal-et/"><span class="nav-code">1.2</span><span>La investigación original: GEO (Aggarwal et al., KDD 2024)</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-3-evolucion-motores-buscadores-motores-respuesta/"><span class="nav-code">1.3</span><span>Evolución de los motores: buscadores, motores de respuesta y búsqueda conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-4-busquedas-sin-clic-comportamiento-consumidor/"><span class="nav-code">1.4</span><span>Búsquedas sin clic, comportamiento del consumidor e impacto en el tráfico orgánico</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-5-descubrimiento-marcas-cambios-funnel-adquisicion/"><span class="nav-code">1.5</span><span>Descubrimiento de marcas y cambios en el funnel de adquisición</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-6-seo-geo-cambia-sigue-siendo/"><span class="nav-code">1.6</span><span>SEO y GEO: qué cambia y qué sigue siendo válido</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-7-mercado-oportunidades-limitaciones-falsas-promesas/"><span class="nav-code">1.7</span><span>Mercado, oportunidades, limitaciones y falsas promesas</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M02</span><span>Funcionamiento de los modelos de lenguaje</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"><span class="nav-code">2.1</span><span>IA generativa y modelos de lenguaje</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-2-tokens-tokenizacion/"><span class="nav-code">2.2</span><span>Tokens y tokenización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-3-embeddings-vectores-espacios-semanticos/"><span class="nav-code">2.3</span><span>Embeddings, vectores y espacios semánticos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-4-arquitectura-transformer-mecanismo-atencion/"><span class="nav-code">2.4</span><span>Arquitectura Transformer y mecanismo de atención</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-5-preentrenamiento-fine-tuning-postentrenamiento/"><span class="nav-code">2.5</span><span>Preentrenamiento, fine-tuning y postentrenamiento</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-6-inferencia-decodificacion-temperatura-variabilidad/"><span class="nav-code">2.6</span><span>Inferencia: decodificación, temperatura y variabilidad</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-7-ventana-contexto-memoria-contexto-conversacional/"><span class="nav-code">2.7</span><span>Ventana de contexto, memoria y contexto conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-8-conocimiento-parametrico-informacion-recuperada-alucinaciones/"><span class="nav-code">2.8</span><span>Conocimiento paramétrico, información recuperada y alucinaciones</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-9-entrenamiento-indexacion-implicaciones-geo/"><span class="nav-code">2.9</span><span>Entrenamiento frente a indexación: implicaciones para el GEO</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M03</span><span>Recuperación de información y RAG</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m03-recuperacion-informacion-rag/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-1-fundamentos-information-retrieval-rastreo-indexacion/"><span class="nav-code">3.1</span><span>Fundamentos de Information Retrieval: rastreo, indexación y recuperación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"><span class="nav-code">3.2</span><span>Búsqueda léxica: TF-IDF y BM25</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-3-busqueda-semantica-dense-retrieval-similitud/"><span class="nav-code">3.3</span><span>Búsqueda semántica: dense retrieval, similitud coseno y vector databases</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-4-sparse-dense-hybrid-search/"><span class="nav-code">3.4</span><span>Sparse, dense y hybrid search</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-5-chunking-passage-retrieval/"><span class="nav-code">3.5</span><span>Chunking y passage retrieval</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-6-transformacion-consultas-rewriting-decomposition-fan-out/"><span class="nav-code">3.6</span><span>Transformación de consultas: rewriting, decomposition, fan-out y multi-query</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-7-seleccion-documentos-reranking/"><span class="nav-code">3.7</span><span>Selección de documentos y reranking</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-8-rag-construccion-contexto-grounding-generacion/"><span class="nav-code">3.8</span><span>RAG: construcción del contexto, grounding y generación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-9-agentic-rag-busqueda-multi-paso/"><span class="nav-code">3.9</span><span>Agentic RAG y búsqueda multi-paso</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-10-citacion-atribucion-limites-sistemas-comerciales/"><span class="nav-code">3.10</span><span>Citación, atribución y límites de los sistemas comerciales</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M04</span><span>Ecosistema de motores generativos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m04-ecosistema-motores-generativos/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-1-marco-analisis-plataformas/"><span class="nav-code">4.1</span><span>Marco de análisis de plataformas</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-2-chatgpt/"><span class="nav-code">4.2</span><span>ChatGPT</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-3-google-ai-overviews-ai-mode/"><span class="nav-code">4.3</span><span>Google AI Overviews y AI Mode</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-4-gemini/"><span class="nav-code">4.4</span><span>Gemini</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-5-claude/"><span class="nav-code">4.5</span><span>Claude</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-6-perplexity/"><span class="nav-code">4.6</span><span>Perplexity</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-7-microsoft-copilot-bing/"><span class="nav-code">4.7</span><span>Microsoft Copilot y Bing</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-8-grok-otros-motores-relevantes/"><span class="nav-code">4.8</span><span>Grok y otros motores relevantes</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-9-matriz-comparativa-laboratorio-variabilidad/"><span class="nav-code">4.9</span><span>Matriz comparativa y laboratorio de variabilidad</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block" open>
+        <summary><span class="nav-num">B2</span><span>Optimización técnica y semántica</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b2-optimizacion-tecnica-semantica/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M05</span><span>SEO técnico aplicado al GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m05-seo-tecnico-aplicado-geo/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-1-arquitectura-web-rastreo-profundidad-enlazado/"><span class="nav-code">5.1</span><span>Arquitectura web, rastreo, profundidad y enlazado interno</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-2-control-acceso-robots-txt-meta/"><span class="nav-code">5.2</span><span>Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"><span class="nav-code">5.3</span><span>Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-4-paginacion-navegacion-facetada-parametros-url/"><span class="nav-code">5.4</span><span>Paginación, navegación facetada y parámetros de URL</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/"><span class="nav-code">5.5</span><span>Renderizado JavaScript: SSR, CSR y qué ven los crawlers</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-6-html-semantico-accesibilidad-jerarquia-encabezados/"><span class="nav-code">5.6</span><span>HTML semántico, accesibilidad y jerarquía de encabezados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-7-seo-internacional-hreflang-webs-multilingues/"><span class="nav-code">5.7</span><span>SEO internacional: hreflang y webs multilingües</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-8-infraestructura-cdn-cache-firewalls-waf/"><span class="nav-code">5.8</span><span>Infraestructura: CDN, caché, firewalls, WAF y Cloudflare</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-9-crawlers-ia-entrenamiento-busqueda-recuperacion/"><span class="nav-code">5.9</span><span>Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-10-analisis-logs/"><span class="nav-code">5.10</span><span>Análisis de logs</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-11-llms-txt-llms-full-txt-especificacion/"><span class="nav-code">5.11</span><span>llms.txt y llms-full.txt: especificación y estado real de adopción</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-12-mcp-apis-publicas-feeds-rendimiento/"><span class="nav-code">5.12</span><span>MCP, APIs públicas, feeds y rendimiento web</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-13-checklist-tecnico-geo-validacion/"><span class="nav-code">5.13</span><span>Checklist técnico GEO y validación</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module" open>
+              <summary><span class="nav-num">M06</span><span>Entidades y SEO semántico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m06-entidades-seo-semantico/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-1-entidad-entidades-palabras-clave/"><span class="nav-code">6.1</span><span>Qué es una entidad: entidades frente a palabras clave</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson is-current" href="../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/" aria-current="page"><span class="nav-code">6.2</span><span>NER, entity linking y desambiguación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/"><span class="nav-code">6.3</span><span>Knowledge Graphs: tripletas, RDF y ontologías</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-4-wikidata-wikipedia/"><span class="nav-code">6.4</span><span>Wikidata y Wikipedia</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-5-identidad-digital-entity-home-consolidacion/"><span class="nav-code">6.5</span><span>Identidad digital: Entity Home, consolidación y desambiguación de marca</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-6-entidades-autor-organizacion/"><span class="nav-code">6.6</span><span>Entidades de autor y de organización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-7-topic-clusters-autoridad-tematica-coocurrencia/"><span class="nav-code">6.7</span><span>Topic clusters, autoridad temática y coocurrencia</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-8-taller-mapa-entidades-empresa-traslado/"><span class="nav-code">6.8</span><span>Taller: mapa de entidades de una empresa y traslado a la arquitectura</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M07</span><span>Datos estructurados</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m07-datos-estructurados/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.1</span><span>Schema.org y formatos: JSON-LD, Microdata y RDFa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.2</span><span>Grafos de datos estructurados: @id, @graph, sameAs, mainEntity y mainEntityOfPage<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.3</span><span>Tipos corporativos: Organization, LocalBusiness, ProfessionalService, Person, WebSite y WebPage<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.4</span><span>Tipos de contenido: Article, BlogPosting, FAQPage, BreadcrumbList e ItemList<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.5</span><span>Tipos comerciales: Product, Offer, Service, Review, AggregateRating y SoftwareApplication<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.6</span><span>Validación: válido, elegible y beneficioso no son lo mismo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.7</span><span>Implementación en WordPress y comercio electrónico<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.8</span><span>Relación real entre datos estructurados y GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.9</span><span>Laboratorio: generador de JSON-LD<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M08</span><span>Investigación de prompts</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m08-investigacion-prompts/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.1</span><span>Keyword research frente a prompt research<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.2</span><span>Tipología de intenciones conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.3</span><span>Jobs to Be Done y customer journey como generadores de prompts<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.4</span><span>Universos de prompts: construcción y agrupación temática<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.5</span><span>Priorización comercial y limitaciones de los datos de volumen<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.6</span><span>Muestreo representativo y diseño de baterías de prompts<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.7</span><span>Universos de ejemplo por sector<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M09</span><span>Estrategia de contenidos GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m09-estrategia-contenidos-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.1</span><span>Cómo se recuperan fragmentos: answer-first y contenidos autocontenidos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.2</span><span>Claridad, precisión, jerarquía semántica y formatos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.3</span><span>Datos cuantitativos, estadísticas, citas y fuentes primarias<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.4</span><span>Information gain, experiencia de primera mano y estudios propios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.5</span><span>Cobertura temática, content gaps y actualización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.6</span><span>Autoría, transparencia y contenidos generados con IA<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.7</span><span>Tipologías: servicios, fichas de producto, categorías, comparativas, guías de compra y casos de éxito<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.8</span><span>Contenidos multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.9</span><span>Optimización de contenidos existentes: antes y después<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.10</span><span>Sobreoptimización y nivel de evidencia de cada mejora<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B3</span><span>Estrategia y aplicación sectorial</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b3-estrategia-aplicacion-sectorial/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M10</span><span>Autoridad y reputación digital</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m10-autoridad-reputacion-digital/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.1</span><span>E-E-A-T: qué es y qué no es<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.2</span><span>Autoridad temática, autoridad de marca y métricas de terceros<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.3</span><span>Enlaces, brand mentions y menciones sin enlace<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.4</span><span>Corroboración y fuentes externas: earned media, directorios, asociaciones y medios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.5</span><span>Reseñas, foros, comunidades, Reddit, YouTube y LinkedIn<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.6</span><span>Wikipedia y Wikidata en una estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.7</span><span>Consistencia corporativa y análisis de fuentes externas de competidores<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.8</span><span>Metodología GEO off-page completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M11</span><span>GEO local</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m11-geo-local/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.1</span><span>SEO local aplicado a motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.2</span><span>Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.3</span><span>NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.4</span><span>Reseñas, reputación y personalización geográfica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.5</span><span>Medición de visibilidad local en motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.6</span><span>Casos prácticos: clínica, despacho de abogados, restaurante y empresa de servicios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M12</span><span>GEO para comercio electrónico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m12-geo-comercio-electronico/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.1</span><span>Descubrimiento de productos y búsquedas transaccionales conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.2</span><span>Datos de producto: Product, Offer, GTIN, MPN, SKU, atributos y variantes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.3</span><span>Google Merchant Center, feeds, precios, disponibilidad y políticas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.4</span><span>Reseñas, reputación del vendedor, guías de compra y categorías<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.5</span><span>Agentic commerce: agentes de compra y protocolos emergentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.6</span><span>Implementación en WooCommerce, PrestaShop y Shopify<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.7</span><span>Medición de conversiones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M13</span><span>GEO para empresas B2B e industriales</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.1</span><span>Particularidades B2B: ciclos largos, comité de compra y búsquedas técnicas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.2</span><span>Consultas sobre fabricantes, proveedores y recomendaciones industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.3</span><span>Documentación técnica: fichas, especificaciones, certificaciones, normativas, capacidades y catálogos PDF<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.4</span><span>Contenidos para ingenieros y para responsables de compras; sectores de aplicación y comparativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.5</span><span>Casos de éxito y autoridad en nichos especializados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.6</span><span>Mercados internacionales y estrategias multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.7</span><span>Captación de leads y medición comercial<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.8</span><span>Estrategias para fabricantes, distribuidores y servicios industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.9</span><span>Casos: empresas industriales españolas con distinta madurez digital<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B4</span><span>Medición e investigación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b4-medicion-e-investigacion/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M14</span><span>Análisis de competencia GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m14-analisis-competencia-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.1</span><span>Competidores GEO frente a competidores SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.2</span><span>Análisis de menciones, citaciones y recomendaciones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.3</span><span>Dominios y URLs citados, fuentes externas, cobertura temática, entidades y reputación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.4</span><span>Matrices competitivas, oportunidades y priorización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M15</span><span>Medición y analítica GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m15-medicion-analitica-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.1</span><span>Marco de métricas: AI Visibility, Mention Rate, Citation Rate, Recommendation Rate y Share of Voice<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.2</span><span>Presencia por plataforma, intención y temática; orden, sentimiento y precisión<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.3</span><span>Variabilidad y muestreo: repeticiones, tamaño de muestra e intervalos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.4</span><span>Variables de contexto y sesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.5</span><span>Tráfico procedente de IA en GA4<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.6</span><span>Search Console y análisis de logs para medición<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.7</span><span>Herramientas de seguimiento: Ahrefs Brand Radar y alternativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.8</span><span>Dashboards en Looker Studio y reporting<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M16</span><span>Automatización, APIs y MCP</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m16-automatizacion-apis-mcp/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.1</span><span>Arquitecturas de automatización GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.2</span><span>APIs de modelos de lenguaje y de búsqueda<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.3</span><span>APIs de herramientas SEO y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.4</span><span>Model Context Protocol y agentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.5</span><span>Pipeline de monitorización: extracción de menciones y citaciones y clasificación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.6</span><span>Almacenamiento, comparación histórica e informes; n8n y Make<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.7</span><span>Seguridad, protección de datos y prompt injection<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M17</span><span>Investigación científica y experimentación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m17-investigacion-cientifica-experimentacion/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.1</span><span>Lectura crítica de la investigación sobre GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.2</span><span>Diseño experimental: hipótesis, variables y grupos de control<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.3</span><span>Estadística aplicada: tamaño de muestra, significación y repetibilidad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.4</span><span>Sesgos, factores de confusión, correlación y causalidad; límites de los benchmarks<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.5</span><span>Catálogo de experimentos GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.6</span><span>Laboratorio: diseñador de experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B5</span><span>Aplicación profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b5-aplicacion-profesional/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M18</span><span>Auditoría GEO profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m18-auditoria-geo-profesional/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.1</span><span>Metodología y fases; análisis del negocio, objetivos y público<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.2</span><span>Universo de prompts, visibilidad inicial y análisis de plataformas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.3</span><span>SEO técnico y accesibilidad para crawlers<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.4</span><span>Contenidos, semántica, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.5</span><span>Autoridad externa, reputación, presencia local y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.6</span><span>Registro de hallazgos: confirmados, oportunidades e hipótesis<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.7</span><span>Priorización, roadmap, KPIs y validación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.8</span><span>Auditoría de ejemplo completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M19</span><span>Comercialización de servicios GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m19-comercializacion-servicios-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.1</span><span>Definición del servicio, alcance e integración con SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.2</span><span>Tres modalidades: auditoría inicial, servicio recurrente y SEO+GEO avanzado<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.3</span><span>Estimación de horas, costes y presupuestos orientativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.4</span><span>Equipo, procesos internos, documentación y entregables<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.5</span><span>Propuesta comercial, argumentación, cliente adecuado y riesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.6</span><span>Reporting y retorno<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M20</span><span>Proyecto final</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m20-proyecto-final/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.1</span><span>Brief del proyecto, elección de empresa y reglas de trabajo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.2</span><span>Fase 1: diagnóstico, investigación de prompts y benchmark competitivo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.3</span><span>Fase 2: auditoría técnica, análisis semántico, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.4</span><span>Fase 3: optimización de contenidos y estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.5</span><span>Fase 4: medición, dashboard, automatización y experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.6</span><span>Fase 5: roadmap 30/60/90/180, recursos y presentación ejecutiva<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.7</span><span>Rúbrica de evaluación y solución orientativa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+  <p class="nav-heading">Recursos</p>
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../simuladores/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flask-conical"></use></svg><span>Simuladores</span></a></li>
+    <li><a class="nav-link" href="../../../evaluaciones/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard-check"></use></svg><span>Evaluaciones</span></a></li>
+    <li><a class="nav-link" href="../../../biblioteca/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-library"></use></svg><span>Biblioteca</span></a></li>
+    <li><a class="nav-link" href="../../../glosario/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-a"></use></svg><span>Glosario</span></a></li>
+    <li><a class="nav-link" href="../../../plantillas/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-down"></use></svg><span>Plantillas</span></a></li>
+    <li><a class="nav-link" href="../../../proyecto-final/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg><span>Proyecto final</span></a></li>
+  </ul>
+  <p class="nav-legend"><span class="pending-dot" aria-hidden="true"></span> Lección en preparación</p>
+</nav>  <div class="sidebar-backdrop" hidden></div>
+  <main id="contenido" class="main" tabindex="-1">
+<article class="lesson">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <ol>
+      <li><a href="../../../">Inicio</a></li>
+      <li><a href="../../../bloques/b2-optimizacion-tecnica-semantica/">Bloque 2</a></li>
+      <li><a href="../../../modulos/m06-entidades-seo-semantico/">Módulo 6</a></li>
+      <li aria-current="page">Lección 6.2</li>
+    </ol>
+  </nav>
+  <header class="lesson-head">
+    <p class="eyebrow">Bloque 2 · Optimización técnica y semántica &nbsp;/&nbsp; Módulo 6 · Entidades y SEO semántico</p>
+    <h1><span class="lesson-code">6.2</span> NER, entity linking y desambiguación</h1>
+    <ul class="meta-chips" aria-label="Datos de la lección">
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span><strong>40 min</strong> · teoría 25 min, práctica 15 min</span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg><span>Dificultad: <strong>Avanzado</strong></span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"></use></svg><span>Revisada el <time datetime="2026-12-21">2026-12-21</time></span></li>
+    </ul>
+<p class="lead">Antes de usar una entidad, un sistema tiene que encontrar sus menciones en el texto y decidir a qué entidad concreta se refiere cada una. Son dos tareas distintas: el reconocimiento de entidades con nombre (NER) y el entity linking. Esta lección explica cómo funcionan, por qué fallan con marcas homónimas y qué puede hacer una empresa para que no la confundan.</p>  </header>
+
+  <section class="lesson-frame" aria-labelledby="objetivos">
+    <div class="frame-col">
+      <h2 id="objetivos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg> Objetivos de aprendizaje</h2>
+      <ul class="check-list"><li>Distinguir NER, entity linking y desambiguación, y describir las fases clásicas del entity linking.</li><li>Explicar cómo popularidad previa, contexto y coherencia deciden entre candidatos, y qué es un resultado NIL.</li><li>Diagnosticar por qué una marca homónima pierde frente a una entidad más popular.</li><li>Proponer medidas de contenido y de datos que aporten contexto distintivo a una marca.</li></ul>
+    </div>
+    <div class="frame-col">
+      <h2 id="conocimientos-previos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"></use></svg> Conocimientos previos</h2>
+      <ul class="plain-list">
+<li>Lección 6.1 (entidades frente a palabras clave) y lección 2.3 (embeddings).</li><li><a href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-3-embeddings-vectores-espacios-semanticos/">2.3 Embeddings, vectores y espacios semánticos</a></li><li><a href="../../../modulos/m06-entidades-seo-semantico/6-1-entidad-entidades-palabras-clave/">6.1 Qué es una entidad: entidades frente a palabras clave</a></li>      </ul>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2 id="introduccion">Introducción</h2>
+<p>«Atlas amplía su fábrica de Sabadell». Una persona entiende que Atlas es una empresa. Un sistema automático tiene que resolver dos preguntas: ¿«Atlas» es el nombre de algo? y, si lo es, ¿de qué Atlas se trata: la cordillera, el titán de la mitología o una empresa de válvulas?</p>
+<p>La primera pregunta es el <strong>reconocimiento de entidades con nombre</strong> (<a class="term" href="../../../glosario/#ner" data-term="ner">NER</a>). La segunda es el <strong><a class="term" href="../../../glosario/#entity-linking" data-term="entity-linking">entity linking</a></strong> o desambiguación. Para una empresa con un nombre común, la segunda es la que suele fallar: el sistema elige la opción más popular.</p>
+<aside class="callout callout-sencillo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightbulb"></use></svg><span>Explicación sencilla</span></p>
+<p><p class="callout-title">En una frase</p></p>
+<p>NER encuentra los nombres; el entity linking decide a quién pertenece cada nombre. Si tu marca comparte nombre con algo famoso, necesitas que el contexto lo deje claro.</p>
+</aside>
+<h2 id="desarrollo-teorico">Desarrollo teórico</h2>
+<h3 id="ner-encontrar-menciones">NER: encontrar menciones</h3>
+<p>NER etiqueta fragmentos de texto con un tipo: persona, organización, lugar, producto… Los sistemas modernos aprenden de ejemplos anotados. Lample et al. (2016) mostraron que redes neuronales con representaciones de caracteres alcanzaban el estado del arte en cuatro idiomas sin listas de nombres diseñadas a mano (S125, B). NER no dice <em>qué</em> organización es; solo que «Atlas» parece una.</p>
+<h3 id="entity-linking-elegir-entidad">Entity linking: elegir la entidad</h3>
+<p>La revisión de Shen, Wang y Han (S124) describe tres fases:</p>
+<ol>
+<li><strong>Generación de candidatos</strong>: un diccionario de nombres (construido con títulos, redirecciones, páginas de desambiguación y textos de enlace de una base como Wikipedia) da las entidades que pueden llamarse «Atlas».</li>
+<li><strong>Ordenación de candidatos</strong> con rasgos como:
+   - <strong>Popularidad previa</strong>: con qué frecuencia ese nombre se refiere a cada entidad en general.
+   - <strong>Similitud de contexto</strong>: cuánto se parecen las palabras de alrededor a lo que se sabe de cada candidata.
+   - <strong>Coherencia</strong>: si la candidata encaja con las otras entidades del texto (Sabadell y una empresa industrial son coherentes; Sabadell y un titán griego, no).</li>
+<li><strong>NIL</strong>: si ninguna candidata es suficientemente buena, la mención se deja sin enlazar. Puede ser una entidad que no está en la base.</li>
+</ol>
+<figure class="diagram"><svg viewBox="0 0 780 184" role="img" aria-labelledby="m06b-t m06b-d" xmlns="http://www.w3.org/2000/svg">
+<title id="m06b-t">Fases del reconocimiento y la desambiguación de entidades</title>
+<desc id="m06b-d">Cinco pasos: reconocer menciones en el texto (NER); generar candidatos desde un diccionario de nombres; ordenar candidatos por popularidad previa, contexto y coherencia; decidir si la mejor opción supera un umbral o la mención queda sin enlazar (NIL); y asociar la mención al identificador de la entidad en la base de conocimiento.</desc>
+<defs><marker id="m06b-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-box" x="10.0" y="14" width="128.0" height="130" rx="10"/>
+<text class="dg-step" x="74.0" y="36" text-anchor="middle">1</text>
+<text class="dg-title" x="74.0" y="58" text-anchor="middle">Reconocer</text>
+<text class="dg-title" x="74.0" y="76" text-anchor="middle">menciones</text>
+<text class="dg-small" x="74.0" y="96" text-anchor="middle">NER: «Atlas»,</text>
+<text class="dg-small" x="74.0" y="112" text-anchor="middle">«Sabadell»</text>
+<line class="dg-arrow" x1="140.0" y1="79.0" x2="164.0" y2="79.0" marker-end="url(#m06b-arr)"/>
+<rect class="dg-box" x="168.0" y="14" width="128.0" height="130" rx="10"/>
+<text class="dg-step" x="232.0" y="36" text-anchor="middle">2</text>
+<text class="dg-title" x="232.0" y="58" text-anchor="middle">Generar</text>
+<text class="dg-title" x="232.0" y="76" text-anchor="middle">candidatos</text>
+<text class="dg-small" x="232.0" y="96" text-anchor="middle">diccionario de</text>
+<text class="dg-small" x="232.0" y="112" text-anchor="middle">nombres</text>
+<line class="dg-arrow" x1="298.0" y1="79.0" x2="322.0" y2="79.0" marker-end="url(#m06b-arr)"/>
+<rect class="dg-box-hl" x="326.0" y="14" width="128.0" height="130" rx="10"/>
+<text class="dg-step" x="390.0" y="36" text-anchor="middle">3</text>
+<text class="dg-title" x="390.0" y="58" text-anchor="middle">Ordenar</text>
+<text class="dg-small" x="390.0" y="78" text-anchor="middle">popularidad,</text>
+<text class="dg-small" x="390.0" y="94" text-anchor="middle">contexto,</text>
+<text class="dg-small" x="390.0" y="110" text-anchor="middle">coherencia</text>
+<line class="dg-arrow" x1="456.0" y1="79.0" x2="480.0" y2="79.0" marker-end="url(#m06b-arr)"/>
+<rect class="dg-box-hl" x="484.0" y="14" width="128.0" height="130" rx="10"/>
+<text class="dg-step" x="548.0" y="36" text-anchor="middle">4</text>
+<text class="dg-title" x="548.0" y="58" text-anchor="middle">Umbral o NIL</text>
+<text class="dg-small" x="548.0" y="78" text-anchor="middle">si nada convence,</text>
+<text class="dg-small" x="548.0" y="94" text-anchor="middle">sin enlace</text>
+<line class="dg-arrow" x1="614.0" y1="79.0" x2="638.0" y2="79.0" marker-end="url(#m06b-arr)"/>
+<rect class="dg-box" x="642.0" y="14" width="128.0" height="130" rx="10"/>
+<text class="dg-step" x="706.0" y="36" text-anchor="middle">5</text>
+<text class="dg-title" x="706.0" y="58" text-anchor="middle">Enlazar</text>
+<text class="dg-small" x="706.0" y="78" text-anchor="middle">identificador en</text>
+<text class="dg-small" x="706.0" y="94" text-anchor="middle">la base</text>
+</svg>
+</figure>
+
+<aside class="callout callout-pregunta">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pregunta para reflexionar</span></p>
+<p class="callout-title">¿Por qué la popularidad previa perjudica a las pymes?</p>
+<details class="reveal reveal-respuesta">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Ver respuesta razonada</span></summary>
+<p>Porque en el texto general «Atlas» casi nunca es una fábrica de válvulas. Si el contexto de la frase es pobre, el rasgo que decide es la popularidad, y gana la cordillera o el titán. Una pyme solo gana cuando el contexto y la coherencia compensan esa desventaja.</p>
+</details>
+</aside>
+<h3 id="pasa-entidad-esta-base">Qué pasa con una entidad que no está en la base</h3>
+<p>Si la empresa no existe en la base de conocimiento usada, el mejor resultado posible es NIL: el sistema reconoce que hay una organización pero no la enlaza. El peor es un enlace erróneo a un homónimo. Por eso importa tanto la presencia en bases abiertas (lección 6.4) como el contexto en cada texto.</p>
+<h2 id="explicacion-tecnica-avanzada">Explicación técnica avanzada</h2>
+<h3 id="probabilidad-previa-anclas">Probabilidad previa y anclas</h3>
+<p>La popularidad previa se suele estimar como P(entidad | nombre) a partir de los textos de enlace: de todas las veces que el texto «Atlas» enlaza a algo en Wikipedia, ¿qué proporción va a cada artículo? (S124). Una entidad sin artículo ni enlaces tiene probabilidad previa cercana a cero.</p>
+<h3 id="contexto-vectores">Contexto con vectores</h3>
+<p>Los sistemas recientes comparan el contexto de la mención con una descripción de cada candidata mediante <a class="term" href="../../../glosario/#embedding" data-term="embedding">embeddings</a>. La idea es la misma que en el simulador (similitud de contexto), con representaciones aprendidas en lugar de recuentos de palabras.</p>
+<h3 id="coherencia-global">Coherencia global</h3>
+<p>La coherencia se modela como un problema conjunto: elegir la combinación de entidades que mejor encaja entre sí. Por eso nombrar entidades relacionadas cerca de la marca (ciudad, sector, productos, clientes) ayuda: añade vecinos coherentes. La <a class="term" href="../../../glosario/#coocurrencia" data-term="coocurrencia">coocurrencia</a> habitual de la marca con esas entidades refuerza esa señal (C).</p>
+<h3 id="herramientas-hacen-visible">Herramientas que lo hacen visible</h3>
+<p>La API de Google Cloud Natural Language devuelve, para cada entidad, tipo, menciones, una puntuación de prominencia y, cuando puede enlazarla, un <code>mid</code> del Knowledge Graph y una URL de Wikipedia (S127, A). Sirve para auditar cómo un sistema de Google interpreta un texto, no para saber cómo lo interpreta la Búsqueda ni un motor generativo concreto.</p>
+<aside class="callout callout-evidencia">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-microscope"></use></svg><span>Evidencia</span><span class="evidence-badge ev-D" title="Nivel de evidencia D">Evidencia D</span></p>
+<p><p class="callout-title">¿Usan los motores generativos entity linking?</p></p>
+<p>Ningún proveedor documenta que ChatGPT, Gemini, Perplexity o Claude apliquen entity linking explícito sobre las páginas que recuperan. Los modelos de lenguaje resuelven la ambigüedad de forma implícita con el contexto. La lógica (contexto y coherencia) es la misma, pero no hay un procedimiento documentado.</p>
+</aside>
+<h2 id="diagramas-visualizaciones">Diagramas y visualizaciones</h2>
+<figure class="diagram"><svg viewBox="0 0 780 184" role="img" aria-labelledby="m06b-t m06b-d" xmlns="http://www.w3.org/2000/svg">
+<title id="m06b-t">Fases del reconocimiento y la desambiguación de entidades</title>
+<desc id="m06b-d">Cinco pasos: reconocer menciones en el texto (NER); generar candidatos desde un diccionario de nombres; ordenar candidatos por popularidad previa, contexto y coherencia; decidir si la mejor opción supera un umbral o la mención queda sin enlazar (NIL); y asociar la mención al identificador de la entidad en la base de conocimiento.</desc>
+<defs><marker id="m06b-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-box" x="10.0" y="14" width="128.0" height="130" rx="10"/>
+<text class="dg-step" x="74.0" y="36" text-anchor="middle">1</text>
+<text class="dg-title" x="74.0" y="58" text-anchor="middle">Reconocer</text>
+<text class="dg-title" x="74.0" y="76" text-anchor="middle">menciones</text>
+<text class="dg-small" x="74.0" y="96" text-anchor="middle">NER: «Atlas»,</text>
+<text class="dg-small" x="74.0" y="112" text-anchor="middle">«Sabadell»</text>
+<line class="dg-arrow" x1="140.0" y1="79.0" x2="164.0" y2="79.0" marker-end="url(#m06b-arr)"/>
+<rect class="dg-box" x="168.0" y="14" width="128.0" height="130" rx="10"/>
+<text class="dg-step" x="232.0" y="36" text-anchor="middle">2</text>
+<text class="dg-title" x="232.0" y="58" text-anchor="middle">Generar</text>
+<text class="dg-title" x="232.0" y="76" text-anchor="middle">candidatos</text>
+<text class="dg-small" x="232.0" y="96" text-anchor="middle">diccionario de</text>
+<text class="dg-small" x="232.0" y="112" text-anchor="middle">nombres</text>
+<line class="dg-arrow" x1="298.0" y1="79.0" x2="322.0" y2="79.0" marker-end="url(#m06b-arr)"/>
+<rect class="dg-box-hl" x="326.0" y="14" width="128.0" height="130" rx="10"/>
+<text class="dg-step" x="390.0" y="36" text-anchor="middle">3</text>
+<text class="dg-title" x="390.0" y="58" text-anchor="middle">Ordenar</text>
+<text class="dg-small" x="390.0" y="78" text-anchor="middle">popularidad,</text>
+<text class="dg-small" x="390.0" y="94" text-anchor="middle">contexto,</text>
+<text class="dg-small" x="390.0" y="110" text-anchor="middle">coherencia</text>
+<line class="dg-arrow" x1="456.0" y1="79.0" x2="480.0" y2="79.0" marker-end="url(#m06b-arr)"/>
+<rect class="dg-box-hl" x="484.0" y="14" width="128.0" height="130" rx="10"/>
+<text class="dg-step" x="548.0" y="36" text-anchor="middle">4</text>
+<text class="dg-title" x="548.0" y="58" text-anchor="middle">Umbral o NIL</text>
+<text class="dg-small" x="548.0" y="78" text-anchor="middle">si nada convence,</text>
+<text class="dg-small" x="548.0" y="94" text-anchor="middle">sin enlace</text>
+<line class="dg-arrow" x1="614.0" y1="79.0" x2="638.0" y2="79.0" marker-end="url(#m06b-arr)"/>
+<rect class="dg-box" x="642.0" y="14" width="128.0" height="130" rx="10"/>
+<text class="dg-step" x="706.0" y="36" text-anchor="middle">5</text>
+<text class="dg-title" x="706.0" y="58" text-anchor="middle">Enlazar</text>
+<text class="dg-small" x="706.0" y="78" text-anchor="middle">identificador en</text>
+<text class="dg-small" x="706.0" y="94" text-anchor="middle">la base</text>
+</svg>
+</figure>
+
+<div class="sim-mount" data-sim="desambiguacion"><p class="noscript-note">Este simulador necesita JavaScript.</p></div>
+
+<p>Prueba estas frases en el simulador:</p>
+<ul>
+<li>La primera enlaza Atlas con la empresa (0,68) porque el contexto (fábrica, válvulas, presión) y la coherencia con Sabadell compensan su baja popularidad.</li>
+<li>«Atlas presenta su nuevo catálogo.» queda en NIL: «catálogo» es la única pista y da a la empresa 0,13; la cordillera gana por popularidad con 0,15, pero ninguna llega al umbral de 0,30.</li>
+<li>Pon a cero el peso del contexto y de la coherencia en la primera frase: gana la cordillera, la opción más popular.</li>
+</ul>
+<h2 id="ejemplos">Ejemplos</h2>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Marca homónima de un lugar (simulación educativa)</p></p>
+<p>«Montserrat Instruments» fabrica sensores. En una nota de prensa que dice «Montserrat lanza un nuevo sensor», el contexto «sensor» ayuda; en un titular que dice solo «Montserrat crece un 20 %», el candidato más popular es la montaña o el nombre de persona.</p>
+</aside>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Clínica con nombre de concepto (simulación educativa)</p></p>
+<p>«Clínica Equilibrio» en Valencia. Un texto que habla de «equilibrio» y «vértigo» podría referirse a un síntoma. La ciudad, la especialidad y los nombres de los profesionales son los rasgos que desambiguan.</p>
+</aside>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Producto con nombre de elemento químico (simulación educativa)</p></p>
+<p>Un software llamado «Mercurio» compite con el elemento y el planeta. En el simulador, la frase del termómetro enlaza al elemento (0,45) porque el contexto «termómetro», «tóxico» y «residuo» encaja con él.</p>
+</aside>
+<h2 id="aplicaciones-profesionales">Aplicaciones profesionales</h2>
+<aside class="callout callout-aplicacion">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg><span>Aplicación profesional</span></p>
+<p><p class="callout-title">Auditoría de ambigüedad de marca</p></p>
+<ol>
+<li>Busca el nombre de la marca solo, sin sector ni ciudad, en buscadores y en dos asistentes. Anota qué entidad aparece.</li>
+<li>Lista los homónimos: lugares, personas, conceptos, otras empresas.</li>
+<li>Revisa los textos propios donde la marca aparece sin contexto (titulares, metadatos, perfiles).</li>
+<li>Define una «frase de identidad» con nombre, tipo, sector y ubicación («Atlas Válvulas, fabricante de válvulas industriales en Sabadell») y úsala en la web y en perfiles externos.</li>
+<li>Repite la prueba tras los cambios con la metodología de medición del módulo 15.</li>
+</ol>
+</aside>
+<h2 id="ejemplos-implementacion">Ejemplos de implementación</h2>
+<ol>
+<li><strong>Nombre completo en la primera mención</strong> de cada página (no solo «Atlas»).</li>
+<li><strong>Contexto distintivo cerca del nombre</strong>: sector, productos, ciudad.</li>
+<li><strong>alternateName y description</strong> en el marcado Organization (S119).</li>
+<li><strong>Perfiles externos coherentes</strong> con la misma frase de identidad (lección 6.5).</li>
+<li><strong>Análisis con una API de NER</strong> de las páginas clave para ver qué entidades detecta y con qué prominencia (S127).</li>
+</ol>
+<h2 id="fragmentos-codigo">Fragmentos de código</h2>
+<p>Versión mínima de las tres fases con una base de conocimiento ficticia. Código ejecutado; la salida se muestra debajo.</p>
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code><span class="c1"># Desambiguación mínima: popularidad previa + contexto + coherencia, con umbral NIL (datos ficticios)</span>
+<span class="n">KB</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"atlas"</span><span class="p">:</span> <span class="p">[(</span><span class="s2">"Atlas Válvulas (empresa)"</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="p">{</span><span class="s2">"válvulas"</span><span class="p">,</span> <span class="s2">"fábrica"</span><span class="p">,</span> <span class="s2">"presión"</span><span class="p">,</span> <span class="s2">"industrial"</span><span class="p">},</span> <span class="p">{</span><span class="s2">"Sabadell (ciudad)"</span><span class="p">}),</span>
+              <span class="p">(</span><span class="s2">"Cordillera del Atlas"</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">,</span> <span class="p">{</span><span class="s2">"montaña"</span><span class="p">,</span> <span class="s2">"senderismo"</span><span class="p">,</span> <span class="s2">"cumbre"</span><span class="p">,</span> <span class="s2">"marruecos"</span><span class="p">},</span> <span class="p">{</span><span class="s2">"Marrakech"</span><span class="p">}),</span>
+              <span class="p">(</span><span class="s2">"Atlas (mitología)"</span><span class="p">,</span> <span class="mf">0.30</span><span class="p">,</span> <span class="p">{</span><span class="s2">"titán"</span><span class="p">,</span> <span class="s2">"mitología"</span><span class="p">,</span> <span class="s2">"cielo"</span><span class="p">},</span> <span class="nb">set</span><span class="p">())],</span>
+    <span class="s2">"sabadell"</span><span class="p">:</span> <span class="p">[(</span><span class="s2">"Sabadell (ciudad)"</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">,</span> <span class="p">{</span><span class="s2">"ciudad"</span><span class="p">,</span> <span class="s2">"fábrica"</span><span class="p">,</span> <span class="s2">"polígono"</span><span class="p">},</span> <span class="p">{</span><span class="s2">"Atlas Válvulas (empresa)"</span><span class="p">})],</span>
+<span class="p">}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">enlazar</span><span class="p">(</span><span class="n">frase</span><span class="p">,</span> <span class="n">umbral</span><span class="o">=</span><span class="mf">0.3</span><span class="p">):</span>
+    <span class="n">tokens</span> <span class="o">=</span> <span class="n">frase</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="n">palabras</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span>
+    <span class="n">menciones</span> <span class="o">=</span> <span class="p">[</span><span class="n">w</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">tokens</span> <span class="k">if</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">KB</span><span class="p">]</span>
+    <span class="c1"># paso 1: sin coherencia</span>
+    <span class="n">mejor</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="n">KB</span><span class="p">[</span><span class="n">m</span><span class="p">],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="nb">min</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">&amp;</span> <span class="n">palabras</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">menciones</span><span class="p">}</span>
+    <span class="n">salida</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">menciones</span><span class="p">:</span>
+        <span class="n">otros</span> <span class="o">=</span> <span class="p">{</span><span class="n">mejor</span><span class="p">[</span><span class="n">o</span><span class="p">]</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">menciones</span> <span class="k">if</span> <span class="n">o</span> <span class="o">!=</span> <span class="n">m</span><span class="p">}</span>
+        <span class="n">puntuaciones</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">prior</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">rel</span> <span class="ow">in</span> <span class="n">KB</span><span class="p">[</span><span class="n">m</span><span class="p">]:</span>
+            <span class="n">contexto</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ctx</span> <span class="o">&amp;</span> <span class="n">palabras</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span>
+            <span class="n">coherencia</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">rel</span> <span class="o">&amp;</span> <span class="n">otros</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">otros</span><span class="p">)</span> <span class="k">if</span> <span class="n">otros</span> <span class="k">else</span> <span class="mi">0</span>
+            <span class="n">puntuaciones</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">prior</span> <span class="o">+</span> <span class="n">contexto</span> <span class="o">+</span> <span class="n">coherencia</span><span class="p">,</span> <span class="n">nombre</span><span class="p">))</span>
+        <span class="n">s</span><span class="p">,</span> <span class="n">nombre</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">puntuaciones</span><span class="p">)</span>
+        <span class="n">salida</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">nombre</span> <span class="k">if</span> <span class="n">s</span> <span class="o">/</span> <span class="mi">3</span> <span class="o">&gt;=</span> <span class="n">umbral</span> <span class="k">else</span> <span class="s2">"NIL"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">salida</span>
+
+<span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Atlas amplía su fábrica de Sabadell para válvulas de alta presión."</span><span class="p">,</span>
+          <span class="s2">"Atlas presenta su nuevo catálogo."</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">enlazar</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+</code></pre></div></div>
+
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code>Atlas amplía su fábrica de Sabadell para válvulas de alta presión. -&gt; {'atlas': ('Atlas Válvulas (empresa)', 0.683), 'sabadell': ('Sabadell (ciudad)', 0.728)}
+Atlas presenta su nuevo catálogo. -&gt; {'atlas': ('NIL', 0.15)}
+</code></pre></div></div>
+
+<p>La puntuación es la media de los tres rasgos. En la segunda frase la mejor candidata es la cordillera (0,45 / 3 = 0,15), por debajo del umbral de 0,3: NIL.</p>
+<h2 id="comparativas">Comparativas</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>NER</th>
+<th>Entity linking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pregunta</td>
+<td>¿Hay un nombre y de qué tipo?</td>
+<td>¿A qué entidad concreta se refiere?</td>
+</tr>
+<tr>
+<td>Salida</td>
+<td>Fragmento + tipo (ORG, LOC…)</td>
+<td>Identificador en una base o NIL</td>
+</tr>
+<tr>
+<td>Necesita base de conocimiento</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Fallo típico con pymes</td>
+<td>Marca escrita en minúscula o como palabra común</td>
+<td>Enlace a un homónimo popular</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rasgo</th>
+<th>Qué mide</th>
+<th>Qué puede hacer la marca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Popularidad previa</td>
+<td>Frecuencia del nombre para cada entidad</td>
+<td>Poco a corto plazo</td>
+</tr>
+<tr>
+<td>Contexto</td>
+<td>Palabras de alrededor</td>
+<td>Escribir sector, productos y ubicación junto al nombre</td>
+</tr>
+<tr>
+<td>Coherencia</td>
+<td>Encaje con otras entidades del texto</td>
+<td>Mencionar entidades relacionadas (ciudad, clientes, normas)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="errores-habituales">Errores habituales</h2>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Usar solo el nombre corto en títulos y perfiles</p></p>
+<p>Sin contexto, gana la entidad popular.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Suponer que el marcado resuelve la ambigüedad en todos los sistemas</p></p>
+<p>Google documenta que Organization ayuda a desambiguar en sus resultados (S119); no hay documentación equivalente para motores generativos.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Interpretar la salida de una API de NER como la visión de un motor generativo</p></p>
+<p>Es una herramienta de diagnóstico de un sistema concreto (S127).</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Cambiar de nombre por un problema de ambigüedad sin medirlo</p></p>
+<p>Un cambio de marca tiene costes mucho mayores que añadir contexto. Mide primero.</p>
+</aside>
+<h2 id="mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</h2>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Los motores de IA tienen una base de entidades y comprueban tu marca en ella»</p></p>
+<p>No hay documentación pública de ese proceso en ChatGPT, Perplexity, Gemini o Claude (D).</p>
+</aside>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Con Wikidata, ningún sistema volverá a confundir tu marca»</p></p>
+<p>Wikidata añade una entrada al diccionario de candidatos de muchos sistemas, pero si el texto no tiene contexto distintivo puede seguir ganando el homónimo popular (S124).</p>
+</aside>
+<h2 id="ejercicio-practico">Ejercicio práctico</h2>
+<aside class="callout callout-ejercicio">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pencil"></use></svg><span>Ejercicio</span></p>
+<p><p class="callout-title">Diagnóstico de una marca homónima</p></p>
+<p>Usa el simulador con la frase «Atlas presenta su nuevo catálogo.»</p>
+<ol>
+<li>¿Por qué el resultado es NIL?</li>
+<li>Añade el mínimo de palabras para que el resultado sea la empresa. ¿Cuántas has necesitado?</li>
+<li>Redacta la frase de identidad de Atlas Válvulas para su perfil de LinkedIn.</li>
+</ol>
+<details class="reveal reveal-pista">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pista</span></summary>
+<p>Revisa qué palabras de contexto tiene la empresa en la base del simulador y qué entidad relacionada aporta coherencia.</p>
+</details>
+<details class="reveal reveal-solucion">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Solución razonada</span></summary>
+<ol>
+<li>La empresa solo tiene una palabra de contexto («catálogo») y queda en 0,13; la cordillera gana por popularidad con 0,15. Ninguna llega al umbral de 0,30.</li>
+<li>Con pesos por defecto, añadir «válvulas» pone a la empresa en primer lugar (0,24) pero sigue en NIL; con «fabricante de válvulas» llega a 0,35 y se enlaza. «Atlas de Sabadell presenta su nuevo catálogo de válvulas» sube a 0,57 porque Sabadell aporta coherencia. Valores comprobados en el simulador.</li>
+<li>Ejemplo: «Atlas Válvulas es un fabricante de válvulas industriales de alta presión con fábrica en Sabadell (Barcelona)». Contiene tipo, sector, producto y ubicación.</li>
+</ol>
+</details>
+</aside>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>NER encuentra menciones y su tipo; el entity linking las asigna a una entidad o a NIL (S124, S125).</li>
+<li>La ordenación combina popularidad previa, contexto y coherencia; con contexto pobre gana la entidad popular.</li>
+<li>Una marca homónima necesita contexto distintivo junto a su nombre y presencia coherente en fuentes externas (C).</li>
+<li>Las API de NER sirven para auditar textos, no para saber qué hace un motor generativo (S127).</li>
+<li>No hay documentación de que los motores generativos apliquen entity linking explícito (D).</li>
+</ul>
+
+    <h2 id="evaluacion">Preguntas de evaluación</h2>
+    <p>Responde y comprueba cada pregunta. Verás por qué la respuesta correcta lo es y por qué fallan las alternativas. Nada de lo que respondas se guarda: al recargar la página, la evaluación empieza de cero.</p>
+    <div class="quiz-mount" data-quiz="page"></div>
+
+    <h2 id="profundizar-ia">Profundizar con IA (opcional)</h2>
+    <div class="ia-mount"></div>
+
+    <h2 id="conceptos-fundamentales">Conceptos fundamentales</h2>
+    <dl class="concept-list">
+      <div><dt><a href="../../../glosario/#ner">Reconocimiento de entidades nombradas</a></dt><dd>Tarea que localiza en un texto los nombres de personas, organizaciones, lugares y otras entidades, y les asigna una categoría.</dd></div>
+      <div><dt><a href="../../../glosario/#entity-linking">Entity linking (desambiguación de entidades)</a></dt><dd>Proceso que asocia una mención del texto a la entidad concreta de una base de conocimiento, eligiendo entre homónimos.</dd></div>
+      <div><dt><a href="../../../glosario/#entidad">Entidad</a></dt><dd>Algo identificable (empresa, persona, producto, lugar, concepto) con tipo, atributos y relaciones, independiente de las palabras con que se nombre.</dd></div>
+      <div><dt><a href="../../../glosario/#coocurrencia">Coocurrencia de entidades</a></dt><dd>Aparición conjunta de dos entidades en un mismo documento o pasaje.</dd></div>
+    </dl>
+
+    <h2 id="nivel-evidencia">Nivel de evidencia de las afirmaciones principales</h2>
+    <div class="table-wrap" tabindex="0">
+      <table class="evidence-table">
+        <thead><tr><th scope="col">Afirmación</th><th scope="col">Nivel</th><th scope="col">Tipo</th><th scope="col">Fuentes</th></tr></thead>
+        <tbody>
+          <tr><td>El entity linking clásico se organiza en generación de candidatos (a partir de un diccionario de nombres), ordenación de candidatos (popularidad previa, similitud de contexto, coherencia entre entidades) y predicción de entidades no enlazables (NIL).</td><td><span class="evidence-badge ev-B">B</span></td><td>Revisión académica (IEEE TKDE)</td><td><a href="#fuente-S124">Shen, Wang y Han, 2015 (entity linking)</a></td></tr>
+          <tr><td>Las arquitecturas neuronales (BiLSTM-CRF) alcanzaron el estado del arte en NER en cuatro idiomas sin rasgos diseñados a mano.</td><td><span class="evidence-badge ev-B">B</span></td><td>Estudio empírico (NAACL 2016)</td><td><a href="#fuente-S125">Lample et al., 2016 (NER neuronal)</a></td></tr>
+          <tr><td>La API de Google Cloud Natural Language devuelve entidades con tipo, menciones, prominencia y, cuando puede, un identificador mid y una URL de Wikipedia.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial (Google Cloud)</td><td><a href="#fuente-S127">Google Cloud, 2026 (análisis de entidades)</a></td></tr>
+          <tr><td>Los motores generativos usan entity linking explícito sobre las páginas que recuperan.</td><td><span class="evidence-badge ev-D">D</span></td><td>Sin documentación pública de los proveedores</td><td>—</td></tr>
+          <tr><td>Repetir atributos distintivos de una marca (sector, ubicación, productos) junto a su nombre reduce el riesgo de que se confunda con un homónimo.</td><td><span class="evidence-badge ev-C">C</span></td><td>Hipótesis razonable derivada de cómo funcionan los rasgos de contexto y coherencia (S124)</td><td><a href="#fuente-S124">Shen, Wang y Han, 2015 (entity linking)</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend-evidence"><span class="evidence-badge ev-A">A</span> Confirmado oficialmente · <span class="evidence-badge ev-B">B</span> Respaldado por evidencia empírica · <span class="evidence-badge ev-C">C</span> Hipótesis razonable · <span class="evidence-badge ev-D">D</span> Especulación o evidencia insuficiente</p>
+
+    <h2 id="fuentes">Fuentes bibliográficas</h2>
+    <ol class="source-list">
+      <li id="fuente-S124">
+        <p class="src-title"><a href="https://ieeexplore.ieee.org/document/6823700" rel="noopener noreferrer" target="_blank">Entity Linking with a Knowledge Base: Issues, Techniques, and Solutions<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Wei Shen, Jianyong Wang, Jiawei Han · IEEE Transactions on Knowledge and Data Engineering · 2015 · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> Revisión del entity linking (también llamado desambiguación de entidades con nombre): generación de candidatos (diccionario de nombres a partir de títulos, redirecciones, páginas de desambiguación y textos de enlace), ordenación de candidatos (popularidad o probabilidad previa, similitud de contexto y coherencia entre entidades del documento) y predicción de menciones sin entidad (NIL).</p>
+        <p><strong>Limitaciones:</strong> Revisión anterior a los modelos de lenguaje grandes; volumen y páginas no verificados en esta revisión (texto consultado en la copia del autor).</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S125">
+        <p class="src-title"><a href="https://arxiv.org/abs/1603.01360" rel="noopener noreferrer" target="_blank">Neural Architectures for Named Entity Recognition<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Guillaume Lample, Miguel Ballesteros, Sandeep Subramanian, Kazuya Kawakami, Chris Dyer · arXiv (NAACL 2016) · 2016-03-04 (v1) · 2016-04-07 (v3) · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> Dos arquitecturas neuronales (BiLSTM con CRF y un modelo por transiciones) con representaciones de palabras basadas en caracteres alcanzan resultados de estado del arte en NER en cuatro idiomas sin rasgos diseñados a mano ni gacetillas.</p>
+        <p><strong>Limitaciones:</strong> Resultados de 2016 en corpus de referencia; los sistemas actuales usan otros modelos. La página de arXiv no indica el congreso.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S127">
+        <p class="src-title"><a href="https://docs.cloud.google.com/natural-language/docs/analyzing-entities" rel="noopener noreferrer" target="_blank">Analyzing Entities (Cloud Natural Language API)<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google Cloud · Google Cloud Documentation · 2026-12-10 (última actualización) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> El análisis de entidades devuelve, por entidad, nombre, tipo (PERSON, LOCATION, ORGANIZATION…), menciones con desplazamiento y tipo (PROPER, COMMON), metadatos que pueden incluir mid y wikipedia_url, y una puntuación de prominencia (salience) en la versión v1.</p>
+        <p><strong>Limitaciones:</strong> Es un producto de Google Cloud, no el sistema de la Búsqueda; la v2 no devuelve salience y los metadatos no están garantizados. De pago por uso: solo como herramienta opcional de análisis.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S047">
+        <p class="src-title"><a href="https://arxiv.org/abs/2212.10511" rel="noopener noreferrer" target="_blank">When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric Memories<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Alex Mallen, Akari Asai, Victor Zhong, Rajarshi Das, Daniel Khashabi, Hannaneh Hajishirzi · University of Washington et al. (ACL 2023) · 2022-12-20 (v1) · 2023-07-02 (v4) · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> Los modelos fallan más con entidades poco populares; escalar no mejora mucho la memorización de la cola larga; la recuperación ayuda sobre todo en entidades poco populares, y los modelos sin ayuda siguen siendo competitivos en las muy populares.</p>
+        <p><strong>Limitaciones:</strong> Popularidad medida con visitas a Wikipedia; preguntas factuales simples; modelos de 2022–2023.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S119">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/appearance/structured-data/organization" rel="noopener noreferrer" target="_blank">Organization structured data<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google Search Central · Google for Developers · 2026-09-08 (última actualización) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> El marcado Organization ayuda a Google a desambiguar la organización; algunas propiedades (iso6523Code, naics) actúan internamente y otras (logo) en elementos visuales como el panel de conocimiento; no hay propiedades obligatorias; recomendadas: address, alternateName, contactPoint, description, duns, email, foundingDate, globalLocationNumber, iso6523Code, legalName, leiCode, logo, naics, name, numberOfEmployees, sameAs, taxID, telephone, url, vatID, entre otras; se coloca en la página de inicio o en una página que describa la organización; Google no garantiza que se muestren funciones basadas en datos estructurados.</p>
+        <p><strong>Limitaciones:</strong> Documenta la Búsqueda de Google; no el uso por otros motores ni por funciones generativas.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+    </ol>
+
+    <h2 id="fecha-revision">Fecha de última revisión</h2>
+    <p>Contenido revisado el <time datetime="2026-12-21">2026-12-21</time>. Esta lección contiene información de <strong>caducidad baja</strong>.</p>
+
+    <h2 id="relacionadas">Contenidos relacionados</h2>
+    <ul class="related-list">
+<li><a href="../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/">6.3 Knowledge Graphs: tripletas, RDF y ontologías</a></li><li><a href="../../../modulos/m06-entidades-seo-semantico/6-5-identidad-digital-entity-home-consolidacion/">6.5 Identidad digital: Entity Home, consolidación y desambiguación de marca</a></li><li><a href="../../../modulos/m06-entidades-seo-semantico/6-7-topic-clusters-autoridad-tematica-coocurrencia/">6.7 Topic clusters, autoridad temática y coocurrencia</a></li><li><a href="../../../simuladores/desambiguacion/">Simulador: Reconocimiento y desambiguación de entidades</a> (versión a pantalla completa)</li>    </ul>
+  </div>
+
+  <nav class="pager" aria-label="Lecciones anterior y siguiente">
+<a class="pager-link prev" href="../../../modulos/m06-entidades-seo-semantico/6-1-entidad-entidades-palabras-clave/" rel="prev"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg><span><small>Anterior</small>6.1 Qué es una entidad: entidades frente a palabras clave</span></a><a class="pager-link next" href="../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/" rel="next"><span><small>Siguiente</small>6.3 Knowledge Graphs: tripletas, RDF y ontologías</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></a>  </nav>
+</article>
+<script type="application/json" id="page-terms">{"coocurrencia": {"def": "Aparici\u00f3n conjunta de dos entidades en un mismo documento o pasaje.", "term": "Coocurrencia de entidades"}, "embedding": {"def": "Lista de n\u00fameros (vector) que representa un texto, una palabra o una entidad de forma que los significados parecidos quedan cerca.", "term": "Embedding"}, "entidad": {"def": "Algo identificable (empresa, persona, producto, lugar, concepto) con tipo, atributos y relaciones, independiente de las palabras con que se nombre.", "term": "Entidad"}, "entity-linking": {"def": "Proceso que asocia una menci\u00f3n del texto a la entidad concreta de una base de conocimiento, eligiendo entre hom\u00f3nimos.", "term": "Entity linking (desambiguaci\u00f3n de entidades)"}, "ner": {"def": "Tarea que localiza en un texto los nombres de personas, organizaciones, lugares y otras entidades, y les asigna una categor\u00eda.", "term": "Reconocimiento de entidades nombradas"}}</script>
+<script type="application/json" id="ia-context">{"block": "Optimizaci\u00f3n t\u00e9cnica y sem\u00e1ntica", "concepts": ["Reconocimiento de entidades nombradas", "Entity linking (desambiguaci\u00f3n de entidades)", "Entidad", "Coocurrencia de entidades"], "course": "GEO Academy", "lesson": "Lecci\u00f3n 6.2. NER, entity linking y desambiguaci\u00f3n", "module": "M\u00f3dulo 6. Entidades y SEO sem\u00e1ntico", "objectives": ["Distinguir NER, entity linking y desambiguaci\u00f3n, y describir las fases cl\u00e1sicas del entity linking.", "Explicar c\u00f3mo popularidad previa, contexto y coherencia deciden entre candidatos, y qu\u00e9 es un resultado NIL.", "Diagnosticar por qu\u00e9 una marca hom\u00f3nima pierde frente a una entidad m\u00e1s popular.", "Proponer medidas de contenido y de datos que aporten contexto distintivo a una marca."]}</script>
+<script type="application/json" id="quiz-data">{"id": "l6-2", "questions": [{"concepts": ["ner", "entity-linking"], "explanation": "\u003cp\u003eNER encuentra; el entity linking identifica.\u003c/p\u003e", "id": "q1", "label": "Concepto", "lessonLinks": [{"available": true, "title": "6.2 NER, entity linking y desambiguaci\u00f3n", "url": "../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/"}], "lessons": ["6.2"], "options": [{"correct": true, "id": "a", "text": "Asigna cada menci\u00f3n a una entidad concreta de una base de conocimiento, o a NIL.", "why": "S124."}, {"correct": false, "id": "b", "text": "Detecta qu\u00e9 fragmentos del texto son nombres.", "why": "Eso es NER."}, {"correct": false, "id": "c", "text": "Clasifica el sentimiento del texto.", "why": "No es su tarea."}, {"correct": false, "id": "d", "text": "Traduce el nombre a otros idiomas.", "why": "No es su tarea."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 hace el entity linking que no hace el NER?\u003c/p\u003e", "review": [{"term": "Reconocimiento de entidades nombradas", "url": "../../../glosario/#ner"}, {"term": "Entity linking (desambiguaci\u00f3n de entidades)", "url": "../../../glosario/#entity-linking"}], "type": "single"}, {"concepts": ["entity-linking"], "explanation": "\u003cp\u003eEs la secuencia descrita en la revisi\u00f3n de Shen, Wang y Han.\u003c/p\u003e", "id": "q2", "items": ["Detectar la menci\u00f3n en el texto", "Generar candidatos con un diccionario de nombres", "Ordenar candidatos por popularidad, contexto y coherencia", "Decidir enlace o NIL seg\u00fan el umbral"], "label": "Ordenaci\u00f3n de procesos", "lessonLinks": [{"available": true, "title": "6.2 NER, entity linking y desambiguaci\u00f3n", "url": "../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/"}], "lessons": ["6.2"], "prompt": "\u003cp\u003eOrdena las fases cl\u00e1sicas del entity linking (S124).\u003c/p\u003e", "review": [{"term": "Entity linking (desambiguaci\u00f3n de entidades)", "url": "../../../glosario/#entity-linking"}], "type": "order"}, {"concepts": ["entity-linking"], "explanation": "\u003cp\u003eS124.\u003c/p\u003e", "id": "q3", "label": "Asociaci\u00f3n de conceptos", "lessonLinks": [{"available": true, "title": "6.2 NER, entity linking y desambiguaci\u00f3n", "url": "../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/"}], "lessons": ["6.2"], "pairs": [{"left": "Popularidad previa", "right": "Frecuencia con la que un nombre se refiere a cada entidad"}, {"left": "Similitud de contexto", "right": "Parecido entre las palabras de alrededor y la candidata"}, {"left": "Coherencia", "right": "Encaje con las dem\u00e1s entidades del texto"}, {"left": "NIL", "right": "Ninguna candidata es suficientemente buena"}], "prompt": "\u003cp\u003eAsocia cada rasgo con lo que mide.\u003c/p\u003e", "review": [{"term": "Entity linking (desambiguaci\u00f3n de entidades)", "url": "../../../glosario/#entity-linking"}], "type": "match"}, {"concepts": ["entity-linking"], "explanation": "\u003cp\u003eContexto pobre: gana la popularidad, y ni siquiera con margen suficiente.\u003c/p\u003e", "id": "q4", "kind": "data", "label": "Interpretaci\u00f3n de datos", "lessonLinks": [{"available": true, "title": "6.2 NER, entity linking y desambiguaci\u00f3n", "url": "../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/"}], "lessons": ["6.2"], "options": [{"correct": true, "id": "a", "text": "La empresa solo tiene una palabra de contexto y la cordillera, que gana por popularidad, no llega al umbral.", "why": "0,13 frente a 0,15, ambos por debajo de 0,30."}, {"correct": false, "id": "b", "text": "Atlas no est\u00e1 en la base de conocimiento.", "why": "Hay cuatro candidatas."}, {"correct": false, "id": "c", "text": "El NER no detecta \u00abAtlas\u00bb.", "why": "S\u00ed lo detecta."}, {"correct": false, "id": "d", "text": "Porque falta el marcado Organization.", "why": "El simulador no usa marcado."}], "prompt": "\u003cp\u003eEn el simulador, \u00abAtlas presenta su nuevo cat\u00e1logo.\u00bb da NIL. \u00bfPor qu\u00e9?\u003c/p\u003e", "review": [{"term": "Entity linking (desambiguaci\u00f3n de entidades)", "url": "../../../glosario/#entity-linking"}], "type": "single"}, {"concepts": ["entity-linking", "coocurrencia"], "explanation": "\u003cp\u003eContexto y coherencia son los rasgos que la marca controla.\u003c/p\u003e", "id": "q5", "kind": "case", "label": "Caso pr\u00e1ctico", "lessonLinks": [{"available": true, "title": "6.2 NER, entity linking y desambiguaci\u00f3n", "url": "../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/"}], "lessons": ["6.2"], "options": [{"correct": true, "id": "a", "text": "Usar el nombre completo con sector y ciudad en la primera menci\u00f3n de cada p\u00e1gina.", "why": "Mejora contexto."}, {"correct": true, "id": "b", "text": "Mencionar entidades relacionadas (ciudad, productos, clientes) cerca de la marca.", "why": "Mejora coherencia."}, {"correct": false, "id": "c", "text": "Repetir el nombre corto en todos los titulares.", "why": "Sin contexto, gana la monta\u00f1a."}, {"correct": true, "id": "d", "text": "Mantener la misma frase de identidad en perfiles externos.", "why": "Coherencia entre fuentes (lecci\u00f3n 6.5)."}, {"correct": false, "id": "e", "text": "Comprar enlaces con el nombre de la marca como ancla.", "why": "Riesgo de spam; no aporta contexto."}], "prompt": "\u003cp\u003eUna pyme se llama igual que una monta\u00f1a famosa. \u00bfQu\u00e9 medidas aportan contexto distintivo? Marca todas las correctas.\u003c/p\u003e", "review": [{"term": "Entity linking (desambiguaci\u00f3n de entidades)", "url": "../../../glosario/#entity-linking"}, {"term": "Coocurrencia de entidades", "url": "../../../glosario/#coocurrencia"}], "type": "multiple"}, {"concepts": ["entity-linking"], "explanation": "\u003cp\u003eLa l\u00f3gica es comparable; el procedimiento no est\u00e1 documentado.\u003c/p\u003e", "id": "q6", "label": "Verdadero o falso", "lessonLinks": [{"available": true, "title": "6.2 NER, entity linking y desambiguaci\u00f3n", "url": "../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/"}], "lessons": ["6.2"], "options": [{"correct": false, "id": "v", "text": "Verdadero", "why": "No hay documentaci\u00f3n p\u00fablica de ello (nivel D)."}, {"correct": true, "id": "f", "text": "Falso", "why": "Correcto."}], "prompt": "\u003cp\u003eOpenAI, Google, Perplexity y Anthropic documentan que sus motores generativos aplican entity linking expl\u00edcito a las p\u00e1ginas que recuperan.\u003c/p\u003e", "review": [{"term": "Entity linking (desambiguaci\u00f3n de entidades)", "url": "../../../glosario/#entity-linking"}], "type": "truefalse"}, {"concepts": ["ner"], "explanation": "\u003cp\u003eDiagn\u00f3stico, no simulaci\u00f3n del motor.\u003c/p\u003e", "id": "q7", "label": "Concepto", "lessonLinks": [{"available": true, "title": "6.2 NER, entity linking y desambiguaci\u00f3n", "url": "../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/"}], "lessons": ["6.2"], "options": [{"correct": true, "id": "a", "text": "Para auditar qu\u00e9 entidades detecta un sistema de Google en el texto, con qu\u00e9 tipo, prominencia y, si puede, a qu\u00e9 entidad las enlaza.", "why": "S127."}, {"correct": false, "id": "b", "text": "Para saber exactamente c\u00f3mo interpreta la p\u00e1gina Google AI Overviews.", "why": "Es otra herramienta; no hay equivalencia documentada."}, {"correct": false, "id": "c", "text": "Para dar de alta la empresa en el Knowledge Graph.", "why": "La API solo analiza."}, {"correct": false, "id": "d", "text": "Para medir el posicionamiento.", "why": "No mide posiciones."}], "prompt": "\u003cp\u003e\u00bfPara qu\u00e9 sirve analizar las p\u00e1ginas de un cliente con la API de entidades de Google Cloud Natural Language?\u003c/p\u003e", "review": [{"term": "Reconocimiento de entidades nombradas", "url": "../../../glosario/#ner"}], "type": "single"}, {"concepts": ["entity-linking", "wikidata"], "explanation": "\u003cp\u003eEstar en la base es necesario para enlazar, no suficiente para ganar.\u003c/p\u003e", "id": "q8", "kind": "error", "label": "Identificaci\u00f3n de errores", "lessonLinks": [{"available": true, "title": "6.2 NER, entity linking y desambiguaci\u00f3n", "url": "../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/"}], "lessons": ["6.2"], "options": [{"correct": true, "id": "a", "text": "A\u00f1ade la marca a los candidatos de muchos sistemas, pero sin contexto en el texto puede seguir ganando el hom\u00f3nimo popular.", "why": "La ordenaci\u00f3n sigue dependiendo de popularidad y contexto."}, {"correct": false, "id": "b", "text": "Es cierto: Wikidata tiene prioridad sobre el contexto.", "why": "No hay tal prioridad."}, {"correct": false, "id": "c", "text": "Wikidata no tiene relaci\u00f3n con el entity linking.", "why": "Las bases abiertas alimentan diccionarios de candidatos."}, {"correct": false, "id": "d", "text": "Solo funciona si se paga una cuota.", "why": "Wikidata es abierta."}], "prompt": "\u003cp\u003eUn consultor afirma: \u00abCon un elemento en Wikidata, ning\u00fan sistema confundir\u00e1 la marca\u00bb. \u00bfQu\u00e9 respondes?\u003c/p\u003e", "review": [{"term": "Entity linking (desambiguaci\u00f3n de entidades)", "url": "../../../glosario/#entity-linking"}, {"term": "Wikidata", "url": "../../../glosario/#wikidata"}], "type": "single"}, {"concepts": ["entity-linking"], "explanation": "\u003cp\u003eAplicaci\u00f3n directa a un negocio local.\u003c/p\u003e", "id": "q9", "label": "Pregunta abierta", "lessonLinks": [{"available": true, "title": "6.2 NER, entity linking y desambiguaci\u00f3n", "url": "../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/"}], "lessons": ["6.2"], "model": "\u003cp\u003e\u00abCl\u00ednica Equilibrio es un centro de fisioterapia y rehabilitaci\u00f3n vestibular en Valencia (Ruzafa), dirigido por la fisioterapeuta Ana Ejemplo.\u00bb Tipo y especialidad aportan contexto frente al concepto \u00abequilibrio\u00bb; la ciudad y el barrio aportan coherencia con entidades de lugar; el nombre de la profesional a\u00f1ade una entidad relacionada verificable.\u003c/p\u003e", "prompt": "\u003cp\u003eRedacta la frase de identidad de una cl\u00ednica de fisioterapia llamada \u00abCl\u00ednica Equilibrio\u00bb en Valencia y explica qu\u00e9 rasgo de desambiguaci\u00f3n refuerza cada parte.\u003c/p\u003e", "review": [{"term": "Entity linking (desambiguaci\u00f3n de entidades)", "url": "../../../glosario/#entity-linking"}], "rubric": ["Incluye tipo, especialidad y ubicaci\u00f3n.", "Relaciona partes con contexto y coherencia.", "Usa datos ficticios o del caso.", "No promete resultados."], "type": "open"}], "title": "Evaluaci\u00f3n de la lecci\u00f3n 6.2"}</script>    <footer class="site-footer">
+      <p><strong>GEO Academy</strong> · Formación profesional avanzada en Generative Engine Optimization.</p>
+      <p>Formación abierta y gratuita. Sin cuentas, sin cookies, sin seguimiento: no se guarda ningún progreso ni resultado. <a href="../../../acerca/">Metodología, evidencia y privacidad</a>.</p>
+      <p class="muted">Versión 0.8.0. Las afirmaciones sobre plataformas indican su fecha de consulta y pueden quedar desactualizadas.</p>
+    </footer>
+  </main>
+<aside class="toc" aria-labelledby="toc-title">
+  <p id="toc-title" class="toc-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg> En esta lección</p>
+  <ol>
+    <li><a href="#objetivos">Objetivos y conocimientos previos</a></li>
+<li><a href="#introduccion">Introducción</a>
+    </li><li><a href="#desarrollo-teorico">Desarrollo teórico</a>
+<ol><li><a href="#ner-encontrar-menciones">NER: encontrar menciones</a></li><li><a href="#entity-linking-elegir-entidad">Entity linking: elegir la entidad</a></li><li><a href="#pasa-entidad-esta-base">Qué pasa con una entidad que no está en la base</a></li></ol>    </li><li><a href="#explicacion-tecnica-avanzada">Explicación técnica avanzada</a>
+<ol><li><a href="#probabilidad-previa-anclas">Probabilidad previa y anclas</a></li><li><a href="#contexto-vectores">Contexto con vectores</a></li><li><a href="#coherencia-global">Coherencia global</a></li><li><a href="#herramientas-hacen-visible">Herramientas que lo hacen visible</a></li></ol>    </li><li><a href="#diagramas-visualizaciones">Diagramas y visualizaciones</a>
+    </li><li><a href="#ejemplos">Ejemplos</a>
+    </li><li><a href="#aplicaciones-profesionales">Aplicaciones profesionales</a>
+    </li><li><a href="#ejemplos-implementacion">Ejemplos de implementación</a>
+    </li><li><a href="#fragmentos-codigo">Fragmentos de código</a>
+    </li><li><a href="#comparativas">Comparativas</a>
+    </li><li><a href="#errores-habituales">Errores habituales</a>
+    </li><li><a href="#mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</a>
+    </li><li><a href="#ejercicio-practico">Ejercicio práctico</a>
+    </li><li><a href="#resumen">Resumen</a>
+    </li>    <li><a href="#evaluacion">Preguntas de evaluación</a></li>
+    <li><a href="#profundizar-ia">Profundizar con IA</a></li>
+    <li><a href="#conceptos-fundamentales">Conceptos fundamentales</a></li>
+    <li><a href="#nivel-evidencia">Nivel de evidencia</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+  </ol>
+</aside>
+</div>
+
+<div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 id="search-title" class="visually-hidden">Buscar</h2>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <input type="search" id="search-input" placeholder="Busca lecciones, conceptos, fuentes…" autocomplete="off" spellcheck="false" aria-describedby="search-help" aria-controls="search-results">
+      <button type="button" class="icon-btn search-close" aria-label="Cerrar búsqueda"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+    </div>
+    <p id="search-help" class="search-help">La búsqueda funciona en tu navegador. Usa ↑ ↓ para moverte y Intro para abrir.</p>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Resultados"></ul>
+  </div>
+</div>
+<script src="../../../assets/js/core.js" defer></script>
+<script src="../../../assets/js/glossary-tips.js" defer></script>
+<script src="../../../assets/js/quiz.js" defer></script><script src="../../../assets/js/ai-prompt.js" defer></script>
+<script src="../../../assets/js/sim/desambiguacion.js" defer></script></body>
+</html>

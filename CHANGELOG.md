@@ -1,5 +1,17 @@
 # CHANGELOG.md
 
+## [0.8.0] — 2026-12-21
+### Añadido
+- Módulo 6 completo: lecciones 6.1–6.8 (entidades frente a palabras clave, NER y entity linking, Knowledge Graphs y RDF, Wikidata y Wikipedia, identidad digital y Entity Home, autoría y E-E-A-T, topic clusters y prominencia, taller de mapa de entidades) con las 26 secciones, fragmentos de código ejecutados y 8 bancos de preguntas; examen del módulo 6 (16 preguntas, 30 min).
+- Tres simuladores: desambiguación de entidades (popularidad, contexto, coherencia y NIL), editor y visualizador de Knowledge Graph (tripletas, consultas por patrón, N-Triples) y mapa de entidades con plan de arquitectura y enlazado. Núcleo compartido `sim/graph-core.js` (disposición determinista de grafos en SVG).
+- Seis diagramas SVG (`src/devtools/diagrams_m06.py`).
+- Fuentes S114–S133 (Knowledge Graph de Google y su API, RDF 1.1, JSON-LD 1.1, SPARQL 1.1, modelo de datos de schema.org, Wikidata, conflicto de interés de Wikipedia, marcado Organization, autor y ProfilePage, sameAs, contenido útil y E-E-A-T, directrices de datos estructurados, entity linking, NER, prominencia, Cloud Natural Language) y 12 términos de glosario nuevos (95).
+- Pruebas de navegador funcionales de los tres simuladores nuevos.
+- Paquete de publicación preparado (`publicacion/README.md`, `src/devtools/package.sh`); se generará con la versión final.
+
+### Cambiado
+- Contraste de las menciones resaltadas del simulador de desambiguación en tema oscuro.
+
 ## [0.7.0] — 2026-12-21
 ### Añadido
 - Módulo 5 completo: lecciones 5.1–5.13 (arquitectura y rastreo, robots.txt y controles, indexación y códigos HTTP, facetas y paginación, renderizado JavaScript, HTML semántico, internacionalización, infraestructura y CDN, crawlers de IA, análisis de logs, llms.txt, feeds/API/MCP/rendimiento y checklist técnico) con las 26 secciones, fragmentos de código ejecutados y 13 bancos de preguntas; examen del módulo 5 (16 preguntas, 36 min).

@@ -1,5 +1,15 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-21: versión 0.8.0 (módulo 6)
+
+- `python3 src/build.py --strict`: 0 avisos; 56 lecciones disponibles, 342 entradas de búsqueda.
+- `python3 tests/check_links.py`: 116 páginas, 15.413 enlaces internos y anclas correctos; ningún recurso externo.
+- `node tests/browser_tests.mjs … dist`: **698 de 698 comprobaciones superadas** tras corregir 2 fallos de contraste (axe, tema oscuro) en las menciones resaltadas del simulador de desambiguación.
+- Pruebas funcionales nuevas: desambiguación (Atlas → empresa 0,683 y Sabadell 0,728; «Atlas presenta su nuevo catálogo.» → NIL 0,15; con «fabricante de válvulas» → empresa 0,35; solo popularidad → cordillera), Knowledge Graph (5 tripletas, 3 errores, consulta por patrón, N-Triples) y mapa de entidades (centro, entidad suelta, destino no declarado, 8 enlaces, URL por tipo). Valores calculados antes en node con las mismas funciones.
+- Fragmentos de código de 6.1–6.8 ejecutados (Python 3.13) con salidas idénticas al texto; la salida de 6.2 comprobada con varios PYTHONHASHSEED. Cifras del simulador citadas en 6.2, 6.3, 6.8 y en el examen comprobadas en node.
+- Errores detectados y corregidos: el ejercicio de 6.2 suponía que bastaban dos palabras de contexto (hacen falta «fabricante de válvulas»: 0,24 → 0,35); afirmación no verificada sobre la guía de relevancia de organizaciones de Wikipedia retirada de 6.4; referencias cruzadas a lecciones (3.2 → 3.3, 3.3 → 3.5, 8.3 → 10.1, módulo 11 → 15).
+- Revisión visual de los 6 diagramas del M06 y de los 3 simuladores (capturas sin errores de consola).
+
 ## 2026-12-21: versión 0.7.0 (módulo 5, evaluación inicial y Bloque 1)
 
 - `python3 src/build.py --strict`: 0 avisos; 48 lecciones disponibles, 298 entradas de búsqueda. Nuevo aviso de etiquetas HTML en bruto: detectó 13 casos (5.1, 5.4, bancos l5-1, l5-4, l5-5 y glosario), corregidos.

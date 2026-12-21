@@ -12,7 +12,7 @@ const results = []; let failed = 0;
 function ok(name, cond, detail = "") { results.push(`${cond ? "PASA" : "FALLA"} · ${name}${detail ? " · " + detail : ""}`); if (!cond) failed++; }
 
 const LESSON = "modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/";
-const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
+const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
 // Descubrir lecciones y exámenes publicados
 const QUIZ_PAGES = [];
 if (DIST) {
@@ -316,6 +316,17 @@ ok("Logs: 2 líneas válidas, 1 errónea, OAI-SearchBot verificado con 403 y GPT
 r5 = await m3("checklist", () => { const G = window.GeoChecklist, rep = G.report(G.ITEMS, { A1: true, R1: true });
   return [G.ITEMS.length, rep.includes("Marcados: 2 de 28"), rep.includes("- [x] **A1**"), rep.includes("- [ ] **A2**")]; });
 ok("Checklist: 28 puntos e informe con marcas sin guardar estado", JSON.stringify(r5) === "[28,true,true,true]", JSON.stringify(r5));
+
+// 5g. Simuladores del módulo 6 (valores comprobados en node con las mismas funciones)
+let r6 = await m3("desambiguacion", () => { const E = window.GeoEL, f = r => [r.chosen, Math.round(r.confidence * 1000) / 1000];
+  return [E.link(E.PRESETS[0]).map(f), E.link(E.PRESETS[3]).map(f), E.link("Atlas, fabricante de válvulas, presenta su nuevo catálogo.").map(f), E.link(E.PRESETS[0], { prior: 1, ctx: 0, coh: 0 })[0].chosen, !!document.querySelector(".sim")]; });
+ok("Desambiguación: Atlas empresa 0,683 con Sabadell; NIL 0,15 sin contexto; 0,35 con «fabricante de válvulas»; solo popularidad → cordillera", JSON.stringify(r6) === '[[["atlas-valvulas",0.683],["sabadell-ciudad",0.728]],[[null,0.15]],[["atlas-valvulas",0.35]],"atlas-cordillera",true]', JSON.stringify(r6));
+r6 = await m3("knowledge-graph", () => { const K = window.GeoKG, p = K.parse("A | tipo | Organization\nA | fabrica | B\nB | tipo | Product\nB | cumple | C\nB | material | \"inox\"\nA | fabrica | B\n\"X\" | p | Y\nmal | línea");
+  const m = K.model(p.triples); return [p.triples.length, p.errors.length, m.nodes.length, m.edges.length, m.literals, m.untyped.join(), K.query(p.triples, "A", "fabrica", "?").map(t => t.o).join(), K.toNTriples([p.triples[1]]), !!document.querySelector(".graph-svg")]; });
+ok("Knowledge Graph: tripletas, errores (duplicado, sujeto literal, partes), consulta por patrón y N-Triples", JSON.stringify(r6) === '[5,3,3,2,1,"C","B","<https://empresa.example/id/a> <https://empresa.example/vocab/fabrica> <https://empresa.example/id/b> .",true]', JSON.stringify(r6));
+r6 = await m3("entidades", () => { const G = window.GeoEntities, m = G.parse("Org | Organization | fabrica: P1; fabrica: P2; ofrece: S\nP1 | Product |\nP2 | Product | cumple: ATEX\nS | Service | cubre: P1\nISO | Concept |\nX | Raro |"), p = G.plan(m);
+  return [m.nodes.length, m.edges.length, m.errors.length, m.undeclared.join(), p.hubs.join(), p.orphans.join(), p.linkCount, p.rows[1].url]; });
+ok("Entidades: centros, entidad suelta, destino no declarado, enlaces y URL por tipo", JSON.stringify(r6) === '[5,4,1,"ATEX","Org","ISO",8,"/productos/p1/"]', JSON.stringify(r6));
 
 // 6. Sin almacenamiento ni cookies
 const writes = await page.evaluate(() => window.__storageWrites);

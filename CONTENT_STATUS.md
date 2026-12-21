@@ -2,7 +2,7 @@
 
 > Planificación de módulos y lecciones de GEO Academy y seguimiento de su desarrollo.
 > **Última actualización:** 2026-12-21
-> **Resumen:** 20 módulos y 158 lecciones planificadas. **48 lecciones completas: módulos 1 (1.1–1.7), 2 (2.1–2.9), 3 (3.1–3.10), 4 (4.1–4.9) y 5 (5.1–5.13) enteros, cada uno con examen de módulo.** Evaluaciones globales publicadas: inicial (diagnóstico, 12 preguntas) y acumulativa del Bloque 1 (16 preguntas). Pendientes: evaluaciones acumulativas de B2–B4 y evaluación final. La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las fichas de plataformas del M04 y las lecciones 5.9 y 5.11 tienen caducidad alta (revisión trimestral). Las tablas de este archivo se regeneran con `regen.sh`. El resto, en desarrollo progresivo (fase 7).
+> **Resumen:** 20 módulos y 158 lecciones planificadas. **56 lecciones completas: módulos 1 (1.1–1.7), 2 (2.1–2.9), 3 (3.1–3.10), 4 (4.1–4.9), 5 (5.1–5.13) y 6 (6.1–6.8) enteros, cada uno con examen de módulo.** Evaluaciones globales publicadas: inicial (diagnóstico, 12 preguntas) y acumulativa del Bloque 1 (16 preguntas). Pendientes: evaluaciones acumulativas de B2–B4 y evaluación final. La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las fichas de plataformas del M04 y las lecciones 5.9 y 5.11 tienen caducidad alta (revisión trimestral). Las tablas de este archivo se regeneran con `regen.sh`. El resto, en desarrollo progresivo (fase 7).
 
 ## Leyenda de estados
 
@@ -40,7 +40,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M03. Recuperación de información y RAG | 10 | 10 | Publicada | Completo |
 | M04. Ecosistema de motores generativos | 9 | 9 | Publicada | Completo |
 | M05. SEO técnico aplicado al GEO | 13 | 13 | Publicada | Completo |
-| M06. Entidades y SEO semántico | 8 | 0 | Planificada | Planificado |
+| M06. Entidades y SEO semántico | 8 | 8 | Publicada | Completo |
 | M07. Datos estructurados | 9 | 0 | Planificada | Planificado |
 | M08. Investigación de prompts | 7 | 0 | Planificada | Planificado |
 | M09. Estrategia de contenidos GEO | 10 | 0 | Planificada | Planificado |
@@ -119,15 +119,15 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 5.13 | Checklist técnico GEO y validación | 30 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | M05-EV | Evaluación del módulo 5 | 36 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M06** | **Entidades y SEO semántico** | | | | | | |
-| 6.1 | Qué es una entidad: entidades frente a palabras clave | 30 min | — | Planificada | No | 0/26 | — |
-| 6.2 | NER, entity linking y desambiguación | 40 min | Sí | Planificada | No | 0/26 | — |
-| 6.3 | Knowledge Graphs: tripletas, RDF y ontologías | 45 min | Sí | Planificada | No | 0/26 | — |
-| 6.4 | Wikidata y Wikipedia | 35 min | — | Planificada | No | 0/26 | — |
-| 6.5 | Identidad digital: Entity Home, consolidación y desambiguación de marca | 40 min | — | Planificada | No | 0/26 | — |
-| 6.6 | Entidades de autor y de organización | 25 min | — | Planificada | No | 0/26 | — |
-| 6.7 | Topic clusters, autoridad temática y coocurrencia | 35 min | — | Planificada | No | 0/26 | — |
-| 6.8 | Taller: mapa de entidades de una empresa y traslado a la arquitectura | 50 min | Sí | Planificada | No | 0/26 | — |
-| M06-EV | Evaluación del módulo 6 | 30 min | Sí | Planificada | No | — | — |
+| 6.1 | Qué es una entidad: entidades frente a palabras clave | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 6.2 | NER, entity linking y desambiguación | 40 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 6.3 | Knowledge Graphs: tripletas, RDF y ontologías | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 6.4 | Wikidata y Wikipedia | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 6.5 | Identidad digital: Entity Home, consolidación y desambiguación de marca | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 6.6 | Entidades de autor y de organización | 25 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 6.7 | Topic clusters, autoridad temática y coocurrencia | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 6.8 | Taller: mapa de entidades de una empresa y traslado a la arquitectura | 50 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| M06-EV | Evaluación del módulo 6 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M07** | **Datos estructurados** | | | | | | |
 | 7.1 | Schema.org y formatos: JSON-LD, Microdata y RDFa | 35 min | — | Planificada | No | 0/26 | — |
 | 7.2 | Grafos de datos estructurados: @id, @graph, sameAs, mainEntity y mainEntityOfPage | 45 min | Sí | Planificada | No | 0/26 | — |
@@ -273,8 +273,8 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 
 | Recurso | Estado |
 |---|---|
-| Glosario técnico | Publicado y en crecimiento (83 términos, M01–M05) |
-| Biblioteca de fuentes | Publicada y en crecimiento (113 fuentes verificadas; `SOURCES.md`) |
+| Glosario técnico | Publicado y en crecimiento (95 términos, M01–M06) |
+| Biblioteca de fuentes | Publicada y en crecimiento (133 fuentes verificadas; `SOURCES.md`) |
 | Checklists descargables | Checklist técnico GEO interactivo con exportación a Markdown (lección 5.13); resto planificado |
 | Plantillas de auditoría | Planificadas |
 | Plantillas de prompt research | Planificadas |
@@ -282,7 +282,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | Plantillas de reporting | Planificadas |
 | Ejemplos de robots.txt | Generador y analizador interactivos con plantillas por política (lecciones 5.2 y 5.9) |
 | Ejemplos de JSON-LD | Planificados |
-| Ejemplos de mapas de entidades | Planificados |
+| Ejemplos de mapas de entidades | Simulador de mapa de entidades con ejemplo de fabricante y exportación del plan a Markdown (lección 6.8); editor de tripletas con ejemplos de fabricante y clínica (lección 6.3) |
 | Ejemplos de estrategias de contenidos | Planificados |
 | Casos prácticos | Planificados |
 | Plantillas de propuestas comerciales | Planificadas |

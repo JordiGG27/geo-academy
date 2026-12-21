@@ -1170,6 +1170,51 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** Descripción de 2014; el proyecto y sus políticas han evolucionado. Consultado el resumen.
 - **Nivel:** B. **Consulta:** 2026-12-21.
 
+### S129 — JSON-LD 1.1
+- **Autores:** Gregg Kellogg, Pierre-Antoine Champin, Dave Longley (eds.)
+- **Organización:** W3C
+- **Fecha:** 2020-07-16 (Recomendación W3C)
+- **URL:** https://www.w3.org/TR/2020/REC-json-ld11-20200716/
+- **Respalda:** JSON-LD 1.1 es un formato basado en JSON para serializar Linked Data; @context define los nombres abreviados, @id identifica nodos con IRI o nodos en blanco, @type fija el tipo de un nodo o el tipo de dato de un valor y @graph expresa un grafo.
+- **Limitaciones:** Especificación de formato; no dice qué propiedades usan los buscadores ni con qué efecto.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S130 — SPARQL 1.1 Query Language
+- **Autores:** Steve Harris, Andy Seaborne (eds.)
+- **Organización:** W3C
+- **Fecha:** 2013-03-21 (Recomendación W3C)
+- **URL:** https://www.w3.org/TR/sparql11-query/
+- **Respalda:** RDF es un formato de grafo dirigido y etiquetado; la mayoría de las consultas SPARQL contienen un conjunto de patrones de tripleta (basic graph pattern), que son como tripletas RDF en las que sujeto, predicado u objeto pueden ser variables.
+- **Limitaciones:** Lenguaje de consulta; no describe cómo consultan sus grafos los buscadores ni los motores generativos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S131 — Data model (Schema.org)
+- **Autores:** Schema.org
+- **Organización:** Schema.org
+- **Fecha:** V30.1 (2026-09-16)
+- **URL:** https://schema.org/docs/datamodel.html
+- **Respalda:** Los tipos de schema.org forman una jerarquía con herencia múltiple; cada propiedad tiene uno o más tipos como dominio y como rango (domainIncludes, rangeIncludes); el modelo deriva de RDF Schema y la representación canónica está en RDF/Turtle.
+- **Limitaciones:** Describe el vocabulario, no su uso por buscadores; la página indica que es la versión de desarrollo.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S132 — Intro to How Structured Data Markup Works
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2025-12-10 (última actualización)
+- **URL:** https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+- **Respalda:** Google admite JSON-LD, Microdata y RDFa y, en general, recomienda JSON-LD si la configuración del sitio lo permite; recomienda comprobar el marcado con la prueba de resultados enriquecidos durante el desarrollo.
+- **Limitaciones:** Trata de resultados enriquecidos en la Búsqueda; no describe el uso del marcado en funciones de IA.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S133 — General Structured Data Guidelines
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2026-07-10 (última actualización)
+- **URL:** https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+- **Respalda:** No marcar contenido invisible, irrelevante o engañoso; el marcado debe representar fielmente el contenido de la página; incluir las propiedades obligatorias; Google no garantiza que el marcado se muestre; un problema de datos estructurados puede causar una acción manual que retira la elegibilidad para resultados enriquecidos sin afectar a la clasificación en la búsqueda web.
+- **Limitaciones:** Directrices para resultados enriquecidos de Google; no cubre otros motores.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.
