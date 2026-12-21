@@ -1,0 +1,306 @@
+{
+ "id": "l5-9",
+ "title": "Evaluación de la lección 5.9",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada agente con su función documentada (consulta 2026-12-21).",
+   "pairs": [
+    {
+     "left": "OAI-SearchBot",
+     "right": "Búsqueda (ChatGPT search)"
+    },
+    {
+     "left": "GPTBot",
+     "right": "Entrenamiento"
+    },
+    {
+     "left": "ChatGPT-User",
+     "right": "Visita iniciada por un usuario"
+    },
+    {
+     "left": "Google-Extended",
+     "right": "Token de control sin rastreo propio"
+    }
+   ],
+   "explanation": "S002, S005, S089.",
+   "concepts": [
+    "rastreador-ia",
+    "google-extended"
+   ],
+   "lessons": [
+    "5.9"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "Un cliente bloquea Google-Extended en robots.txt. ¿Qué efecto documenta Google?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Controla el uso para entrenar Gemini y para grounding fuera de la Búsqueda; no afecta a la Búsqueda ni a AI Overviews.",
+     "correct": true,
+     "why": "S005, S089."
+    },
+    {
+     "id": "b",
+     "text": "Saca la web de AI Overviews.",
+     "correct": false,
+     "why": "Para eso existe el control de Search Console (S030)."
+    },
+    {
+     "id": "c",
+     "text": "Impide que Googlebot rastree la web.",
+     "correct": false,
+     "why": "Google-Extended no rastrea."
+    },
+    {
+     "id": "d",
+     "text": "Reduce el posicionamiento orgánico.",
+     "correct": false,
+     "why": "Google dice que no afecta a la Búsqueda."
+    }
+   ],
+   "explanation": "Token de control, no rastreador.",
+   "concepts": [
+    "google-extended"
+   ],
+   "lessons": [
+    "5.9"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Bloquear Applebot-Extended impide que Applebot rastree la web para Spotlight y Siri.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No: Applebot-Extended es un token que controla el uso para entrenamiento; Applebot sigue rastreando (S105)."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto."
+    }
+   ],
+   "explanation": "Rastreo y uso son decisiones distintas.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "5.9"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "single",
+   "label": "Identificación de errores",
+   "prompt": "Un robots.txt tiene un grupo `User-agent: *` con `Disallow: /privado/` y otro `User-agent: GPTBot` con `Disallow: /blog/`. ¿Puede GPTBot rastrear /privado/?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sí: su grupo propio sustituye al general y no excluye /privado/.",
+     "correct": true,
+     "why": "RFC 9309 y S092: se aplica un único grupo."
+    },
+    {
+     "id": "b",
+     "text": "No: hereda las reglas de *.",
+     "correct": false,
+     "why": "Los grupos no se combinan."
+    },
+    {
+     "id": "c",
+     "text": "No: GPTBot no respeta robots.txt.",
+     "correct": false,
+     "why": "OpenAI documenta que lo respeta (S002)."
+    },
+    {
+     "id": "d",
+     "text": "Depende del orden de los grupos.",
+     "correct": false,
+     "why": "Se elige el grupo más específico."
+    }
+   ],
+   "explanation": "Repite las exclusiones en cada grupo propio.",
+   "concepts": [
+    "robots-txt"
+   ],
+   "lessons": [
+    "5.9"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q5",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué agentes de usuario pueden no respetar robots.txt según la documentación de su proveedor? Marca todos los correctos.",
+   "options": [
+    {
+     "id": "a",
+     "text": "ChatGPT-User",
+     "correct": true,
+     "why": "S002."
+    },
+    {
+     "id": "b",
+     "text": "Perplexity-User",
+     "correct": true,
+     "why": "S006."
+    },
+    {
+     "id": "c",
+     "text": "Fetchers de usuario de Google, como Google-Agent",
+     "correct": true,
+     "why": "S090."
+    },
+    {
+     "id": "d",
+     "text": "Claude-User",
+     "correct": false,
+     "why": "Anthropic documenta que respeta robots.txt (S003)."
+    }
+   ],
+   "explanation": "Para frenarlos hace falta control técnico (lección 5.8).",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "5.9"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Un cliente quiere seguir en la Búsqueda de Google pero salir de las funciones generativas de la página de resultados. ¿Qué recomiendas?",
+   "options": [
+    {
+     "id": "a",
+     "text": "El control de Search Console para funciones generativas, no robots.txt.",
+     "correct": true,
+     "why": "S030."
+    },
+    {
+     "id": "b",
+     "text": "Bloquear Google-Extended.",
+     "correct": false,
+     "why": "No afecta a la Búsqueda."
+    },
+    {
+     "id": "c",
+     "text": "Bloquear Googlebot.",
+     "correct": false,
+     "why": "Saldría de la Búsqueda."
+    },
+    {
+     "id": "d",
+     "text": "nosnippet en todas las páginas",
+     "correct": false,
+     "why": "Tiene efectos mucho más amplios sobre los fragmentos."
+    }
+   ],
+   "explanation": "Cada objetivo tiene su mecanismo.",
+   "concepts": [
+    "google-extended"
+   ],
+   "lessons": [
+    "5.9"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué nivel de evidencia tiene «bloquear GPTBot hará que ChatGPT deje de mencionar la marca en el futuro»?",
+   "options": [
+    {
+     "id": "a",
+     "text": "D: los proveedores no documentan ese efecto.",
+     "correct": true,
+     "why": "La marca puede aparecer por fuentes de terceros y por búsqueda."
+    },
+    {
+     "id": "b",
+     "text": "A: OpenAI lo documenta.",
+     "correct": false,
+     "why": "OpenAI documenta la función del agente, no ese efecto."
+    },
+    {
+     "id": "c",
+     "text": "B: hay estudios que lo demuestran.",
+     "correct": false,
+     "why": "No se ha verificado ninguno."
+    },
+    {
+     "id": "d",
+     "text": "C: está validado parcialmente.",
+     "correct": false,
+     "why": "No hay validación."
+    }
+   ],
+   "explanation": "Distingue función documentada y efecto supuesto.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "5.9"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena el proceso profesional para fijar la política de rastreadores de un cliente.",
+   "items": [
+    "Acordar con el cliente los objetivos (visibilidad, entrenamiento, carga)",
+    "Traducirlos a una decisión por agente",
+    "Implementar en robots.txt y en la CDN",
+    "Verificar el robots.txt público y los registros",
+    "Revisar trimestralmente la tabla de agentes"
+   ],
+   "explanation": "La política es negocio; robots.txt y la CDN, implementación.",
+   "concepts": [
+    "robots-txt",
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "5.9"
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Un despacho profesional quiere aparecer en asistentes con búsqueda pero no contribuir al entrenamiento. Escribe las líneas de robots.txt clave y explica en 3 frases qué no resuelve.",
+   "model": "User-agent: GPTBot / ClaudeBot / Google-Extended / Applebot-Extended con Disallow: /; dejar permitidos OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot, Bingbot, Applebot. No retira contenido ya recogido; no frena agentes que ignoran robots.txt (ChatGPT-User, Perplexity-User, fetchers de Google); no controla menciones desde fuentes de terceros. Ninguna configuración garantiza aparecer.",
+   "rubric": [
+    "Bloquea solo entrenamiento",
+    "Mantiene búsqueda",
+    "Señala límites retroactivos",
+    "Señala agentes de usuario",
+    "No promete apariciones"
+   ],
+   "explanation": "Lección 5.9, comparativa.",
+   "concepts": [
+    "robots-txt",
+    "google-extended",
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "5.9"
+   ]
+  }
+ ]
+}

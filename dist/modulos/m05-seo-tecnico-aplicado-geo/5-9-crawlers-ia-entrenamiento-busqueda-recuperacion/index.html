@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda · GEO Academy</title>
+<meta name="description" content="Lección 5.9. Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda — GEO Academy">
+<link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="stylesheet" href="../../../assets/css/highlight.css">
+</head>
+<body class="page-lesson" data-root="../../../">
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><!-- Iconos Lucide (ISC License), ver LICENSE-lucide.txt -->
+<symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol>
+<symbol id="i-clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol>
+<symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol>
+<symbol id="i-book-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /> <path d="m8 13 4-7 4 7" /> <path d="M9.1 11h5.7" /></symbol>
+<symbol id="i-file-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-message-square-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+</svg>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <button type="button" class="icon-btn nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg></button>
+  <a class="brand" href="../../../">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="bm-bg"/><path d="M9 16a7 7 0 1 0 7-7" class="bm-line"/><circle cx="16" cy="16" r="2.6" class="bm-dot"/><path d="M16 9v4M23 16h-4" class="bm-line"/></svg>
+    <span class="brand-name">GEO Academy</span>
+  </a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog" aria-controls="search-dialog">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg><span class="search-trigger-text">Buscar en la formación</span><kbd>/</kbd>
+  </button>
+  <button type="button" class="icon-btn theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro" title="Cambiar entre modo claro y oscuro">
+    <span class="theme-icon-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></span><span class="theme-icon-light"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span>
+  </button>
+</header>
+
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-house"></use></svg><span>Inicio</span></a></li>
+    <li><a class="nav-link" href="../../../programa/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>Programa formativo</span></a></li>
+  </ul>
+  <p class="nav-heading">Bloques</p>
+  <ul class="nav-list nav-tree">
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B1</span><span>Fundamentos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b1-fundamentos-geo/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M01</span><span>Introducción al Generative Engine Optimization</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m01-introduccion-generative-engine-optimization/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-1-geo-definicion-origen-terminologia/"><span class="nav-code">1.1</span><span>Qué es el GEO: definición, origen y terminología</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-2-investigacion-original-geo-aggarwal-et/"><span class="nav-code">1.2</span><span>La investigación original: GEO (Aggarwal et al., KDD 2024)</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-3-evolucion-motores-buscadores-motores-respuesta/"><span class="nav-code">1.3</span><span>Evolución de los motores: buscadores, motores de respuesta y búsqueda conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-4-busquedas-sin-clic-comportamiento-consumidor/"><span class="nav-code">1.4</span><span>Búsquedas sin clic, comportamiento del consumidor e impacto en el tráfico orgánico</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-5-descubrimiento-marcas-cambios-funnel-adquisicion/"><span class="nav-code">1.5</span><span>Descubrimiento de marcas y cambios en el funnel de adquisición</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-6-seo-geo-cambia-sigue-siendo/"><span class="nav-code">1.6</span><span>SEO y GEO: qué cambia y qué sigue siendo válido</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-7-mercado-oportunidades-limitaciones-falsas-promesas/"><span class="nav-code">1.7</span><span>Mercado, oportunidades, limitaciones y falsas promesas</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M02</span><span>Funcionamiento de los modelos de lenguaje</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"><span class="nav-code">2.1</span><span>IA generativa y modelos de lenguaje</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-2-tokens-tokenizacion/"><span class="nav-code">2.2</span><span>Tokens y tokenización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-3-embeddings-vectores-espacios-semanticos/"><span class="nav-code">2.3</span><span>Embeddings, vectores y espacios semánticos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-4-arquitectura-transformer-mecanismo-atencion/"><span class="nav-code">2.4</span><span>Arquitectura Transformer y mecanismo de atención</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-5-preentrenamiento-fine-tuning-postentrenamiento/"><span class="nav-code">2.5</span><span>Preentrenamiento, fine-tuning y postentrenamiento</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-6-inferencia-decodificacion-temperatura-variabilidad/"><span class="nav-code">2.6</span><span>Inferencia: decodificación, temperatura y variabilidad</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-7-ventana-contexto-memoria-contexto-conversacional/"><span class="nav-code">2.7</span><span>Ventana de contexto, memoria y contexto conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-8-conocimiento-parametrico-informacion-recuperada-alucinaciones/"><span class="nav-code">2.8</span><span>Conocimiento paramétrico, información recuperada y alucinaciones</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-9-entrenamiento-indexacion-implicaciones-geo/"><span class="nav-code">2.9</span><span>Entrenamiento frente a indexación: implicaciones para el GEO</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M03</span><span>Recuperación de información y RAG</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m03-recuperacion-informacion-rag/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-1-fundamentos-information-retrieval-rastreo-indexacion/"><span class="nav-code">3.1</span><span>Fundamentos de Information Retrieval: rastreo, indexación y recuperación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"><span class="nav-code">3.2</span><span>Búsqueda léxica: TF-IDF y BM25</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-3-busqueda-semantica-dense-retrieval-similitud/"><span class="nav-code">3.3</span><span>Búsqueda semántica: dense retrieval, similitud coseno y vector databases</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-4-sparse-dense-hybrid-search/"><span class="nav-code">3.4</span><span>Sparse, dense y hybrid search</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-5-chunking-passage-retrieval/"><span class="nav-code">3.5</span><span>Chunking y passage retrieval</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-6-transformacion-consultas-rewriting-decomposition-fan-out/"><span class="nav-code">3.6</span><span>Transformación de consultas: rewriting, decomposition, fan-out y multi-query</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-7-seleccion-documentos-reranking/"><span class="nav-code">3.7</span><span>Selección de documentos y reranking</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-8-rag-construccion-contexto-grounding-generacion/"><span class="nav-code">3.8</span><span>RAG: construcción del contexto, grounding y generación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-9-agentic-rag-busqueda-multi-paso/"><span class="nav-code">3.9</span><span>Agentic RAG y búsqueda multi-paso</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-10-citacion-atribucion-limites-sistemas-comerciales/"><span class="nav-code">3.10</span><span>Citación, atribución y límites de los sistemas comerciales</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M04</span><span>Ecosistema de motores generativos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m04-ecosistema-motores-generativos/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-1-marco-analisis-plataformas/"><span class="nav-code">4.1</span><span>Marco de análisis de plataformas</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-2-chatgpt/"><span class="nav-code">4.2</span><span>ChatGPT</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-3-google-ai-overviews-ai-mode/"><span class="nav-code">4.3</span><span>Google AI Overviews y AI Mode</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-4-gemini/"><span class="nav-code">4.4</span><span>Gemini</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-5-claude/"><span class="nav-code">4.5</span><span>Claude</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-6-perplexity/"><span class="nav-code">4.6</span><span>Perplexity</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-7-microsoft-copilot-bing/"><span class="nav-code">4.7</span><span>Microsoft Copilot y Bing</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-8-grok-otros-motores-relevantes/"><span class="nav-code">4.8</span><span>Grok y otros motores relevantes</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-9-matriz-comparativa-laboratorio-variabilidad/"><span class="nav-code">4.9</span><span>Matriz comparativa y laboratorio de variabilidad</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block" open>
+        <summary><span class="nav-num">B2</span><span>Optimización técnica y semántica</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b2-optimizacion-tecnica-semantica/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module" open>
+              <summary><span class="nav-num">M05</span><span>SEO técnico aplicado al GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m05-seo-tecnico-aplicado-geo/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-1-arquitectura-web-rastreo-profundidad-enlazado/"><span class="nav-code">5.1</span><span>Arquitectura web, rastreo, profundidad y enlazado interno</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-2-control-acceso-robots-txt-meta/"><span class="nav-code">5.2</span><span>Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"><span class="nav-code">5.3</span><span>Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-4-paginacion-navegacion-facetada-parametros-url/"><span class="nav-code">5.4</span><span>Paginación, navegación facetada y parámetros de URL</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/"><span class="nav-code">5.5</span><span>Renderizado JavaScript: SSR, CSR y qué ven los crawlers</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-6-html-semantico-accesibilidad-jerarquia-encabezados/"><span class="nav-code">5.6</span><span>HTML semántico, accesibilidad y jerarquía de encabezados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-7-seo-internacional-hreflang-webs-multilingues/"><span class="nav-code">5.7</span><span>SEO internacional: hreflang y webs multilingües</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-8-infraestructura-cdn-cache-firewalls-waf/"><span class="nav-code">5.8</span><span>Infraestructura: CDN, caché, firewalls, WAF y Cloudflare</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson is-current" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-9-crawlers-ia-entrenamiento-busqueda-recuperacion/" aria-current="page"><span class="nav-code">5.9</span><span>Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda</span></a>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.10</span><span>Análisis de logs<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.11</span><span>llms.txt y llms-full.txt: especificación y estado real de adopción<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.12</span><span>MCP, APIs públicas, feeds y rendimiento web<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.13</span><span>Checklist técnico GEO y validación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M06</span><span>Entidades y SEO semántico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m06-entidades-seo-semantico/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.1</span><span>Qué es una entidad: entidades frente a palabras clave<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.2</span><span>NER, entity linking y desambiguación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.3</span><span>Knowledge Graphs: tripletas, RDF y ontologías<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.4</span><span>Wikidata y Wikipedia<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.5</span><span>Identidad digital: Entity Home, consolidación y desambiguación de marca<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.6</span><span>Entidades de autor y de organización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.7</span><span>Topic clusters, autoridad temática y coocurrencia<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.8</span><span>Taller: mapa de entidades de una empresa y traslado a la arquitectura<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M07</span><span>Datos estructurados</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m07-datos-estructurados/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.1</span><span>Schema.org y formatos: JSON-LD, Microdata y RDFa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.2</span><span>Grafos de datos estructurados: @id, @graph, sameAs, mainEntity y mainEntityOfPage<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.3</span><span>Tipos corporativos: Organization, LocalBusiness, ProfessionalService, Person, WebSite y WebPage<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.4</span><span>Tipos de contenido: Article, BlogPosting, FAQPage, BreadcrumbList e ItemList<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.5</span><span>Tipos comerciales: Product, Offer, Service, Review, AggregateRating y SoftwareApplication<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.6</span><span>Validación: válido, elegible y beneficioso no son lo mismo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.7</span><span>Implementación en WordPress y comercio electrónico<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.8</span><span>Relación real entre datos estructurados y GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.9</span><span>Laboratorio: generador de JSON-LD<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M08</span><span>Investigación de prompts</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m08-investigacion-prompts/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.1</span><span>Keyword research frente a prompt research<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.2</span><span>Tipología de intenciones conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.3</span><span>Jobs to Be Done y customer journey como generadores de prompts<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.4</span><span>Universos de prompts: construcción y agrupación temática<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.5</span><span>Priorización comercial y limitaciones de los datos de volumen<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.6</span><span>Muestreo representativo y diseño de baterías de prompts<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.7</span><span>Universos de ejemplo por sector<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M09</span><span>Estrategia de contenidos GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m09-estrategia-contenidos-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.1</span><span>Cómo se recuperan fragmentos: answer-first y contenidos autocontenidos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.2</span><span>Claridad, precisión, jerarquía semántica y formatos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.3</span><span>Datos cuantitativos, estadísticas, citas y fuentes primarias<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.4</span><span>Information gain, experiencia de primera mano y estudios propios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.5</span><span>Cobertura temática, content gaps y actualización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.6</span><span>Autoría, transparencia y contenidos generados con IA<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.7</span><span>Tipologías: servicios, fichas de producto, categorías, comparativas, guías de compra y casos de éxito<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.8</span><span>Contenidos multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.9</span><span>Optimización de contenidos existentes: antes y después<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.10</span><span>Sobreoptimización y nivel de evidencia de cada mejora<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B3</span><span>Estrategia y aplicación sectorial</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b3-estrategia-aplicacion-sectorial/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M10</span><span>Autoridad y reputación digital</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m10-autoridad-reputacion-digital/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.1</span><span>E-E-A-T: qué es y qué no es<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.2</span><span>Autoridad temática, autoridad de marca y métricas de terceros<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.3</span><span>Enlaces, brand mentions y menciones sin enlace<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.4</span><span>Corroboración y fuentes externas: earned media, directorios, asociaciones y medios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.5</span><span>Reseñas, foros, comunidades, Reddit, YouTube y LinkedIn<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.6</span><span>Wikipedia y Wikidata en una estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.7</span><span>Consistencia corporativa y análisis de fuentes externas de competidores<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.8</span><span>Metodología GEO off-page completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M11</span><span>GEO local</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m11-geo-local/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.1</span><span>SEO local aplicado a motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.2</span><span>Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.3</span><span>NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.4</span><span>Reseñas, reputación y personalización geográfica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.5</span><span>Medición de visibilidad local en motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.6</span><span>Casos prácticos: clínica, despacho de abogados, restaurante y empresa de servicios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M12</span><span>GEO para comercio electrónico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m12-geo-comercio-electronico/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.1</span><span>Descubrimiento de productos y búsquedas transaccionales conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.2</span><span>Datos de producto: Product, Offer, GTIN, MPN, SKU, atributos y variantes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.3</span><span>Google Merchant Center, feeds, precios, disponibilidad y políticas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.4</span><span>Reseñas, reputación del vendedor, guías de compra y categorías<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.5</span><span>Agentic commerce: agentes de compra y protocolos emergentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.6</span><span>Implementación en WooCommerce, PrestaShop y Shopify<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.7</span><span>Medición de conversiones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M13</span><span>GEO para empresas B2B e industriales</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.1</span><span>Particularidades B2B: ciclos largos, comité de compra y búsquedas técnicas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.2</span><span>Consultas sobre fabricantes, proveedores y recomendaciones industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.3</span><span>Documentación técnica: fichas, especificaciones, certificaciones, normativas, capacidades y catálogos PDF<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.4</span><span>Contenidos para ingenieros y para responsables de compras; sectores de aplicación y comparativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.5</span><span>Casos de éxito y autoridad en nichos especializados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.6</span><span>Mercados internacionales y estrategias multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.7</span><span>Captación de leads y medición comercial<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.8</span><span>Estrategias para fabricantes, distribuidores y servicios industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.9</span><span>Casos: empresas industriales españolas con distinta madurez digital<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B4</span><span>Medición e investigación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b4-medicion-e-investigacion/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M14</span><span>Análisis de competencia GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m14-analisis-competencia-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.1</span><span>Competidores GEO frente a competidores SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.2</span><span>Análisis de menciones, citaciones y recomendaciones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.3</span><span>Dominios y URLs citados, fuentes externas, cobertura temática, entidades y reputación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.4</span><span>Matrices competitivas, oportunidades y priorización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M15</span><span>Medición y analítica GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m15-medicion-analitica-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.1</span><span>Marco de métricas: AI Visibility, Mention Rate, Citation Rate, Recommendation Rate y Share of Voice<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.2</span><span>Presencia por plataforma, intención y temática; orden, sentimiento y precisión<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.3</span><span>Variabilidad y muestreo: repeticiones, tamaño de muestra e intervalos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.4</span><span>Variables de contexto y sesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.5</span><span>Tráfico procedente de IA en GA4<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.6</span><span>Search Console y análisis de logs para medición<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.7</span><span>Herramientas de seguimiento: Ahrefs Brand Radar y alternativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.8</span><span>Dashboards en Looker Studio y reporting<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M16</span><span>Automatización, APIs y MCP</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m16-automatizacion-apis-mcp/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.1</span><span>Arquitecturas de automatización GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.2</span><span>APIs de modelos de lenguaje y de búsqueda<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.3</span><span>APIs de herramientas SEO y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.4</span><span>Model Context Protocol y agentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.5</span><span>Pipeline de monitorización: extracción de menciones y citaciones y clasificación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.6</span><span>Almacenamiento, comparación histórica e informes; n8n y Make<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.7</span><span>Seguridad, protección de datos y prompt injection<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M17</span><span>Investigación científica y experimentación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m17-investigacion-cientifica-experimentacion/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.1</span><span>Lectura crítica de la investigación sobre GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.2</span><span>Diseño experimental: hipótesis, variables y grupos de control<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.3</span><span>Estadística aplicada: tamaño de muestra, significación y repetibilidad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.4</span><span>Sesgos, factores de confusión, correlación y causalidad; límites de los benchmarks<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.5</span><span>Catálogo de experimentos GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.6</span><span>Laboratorio: diseñador de experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B5</span><span>Aplicación profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b5-aplicacion-profesional/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M18</span><span>Auditoría GEO profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m18-auditoria-geo-profesional/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.1</span><span>Metodología y fases; análisis del negocio, objetivos y público<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.2</span><span>Universo de prompts, visibilidad inicial y análisis de plataformas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.3</span><span>SEO técnico y accesibilidad para crawlers<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.4</span><span>Contenidos, semántica, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.5</span><span>Autoridad externa, reputación, presencia local y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.6</span><span>Registro de hallazgos: confirmados, oportunidades e hipótesis<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.7</span><span>Priorización, roadmap, KPIs y validación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.8</span><span>Auditoría de ejemplo completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M19</span><span>Comercialización de servicios GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m19-comercializacion-servicios-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.1</span><span>Definición del servicio, alcance e integración con SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.2</span><span>Tres modalidades: auditoría inicial, servicio recurrente y SEO+GEO avanzado<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.3</span><span>Estimación de horas, costes y presupuestos orientativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.4</span><span>Equipo, procesos internos, documentación y entregables<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.5</span><span>Propuesta comercial, argumentación, cliente adecuado y riesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.6</span><span>Reporting y retorno<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M20</span><span>Proyecto final</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m20-proyecto-final/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.1</span><span>Brief del proyecto, elección de empresa y reglas de trabajo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.2</span><span>Fase 1: diagnóstico, investigación de prompts y benchmark competitivo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.3</span><span>Fase 2: auditoría técnica, análisis semántico, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.4</span><span>Fase 3: optimización de contenidos y estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.5</span><span>Fase 4: medición, dashboard, automatización y experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.6</span><span>Fase 5: roadmap 30/60/90/180, recursos y presentación ejecutiva<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.7</span><span>Rúbrica de evaluación y solución orientativa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+  <p class="nav-heading">Recursos</p>
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../simuladores/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flask-conical"></use></svg><span>Simuladores</span></a></li>
+    <li><a class="nav-link" href="../../../evaluaciones/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard-check"></use></svg><span>Evaluaciones</span></a></li>
+    <li><a class="nav-link" href="../../../biblioteca/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-library"></use></svg><span>Biblioteca</span></a></li>
+    <li><a class="nav-link" href="../../../glosario/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-a"></use></svg><span>Glosario</span></a></li>
+    <li><a class="nav-link" href="../../../plantillas/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-down"></use></svg><span>Plantillas</span></a></li>
+    <li><a class="nav-link" href="../../../proyecto-final/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg><span>Proyecto final</span></a></li>
+  </ul>
+  <p class="nav-legend"><span class="pending-dot" aria-hidden="true"></span> Lección en preparación</p>
+</nav>  <div class="sidebar-backdrop" hidden></div>
+  <main id="contenido" class="main" tabindex="-1">
+<article class="lesson">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <ol>
+      <li><a href="../../../">Inicio</a></li>
+      <li><a href="../../../bloques/b2-optimizacion-tecnica-semantica/">Bloque 2</a></li>
+      <li><a href="../../../modulos/m05-seo-tecnico-aplicado-geo/">Módulo 5</a></li>
+      <li aria-current="page">Lección 5.9</li>
+    </ol>
+  </nav>
+  <header class="lesson-head">
+    <p class="eyebrow">Bloque 2 · Optimización técnica y semántica &nbsp;/&nbsp; Módulo 5 · SEO técnico aplicado al GEO</p>
+    <h1><span class="lesson-code">5.9</span> Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda</h1>
+    <ul class="meta-chips" aria-label="Datos de la lección">
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span><strong>45 min</strong> · teoría 30 min, práctica 15 min</span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg><span>Dificultad: <strong>Experto</strong></span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"></use></svg><span>Revisada el <time datetime="2026-12-21">2026-12-21</time></span></li>
+    </ul>
+<p class="lead">Cada proveedor de IA usa varios agentes con funciones distintas: indexar para su búsqueda, recoger datos para entrenar, visitar páginas cuando un usuario lo pide o expresar una preferencia sin rastrear. Bloquear el equivocado puede sacar a un cliente de las respuestas con búsqueda sin evitar el entrenamiento, o al revés. Esta lección reúne en una tabla lo que documenta cada proveedor a fecha de consulta y enseña a convertir la decisión del cliente en reglas verificables.</p>  </header>
+
+  <section class="lesson-frame" aria-labelledby="objetivos">
+    <div class="frame-col">
+      <h2 id="objetivos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg> Objetivos de aprendizaje</h2>
+      <ul class="check-list"><li>Clasificar los agentes documentados de Google, OpenAI, Anthropic, Perplexity, Microsoft y Apple por función (búsqueda, entrenamiento, usuario, control).</li><li>Predecir la consecuencia documentada de bloquear cada agente.</li><li>Traducir una decisión de negocio en un robots.txt y en reglas de infraestructura coherentes.</li><li>Mantener la política actualizada ante cambios de agentes y documentación.</li></ul>
+    </div>
+    <div class="frame-col">
+      <h2 id="conocimientos-previos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"></use></svg> Conocimientos previos</h2>
+      <ul class="plain-list">
+<li>Módulo 4 (lecciones por plataforma) y lecciones 5.2 y 5.8.</li><li><a href="../../../modulos/m04-ecosistema-motores-generativos/4-2-chatgpt/">4.2 ChatGPT</a></li><li><a href="../../../modulos/m04-ecosistema-motores-generativos/4-5-claude/">4.5 Claude</a></li><li><a href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-2-control-acceso-robots-txt-meta/">5.2 Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet</a></li><li><a href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-8-infraestructura-cdn-cache-firewalls-waf/">5.8 Infraestructura: CDN, caché, firewalls, WAF y Cloudflare</a></li>      </ul>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2 id="introduccion">Introducción</h2>
+<p>En 2023 bastaba con decidir si se bloqueaba GPTBot. A finales de 2026, un robots.txt profesional tiene que contemplar al menos una docena de agentes de seis proveedores, con cuatro funciones distintas, y la documentación cambia cada pocos meses (Google cambió el token de NotebookLM y añadió Google-Agent; Anthropic añadió una señal de preferencia de entrenamiento; Bing está separando controles de entrenamiento y grounding). Esta lección es la referencia operativa del curso. Su caducidad es <strong>alta</strong>: revísala cada trimestre.</p>
+<aside class="callout callout-sencillo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightbulb"></use></svg><span>Explicación sencilla</span></p>
+<p><p class="callout-title">En una frase</p></p>
+<p>Para cada proveedor hay que decidir por separado tres cosas: si puede indexarte para su buscador, si puede usar tu contenido para entrenar y qué hacer con las visitas que piden sus usuarios.</p>
+</aside>
+<h2 id="desarrollo-teorico">Desarrollo teórico</h2>
+<h3 id="cuatro-funciones">Cuatro funciones</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Qué hace</th>
+<th>Efecto documentado de bloquearlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Búsqueda</strong></td>
+<td>Indexa páginas para mostrarlas y citarlas</td>
+<td>Reduce o elimina la visibilidad en ese buscador o asistente</td>
+</tr>
+<tr>
+<td><strong>Entrenamiento</strong></td>
+<td>Recoge contenido que puede usarse para entrenar modelos</td>
+<td>Señal de exclusión de datos futuros; no afecta a la búsqueda según cada proveedor</td>
+</tr>
+<tr>
+<td><strong>Usuario</strong></td>
+<td>Visita una página porque un usuario lo pide en ese momento</td>
+<td>Impide esa visita (si el agente respeta robots.txt)</td>
+</tr>
+<tr>
+<td><strong>Control</strong></td>
+<td>Token sin rastreo propio que expresa una preferencia de uso</td>
+<td>Cambia el uso permitido, no el acceso</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabla-agentes-documentados-consulta-2026-12-21">Tabla de agentes documentados (consulta 2026-12-21)</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Proveedor</th>
+<th>Búsqueda</th>
+<th>Entrenamiento / control</th>
+<th>Usuario</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google</strong></td>
+<td>Googlebot (Búsqueda, AI Overviews, AI Mode)</td>
+<td>Google-Extended (token: entrenamiento de Gemini y grounding fuera de la Búsqueda)</td>
+<td>Fetchers de usuario: Google-Agent, Google-GeminiNotebook, Google-Read-Aloud… (generalmente ignoran robots.txt)</td>
+<td>Exclusión de funciones generativas: control de Search Console (S030). Señal común <code>__usage_ai-training</code> anunciada para 2027 (S089)</td>
+</tr>
+<tr>
+<td><strong>OpenAI</strong></td>
+<td>OAI-SearchBot (ChatGPT search)</td>
+<td>GPTBot</td>
+<td>ChatGPT-User (robots.txt puede no aplicarse)</td>
+<td>OAI-AdsBot para anuncios (S002)</td>
+</tr>
+<tr>
+<td><strong>Anthropic</strong></td>
+<td>Claude-SearchBot</td>
+<td>ClaudeBot (+ señal de preferencia desde octubre de 2026)</td>
+<td>Claude-User (respeta robots.txt)</td>
+<td>Admite Crawl-delay (S003)</td>
+</tr>
+<tr>
+<td><strong>Perplexity</strong></td>
+<td>PerplexityBot (no entrena modelos fundacionales)</td>
+<td>—</td>
+<td>Perplexity-User (generalmente ignora robots.txt)</td>
+<td>IP publicadas (S006)</td>
+</tr>
+<tr>
+<td><strong>Microsoft</strong></td>
+<td>Bingbot (índice de Bing, grounding de Copilot y socios)</td>
+<td>Controles en transición: «AI Training» y «AI Grounding» (S075, fuente secundaria)</td>
+<td>—</td>
+<td>Medición en Bing Webmaster Tools (S073)</td>
+</tr>
+<tr>
+<td><strong>Apple</strong></td>
+<td>Applebot (Spotlight, Siri, Safari; sigue a Googlebot si no se le nombra)</td>
+<td>Applebot-Extended (token, no rastrea)</td>
+<td>—</td>
+<td>Puede renderizar JavaScript (S105)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Otros agentes que aparecen en listas de bloqueo (Amazonbot, Bytespider, CCBot, meta-externalagent; S103) no se han verificado en este curso con documentación de su proveedor. Si un cliente pregunta por ellos, consulta la documentación oficial antes de decidir y anota la fecha.</p>
+<h3 id="consecuencias-cada-decision">Consecuencias de cada decisión</h3>
+<ul>
+<li><strong>Bloquear un agente de búsqueda</strong> (OAI-SearchBot, Claude-SearchBot, PerplexityBot): el sitio deja de ser candidato en ese buscador. Es lo que más visibilidad cuesta.</li>
+<li><strong>Bloquear Googlebot</strong> para «salir de la IA»: saca el sitio de toda la Búsqueda de Google. Para excluirse solo de AI Overviews y AI Mode existe el control de Search Console (S030).</li>
+<li><strong>Bloquear un agente o token de entrenamiento</strong>: los proveedores documentan que no afecta a su búsqueda (S002, S003, S005, S105). Lo ya recogido no se borra.</li>
+<li><strong>Bloquear agentes de usuario</strong>: puede impedir que un asistente lea la página cuando el usuario la menciona. Algunos generalmente ignoran robots.txt (S006, S090) o pueden no aplicarlo (S002): para impedirlo de verdad hacen falta reglas en el servidor o la CDN (lección 5.8).</li>
+</ul>
+<aside class="callout callout-pregunta">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pregunta para reflexionar</span></p>
+<p class="callout-title">Un cliente quiere «bloquear la IA» pero seguir en Google y en ChatGPT search. ¿Qué agentes bloqueas?</p>
+<details class="reveal reveal-respuesta">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Ver respuesta razonada</span></summary>
+<p>Los de entrenamiento y los tokens de control: GPTBot, ClaudeBot, Google-Extended, Applebot-Extended (y los demás que decida tras verificar su documentación). No bloquearía Googlebot ni OAI-SearchBot. Le explicaría que «la IA» no es una cosa: AI Overviews se controla con Search Console y los agentes de usuario pueden no respetar robots.txt.</p>
+</details>
+</aside>
+<h2 id="explicacion-tecnica-avanzada">Explicación técnica avanzada</h2>
+<h3 id="herencias-reservas">Herencias y reservas</h3>
+<ul>
+<li>Un agente sin grupo propio usa <code>*</code>; algunos usan antes el grupo de otro agente (Applebot → Googlebot, S105; rastreadores especializados de Google → Googlebot, S092).</li>
+<li>Un grupo propio <strong>sustituye</strong> al general: repite las exclusiones (lección 5.2).</li>
+<li>Los tokens de control (Google-Extended, Applebot-Extended) solo tienen sentido con <code>Disallow</code>; no hace falta permitirlos.</li>
+</ul>
+<h3 id="politica-robots-txt">Política frente a robots.txt</h3>
+<p>La política es una decisión de negocio (¿queremos que nuestro contenido entrene modelos?, ¿qué valor tiene aparecer en cada asistente?); robots.txt y la CDN son su implementación. Documentar la política por separado permite revisar la implementación cuando cambian los agentes sin reabrir la discusión con el cliente.</p>
+<h3 id="senales-evolucion">Señales en evolución</h3>
+<p>Hay tres movimientos que pueden cambiar esta tabla en 2027 y que conviene vigilar:</p>
+<ol>
+<li><strong>Señal común de entrenamiento de Google</strong> (<code>__usage_ai-training</code>), anunciada para principios de 2027 (S089).</li>
+<li><strong>Preferencias de uso estandarizadas</strong> (borradores del grupo aipref del IETF, que Anthropic ya reconoce en parte, S003).</li>
+<li><strong>Separación de entrenamiento y grounding en Bing</strong> (S075).</li>
+</ol>
+<div class="sim-mount" data-sim="robots"><p class="noscript-note">Este simulador necesita JavaScript.</p></div>
+
+<h2 id="diagramas-visualizaciones">Diagramas y visualizaciones</h2>
+<figure class="diagram"><svg viewBox="0 0 780 222" role="img" aria-labelledby="m04b-t m04b-d" xmlns="http://www.w3.org/2000/svg">
+<title id="m04b-t">Tres tipos de agentes de usuario de las plataformas de IA</title>
+<desc id="m04b-d">Comparación en tres columnas. Rastreador de búsqueda: indexa para mostrar y enlazar páginas en respuestas (OAI-SearchBot, Claude-SearchBot, PerplexityBot); bloquearlo reduce o elimina la visibilidad. Rastreador de entrenamiento: recoge contenido que puede usarse para entrenar modelos (GPTBot, ClaudeBot) o token de control (Google-Extended); bloquearlo no afecta a la búsqueda según la documentación. Fetcher activado por el usuario: visita una página porque un usuario lo pide (ChatGPT-User, Claude-User, Perplexity-User); puede no respetar robots.txt.</desc>
+<defs><marker id="m04b-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-box-hl" x="10.0" y="10" width="240.0" height="202" rx="10"/>
+<text class="dg-title" x="130.0" y="38" text-anchor="middle">Búsqueda</text>
+<text class="dg-small" x="24.0" y="64">• OAI-SearchBot ·</text>
+<text class="dg-small" x="24.0" y="81">  Claude-SearchBot</text>
+<text class="dg-small" x="24.0" y="106">• PerplexityBot · Bingbot</text>
+<text class="dg-small" x="24.0" y="131">• Indexa para citar y enlazar</text>
+<text class="dg-small" x="24.0" y="156">• Bloquearlo: menos</text>
+<text class="dg-small" x="24.0" y="173">  visibilidad</text>
+<rect class="dg-box" x="270.0" y="10" width="240.0" height="202" rx="10"/>
+<text class="dg-title" x="390.0" y="38" text-anchor="middle">Entrenamiento</text>
+<text class="dg-small" x="284.0" y="64">• GPTBot · ClaudeBot</text>
+<text class="dg-small" x="284.0" y="89">• Google-Extended (token)</text>
+<text class="dg-small" x="284.0" y="114">• Datos para entrenar modelos</text>
+<text class="dg-small" x="284.0" y="139">• No decide la búsqueda (según</text>
+<text class="dg-small" x="284.0" y="156">  docs)</text>
+<rect class="dg-box" x="530.0" y="10" width="240.0" height="202" rx="10"/>
+<text class="dg-title" x="650.0" y="38" text-anchor="middle">A petición del usuario</text>
+<text class="dg-small" x="544.0" y="64">• ChatGPT-User · Claude-User</text>
+<text class="dg-small" x="544.0" y="89">• Perplexity-User</text>
+<text class="dg-small" x="544.0" y="114">• Visita al responder</text>
+<text class="dg-small" x="544.0" y="139">• Puede no seguir robots.txt</text>
+</svg>
+</figure>
+
+<p>El diagrama del módulo 4 resume las tres funciones con agente propio; los tokens de control se añaden como cuarta categoría en esta lección.</p>
+<h2 id="ejemplos">Ejemplos</h2>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Medio de comunicación regional (simulación educativa)</p></p>
+<p>Un periódico quiere tráfico desde asistentes pero negociar licencias de entrenamiento. Política: búsqueda permitida (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot, Bingbot, Applebot); entrenamiento bloqueado (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended); agentes de usuario permitidos. Implementación en robots.txt y regla de CDN coherente. Revisión trimestral.</p>
+</aside>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Fabricante que quiere máxima difusión (simulación educativa)</p></p>
+<p>Un fabricante de componentes quiere que cualquier modelo conozca sus especificaciones. Política: permitir todo, incluidos los agentes de entrenamiento. Es una decisión legítima: no hay una política «correcta» universal.</p>
+</aside>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Clínica con área privada (simulación educativa)</p></p>
+<p>Política: búsqueda y usuario permitidos en contenido público; entrenamiento bloqueado; área de pacientes protegida con autenticación (robots.txt no es seguridad) y excluida en todos los grupos.</p>
+</aside>
+<h2 id="aplicaciones-profesionales">Aplicaciones profesionales</h2>
+<aside class="callout callout-aplicacion">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg><span>Aplicación profesional</span></p>
+<p><p class="callout-title">Servicio de política de acceso para IA</p></p>
+<ul>
+<li>Entrevista con el cliente: objetivos de visibilidad, postura sobre entrenamiento, áreas privadas, licencias.</li>
+<li>Documento de política con fecha, fuentes y responsable.</li>
+<li>Implementación en robots.txt (simulador o fragmento de código) y en CDN o WAF.</li>
+<li>Validación: analizador de robots.txt, registros (lección 5.10) y panel de la CDN.</li>
+<li>Revisión trimestral de la documentación de cada proveedor (esta lección tiene caducidad alta).</li>
+</ul>
+</aside>
+<h2 id="ejemplos-implementacion">Ejemplos de implementación</h2>
+<ol>
+<li><strong>Plantilla de política</strong> con las cuatro funciones por proveedor y la decisión del cliente.</li>
+<li><strong>Generación</strong> del robots.txt a partir de la política (simulador de la lección o script).</li>
+<li><strong>Pruebas</strong> con el analizador: cada agente frente a URL públicas y privadas.</li>
+<li><strong>CDN</strong>: reglas por agente verificado coherentes con robots.txt.</li>
+<li><strong>Search Console</strong>: si el cliente quiere salir de AI Overviews y AI Mode, el control de IA generativa (S030), no robots.txt.</li>
+</ol>
+<h2 id="fragmentos-codigo">Fragmentos de código</h2>
+<p>Generación de robots.txt a partir de una política por función. Código ejecutado; la salida se muestra debajo. Los agentes de usuario permitidos y los de búsqueda heredan el grupo general, así que también respetan las rutas privadas.</p>
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code><span class="c1"># Política por función -&gt; robots.txt (agentes documentados en el curso, consulta 2026-12-21)</span>
+<span class="n">AGENTES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"busqueda"</span><span class="p">:</span>      <span class="p">[</span><span class="s2">"Googlebot"</span><span class="p">,</span> <span class="s2">"Bingbot"</span><span class="p">,</span> <span class="s2">"OAI-SearchBot"</span><span class="p">,</span> <span class="s2">"Claude-SearchBot"</span><span class="p">,</span> <span class="s2">"PerplexityBot"</span><span class="p">,</span> <span class="s2">"Applebot"</span><span class="p">],</span>
+    <span class="s2">"entrenamiento"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"GPTBot"</span><span class="p">,</span> <span class="s2">"ClaudeBot"</span><span class="p">,</span> <span class="s2">"Google-Extended"</span><span class="p">,</span> <span class="s2">"Applebot-Extended"</span><span class="p">],</span>
+    <span class="s2">"usuario"</span><span class="p">:</span>       <span class="p">[</span><span class="s2">"ChatGPT-User"</span><span class="p">,</span> <span class="s2">"Claude-User"</span><span class="p">,</span> <span class="s2">"Perplexity-User"</span><span class="p">],</span>
+<span class="p">}</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">robots</span><span class="p">(</span><span class="n">politica</span><span class="p">,</span> <span class="n">privadas</span><span class="p">,</span> <span class="n">sitemap</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">bloqueados</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">politica</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">d</span> <span class="o">==</span> <span class="s2">"bloquear"</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">AGENTES</span><span class="p">[</span><span class="n">f</span><span class="p">]]</span>
+    <span class="n">lineas</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">bloqueados</span><span class="p">:</span>
+        <span class="n">lineas</span> <span class="o">+=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"User-agent: </span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">bloqueados</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"Disallow: /"</span><span class="p">,</span> <span class="s2">""</span><span class="p">]</span>
+    <span class="n">lineas</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">"User-agent: *"</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"Disallow: </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">privadas</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">sitemap</span><span class="p">:</span>
+        <span class="n">lineas</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">""</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Sitemap: </span><span class="si">{</span><span class="n">sitemap</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lineas</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">robots</span><span class="p">({</span><span class="s2">"busqueda"</span><span class="p">:</span> <span class="s2">"permitir"</span><span class="p">,</span> <span class="s2">"entrenamiento"</span><span class="p">:</span> <span class="s2">"bloquear"</span><span class="p">,</span> <span class="s2">"usuario"</span><span class="p">:</span> <span class="s2">"permitir"</span><span class="p">},</span>
+             <span class="p">[</span><span class="s2">"/area-clientes/"</span><span class="p">,</span> <span class="s2">"/carrito/"</span><span class="p">],</span> <span class="s2">"https://valvulas.example/sitemap.xml"</span><span class="p">))</span>
+</code></pre></div></div>
+
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code>User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: *
+Disallow: /area-clientes/
+Disallow: /carrito/
+
+Sitemap: https://valvulas.example/sitemap.xml
+</code></pre></div></div>
+
+<p>Si se bloqueara Googlebot y se permitiera Applebot, este generador simple fallaría: Applebot heredaría el bloqueo de Googlebot (S105). El simulador de la lección detecta y corrige ese caso añadiendo un grupo explícito.</p>
+<h2 id="comparativas">Comparativas</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Objetivo del cliente</th>
+<th>Agentes a bloquear</th>
+<th>Lo que no se consigue con robots.txt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Máxima visibilidad</td>
+<td>Ninguno</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Visibilidad sí, entrenamiento no</td>
+<td>GPTBot, ClaudeBot, Google-Extended, Applebot-Extended</td>
+<td>Retirar lo ya recogido; frenar agentes de usuario que no respetan robots.txt</td>
+</tr>
+<tr>
+<td>Fuera de AI Overviews, dentro de Google</td>
+<td>Ninguno en robots.txt</td>
+<td>Se hace con el control de Search Console (S030)</td>
+</tr>
+<tr>
+<td>Fuera de todos los asistentes</td>
+<td>Agentes de búsqueda, entrenamiento y usuario</td>
+<td>Agentes que no respetan robots.txt; menciones desde fuentes de terceros</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="errores-habituales">Errores habituales</h2>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Bloquear GPTBot creyendo que se sale de ChatGPT search</p></p>
+<p>ChatGPT search depende de OAI-SearchBot (S002).</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Bloquear Googlebot para salir de AI Overviews</p></p>
+<p>Saca el sitio de toda la Búsqueda. Usa el control de Search Console (S030).</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Copiar listas de agentes de blogs sin fecha</p></p>
+<p>Los nombres cambian (Google-NotebookLM → Google-GeminiNotebook, S090). Usa la documentación oficial y anota la fecha.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Política sin dueño</p></p>
+<p>Sin responsable y revisión periódica, robots.txt se queda obsoleto en meses.</p>
+</aside>
+<h2 id="mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</h2>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Si bloqueo los bots de entrenamiento, los modelos dejarán de recomendar mi marca»</p></p>
+<p>Lo ya aprendido no se borra y los modelos pueden mencionar un dominio porque otros sitios lo mencionan (S005). El efecto futuro no está documentado. Nivel D.</p>
+</aside>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Permitir GPTBot mejora la visibilidad en ChatGPT search»</p></p>
+<p>OpenAI documenta funciones separadas (S002). No hay evidencia de que permitir el entrenamiento mejore la búsqueda. Nivel D.</p>
+</aside>
+<h2 id="ejercicio-practico">Ejercicio práctico</h2>
+<aside class="callout callout-ejercicio">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pencil"></use></svg><span>Ejercicio</span></p>
+<p><p class="callout-title">Política para un despacho profesional</p></p>
+<p>Un despacho de abogados quiere: aparecer en Google (incluido AI Overviews), en ChatGPT search, en Claude y en Perplexity; que su contenido no entrene modelos de OpenAI, Anthropic, Google ni Apple; que nadie rastree <code>/intranet/</code> ni <code>/clientes/</code>; y que los asistentes puedan leer sus artículos cuando un usuario los cite.</p>
+<ol>
+<li>Rellena la tabla de decisiones por agente.</li>
+<li>Genera el robots.txt con el simulador y compruébalo con las rutas <code>/</code>, <code>/blog/despido-improcedente</code>, <code>/intranet/</code> y <code>/clientes/expediente-42</code>.</li>
+<li>Indica qué parte de los objetivos requiere medidas fuera de robots.txt.</li>
+</ol>
+<details class="reveal reveal-solucion">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Solución razonada</span></summary>
+<ol>
+<li>Permitir: Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot, Applebot, ChatGPT-User, Claude-User, Perplexity-User. Bloquear: GPTBot, ClaudeBot, Google-Extended, Applebot-Extended.</li>
+<li>Con el preset «Búsqueda sí, entrenamiento no» y las rutas privadas, el analizador debe dar «Permitido» en <code>/</code> y en el artículo para los agentes permitidos y «Bloqueado» en las rutas privadas para todos; «Bloqueado» en todo para los de entrenamiento.</li>
+<li><code>/intranet/</code> y <code>/clientes/</code> deben protegerse con autenticación (robots.txt es voluntario y algunos agentes de usuario no lo respetan). Lo ya recogido para entrenamiento antes del bloqueo no se retira. Y ninguna configuración garantiza aparecer en los asistentes.</li>
+</ol>
+</details>
+</aside>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Cada proveedor usa agentes con funciones distintas: búsqueda, entrenamiento, usuario y tokens de control.</li>
+<li>Bloquear un agente de búsqueda cuesta visibilidad; bloquear entrenamiento no afecta a la búsqueda según cada proveedor (S002, S003, S005, S105).</li>
+<li>Para salir de AI Overviews y AI Mode sin salir de Google existe el control de Search Console (S030).</li>
+<li>Algunos agentes de usuario no respetan robots.txt (S002, S006, S090): para impedirlos hace falta infraestructura.</li>
+<li>La documentación cambia: política escrita, fecha de consulta y revisión trimestral.</li>
+</ul>
+
+    <h2 id="evaluacion">Preguntas de evaluación</h2>
+    <p>Responde y comprueba cada pregunta. Verás por qué la respuesta correcta lo es y por qué fallan las alternativas. Nada de lo que respondas se guarda: al recargar la página, la evaluación empieza de cero.</p>
+    <div class="quiz-mount" data-quiz="page"></div>
+
+    <h2 id="profundizar-ia">Profundizar con IA (opcional)</h2>
+    <div class="ia-mount"></div>
+
+    <h2 id="conceptos-fundamentales">Conceptos fundamentales</h2>
+    <dl class="concept-list">
+      <div><dt><a href="../../../glosario/#rastreador-ia">Rastreador de IA</a></dt><dd>Programa automático de una empresa de IA que descarga páginas web para un fin concreto: indexarlas para su buscador o recoger datos de entrenamiento.</dd></div>
+      <div><dt><a href="../../../glosario/#fetcher-usuario">Fetcher activado por el usuario</a></dt><dd>Agente que visita una página en el momento en que un usuario pide algo al asistente, en lugar de rastrear la web por su cuenta.</dd></div>
+      <div><dt><a href="../../../glosario/#google-extended">Google-Extended</a></dt><dd>Nombre que se usa en robots.txt para indicar a Google si el contenido puede usarse para entrenar y fundamentar sus productos de IA generativa fuera de la Búsqueda.</dd></div>
+      <div><dt><a href="../../../glosario/#robots-txt">robots.txt</a></dt><dd>Archivo de texto en la raíz de un host que indica a los rastreadores qué rutas pueden pedir.</dd></div>
+    </dl>
+
+    <h2 id="nivel-evidencia">Nivel de evidencia de las afirmaciones principales</h2>
+    <div class="table-wrap" tabindex="0">
+      <table class="evidence-table">
+        <thead><tr><th scope="col">Afirmación</th><th scope="col">Nivel</th><th scope="col">Tipo</th><th scope="col">Fuentes</th></tr></thead>
+        <tbody>
+          <tr><td>OAI-SearchBot permite aparecer en ChatGPT search; GPTBot recoge datos para entrenamiento; ChatGPT-User realiza visitas iniciadas por usuarios y robots.txt puede no aplicarse.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial (OpenAI)</td><td><a href="#fuente-S002">OpenAI, crawlers</a></td></tr>
+          <tr><td>Google-Extended y Applebot-Extended no rastrean: son tokens que controlan el uso para entrenamiento (y, en Google, para grounding fuera de la Búsqueda); bloquearlos no afecta a la búsqueda.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial (Google, Apple)</td><td><a href="#fuente-S005">Google-Extended</a>, <a href="#fuente-S089">Google, 2026 (rastreadores comunes de Google)</a>, <a href="#fuente-S105">Apple, 2026 (Applebot)</a></td></tr>
+          <tr><td>Los fetchers activados por el usuario de Google generalmente ignoran robots.txt; entre ellos está Google-Agent, usado por agentes que navegan y actúan a petición del usuario.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial (Google)</td><td><a href="#fuente-S090">Google, 2026 (fetchers activados por el usuario)</a></td></tr>
+          <tr><td>Google ha anunciado la intención de admitir una señal común de entrenamiento de IA (user-agent: __usage_ai-training) a principios de 2027.</td><td><span class="evidence-badge ev-A">A</span></td><td>Anuncio de intención en documentación oficial (Google); no disponible a la fecha de consulta</td><td><a href="#fuente-S089">Google, 2026 (rastreadores comunes de Google)</a></td></tr>
+          <tr><td>Bloquear los agentes de entrenamiento reduce la probabilidad de que un modelo mencione la marca en el futuro.</td><td><span class="evidence-badge ev-D">D</span></td><td>Especulación: los proveedores no documentan ese efecto</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend-evidence"><span class="evidence-badge ev-A">A</span> Confirmado oficialmente · <span class="evidence-badge ev-B">B</span> Respaldado por evidencia empírica · <span class="evidence-badge ev-C">C</span> Hipótesis razonable · <span class="evidence-badge ev-D">D</span> Especulación o evidencia insuficiente</p>
+
+    <h2 id="fuentes">Fuentes bibliográficas</h2>
+    <ol class="source-list">
+      <li id="fuente-S002">
+        <p class="src-title"><a href="https://developers.openai.com/api/docs/bots" rel="noopener noreferrer" target="_blank">Overview of OpenAI Crawlers<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">OpenAI · OpenAI · Sin fecha visible · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> OAI-SearchBot controla la inclusión en ChatGPT search; GPTBot se usa para entrenamiento; ChatGPT-User actúa a petición del usuario y puede no aplicar robots.txt.</p>
+        <p><strong>Limitaciones:</strong> Documentación cambiante; no describe criterios de selección ni de citación de fuentes.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S003">
+        <p class="src-title"><a href="https://support.claude.com/en/articles/8896518" rel="noopener noreferrer" target="_blank">Robots.txt controls (ClaudeBot, Claude-User, Claude-SearchBot)<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Anthropic · Anthropic · Centro de ayuda de Claude · 2026-11-04 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> ClaudeBot (entrenamiento), Claude-User (acceso a petición del usuario) y Claude-SearchBot (indexación para búsqueda) se controlan por separado; reglas por subdominio.</p>
+        <p><strong>Limitaciones:</strong> No describe criterios de citación.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S005">
+        <p class="src-title"><a href="https://developers.google.com/crawling/docs/google-extended" rel="noopener noreferrer" target="_blank">Overview of the Google-Extended token<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google · 2026-11-24 (actualización) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Controla entrenamiento y grounding fuera de Search; no afecta a la inclusión ni al ranking en Search ni a AI Overviews/AI Mode.</p>
+        <p><strong>Limitaciones:</strong> No enumera todos los productos cubiertos.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S006">
+        <p class="src-title"><a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers.md" rel="noopener noreferrer" target="_blank">Perplexity Crawlers<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Perplexity · Perplexity · Sin fecha visible · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> PerplexityBot muestra y enlaza webs en resultados y no se usa para entrenar modelos fundacionales; Perplexity-User actúa a petición del usuario y generalmente ignora robots.txt.</p>
+        <p><strong>Limitaciones:</strong> Lo declarado por la empresa; existe controversia pública sobre rastreo no declarado.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S088">
+        <p class="src-title"><a href="https://developers.google.com/crawling/docs/crawlers-fetchers/overview" rel="noopener noreferrer" target="_blank">Overview of Google crawlers and fetchers (user agents)<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google for Developers (Crawling infrastructure) · 2026-06-12 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Google clasifica sus agentes en rastreadores comunes (respetan siempre robots.txt en rastreos automáticos), rastreadores de casos especiales y fetchers activados por el usuario; se identifican por user-agent, IP y DNS inverso; admiten HTTP/1.1 y HTTP/2, gzip, deflate y Brotli; por defecto procesan los primeros 15 MB de un archivo (Googlebot puede usar un límite menor); admiten ETag y Last-Modified para caché.</p>
+        <p><strong>Limitaciones:</strong> Fecha de «última actualización» de la página; los límites pueden variar por producto y tipo de archivo.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S089">
+        <p class="src-title"><a href="https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers" rel="noopener noreferrer" target="_blank">Google&#39;s common crawlers and user agents<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google for Developers (Crawling infrastructure) · 2026-12-04 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Lista los tokens Googlebot, Googlebot-Image, Googlebot-Video, Googlebot-News, Google-InspectionTool, GoogleOther, Google-CloudVertexBot y Google-Extended, con los productos a los que afecta cada uno; Google-Extended es solo un token de control en robots.txt (el rastreo se hace con los agentes habituales); Google indica su intención de admitir una señal común de entrenamiento de IA (user-agent: __usage_ai-training) a principios de 2027.</p>
+        <p><strong>Limitaciones:</strong> La señal común de entrenamiento es un anuncio de intención, no una función disponible a la fecha de consulta.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S090">
+        <p class="src-title"><a href="https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent" rel="noopener noreferrer" target="_blank">Google User-Triggered Fetchers<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google for Developers (Crawling infrastructure) · 2026-11-27 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Los fetchers activados por el usuario (Google-Agent, Google-GeminiNotebook, Google-Read-Aloud, FeedFetcher-Google, Google-Site-Verification, Chrome-Lighthouse, entre otros) «generalmente ignoran» robots.txt porque la petición la origina un usuario; Google-Agent lo usan agentes en la infraestructura de Google para navegar y actuar a petición del usuario.</p>
+        <p><strong>Limitaciones:</strong> La lista no es exhaustiva y cambia con frecuencia (Google-NotebookLM se sustituye por Google-GeminiNotebook).</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S105">
+        <p class="src-title"><a href="https://support.apple.com/en-us/119829" rel="noopener noreferrer" target="_blank">About Applebot<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Apple · Apple Support · 2026-09-04 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Applebot alimenta la búsqueda de Spotlight, Siri y Safari y sus datos pueden usarse para entrenar modelos de Apple; Applebot-Extended no rastrea: controla el uso para entrenamiento y bloquearlo no saca de los resultados; si robots.txt no menciona Applebot pero sí Googlebot, Applebot sigue las reglas de Googlebot; verificación por DNS inverso (*.applebot.apple.com) o applebot.json; puede renderizar páginas.</p>
+        <p><strong>Limitaciones:</strong> Documentación del proveedor.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S073">
+        <p class="src-title"><a href="https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview" rel="noopener noreferrer" target="_blank">Introducing AI Performance in Bing Webmaster Tools Public Preview<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Krishna Madhavan, Meenaz Merchant, Fabrice Canel, Saral Nigam · Microsoft Bing (Bing Webmaster Blog) · 2026-02-10 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> El informe muestra citas en Microsoft Copilot, resúmenes generados por IA en Bing e integraciones de socios seleccionados: total de citas, media de páginas citadas por día, consultas de grounding (muestra), actividad por URL y tendencias; no indica posición ni papel de la página en la respuesta.</p>
+        <p><strong>Limitaciones:</strong> Vista previa pública; los datos de consultas de grounding son una muestra; métricas en evolución (se añadieron intenciones, temas y cuota de citas en junio de 2026).</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S075">
+        <p class="src-title"><a href="https://www.seroundtable.com/bing-webmaster-tools-temporary-ai-preferences-42774.html" rel="noopener noreferrer" target="_blank">Bing Webmaster Tools Rolls Out Temporary AI Preferences<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Barry Schwartz · Search Engine Roundtable · 2026-12-15 · <span class="evidence-badge ev-C">C</span></p>
+        <p><strong>Respalda:</strong> Bing sustituye progresivamente NOARCHIVE y NOCACHE por controles separados de «AI Training» (robots.txt o etiquetas) y «AI Grounding» (meta etiquetas o cabeceras HTTP); preferencia temporal de grounding en Bing Webmaster Tools desde el 15 de diciembre de 2026, fechas clave 1 de febrero y 1 de marzo de 2027; no afecta a la elegibilidad en la búsqueda tradicional.</p>
+        <p><strong>Limitaciones:</strong> Fuente secundaria basada en una publicación de un responsable de Microsoft en LinkedIn; no se ha podido consultar documentación oficial de la sintaxis; información muy reciente y sujeta a cambios.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S030">
+        <p class="src-title"><a href="https://support.google.com/webmasters/answer/16908024" rel="noopener noreferrer" target="_blank">Search generative AI control (Search Console Help)<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google Search Console (ayuda oficial) · Desplegado a todos los sitios el 2026-08-31 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Con «Excluir», los enlaces y el contenido del sitio no aparecen en AI Overviews, AI Mode ni en las funciones generativas de Discover y no se usan para generar respuestas; no afecta al ranking ni a la inclusión en el resto de Search. No afecta al entrenamiento: para eso está Google-Extended.</p>
+        <p><strong>Limitaciones:</strong> Control específico de Google; no afecta a otros motores. Documentación cambiante.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S103">
+        <p class="src-title"><a href="https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/" rel="noopener noreferrer" target="_blank">Managed robots.txt<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Cloudflare · Cloudflare Docs · 2026-11-02 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Al activarlo, Cloudflare antepone al robots.txt del origen la política Content Signals (por ejemplo «Content-signal: search=yes, ai-train=no») y bloques Disallow para Amazonbot, Applebot-Extended, Bytespider, CCBot, ClaudeBot, Google-Extended, GPTBot y meta-externalagent; si no existe robots.txt, lo crea; Search Console puede marcar esas directivas como no reconocidas.</p>
+        <p><strong>Limitaciones:</strong> Las Content Signals son una propuesta de Cloudflare sin adopción documentada por los proveedores de IA; robots.txt es voluntario.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S086">
+        <p class="src-title"><a href="https://www.rfc-editor.org/rfc/rfc9309.html" rel="noopener noreferrer" target="_blank">RFC 9309: Robots Exclusion Protocol<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">M. Koster, G. Illyes, H. Zeller, L. Sassman · IETF (Standards Track) · 2022-09 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Los rastreadores deben seguir el grupo cuyo user-agent coincide con su token de producto (sin distinguir mayúsculas) y, si no hay ninguno, el grupo «*»; prevalece la coincidencia más específica (la de más octetos); ante reglas allow y disallow equivalentes debería usarse allow; no deberían usar la copia en caché más de 24 horas salvo que robots.txt sea inaccesible.</p>
+        <p><strong>Limitaciones:</strong> Es un protocolo voluntario: no impide técnicamente el acceso; las extensiones (Crawl-delay, señales de IA) quedan fuera del estándar.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S092">
+        <p class="src-title"><a href="https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec" rel="noopener noreferrer" target="_blank">How Google interprets the robots.txt specification<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google for Developers (Crawling infrastructure) · 2026-12-04 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> robots.txt se aplica al host, protocolo y puerto donde está; Google sigue hasta 5 redirecciones; 4xx (salvo 429) equivale a sin restricciones; 5xx o 429 detienen el rastreo 12 horas y después se usa la última copia válida hasta 30 días; caché de hasta 24 horas; límite de 500 KiB; campos admitidos user-agent, allow, disallow y sitemap (crawl-delay no); comodines * y $; gana la regla más específica por longitud de ruta y, en empate, la menos restrictiva.</p>
+        <p><strong>Limitaciones:</strong> Describe el comportamiento de Google; otros rastreadores pueden diferir.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+    </ol>
+
+    <h2 id="fecha-revision">Fecha de última revisión</h2>
+    <p>Contenido revisado el <time datetime="2026-12-21">2026-12-21</time>. Esta lección contiene información de <strong>caducidad alta</strong>.</p>
+
+    <h2 id="relacionadas">Contenidos relacionados</h2>
+    <ul class="related-list">
+<li>5.10 Análisis de logs <span class="tag tag-muted">en preparación</span></li><li>5.13 Checklist técnico GEO y validación <span class="tag tag-muted">en preparación</span></li><li>18.3 SEO técnico y accesibilidad para crawlers <span class="tag tag-muted">en preparación</span></li><li>19.1 Definición del servicio, alcance e integración con SEO <span class="tag tag-muted">en preparación</span></li><li><a href="../../../simuladores/robots/">Simulador: Analizador y generador de robots.txt</a> (versión a pantalla completa)</li>    </ul>
+  </div>
+
+  <nav class="pager" aria-label="Lecciones anterior y siguiente">
+<a class="pager-link prev" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-8-infraestructura-cdn-cache-firewalls-waf/" rel="prev"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg><span><small>Anterior</small>5.8 Infraestructura: CDN, caché, firewalls, WAF y Cloudflare</span></a><a class="pager-link next" href="../../../programa/"><span><small>Siguiente</small>Programa formativo</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></a>  </nav>
+</article>
+<script type="application/json" id="page-terms">{"fetcher-usuario": {"def": "Agente que visita una p\u00e1gina en el momento en que un usuario pide algo al asistente, en lugar de rastrear la web por su cuenta.", "term": "Fetcher activado por el usuario"}, "google-extended": {"def": "Nombre que se usa en robots.txt para indicar a Google si el contenido puede usarse para entrenar y fundamentar sus productos de IA generativa fuera de la B\u00fasqueda.", "term": "Google-Extended"}, "rastreador-ia": {"def": "Programa autom\u00e1tico de una empresa de IA que descarga p\u00e1ginas web para un fin concreto: indexarlas para su buscador o recoger datos de entrenamiento.", "term": "Rastreador de IA"}, "robots-txt": {"def": "Archivo de texto en la ra\u00edz de un host que indica a los rastreadores qu\u00e9 rutas pueden pedir.", "term": "robots.txt"}}</script>
+<script type="application/json" id="ia-context">{"block": "Optimizaci\u00f3n t\u00e9cnica y sem\u00e1ntica", "concepts": ["Rastreador de IA", "Fetcher activado por el usuario", "Google-Extended", "robots.txt"], "course": "GEO Academy", "lesson": "Lecci\u00f3n 5.9. Crawlers de IA: entrenamiento, b\u00fasqueda y recuperaci\u00f3n bajo demanda", "module": "M\u00f3dulo 5. SEO t\u00e9cnico aplicado al GEO", "objectives": ["Clasificar los agentes documentados de Google, OpenAI, Anthropic, Perplexity, Microsoft y Apple por funci\u00f3n (b\u00fasqueda, entrenamiento, usuario, control).", "Predecir la consecuencia documentada de bloquear cada agente.", "Traducir una decisi\u00f3n de negocio en un robots.txt y en reglas de infraestructura coherentes.", "Mantener la pol\u00edtica actualizada ante cambios de agentes y documentaci\u00f3n."]}</script>
+<script type="application/json" id="quiz-data">{"id": "l5-9", "questions": [{"concepts": ["rastreador-ia", "google-extended"], "explanation": "\u003cp\u003eS002, S005, S089.\u003c/p\u003e", "id": "q1", "label": "Asociaci\u00f3n de conceptos", "lessonLinks": [{"available": true, "title": "5.9 Crawlers de IA: entrenamiento, b\u00fasqueda y recuperaci\u00f3n bajo demanda", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-9-crawlers-ia-entrenamiento-busqueda-recuperacion/"}], "lessons": ["5.9"], "pairs": [{"left": "OAI-SearchBot", "right": "B\u00fasqueda (ChatGPT search)"}, {"left": "GPTBot", "right": "Entrenamiento"}, {"left": "ChatGPT-User", "right": "Visita iniciada por un usuario"}, {"left": "Google-Extended", "right": "Token de control sin rastreo propio"}], "prompt": "\u003cp\u003eAsocia cada agente con su funci\u00f3n documentada (consulta 2026-12-21).\u003c/p\u003e", "review": [{"term": "Rastreador de IA", "url": "../../../glosario/#rastreador-ia"}, {"term": "Google-Extended", "url": "../../../glosario/#google-extended"}], "type": "match"}, {"concepts": ["google-extended"], "explanation": "\u003cp\u003eToken de control, no rastreador.\u003c/p\u003e", "id": "q2", "label": "Concepto", "lessonLinks": [{"available": true, "title": "5.9 Crawlers de IA: entrenamiento, b\u00fasqueda y recuperaci\u00f3n bajo demanda", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-9-crawlers-ia-entrenamiento-busqueda-recuperacion/"}], "lessons": ["5.9"], "options": [{"correct": true, "id": "a", "text": "Controla el uso para entrenar Gemini y para grounding fuera de la B\u00fasqueda; no afecta a la B\u00fasqueda ni a AI Overviews.", "why": "S005, S089."}, {"correct": false, "id": "b", "text": "Saca la web de AI Overviews.", "why": "Para eso existe el control de Search Console (S030)."}, {"correct": false, "id": "c", "text": "Impide que Googlebot rastree la web.", "why": "Google-Extended no rastrea."}, {"correct": false, "id": "d", "text": "Reduce el posicionamiento org\u00e1nico.", "why": "Google dice que no afecta a la B\u00fasqueda."}], "prompt": "\u003cp\u003eUn cliente bloquea Google-Extended en robots.txt. \u00bfQu\u00e9 efecto documenta Google?\u003c/p\u003e", "review": [{"term": "Google-Extended", "url": "../../../glosario/#google-extended"}], "type": "single"}, {"concepts": ["rastreador-ia"], "explanation": "\u003cp\u003eRastreo y uso son decisiones distintas.\u003c/p\u003e", "id": "q3", "label": "Verdadero o falso", "lessonLinks": [{"available": true, "title": "5.9 Crawlers de IA: entrenamiento, b\u00fasqueda y recuperaci\u00f3n bajo demanda", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-9-crawlers-ia-entrenamiento-busqueda-recuperacion/"}], "lessons": ["5.9"], "options": [{"correct": false, "id": "v", "text": "Verdadero", "why": "No: Applebot-Extended es un token que controla el uso para entrenamiento; Applebot sigue rastreando (S105)."}, {"correct": true, "id": "f", "text": "Falso", "why": "Correcto."}], "prompt": "\u003cp\u003eBloquear Applebot-Extended impide que Applebot rastree la web para Spotlight y Siri.\u003c/p\u003e", "review": [{"term": "Rastreador de IA", "url": "../../../glosario/#rastreador-ia"}], "type": "truefalse"}, {"concepts": ["robots-txt"], "explanation": "\u003cp\u003eRepite las exclusiones en cada grupo propio.\u003c/p\u003e", "id": "q4", "kind": "error", "label": "Identificaci\u00f3n de errores", "lessonLinks": [{"available": true, "title": "5.9 Crawlers de IA: entrenamiento, b\u00fasqueda y recuperaci\u00f3n bajo demanda", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-9-crawlers-ia-entrenamiento-busqueda-recuperacion/"}], "lessons": ["5.9"], "options": [{"correct": true, "id": "a", "text": "S\u00ed: su grupo propio sustituye al general y no excluye /privado/.", "why": "RFC 9309 y S092: se aplica un \u00fanico grupo."}, {"correct": false, "id": "b", "text": "No: hereda las reglas de *.", "why": "Los grupos no se combinan."}, {"correct": false, "id": "c", "text": "No: GPTBot no respeta robots.txt.", "why": "OpenAI documenta que lo respeta (S002)."}, {"correct": false, "id": "d", "text": "Depende del orden de los grupos.", "why": "Se elige el grupo m\u00e1s espec\u00edfico."}], "prompt": "\u003cp\u003eUn robots.txt tiene un grupo \u003ccode\u003eUser-agent: *\u003c/code\u003e con \u003ccode\u003eDisallow: /privado/\u003c/code\u003e y otro \u003ccode\u003eUser-agent: GPTBot\u003c/code\u003e con \u003ccode\u003eDisallow: /blog/\u003c/code\u003e. \u00bfPuede GPTBot rastrear /privado/?\u003c/p\u003e", "review": [{"term": "robots.txt", "url": "../../../glosario/#robots-txt"}], "type": "single"}, {"concepts": ["rastreador-ia"], "explanation": "\u003cp\u003ePara frenarlos hace falta control t\u00e9cnico (lecci\u00f3n 5.8).\u003c/p\u003e", "id": "q5", "label": "Respuesta m\u00faltiple", "lessonLinks": [{"available": true, "title": "5.9 Crawlers de IA: entrenamiento, b\u00fasqueda y recuperaci\u00f3n bajo demanda", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-9-crawlers-ia-entrenamiento-busqueda-recuperacion/"}], "lessons": ["5.9"], "options": [{"correct": true, "id": "a", "text": "ChatGPT-User", "why": "S002."}, {"correct": true, "id": "b", "text": "Perplexity-User", "why": "S006."}, {"correct": true, "id": "c", "text": "Fetchers de usuario de Google, como Google-Agent", "why": "S090."}, {"correct": false, "id": "d", "text": "Claude-User", "why": "Anthropic documenta que respeta robots.txt (S003)."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 agentes de usuario pueden no respetar robots.txt seg\u00fan la documentaci\u00f3n de su proveedor? Marca todos los correctos.\u003c/p\u003e", "review": [{"term": "Rastreador de IA", "url": "../../../glosario/#rastreador-ia"}], "type": "multiple"}, {"concepts": ["google-extended"], "explanation": "\u003cp\u003eCada objetivo tiene su mecanismo.\u003c/p\u003e", "id": "q6", "kind": "case", "label": "Caso pr\u00e1ctico", "lessonLinks": [{"available": true, "title": "5.9 Crawlers de IA: entrenamiento, b\u00fasqueda y recuperaci\u00f3n bajo demanda", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-9-crawlers-ia-entrenamiento-busqueda-recuperacion/"}], "lessons": ["5.9"], "options": [{"correct": true, "id": "a", "text": "El control de Search Console para funciones generativas, no robots.txt.", "why": "S030."}, {"correct": false, "id": "b", "text": "Bloquear Google-Extended.", "why": "No afecta a la B\u00fasqueda."}, {"correct": false, "id": "c", "text": "Bloquear Googlebot.", "why": "Saldr\u00eda de la B\u00fasqueda."}, {"correct": false, "id": "d", "text": "nosnippet en todas las p\u00e1ginas", "why": "Tiene efectos mucho m\u00e1s amplios sobre los fragmentos."}], "prompt": "\u003cp\u003eUn cliente quiere seguir en la B\u00fasqueda de Google pero salir de las funciones generativas de la p\u00e1gina de resultados. \u00bfQu\u00e9 recomiendas?\u003c/p\u003e", "review": [{"term": "Google-Extended", "url": "../../../glosario/#google-extended"}], "type": "single"}, {"concepts": ["rastreador-ia"], "explanation": "\u003cp\u003eDistingue funci\u00f3n documentada y efecto supuesto.\u003c/p\u003e", "id": "q7", "label": "Concepto", "lessonLinks": [{"available": true, "title": "5.9 Crawlers de IA: entrenamiento, b\u00fasqueda y recuperaci\u00f3n bajo demanda", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-9-crawlers-ia-entrenamiento-busqueda-recuperacion/"}], "lessons": ["5.9"], "options": [{"correct": true, "id": "a", "text": "D: los proveedores no documentan ese efecto.", "why": "La marca puede aparecer por fuentes de terceros y por b\u00fasqueda."}, {"correct": false, "id": "b", "text": "A: OpenAI lo documenta.", "why": "OpenAI documenta la funci\u00f3n del agente, no ese efecto."}, {"correct": false, "id": "c", "text": "B: hay estudios que lo demuestran.", "why": "No se ha verificado ninguno."}, {"correct": false, "id": "d", "text": "C: est\u00e1 validado parcialmente.", "why": "No hay validaci\u00f3n."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 nivel de evidencia tiene \u00abbloquear GPTBot har\u00e1 que ChatGPT deje de mencionar la marca en el futuro\u00bb?\u003c/p\u003e", "review": [{"term": "Rastreador de IA", "url": "../../../glosario/#rastreador-ia"}], "type": "single"}, {"concepts": ["robots-txt", "rastreador-ia"], "explanation": "\u003cp\u003eLa pol\u00edtica es negocio; robots.txt y la CDN, implementaci\u00f3n.\u003c/p\u003e", "id": "q8", "items": ["Acordar con el cliente los objetivos (visibilidad, entrenamiento, carga)", "Traducirlos a una decisi\u00f3n por agente", "Implementar en robots.txt y en la CDN", "Verificar el robots.txt p\u00fablico y los registros", "Revisar trimestralmente la tabla de agentes"], "label": "Ordenaci\u00f3n de procesos", "lessonLinks": [{"available": true, "title": "5.9 Crawlers de IA: entrenamiento, b\u00fasqueda y recuperaci\u00f3n bajo demanda", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-9-crawlers-ia-entrenamiento-busqueda-recuperacion/"}], "lessons": ["5.9"], "prompt": "\u003cp\u003eOrdena el proceso profesional para fijar la pol\u00edtica de rastreadores de un cliente.\u003c/p\u003e", "review": [{"term": "robots.txt", "url": "../../../glosario/#robots-txt"}, {"term": "Rastreador de IA", "url": "../../../glosario/#rastreador-ia"}], "type": "order"}, {"concepts": ["robots-txt", "google-extended", "rastreador-ia"], "explanation": "\u003cp\u003eLecci\u00f3n 5.9, comparativa.\u003c/p\u003e", "id": "q9", "label": "Pregunta abierta", "lessonLinks": [{"available": true, "title": "5.9 Crawlers de IA: entrenamiento, b\u00fasqueda y recuperaci\u00f3n bajo demanda", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-9-crawlers-ia-entrenamiento-busqueda-recuperacion/"}], "lessons": ["5.9"], "model": "\u003cp\u003eUser-agent: GPTBot / ClaudeBot / Google-Extended / Applebot-Extended con Disallow: /; dejar permitidos OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot, Bingbot, Applebot. No retira contenido ya recogido; no frena agentes que ignoran robots.txt (ChatGPT-User, Perplexity-User, fetchers de Google); no controla menciones desde fuentes de terceros. Ninguna configuraci\u00f3n garantiza aparecer.\u003c/p\u003e", "prompt": "\u003cp\u003eUn despacho profesional quiere aparecer en asistentes con b\u00fasqueda pero no contribuir al entrenamiento. Escribe las l\u00edneas de robots.txt clave y explica en 3 frases qu\u00e9 no resuelve.\u003c/p\u003e", "review": [{"term": "robots.txt", "url": "../../../glosario/#robots-txt"}, {"term": "Google-Extended", "url": "../../../glosario/#google-extended"}, {"term": "Rastreador de IA", "url": "../../../glosario/#rastreador-ia"}], "rubric": ["Bloquea solo entrenamiento", "Mantiene b\u00fasqueda", "Se\u00f1ala l\u00edmites retroactivos", "Se\u00f1ala agentes de usuario", "No promete apariciones"], "type": "open"}], "title": "Evaluaci\u00f3n de la lecci\u00f3n 5.9"}</script>    <footer class="site-footer">
+      <p><strong>GEO Academy</strong> · Formación profesional avanzada en Generative Engine Optimization.</p>
+      <p>Formación abierta y gratuita. Sin cuentas, sin cookies, sin seguimiento: no se guarda ningún progreso ni resultado. <a href="../../../acerca/">Metodología, evidencia y privacidad</a>.</p>
+      <p class="muted">Versión 0.6.0. Las afirmaciones sobre plataformas indican su fecha de consulta y pueden quedar desactualizadas.</p>
+    </footer>
+  </main>
+<aside class="toc" aria-labelledby="toc-title">
+  <p id="toc-title" class="toc-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg> En esta lección</p>
+  <ol>
+    <li><a href="#objetivos">Objetivos y conocimientos previos</a></li>
+<li><a href="#introduccion">Introducción</a>
+    </li><li><a href="#desarrollo-teorico">Desarrollo teórico</a>
+<ol><li><a href="#cuatro-funciones">Cuatro funciones</a></li><li><a href="#tabla-agentes-documentados-consulta-2026-12-21">Tabla de agentes documentados (consulta 2026-12-21)</a></li><li><a href="#consecuencias-cada-decision">Consecuencias de cada decisión</a></li></ol>    </li><li><a href="#explicacion-tecnica-avanzada">Explicación técnica avanzada</a>
+<ol><li><a href="#herencias-reservas">Herencias y reservas</a></li><li><a href="#politica-robots-txt">Política frente a robots.txt</a></li><li><a href="#senales-evolucion">Señales en evolución</a></li></ol>    </li><li><a href="#diagramas-visualizaciones">Diagramas y visualizaciones</a>
+    </li><li><a href="#ejemplos">Ejemplos</a>
+    </li><li><a href="#aplicaciones-profesionales">Aplicaciones profesionales</a>
+    </li><li><a href="#ejemplos-implementacion">Ejemplos de implementación</a>
+    </li><li><a href="#fragmentos-codigo">Fragmentos de código</a>
+    </li><li><a href="#comparativas">Comparativas</a>
+    </li><li><a href="#errores-habituales">Errores habituales</a>
+    </li><li><a href="#mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</a>
+    </li><li><a href="#ejercicio-practico">Ejercicio práctico</a>
+    </li><li><a href="#resumen">Resumen</a>
+    </li>    <li><a href="#evaluacion">Preguntas de evaluación</a></li>
+    <li><a href="#profundizar-ia">Profundizar con IA</a></li>
+    <li><a href="#conceptos-fundamentales">Conceptos fundamentales</a></li>
+    <li><a href="#nivel-evidencia">Nivel de evidencia</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+  </ol>
+</aside>
+</div>
+
+<div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 id="search-title" class="visually-hidden">Buscar</h2>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <input type="search" id="search-input" placeholder="Busca lecciones, conceptos, fuentes…" autocomplete="off" spellcheck="false" aria-describedby="search-help" aria-controls="search-results">
+      <button type="button" class="icon-btn search-close" aria-label="Cerrar búsqueda"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+    </div>
+    <p id="search-help" class="search-help">La búsqueda funciona en tu navegador. Usa ↑ ↓ para moverte y Intro para abrir.</p>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Resultados"></ul>
+  </div>
+</div>
+<script src="../../../assets/js/core.js" defer></script>
+<script src="../../../assets/js/glossary-tips.js" defer></script>
+<script src="../../../assets/js/quiz.js" defer></script><script src="../../../assets/js/ai-prompt.js" defer></script>
+<script src="../../../assets/js/sim/robots.js" defer></script></body>
+</html>
