@@ -1,0 +1,339 @@
+{
+ "id": "l3-3",
+ "title": "Evaluación de la lección 3.3",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué caracteriza a un bi-encoder?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Codifica consulta y pasaje por separado, de modo que los vectores de los pasajes se calculan una vez y se indexan.",
+     "correct": true,
+     "why": "Es lo que lo hace rápido."
+    },
+    {
+     "id": "b",
+     "text": "Lee consulta y pasaje juntos en una sola entrada.",
+     "correct": false,
+     "why": "Eso es un cross-encoder."
+    },
+    {
+     "id": "c",
+     "text": "Usa dos índices invertidos.",
+     "correct": false,
+     "why": "Trabaja con vectores densos."
+    },
+    {
+     "id": "d",
+     "text": "Solo funciona con BM25.",
+     "correct": false,
+     "why": "Es independiente de BM25."
+    }
+   ],
+   "explanation": "Base de la recuperación densa.",
+   "concepts": [
+    "bi-encoder"
+   ],
+   "lessons": [
+    "3.3"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "¿Qué resultado obtuvo DPR (Karpukhin et al., 2020) frente a BM25?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Entre un 9 % y un 19 % absoluto más de exactitud top-20 en preguntas de dominio abierto.",
+     "correct": true,
+     "why": "Cifra del resumen del artículo."
+    },
+    {
+     "id": "b",
+     "text": "Un 27 % relativo en MRR@10 en MS MARCO.",
+     "correct": false,
+     "why": "Esa cifra es del reranking con BERT (lección 3.7)."
+    },
+    {
+     "id": "c",
+     "text": "Superó a BM25 en los 18 conjuntos de BEIR.",
+     "correct": false,
+     "why": "BEIR mostró lo contrario fuera de dominio."
+    },
+    {
+     "id": "d",
+     "text": "Igualó a BM25.",
+     "correct": false,
+     "why": "Lo superó en su evaluación."
+    }
+   ],
+   "explanation": "Evidencia B con límite de dominio.",
+   "concepts": [
+    "recuperacion-densa"
+   ],
+   "lessons": [
+    "3.3"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q3",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "«Según BEIR, los modelos densos de 2021 superaban de forma general a BM25 fuera de su dominio de entrenamiento.»",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "Es lo contrario."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "BM25 era una línea base robusta y los densos a menudo no la superaban fuera de dominio."
+    }
+   ],
+   "explanation": "Por eso se combinan.",
+   "concepts": [
+    "recuperacion-densa",
+    "bm25"
+   ],
+   "lessons": [
+    "3.3"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿En qué casos suele fallar la búsqueda densa? Marca todas las correctas.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Códigos de producto como «VB-316-CL25».",
+     "correct": true,
+     "why": "Su vector apenas tiene significado."
+    },
+    {
+     "id": "b",
+     "text": "Negaciones («no requiere mantenimiento»).",
+     "correct": true,
+     "why": "La negación pesa poco en el vector (C, depende del modelo)."
+    },
+    {
+     "id": "c",
+     "text": "Paráfrasis («fábrica de quesos» / «planta láctea»).",
+     "correct": false,
+     "why": "Es donde destaca."
+    },
+    {
+     "id": "d",
+     "text": "Dominios muy alejados de sus datos de entrenamiento.",
+     "correct": true,
+     "why": "Lo mostró BEIR."
+    },
+    {
+     "id": "e",
+     "text": "Sinónimos frecuentes.",
+     "correct": false,
+     "why": "Suele resolverlos bien."
+    }
+   ],
+   "explanation": "Complementariedad con la búsqueda léxica.",
+   "concepts": [
+    "recuperacion-densa"
+   ],
+   "lessons": [
+    "3.3"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué compromiso acepta HNSW?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Encontrar vecinos aproximados a gran velocidad, sin garantía de que sean los exactos.",
+     "correct": true,
+     "why": "Búsqueda aproximada."
+    },
+    {
+     "id": "b",
+     "text": "Encontrar siempre los vecinos exactos a cambio de más memoria.",
+     "correct": false,
+     "why": "Eso es la búsqueda exacta."
+    },
+    {
+     "id": "c",
+     "text": "Sustituir los embeddings por términos.",
+     "correct": false,
+     "why": "Trabaja con vectores."
+    },
+    {
+     "id": "d",
+     "text": "Reordenar con un cross-encoder.",
+     "correct": false,
+     "why": "Es otra fase."
+    }
+   ],
+   "explanation": "ANN = rapidez con algún error de exhaustividad.",
+   "concepts": [
+    "ann"
+   ],
+   "lessons": [
+    "3.3"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Técnica",
+   "prompt": "Si los vectores están normalizados a longitud 1, ¿qué relación hay entre coseno y producto escalar?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Dan el mismo orden de resultados.",
+     "correct": true,
+     "why": "Coinciden numéricamente."
+    },
+    {
+     "id": "b",
+     "text": "El producto escalar siempre es mayor.",
+     "correct": false,
+     "why": "Con vectores unitarios son iguales."
+    },
+    {
+     "id": "c",
+     "text": "No se pueden comparar.",
+     "correct": false,
+     "why": "Sí se pueden."
+    },
+    {
+     "id": "d",
+     "text": "El coseno pasa a valer siempre 1.",
+     "correct": false,
+     "why": "Solo vale 1 si los vectores son iguales en dirección."
+    }
+   ],
+   "explanation": "Detalle de implementación frecuente.",
+   "concepts": [
+    "similitud-coseno"
+   ],
+   "lessons": [
+    "3.3"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Un cliente quiere «optimizar sus embeddings para ChatGPT». ¿Qué respondes?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Que no se conoce qué modelo de embeddings usa cada producto; se puede medir con modelos abiertos como aproximación y trabajar pasajes claros con el vocabulario del usuario y los identificadores exactos.",
+     "correct": true,
+     "why": "Separa especulación de práctica defendible."
+    },
+    {
+     "id": "b",
+     "text": "Que basta con añadir sinónimos al final de cada página.",
+     "correct": false,
+     "why": "Relleno sin evidencia."
+    },
+    {
+     "id": "c",
+     "text": "Que hay que usar el modelo de embeddings de OpenAI para reescribir la web.",
+     "correct": false,
+     "why": "No se sabe si se usa en la búsqueda del producto."
+    },
+    {
+     "id": "d",
+     "text": "Que la búsqueda semántica hace innecesarias las palabras clave.",
+     "correct": false,
+     "why": "Los códigos y nombres siguen necesitando coincidencia léxica."
+    }
+   ],
+   "explanation": "Nivel D para optimizar un modelo desconocido.",
+   "concepts": [
+    "recuperacion-densa",
+    "embedding"
+   ],
+   "lessons": [
+    "3.3"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Identificación de errores",
+   "prompt": "En el fragmento de código de la lección, la búsqueda aproximada obtiene recall@3 = 1/3. ¿Por qué?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Solo explora el grupo cuyo centro está más cerca de la consulta, y dos de los tres vecinos exactos están en el otro grupo.",
+     "correct": true,
+     "why": "Error típico de las búsquedas por particiones."
+    },
+    {
+     "id": "b",
+     "text": "Porque el coseno está mal calculado.",
+     "correct": false,
+     "why": "Es el mismo cálculo que en la exacta."
+    },
+    {
+     "id": "c",
+     "text": "Porque la consulta no está normalizada.",
+     "correct": false,
+     "why": "Sí lo está."
+    },
+    {
+     "id": "d",
+     "text": "Porque D5 no es relevante.",
+     "correct": false,
+     "why": "D5 es el mejor resultado en ambas."
+    }
+   ],
+   "explanation": "La aproximación puede perder vecinos.",
+   "concepts": [
+    "ann"
+   ],
+   "lessons": [
+    "3.3"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Propón, en 6–8 líneas, cómo usar un modelo de embeddings abierto para detectar huecos de contenido en la web de un fabricante, y qué limitaciones declararías en el informe.",
+   "model": "Respuesta orientativa: «Recojo 50–100 preguntas reales de clientes (soporte, comerciales, Search Console). Divido las páginas clave en pasajes y calculo, para cada pregunta, el pasaje más similar. Reviso a mano las preguntas con menor similitud máxima: suelen ser temas sin contenido o con otro vocabulario. Limitaciones: es un modelo concreto que no reproduce ningún motor comercial; las similitudes de distintos modelos no son comparables; falla con códigos, cifras y negaciones; es una ayuda para priorizar, no una medida de visibilidad.»",
+   "rubric": [
+    "Usa preguntas reales.",
+    "Trabaja con pasajes.",
+    "Revisión humana de los casos de menor similitud.",
+    "Declara que no reproduce un motor comercial.",
+    "Menciona al menos un fallo típico de los embeddings."
+   ],
+   "explanation": "Aplicación con sus límites.",
+   "concepts": [
+    "embedding",
+    "recuperacion-densa"
+   ],
+   "lessons": [
+    "3.3"
+   ]
+  }
+ ]
+}

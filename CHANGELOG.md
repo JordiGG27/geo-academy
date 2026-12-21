@@ -1,5 +1,17 @@
 # CHANGELOG.md
 
+## [0.5.0] — 2026-12-21
+### Añadido
+- Módulo 3 completo: lecciones 3.1 y 3.3–3.10 (fundamentos de IR, búsqueda densa, híbrida, chunking, transformación de consultas, reranking, RAG, agentic RAG y citación) con las 26 secciones, fragmentos de código ejecutados y 9 bancos de preguntas; examen del módulo 3 (15 preguntas, 42 min).
+- Núcleo compartido `sim/ir-core.js` (análisis de texto, BM25, coseno, RRF, fusión lineal, recall y nDCG, corpus de 9 documentos ficticios con vectores y juicios de relevancia).
+- Seis simuladores: índice invertido con AND/OR y precisión/exhaustividad, búsqueda híbrida (BM25 + densa + RRF o lineal), chunking (fijo, frases, secciones, solapamiento y contexto), transformación de consultas (reescritura, descomposición, fan-out, HyDE), reranking en dos fases con frescura y diversidad, y pipeline RAG con presupuesto de contexto y respuesta citada.
+- Campo `deps` en `data/simulators.json`: el build carga las dependencias de cada simulador antes de su script.
+- Nueve diagramas SVG (`src/devtools/diagrams_m03.py`) y dos clasificadores interactivos.
+- Fuentes S051–S065 y 13 términos de glosario nuevos (63).
+
+### Cambiado
+- `regen.sh` genera también la tabla «Resumen por módulo» y el estado de los exámenes de módulo de `CONTENT_STATUS.md`.
+
 ## [0.4.0] — 2026-12-21
 ### Añadido
 - Módulo 2 completo: lecciones 2.1–2.9 (modelos de lenguaje, tokenización, embeddings, Transformer y atención, ciclo de vida, decodificación, contexto, conocimiento paramétrico frente a recuperado, entrenamiento frente a indexación) con las 26 secciones, fragmentos de código ejecutados y 9 bancos de preguntas.

@@ -8,6 +8,8 @@ python3 - "$R" <<'PY'
 import sys,re
 R=sys.argv[1]; p=f"{R}/CONTENT_STATUS.md"; s=open(p).read(); t=open(f"{R}/_gen_status.md").read()
 s=re.sub(r"## Planificación detallada de lecciones\n\n.*?\n\n## ", "## Planificación detallada de lecciones\n\n"+t+"\n## ", s, flags=re.S)
+m=open(f"{R}/_gen_modsum.md").read()
+s=re.sub(r"## Resumen por módulo\n\n.*?\n\n", lambda _: "## Resumen por módulo\n\n"+m+"\n", s, count=1, flags=re.S)
 open(p,"w").write(s)
 PY
 rm -f "$R"/_gen_*.md

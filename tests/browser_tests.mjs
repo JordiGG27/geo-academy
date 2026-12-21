@@ -12,7 +12,7 @@ const results = []; let failed = 0;
 function ok(name, cond, detail = "") { results.push(`${cond ? "PASA" : "FALLA"} · ${name}${detail ? " · " + detail : ""}`); if (!cond) failed++; }
 
 const LESSON = "modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/";
-const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
+const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
 // Descubrir lecciones y exámenes publicados
 const QUIZ_PAGES = [];
 if (DIST) {
@@ -254,6 +254,34 @@ await page.click('button[id$="-100"]');
 const total100 = await page.$$eval(".sim-explain td.num:nth-child(2)", l => l.reduce((s, x) => s + Number(x.textContent), 0));
 ok("Muestreo: 100 respuestas simuladas suman 100", total100 === 100, String(total100));
 await page.locator(".sim-mount").first().screenshot({ path: SHOTS + "/simulador-muestreo.png" });
+
+// 5e. Simuladores del módulo 3 (valores verificados de forma independiente en node y Python)
+const m3 = async (slug, fn) => { await page.goto(BASE + "simuladores/" + slug + "/", { waitUntil: "load" }); const r = await page.evaluate(fn); await page.locator(".sim-mount").first().screenshot({ path: SHOTS + "/simulador-" + slug + ".png" }); return r; };
+let r3 = await m3("indice-invertido", () => { const A = window.GeoInvIndex, o = { stop: true, stem: true }, ix = A.build(A.DOCS, o);
+  return { and: A.search(ix, 5, "mantenimiento compresores", "and", o).hits, or: A.search(ix, 5, "mantenimiento compresores", "or", o).hits, rep: A.search(ix, 5, "reparación compresor", "and", o).hits, dom: !!document.querySelector(".sim") }; });
+ok("Índice invertido: AND «mantenimiento compresores» = [D2]", JSON.stringify(r3.and) === "[1]", JSON.stringify(r3));
+ok("Índice invertido: OR = D1, D2, D3, D5", JSON.stringify(r3.or) === "[0,1,2,4]", JSON.stringify(r3.or));
+ok("Índice invertido: «reparación compresor» AND sin resultados (compresore ≠ compresor)", r3.rep.length === 0 && r3.dom);
+r3 = await m3("recuperacion", () => { const H = window.GeoHybrid, f = x => Math.round(x * 1000) / 1000;
+  const a = H.run(0, "rrf", 60, 0.5, 5), b = H.run(1, "linear", 60, 0.5, 5), c = H.run(3, "rrf", 60, 0.5, 5);
+  return [f(a.ml.ndcg), f(a.md.ndcg), f(a.mf.ndcg), f(b.ml.ndcg), f(b.mf.ndcg), f(c.mf.ndcg)]; });
+ok("Híbrida: nDCG@3 q1 léxica 0,479 · densa 0,947 · RRF 0,812", JSON.stringify(r3.slice(0, 3)) === "[0.479,0.947,0.812]", JSON.stringify(r3));
+ok("Híbrida: q2 léxica 0 y lineal 0,947; q4 RRF 0,579", r3[3] === 0 && r3[4] === 0.947 && r3[5] === 0.579, JSON.stringify(r3));
+r3 = await m3("chunking", () => { const C = window.GeoChunking, k = (s, n, c) => { const r = C.run(s, n, 0, c, 0); return r.found + "/" + r.total; };
+  return [k("fixed", 50, true), k("fixed", 30, true), k("fixed", 20, true), k("sections", 30, true)]; });
+ok("Chunking: con contexto, fijo 50 → 2/2, fijo 30 → 1/2, fijo 20 → 0/2, secciones → 2/2", JSON.stringify(r3) === '["2/2","1/2","0/2","2/2"]', JSON.stringify(r3));
+r3 = await m3("consultas", () => { const Q = window.GeoQueryTx, x = on => { const r = Q.run(0, on); return [r.queries.length, r.union.length, r.covered]; };
+  return [x({ original: 1 }), x({ original: 1, decompose: 1 }), x({ original: 1, decompose: 1, fanout: 1 })]; });
+ok("Consultas: original 1/3/2, +descomposición 5/6/3, +fan-out 7/7/4", JSON.stringify(r3) === "[[1,3,2],[5,6,3],[7,7,4]]", JSON.stringify(r3));
+r3 = await m3("reranking", () => { const R = window.GeoRerank, f = x => Math.round(x * 1000) / 1000;
+  const a = R.run("q5", 6, 0, false, 3), b = R.run("q5", 6, 0.2, false, 3), c = R.run("q5", 6, 0.2, true, 3);
+  return { a1: a.final[0].i, n1: f(a.ndcg1), n2: f(a.ndcg2), b1: b.final[0].i, ctx: c.ctx }; });
+ok("Reranking: q5 sin frescura pone D9 primero (nDCG 1 → 0,728)", r3.a1 === 8 && r3.n1 === 1 && r3.n2 === 0.728, JSON.stringify(r3));
+ok("Reranking: frescura 0,2 + diversidad → contexto D7, D1, D2", r3.b1 === 6 && JSON.stringify(r3.ctx) === "[6,0,1]", JSON.stringify(r3));
+r3 = await m3("rag", () => { const R = window.GeoRAG, s = (q, b) => { const r = R.run(q, 5, false, b, true); return { ctx: r.ctx.map(c => c.i), used: r.used, conflict: r.conflict, a: r.answer[0].s }; };
+  return [s("q5", 300), s("q4", 150), s("q4", 210)]; });
+ok("RAG: q5 presupuesto 300 → D7, D9, D1 (227 tokens) y conflicto de precios", JSON.stringify(r3[0].ctx) === "[6,8,0]" && r3[0].used === 227 && r3[0].conflict, JSON.stringify(r3[0]));
+ok("RAG: q4 con 150 tokens responde «información suficiente»; con 210 usa D3 + D5", r3[1].a.includes("información suficiente") && JSON.stringify(r3[2].ctx) === "[2,4]" && r3[2].used === 201, JSON.stringify(r3.slice(1)));
 
 // 6. Sin almacenamiento ni cookies
 const writes = await page.evaluate(() => window.__storageWrites);

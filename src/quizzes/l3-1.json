@@ -1,0 +1,307 @@
+{
+ "id": "l3-1",
+ "title": "Evaluación de la lección 3.1",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué guarda un índice invertido?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Para cada término, la lista de documentos en los que aparece (con frecuencia y, a veces, posiciones).",
+     "correct": true,
+     "why": "Diccionario + listas de apariciones."
+    },
+    {
+     "id": "b",
+     "text": "Para cada documento, la lista de documentos que lo enlazan.",
+     "correct": false,
+     "why": "Eso es un grafo de enlaces."
+    },
+    {
+     "id": "c",
+     "text": "Los documentos ordenados de más a menos relevantes.",
+     "correct": false,
+     "why": "El orden depende de la consulta; el índice no está ordenado por relevancia."
+    },
+    {
+     "id": "d",
+     "text": "Una copia comprimida de cada página para mostrar fragmentos.",
+     "correct": false,
+     "why": "Puede existir, pero no es el índice invertido."
+    }
+   ],
+   "explanation": "Invierte la relación documento → palabras.",
+   "concepts": [
+    "indice-invertido"
+   ],
+   "lessons": [
+    "3.1"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Cálculo",
+   "prompt": "Devuelves 8 documentos, 6 son relevantes y en la colección había 12 relevantes. ¿Precisión y exhaustividad?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Precisión 75 %, exhaustividad 50 %.",
+     "correct": true,
+     "why": "6/8 = 75 %; 6/12 = 50 %."
+    },
+    {
+     "id": "b",
+     "text": "Precisión 50 %, exhaustividad 75 %.",
+     "correct": false,
+     "why": "Están intercambiadas."
+    },
+    {
+     "id": "c",
+     "text": "Precisión 67 %, exhaustividad 75 %.",
+     "correct": false,
+     "why": "8/12 no es ninguna de las dos medidas."
+    },
+    {
+     "id": "d",
+     "text": "Precisión 75 %, exhaustividad 67 %.",
+     "correct": false,
+     "why": "La exhaustividad es 6/12."
+    }
+   ],
+   "explanation": "Precisión = relevantes recuperados / recuperados; exhaustividad = relevantes recuperados / relevantes totales.",
+   "concepts": [
+    "precision-exhaustividad"
+   ],
+   "lessons": [
+    "3.1"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q3",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena las etapas de un sistema de recuperación.",
+   "items": [
+    "Rastreo",
+    "Análisis del documento",
+    "Indexación",
+    "Recuperación de candidatos",
+    "Ranking",
+    "Presentación"
+   ],
+   "explanation": "Las tres primeras ocurren antes de la consulta.",
+   "concepts": [
+    "recuperacion-informacion"
+   ],
+   "lessons": [
+    "3.1"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "«Al pasar de AND a OR en una consulta booleana, la exhaustividad suele subir y la precisión suele bajar.»",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": true,
+     "why": "OR recupera más documentos, relevantes y no relevantes."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": false,
+     "why": "Es el comportamiento típico."
+    }
+   ],
+   "explanation": "Las dos medidas compiten.",
+   "concepts": [
+    "precision-exhaustividad"
+   ],
+   "lessons": [
+    "3.1"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "single",
+   "label": "Documentación oficial",
+   "prompt": "Según Google Search Central, ¿qué necesita una página para poder aparecer como enlace en AI Overviews o AI Mode?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Estar indexada y ser apta para mostrarse con fragmento en la Búsqueda.",
+     "correct": true,
+     "why": "Requisito documentado (A)."
+    },
+    {
+     "id": "b",
+     "text": "Tener un archivo llms.txt.",
+     "correct": false,
+     "why": "Google indica que no es necesario."
+    },
+    {
+     "id": "c",
+     "text": "Usar un marcado específico para IA.",
+     "correct": false,
+     "why": "No existe ese requisito."
+    },
+    {
+     "id": "d",
+     "text": "Estar entre los tres primeros resultados orgánicos.",
+     "correct": false,
+     "why": "No es un requisito documentado."
+    }
+   ],
+   "explanation": "No hay requisitos técnicos adicionales para las funciones de IA de Google.",
+   "concepts": [
+    "recuperacion-informacion"
+   ],
+   "lessons": [
+    "3.1"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Una guía excelente sobre «revisión periódica de equipos de aire» no aparece para «mantenimiento de compresores» en un buscador léxico. ¿Cuál es la causa más probable?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Desajuste de vocabulario: no contiene los términos de la consulta y no entra en sus listas de apariciones.",
+     "correct": true,
+     "why": "Sin términos comunes no es candidata."
+    },
+    {
+     "id": "b",
+     "text": "Una penalización por contenido de baja calidad.",
+     "correct": false,
+     "why": "Nada lo indica."
+    },
+    {
+     "id": "c",
+     "text": "Que el ranking la coloca en la página 2.",
+     "correct": false,
+     "why": "Ni siquiera es candidata para el ranking."
+    },
+    {
+     "id": "d",
+     "text": "Que el rastreador no puede acceder.",
+     "correct": false,
+     "why": "El enunciado no sugiere problemas de acceso."
+    }
+   ],
+   "explanation": "Primero hay que ser candidato; después, ordenarse.",
+   "concepts": [
+    "busqueda-lexica",
+    "indice-invertido"
+   ],
+   "lessons": [
+    "3.1"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Identificación de errores",
+   "prompt": "Un informe afirma: «La página está indexada, así que el problema de visibilidad en la IA es de contenido». ¿Qué error contiene?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Salta etapas: estar indexada no implica ser recuperada para las consultas y subconsultas relevantes; hay que diagnosticar recuperación, ranking y selección por separado.",
+     "correct": true,
+     "why": "Indexación es necesaria, no suficiente."
+    },
+    {
+     "id": "b",
+     "text": "Ninguno: si está indexada, el resto es contenido.",
+     "correct": false,
+     "why": "La recuperación depende de la consulta."
+    },
+    {
+     "id": "c",
+     "text": "Que la indexación no influye en la IA.",
+     "correct": false,
+     "why": "Sí influye: es un prerrequisito documentado."
+    },
+    {
+     "id": "d",
+     "text": "Que debería enviarse la página a un índice especial de IA.",
+     "correct": false,
+     "why": "No existe ese envío en Google."
+    }
+   ],
+   "explanation": "Diagnóstico por etapas.",
+   "concepts": [
+    "recuperacion-informacion"
+   ],
+   "lessons": [
+    "3.1"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q8",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada componente del análisis de texto con su efecto.",
+   "pairs": [
+    {
+     "left": "Stemming",
+     "right": "Unifica «compresor» y «compresores» (si está bien hecho)"
+    },
+    {
+     "left": "Palabras vacías",
+     "right": "Descarta «de», «la», «y»"
+    },
+    {
+     "left": "Normalización",
+     "right": "Minúsculas y tildes"
+    },
+    {
+     "left": "Índice posicional",
+     "right": "Permite consultas de frase exacta"
+    }
+   ],
+   "explanation": "El analizador decide qué cuenta como el mismo término.",
+   "concepts": [
+    "stemming",
+    "stopwords"
+   ],
+   "lessons": [
+    "3.1"
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Explica a un cliente, en 6–8 líneas, por qué en un motor generativo la exhaustividad de la primera fase de recuperación es tan importante.",
+   "model": "Respuesta orientativa: «Un motor generativo no muestra diez enlaces: elige unos pocos pasajes para que el modelo redacte la respuesta. Antes de esa elección hay una búsqueda que obtiene candidatos. Si una página no está entre esos candidatos, ninguna fase posterior puede rescatarla, por buena que sea. Por eso estos sistemas intentan recuperar mucho al principio (varias consultas, búsqueda léxica y semántica) y ser precisos al final. Para su web, el primer objetivo es ser candidata: accesible, indexada y con el vocabulario de sus clientes.»",
+   "rubric": [
+    "Distingue recuperación de selección final.",
+    "Explica que lo no recuperado no puede citarse.",
+    "Relaciona con varias consultas o búsqueda híbrida.",
+    "Traduce a una acción (accesible, indexada, vocabulario).",
+    "No promete apariciones."
+   ],
+   "explanation": "Conecta métricas de IR con el GEO.",
+   "concepts": [
+    "precision-exhaustividad",
+    "recuperacion-informacion"
+   ],
+   "lessons": [
+    "3.1"
+   ]
+  }
+ ]
+}

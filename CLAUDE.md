@@ -17,7 +17,7 @@ Plataforma educativa estática **GEO Academy** (https://geo.jordigomez.es): form
 - `src/build.py`: generador (Python, solo desarrollo). Lee `data/*.json`, `src/content/**`, `src/quizzes/*.json`, plantillas Jinja2 de `src/templates/` y copia `static/`. Escribe `dist/`.
 - URLs por carpeta (`modulos/m03-…/3-2-…/index.html`) con rutas relativas calculadas por página. Funciona en subcarpeta y en `file://` (excepto las fuentes web, que el navegador bloquea en `file://`).
 - Datos incrustados en cada página como `<script type="application/json">` (términos del glosario, contexto de «Profundizar con IA», preguntas). El índice de búsqueda es `assets/js/search-index.js` (se carga al abrir el buscador).
-- JS en `static/assets/js/`: `core.js` (tema, menú, copiar, índice lateral, buscador), `glossary-tips.js`, `filter.js`, `ai-prompt.js`, `quiz.js`, `sim/<id>.js` (un archivo por simulador).
+- JS en `static/assets/js/`: `core.js` (tema, menú, copiar, índice lateral, buscador), `glossary-tips.js`, `filter.js`, `ai-prompt.js`, `quiz.js`, `sim/<id>.js` (un archivo por simulador). Un simulador puede declarar `deps` en `data/simulators.json` (p. ej. `["ir-core"]`, núcleo de recuperación compartido por los del M03); el build carga las dependencias antes. Cada simulador expone una API `window.Geo*` antes de comprobar si hay montajes, para probarlo en node y en las pruebas de navegador.
 - Iconos: sprite Lucide en `static/assets/icons/sprite.svg`, incrustado en cada página. Para añadir iconos: `python3 src/devtools/make_sprite.py <carpeta lucide-static/icons> static/assets/icons/sprite.svg <nombres…>` (lista completa de nombres, sustituye el sprite).
 - Fuentes Inter y JetBrains Mono (OFL) y Chart.js 4.6.3 (MIT) en `static/assets/`.
 
@@ -45,7 +45,7 @@ Las pruebas de navegador necesitan `playwright-core` y `axe-core` en una carpeta
 - `:::pregunta` … `?>>` … `:::`: pregunta intercalada con respuesta razonada desplegable.
 - `[[id-termino|texto]]`: enlace al glosario con definición emergente.
 - Incrustaciones: `{{sim:id}}`, `{{svg:nombre}}` (de `src/content/diagrams/`), `{{ia}}`, `{{quiz}}`, `{{widget:id}}` (componente interactivo ligero definido en `src/content/widgets/<id>.json`; tipos `timeline`, `classifier`, `bars`, `compare`, `estimator`; lógica en `static/assets/js/widgets.js`).
-- Diagramas SVG: se generan con `src/devtools/svgkit.py` (funciones `flow`, `stack`, `columns`) desde scripts por módulo (`src/devtools/diagrams_mXX.py`; ejecútalos desde `src/devtools`).
+- Diagramas SVG: se generan con `src/devtools/svgkit.py` (funciones `flow`, `stack`, `columns`) desde scripts por módulo (`src/devtools/diagrams_m01.py` … `diagrams_m03.py`; ejecútalos desde `src/devtools`).
 - Exámenes de módulo: `src/quizzes/exams/modulo-XX.json` (mismo formato que las preguntas de lección más `minutes` e `intro`); se publican en `evaluaciones/modulo-XX/` y se enlazan desde el módulo.
 
 ## Contenido y rigor
@@ -68,4 +68,4 @@ Las pruebas de navegador necesitan `playwright-core` y `axe-core` en una carpeta
 ## Estado de las decisiones
 - Programa formativo y especificaciones visuales/funcionales: recibidos (2026-12-21).
 - Tema claro por defecto, conmutador a oscuro sin persistencia (decisión de Jordi).
-- Lección piloto 3.2 (BM25) entregada. Jordi pidió (2026-12-21) avanzar por fases sin esperar revisión: producir módulo a módulo y preguntar solo decisiones imprescindibles.
+- Lección piloto 3.2 (BM25) entregada. M01–M03 completos (v0.5.0). Jordi pidió (2026-12-21) avanzar por fases sin esperar revisión: producir módulo a módulo y preguntar solo decisiones imprescindibles.

@@ -172,16 +172,16 @@
                   <a class="nav-link nav-lesson" href="../modulos/m03-recuperacion-informacion-rag/3-6-transformacion-consultas-rewriting-decomposition-fan-out/"><span class="nav-code">3.6</span><span>Transformación de consultas: rewriting, decomposition, fan-out y multi-query</span></a>
                 </li>
                 <li>
-                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.7</span><span>Selección de documentos y reranking<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                  <a class="nav-link nav-lesson" href="../modulos/m03-recuperacion-informacion-rag/3-7-seleccion-documentos-reranking/"><span class="nav-code">3.7</span><span>Selección de documentos y reranking</span></a>
                 </li>
                 <li>
-                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.8</span><span>RAG: construcción del contexto, grounding y generación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                  <a class="nav-link nav-lesson" href="../modulos/m03-recuperacion-informacion-rag/3-8-rag-construccion-contexto-grounding-generacion/"><span class="nav-code">3.8</span><span>RAG: construcción del contexto, grounding y generación</span></a>
                 </li>
                 <li>
-                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.9</span><span>Agentic RAG y búsqueda multi-paso<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                  <a class="nav-link nav-lesson" href="../modulos/m03-recuperacion-informacion-rag/3-9-agentic-rag-busqueda-multi-paso/"><span class="nav-code">3.9</span><span>Agentic RAG y búsqueda multi-paso</span></a>
                 </li>
                 <li>
-                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.10</span><span>Citación, atribución y límites de los sistemas comerciales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                  <a class="nav-link nav-lesson" href="../modulos/m03-recuperacion-informacion-rag/3-10-citacion-atribucion-limites-sistemas-comerciales/"><span class="nav-code">3.10</span><span>Citación, atribución y límites de los sistemas comerciales</span></a>
                 </li>
               </ul>
             </details>
@@ -831,7 +831,7 @@
         <dt>Explicación técnica</dt><dd><p>Los vectores de los documentos se calculan una vez y se indexan; en la consulta solo se codifica la pregunta. Es la arquitectura de DPR y Sentence-BERT. Es rápido pero menos preciso que un cross-encoder, que lee ambos textos juntos.</p></dd>
         <dt>Ejemplo</dt><dd>Indexar 10 millones de pasajes con su embedding y buscar los 100 más cercanos a cada consulta.</dd>
         <dt>Aplicación profesional</dt><dd>Es la primera fase habitual de la recuperación semántica en sistemas RAG.</dd>
-<dt>Conceptos relacionados</dt><dd><a href="#cross-encoder">Cross-encoder</a> · <a href="#recuperacion-densa">Recuperación densa</a> · <a href="#embedding">Embedding</a></dd><dt>Lecciones</dt><dd><a href="../modulos/m03-recuperacion-informacion-rag/3-3-busqueda-semantica-dense-retrieval-similitud/">3.3 Búsqueda semántica: dense retrieval, similitud coseno y vector databases</a> · 3.7 Selección de documentos y reranking <span class="tag tag-muted">en preparación</span></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S052">Karpukhin et al., 2020 (DPR)</a> · <a href="../biblioteca/#S036">Reimers y Gurevych, 2019</a></dd>      </dl>
+<dt>Conceptos relacionados</dt><dd><a href="#cross-encoder">Cross-encoder</a> · <a href="#recuperacion-densa">Recuperación densa</a> · <a href="#embedding">Embedding</a></dd><dt>Lecciones</dt><dd><a href="../modulos/m03-recuperacion-informacion-rag/3-3-busqueda-semantica-dense-retrieval-similitud/">3.3 Búsqueda semántica: dense retrieval, similitud coseno y vector databases</a> · <a href="../modulos/m03-recuperacion-informacion-rag/3-7-seleccion-documentos-reranking/">3.7 Selección de documentos y reranking</a></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S052">Karpukhin et al., 2020 (DPR)</a> · <a href="../biblioteca/#S036">Reimers y Gurevych, 2019</a></dd>      </dl>
     </article>
     <article class="gl-entry" id="bm25" data-search="BM25 Okapi BM25 Fórmula de relevancia léxica que puntúa un documento según cuántas veces contiene las palabras de la consulta, lo raras que son esas palabras y lo largo que es el documento.">
       <h3>BM25 <span class="gl-en" lang="en">(Okapi BM25, Best Matching 25)</span></h3>
@@ -912,7 +912,7 @@
         <dt>Explicación técnica</dt><dd><p>No equivale a una posición en un ranking: una respuesta puede citar varias fuentes, en distinto orden y con distinto peso. Ser citado y ser mencionado son cosas distintas: una marca puede aparecer en el texto sin que su web se cite, y al revés.</p></dd>
         <dt>Ejemplo</dt><dd>Perplexity responde sobre normativa de aislamiento térmico citando un BOE, un fabricante y un blog técnico.</dd>
         <dt>Aplicación profesional</dt><dd>Mide por separado menciones de marca, citas de tu dominio y recomendaciones explícitas.</dd>
-<dt>Conceptos relacionados</dt><dd><a href="#geo">GEO (Generative Engine Optimization)</a> · <a href="#pawc">Position-Adjusted Word Count</a> · <a href="#motor-generativo">Motor generativo</a></dd><dt>Lecciones</dt><dd><a href="../modulos/m01-introduccion-generative-engine-optimization/1-2-investigacion-original-geo-aggarwal-et/">1.2 La investigación original: GEO (Aggarwal et al., KDD 2024)</a> · <a href="../modulos/m01-introduccion-generative-engine-optimization/1-6-seo-geo-cambia-sigue-siendo/">1.6 SEO y GEO: qué cambia y qué sigue siendo válido</a> · 3.10 Citación, atribución y límites de los sistemas comerciales <span class="tag tag-muted">en preparación</span></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S001">Aggarwal et al., 2024</a> · <a href="../biblioteca/#S063">Liu, Zhang y Liang, 2023</a> · <a href="../biblioteca/#S065">Jaźwińska y Chandrasekar, 2025 (Tow Center)</a></dd>      </dl>
+<dt>Conceptos relacionados</dt><dd><a href="#geo">GEO (Generative Engine Optimization)</a> · <a href="#pawc">Position-Adjusted Word Count</a> · <a href="#motor-generativo">Motor generativo</a></dd><dt>Lecciones</dt><dd><a href="../modulos/m01-introduccion-generative-engine-optimization/1-2-investigacion-original-geo-aggarwal-et/">1.2 La investigación original: GEO (Aggarwal et al., KDD 2024)</a> · <a href="../modulos/m01-introduccion-generative-engine-optimization/1-6-seo-geo-cambia-sigue-siendo/">1.6 SEO y GEO: qué cambia y qué sigue siendo válido</a> · <a href="../modulos/m03-recuperacion-informacion-rag/3-10-citacion-atribucion-limites-sistemas-comerciales/">3.10 Citación, atribución y límites de los sistemas comerciales</a></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S001">Aggarwal et al., 2024</a> · <a href="../biblioteca/#S063">Liu, Zhang y Liang, 2023</a> · <a href="../biblioteca/#S065">Jaźwińska y Chandrasekar, 2025 (Tow Center)</a></dd>      </dl>
     </article>
     <article class="gl-entry" id="conocimiento-parametrico" data-search="Conocimiento paramétrico memoria paramétrica Lo que un modelo «sabe» porque quedó codificado en sus parámetros durante el entrenamiento, sin consultar ninguna fuente en el momento de responder.">
       <h3>Conocimiento paramétrico <span class="gl-en" lang="en">(Parametric knowledge)</span></h3>
@@ -930,7 +930,7 @@
         <dt>Explicación técnica</dt><dd><p>Concatena consulta y pasaje en una sola entrada del Transformer, de modo que la atención relaciona ambos textos. No permite precalcular nada, por lo que solo se aplica a decenas o cientos de candidatos. Nogueira y Cho (2019) lo aplicaron con BERT al reranking de pasajes.</p></dd>
         <dt>Ejemplo</dt><dd>Reordenar los 100 candidatos de BM25 y quedarse con los 10 mejores.</dd>
         <dt>Aplicación profesional</dt><dd>El reranking lee el pasaje entero frente a la pregunta: un pasaje que responde de forma directa tiene ventaja.</dd>
-<dt>Conceptos relacionados</dt><dd><a href="#reranking">Reranking</a> · <a href="#bi-encoder">Bi-encoder</a></dd><dt>Lecciones</dt><dd>3.7 Selección de documentos y reranking <span class="tag tag-muted">en preparación</span></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S056">Nogueira y Cho, 2019</a></dd>      </dl>
+<dt>Conceptos relacionados</dt><dd><a href="#reranking">Reranking</a> · <a href="#bi-encoder">Bi-encoder</a></dd><dt>Lecciones</dt><dd><a href="../modulos/m03-recuperacion-informacion-rag/3-7-seleccion-documentos-reranking/">3.7 Selección de documentos y reranking</a></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S056">Nogueira y Cho, 2019</a></dd>      </dl>
     </article>
     <article class="gl-entry" id="ctr" data-search="CTR (tasa de clics) porcentaje de clics Porcentaje de impresiones que terminan en un clic: clics ÷ impresiones.">
       <h3>CTR (tasa de clics) <span class="gl-en" lang="en">(Click-through rate)</span></h3>
@@ -1011,7 +1011,7 @@
         <dt>Explicación técnica</dt><dd><p>Se implementa con recuperación (búsqueda web, RAG) y, a menudo, con citas. Reduce, pero no elimina, las alucinaciones: el modelo puede interpretar mal la fuente o mezclarla con su memoria.</p></dd>
         <dt>Ejemplo</dt><dd>Una respuesta con enlaces a las páginas que la respaldan.</dd>
         <dt>Aplicación profesional</dt><dd>Las páginas del cliente solo influyen en respuestas fundamentadas si son recuperables y útiles.</dd>
-<dt>Conceptos relacionados</dt><dd><a href="#conocimiento-parametrico">Conocimiento paramétrico</a> · <a href="#rag">RAG</a> · <a href="#citacion">Citación (en motores generativos)</a></dd><dt>Lecciones</dt><dd><a href="../modulos/m02-funcionamiento-modelos-lenguaje/2-8-conocimiento-parametrico-informacion-recuperada-alucinaciones/">2.8 Conocimiento paramétrico, información recuperada y alucinaciones</a> · 3.8 RAG: construcción del contexto, grounding y generación <span class="tag tag-muted">en preparación</span></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S046">Lewis et al., 2020</a></dd>      </dl>
+<dt>Conceptos relacionados</dt><dd><a href="#conocimiento-parametrico">Conocimiento paramétrico</a> · <a href="#rag">RAG</a> · <a href="#citacion">Citación (en motores generativos)</a></dd><dt>Lecciones</dt><dd><a href="../modulos/m02-funcionamiento-modelos-lenguaje/2-8-conocimiento-parametrico-informacion-recuperada-alucinaciones/">2.8 Conocimiento paramétrico, información recuperada y alucinaciones</a> · <a href="../modulos/m03-recuperacion-informacion-rag/3-8-rag-construccion-contexto-grounding-generacion/">3.8 RAG: construcción del contexto, grounding y generación</a></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S046">Lewis et al., 2020</a></dd>      </dl>
     </article>
 <h2 class="gl-letter" id="letra-H">H</h2>    <article class="gl-entry" id="hyde" data-search="HyDE (documento hipotético) documento hipotético Técnica que pide a un modelo una respuesta inventada a la consulta y busca documentos reales parecidos a esa respuesta.">
       <h3>HyDE (documento hipotético) <span class="gl-en" lang="en">(Hypothetical Document Embeddings)</span></h3>
@@ -1092,7 +1092,7 @@
         <dt>Explicación técnica</dt><dd><p>DCG@k suma la ganancia de cada resultado (a menudo 2^rel − 1) dividida por log2(posición + 1); nDCG divide por el DCG del orden ideal, de modo que vale entre 0 y 1. Admite relevancia graduada (0–3).</p></dd>
         <dt>Ejemplo</dt><dd>Un ranking con el documento más relevante en la posición 1 obtiene más nDCG@3 que otro que lo coloca tercero.</dd>
         <dt>Aplicación profesional</dt><dd>Es la métrica principal de BEIR y de muchos estudios de recuperación; útil para comparar configuraciones en experimentos propios.</dd>
-<dt>Conceptos relacionados</dt><dd><a href="#precision-exhaustividad">Precisión y exhaustividad</a> · <a href="#reranking">Reranking</a></dd><dt>Lecciones</dt><dd><a href="../modulos/m03-recuperacion-informacion-rag/3-4-sparse-dense-hybrid-search/">3.4 Sparse, dense y hybrid search</a> · 3.7 Selección de documentos y reranking <span class="tag tag-muted">en preparación</span></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S014">Thakur et al., 2021</a> · <a href="../biblioteca/#S051">Manning et al., 2008</a></dd>      </dl>
+<dt>Conceptos relacionados</dt><dd><a href="#precision-exhaustividad">Precisión y exhaustividad</a> · <a href="#reranking">Reranking</a></dd><dt>Lecciones</dt><dd><a href="../modulos/m03-recuperacion-informacion-rag/3-4-sparse-dense-hybrid-search/">3.4 Sparse, dense y hybrid search</a> · <a href="../modulos/m03-recuperacion-informacion-rag/3-7-seleccion-documentos-reranking/">3.7 Selección de documentos y reranking</a></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S014">Thakur et al., 2021</a> · <a href="../biblioteca/#S051">Manning et al., 2008</a></dd>      </dl>
     </article>
     <article class="gl-entry" id="normalizacion-longitud" data-search="Normalización por longitud b Ajuste que evita que los documentos largos ganen solo por contener más palabras.">
       <h3>Normalización por longitud <span class="gl-en" lang="en">(document length normalization)</span></h3>
@@ -1164,7 +1164,7 @@
         <dt>Explicación técnica</dt><dd><p>Un recuperador selecciona documentos o fragmentos; se insertan en el contexto del modelo junto con la pregunta; el modelo genera una respuesta condicionada (grounded) y, opcionalmente, cita las fuentes.</p></dd>
         <dt>Ejemplo</dt><dd>Un asistente que busca en la web, lee cinco páginas y redacta una respuesta citándolas sigue un esquema RAG.</dd>
         <dt>Aplicación profesional</dt><dd>Es el mecanismo que conecta el GEO con el SEO: si una página no es recuperada, no puede ser usada ni citada.</dd>
-<dt>Conceptos relacionados</dt><dd><a href="#recuperacion-informacion">Recuperación de información</a> · <a href="#busqueda-hibrida">Búsqueda híbrida</a> · <a href="#reranking">Reranking</a> · <a href="#query-fan-out">Query fan-out</a></dd><dt>Lecciones</dt><dd><a href="../modulos/m02-funcionamiento-modelos-lenguaje/2-8-conocimiento-parametrico-informacion-recuperada-alucinaciones/">2.8 Conocimiento paramétrico, información recuperada y alucinaciones</a> · 3.8 RAG: construcción del contexto, grounding y generación <span class="tag tag-muted">en preparación</span></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S004">Google, IA generativa</a> · <a href="../biblioteca/#S046">Lewis et al., 2020</a></dd>      </dl>
+<dt>Conceptos relacionados</dt><dd><a href="#recuperacion-informacion">Recuperación de información</a> · <a href="#busqueda-hibrida">Búsqueda híbrida</a> · <a href="#reranking">Reranking</a> · <a href="#query-fan-out">Query fan-out</a></dd><dt>Lecciones</dt><dd><a href="../modulos/m02-funcionamiento-modelos-lenguaje/2-8-conocimiento-parametrico-informacion-recuperada-alucinaciones/">2.8 Conocimiento paramétrico, información recuperada y alucinaciones</a> · <a href="../modulos/m03-recuperacion-informacion-rag/3-8-rag-construccion-contexto-grounding-generacion/">3.8 RAG: construcción del contexto, grounding y generación</a></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S004">Google, IA generativa</a> · <a href="../biblioteca/#S046">Lewis et al., 2020</a></dd>      </dl>
     </article>
     <article class="gl-entry" id="agentic-rag" data-search="RAG agéntico búsqueda agéntica búsqueda multipaso deep research Sistema en el que el modelo decide qué buscar, lee resultados, decide si necesita más búsquedas y repite hasta poder responder.">
       <h3>RAG agéntico <span class="gl-en" lang="en">(Agentic RAG)</span></h3>
@@ -1173,7 +1173,7 @@
         <dt>Explicación técnica</dt><dd><p>Alterna razonamiento y acciones (búsquedas, abrir URL, herramientas), como en ReAct (Yao et al., 2022). Productos como deep research de OpenAI ejecutan este bucle durante minutos y consultan cientos de fuentes.</p></dd>
         <dt>Ejemplo</dt><dd>Un informe sobre proveedores de válvulas que combina decenas de búsquedas y páginas leídas.</dd>
         <dt>Aplicación profesional</dt><dd>Cada iteración es una nueva oportunidad de recuperación; las páginas que resuelven subpreguntas concretas pueden entrar en distintos pasos.</dd>
-<dt>Conceptos relacionados</dt><dd><a href="#rag">RAG</a> · <a href="#query-fan-out">Query fan-out</a></dd><dt>Lecciones</dt><dd>3.9 Agentic RAG y búsqueda multi-paso <span class="tag tag-muted">en preparación</span></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S061">Yao et al., 2022 (ReAct)</a> · <a href="../biblioteca/#S062">OpenAI, 2025 (deep research)</a></dd>      </dl>
+<dt>Conceptos relacionados</dt><dd><a href="#rag">RAG</a> · <a href="#query-fan-out">Query fan-out</a></dd><dt>Lecciones</dt><dd><a href="../modulos/m03-recuperacion-informacion-rag/3-9-agentic-rag-busqueda-multi-paso/">3.9 Agentic RAG y búsqueda multi-paso</a></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S061">Yao et al., 2022 (ReAct)</a> · <a href="../biblioteca/#S062">OpenAI, 2025 (deep research)</a></dd>      </dl>
     </article>
     <article class="gl-entry" id="rrf" data-search="Reciprocal Rank Fusion (RRF) fusión de rankings fusión por posición recíproca Forma sencilla de combinar varias listas de resultados sumando, para cada documento, 1/(k + su posición) en cada lista.">
       <h3>Reciprocal Rank Fusion (RRF) <span class="gl-en" lang="en">(Reciprocal Rank Fusion)</span></h3>
@@ -1227,7 +1227,7 @@
         <dt>Explicación técnica</dt><dd><p>Típicamente un cross-encoder evalúa cada par consulta-documento. Se aplica solo a los primeros k candidatos por coste computacional.</p></dd>
         <dt>Ejemplo</dt><dd>BM25 recupera 100 candidatos; un reranker reordena los 20 primeros.</dd>
         <dt>Aplicación profesional</dt><dd>Explica por qué ser recuperado no garantiza llegar al contexto final de la respuesta.</dd>
-<dt>Conceptos relacionados</dt><dd><a href="#bm25">BM25</a> · <a href="#rag">RAG</a></dd><dt>Lecciones</dt><dd>3.7 Selección de documentos y reranking <span class="tag tag-muted">en preparación</span></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S014">Thakur et al., 2021</a> · <a href="../biblioteca/#S056">Nogueira y Cho, 2019</a></dd>      </dl>
+<dt>Conceptos relacionados</dt><dd><a href="#bm25">BM25</a> · <a href="#rag">RAG</a></dd><dt>Lecciones</dt><dd><a href="../modulos/m03-recuperacion-informacion-rag/3-7-seleccion-documentos-reranking/">3.7 Selección de documentos y reranking</a></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S014">Thakur et al., 2021</a> · <a href="../biblioteca/#S056">Nogueira y Cho, 2019</a></dd>      </dl>
     </article>
     <article class="gl-entry" id="rlhf" data-search="RLHF aprendizaje por refuerzo con retroalimentación humana Técnica de postentrenamiento que ajusta el modelo para producir respuestas que las personas prefieren.">
       <h3>RLHF <span class="gl-en" lang="en">(Reinforcement Learning from Human Feedback)</span></h3>
@@ -1344,14 +1344,14 @@
         <dt>Explicación técnica</dt><dd><p>Liu et al. (2023) la miden con dos cifras: qué parte de las frases está plenamente respaldada por sus citas (citation recall) y qué parte de las citas respalda la frase asociada (citation precision).</p></dd>
         <dt>Ejemplo</dt><dd>Una respuesta cita tu página, pero la frase que la acompaña dice algo que tu página no dice.</dd>
         <dt>Aplicación profesional</dt><dd>Base de la auditoría de citas: no basta con contar menciones, hay que comprobar qué se atribuye a la marca.</dd>
-<dt>Conceptos relacionados</dt><dd><a href="#citacion">Citación (en motores generativos)</a> · <a href="#grounding">Grounding (fundamentación)</a> · <a href="#alucinacion">Alucinación</a></dd><dt>Lecciones</dt><dd>3.10 Citación, atribución y límites de los sistemas comerciales <span class="tag tag-muted">en preparación</span></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S063">Liu, Zhang y Liang, 2023</a> · <a href="../biblioteca/#S064">Gao et al., 2023 (ALCE)</a></dd>      </dl>
+<dt>Conceptos relacionados</dt><dd><a href="#citacion">Citación (en motores generativos)</a> · <a href="#grounding">Grounding (fundamentación)</a> · <a href="#alucinacion">Alucinación</a></dd><dt>Lecciones</dt><dd><a href="../modulos/m03-recuperacion-informacion-rag/3-10-citacion-atribucion-limites-sistemas-comerciales/">3.10 Citación, atribución y límites de los sistemas comerciales</a></dd><dt>Fuentes</dt><dd><a href="../biblioteca/#S063">Liu, Zhang y Liang, 2023</a> · <a href="../biblioteca/#S064">Gao et al., 2023 (ALCE)</a></dd>      </dl>
     </article>
   </div>
 </div>
     <footer class="site-footer">
       <p><strong>GEO Academy</strong> · Formación profesional avanzada en Generative Engine Optimization.</p>
       <p>Formación abierta y gratuita. Sin cuentas, sin cookies, sin seguimiento: no se guarda ningún progreso ni resultado. <a href="../acerca/">Metodología, evidencia y privacidad</a>.</p>
-      <p class="muted">Versión 0.2.0. Las afirmaciones sobre plataformas indican su fecha de consulta y pueden quedar desactualizadas.</p>
+      <p class="muted">Versión 0.5.0. Las afirmaciones sobre plataformas indican su fecha de consulta y pueden quedar desactualizadas.</p>
     </footer>
   </main>
 </div>

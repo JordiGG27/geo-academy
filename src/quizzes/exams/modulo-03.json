@@ -1,0 +1,595 @@
+{
+ "id": "modulo-03",
+ "title": "Examen del Módulo 3. Recuperación de información y RAG",
+ "kind": "module",
+ "minutes": 42,
+ "intro": "Quince preguntas que integran las diez lecciones del módulo: cálculos (RRF, contexto), interpretación de estudios, diagnóstico de casos y una pregunta abierta integradora con rúbrica. No repite las preguntas de las lecciones. Hazlo sin apuntes y repasa después las lecciones que te indique el resumen.",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Diagnóstico",
+   "prompt": "Una página está indexada, pero no aparece entre las fuentes de una respuesta. ¿Qué afirmación es correcta?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Puede no haberse recuperado para las subconsultas, haber perdido en reranking o filtros, no haber cabido en el contexto, o haberse usado sin citarse.",
+     "correct": true,
+     "why": "Varios filtros entre índice y cita."
+    },
+    {
+     "id": "b",
+     "text": "Seguro que no se usó.",
+     "correct": false,
+     "why": "El uso no es observable."
+    },
+    {
+     "id": "c",
+     "text": "Tiene una penalización.",
+     "correct": false,
+     "why": "Nada lo indica."
+    },
+    {
+     "id": "d",
+     "text": "Falta un archivo llms.txt.",
+     "correct": false,
+     "why": "Google indica que no es necesario."
+    }
+   ],
+   "explanation": "Integra 3.1, 3.7, 3.8 y 3.10.",
+   "concepts": [
+    "recuperacion-informacion",
+    "citacion"
+   ],
+   "lessons": [
+    "3.1",
+    "3.10"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "Con k1 = 1,2 y b = 0,75, ¿qué efecto tiene repetir muchas veces un término en un documento en BM25?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Rendimientos decrecientes: la contribución del término se satura.",
+     "correct": true,
+     "why": "Saturación por k1."
+    },
+    {
+     "id": "b",
+     "text": "Crecimiento lineal de la puntuación.",
+     "correct": false,
+     "why": "Eso sería sin saturación."
+    },
+    {
+     "id": "c",
+     "text": "Penalización automática.",
+     "correct": false,
+     "why": "BM25 no penaliza la repetición; satura."
+    },
+    {
+     "id": "d",
+     "text": "Ningún efecto.",
+     "correct": false,
+     "why": "Sí aumenta, con saturación."
+    }
+   ],
+   "explanation": "Repaso de 3.2.",
+   "concepts": [
+    "bm25",
+    "saturacion-tf"
+   ],
+   "lessons": [
+    "3.2"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "single",
+   "label": "Cálculo",
+   "prompt": "Dos listas: A = [D2, D5, D1] y B = [D5, D3, D2]. Con RRF (k = 60), ¿qué documento queda primero?",
+   "options": [
+    {
+     "id": "a",
+     "text": "D5: 1/62 + 1/61 ≈ 0,0325.",
+     "correct": true,
+     "why": "D2: 1/61 + 1/63 ≈ 0,0323; D1: 1/63; D3: 1/62."
+    },
+    {
+     "id": "b",
+     "text": "D2.",
+     "correct": false,
+     "why": "0,0323 < 0,0325."
+    },
+    {
+     "id": "c",
+     "text": "D1.",
+     "correct": false,
+     "why": "Solo aparece en una lista."
+    },
+    {
+     "id": "d",
+     "text": "D3.",
+     "correct": false,
+     "why": "Solo aparece en una lista."
+    }
+   ],
+   "explanation": "Cálculo de RRF.",
+   "concepts": [
+    "rrf"
+   ],
+   "lessons": [
+    "3.4"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q4",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada técnica con la fase en la que actúa.",
+   "pairs": [
+    {
+     "left": "HyDE",
+     "right": "Transformación de la consulta"
+    },
+    {
+     "left": "HNSW",
+     "right": "Recuperación densa"
+    },
+    {
+     "left": "Cross-encoder",
+     "right": "Reranking"
+    },
+    {
+     "left": "Contextual Retrieval",
+     "right": "Indexación de fragmentos"
+    }
+   ],
+   "explanation": "Mapa del pipeline.",
+   "concepts": [
+    "hyde",
+    "ann",
+    "cross-encoder",
+    "chunking"
+   ],
+   "lessons": [
+    "3.3",
+    "3.5",
+    "3.6",
+    "3.7"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "multiple",
+   "label": "Documentación oficial",
+   "prompt": "¿Qué afirmaciones están documentadas oficialmente por Google (nivel A)? Marca todas las correctas.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Para aparecer en sus funciones de IA, una página debe estar indexada y ser apta para fragmento.",
+     "correct": true,
+     "why": "Search Central."
+    },
+    {
+     "id": "b",
+     "text": "AI Mode y AI Overviews pueden usar query fan-out.",
+     "correct": true,
+     "why": "Search Central y blog."
+    },
+    {
+     "id": "c",
+     "text": "Crear páginas para variaciones de fan-out puede infringir la política de abuso de contenido a escala.",
+     "correct": true,
+     "why": "Search Central."
+    },
+    {
+     "id": "d",
+     "text": "AI Mode usa RRF con k = 60.",
+     "correct": false,
+     "why": "No documentado."
+    },
+    {
+     "id": "e",
+     "text": "Hay que fragmentar el contenido en párrafos de 40–60 palabras.",
+     "correct": false,
+     "why": "Google indica que no es necesario fragmentar."
+    }
+   ],
+   "explanation": "Separar lo oficial de lo supuesto.",
+   "concepts": [
+    "query-fan-out"
+   ],
+   "lessons": [
+    "3.1",
+    "3.5",
+    "3.6"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "¿Qué consulta tiene más probabilidad de fallar en búsqueda densa pura y acertar en léxica?",
+   "options": [
+    {
+     "id": "a",
+     "text": "«VB-316-CL25»",
+     "correct": true,
+     "why": "Identificador sin significado para el modelo."
+    },
+    {
+     "id": "b",
+     "text": "«qué válvula usar en una fábrica de quesos»",
+     "correct": false,
+     "why": "Paráfrasis: la densa acierta."
+    },
+    {
+     "id": "c",
+     "text": "«por qué gotean las válvulas al limpiarlas»",
+     "correct": false,
+     "why": "Paráfrasis: la densa acierta."
+    },
+    {
+     "id": "d",
+     "text": "«válvulas higiénicas para lácteos»",
+     "correct": false,
+     "why": "La densa suele acertar."
+    }
+   ],
+   "explanation": "Complementariedad.",
+   "concepts": [
+    "recuperacion-densa"
+   ],
+   "lessons": [
+    "3.3",
+    "3.4"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q7",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "«En las pruebas de Anthropic, añadir contexto del documento a cada fragmento redujo los fallos de recuperación top-20, y la mayor reducción (67 %) se obtuvo combinando embeddings y BM25 contextuales con reranking.»",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": true,
+     "why": "Correcto."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": false,
+     "why": "Es la cifra publicada (B, proveedor)."
+    }
+   ],
+   "explanation": "Evidencia de proveedor sin revisión por pares.",
+   "concepts": [
+    "chunking"
+   ],
+   "lessons": [
+    "3.5"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Un sistema recupera 6 candidatos y un reranker sin señal temporal coloca primero una tarifa de 2023 frente a la de 2026. ¿Cuál es la acción más útil para quien publica?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Retirar, redirigir o marcar como histórica la tarifa antigua y publicar la vigente con fecha y precios en texto.",
+     "correct": true,
+     "why": "Gestiona lo controlable."
+    },
+    {
+     "id": "b",
+     "text": "Cambiar la fecha de la antigua.",
+     "correct": false,
+     "why": "Engañoso."
+    },
+    {
+     "id": "c",
+     "text": "Duplicar la tarifa nueva.",
+     "correct": false,
+     "why": "No resuelve la competencia."
+    },
+    {
+     "id": "d",
+     "text": "Bloquear los rastreadores.",
+     "correct": false,
+     "why": "Elimina la visibilidad."
+    }
+   ],
+   "explanation": "Integra 3.7 y 3.8.",
+   "concepts": [
+    "reranking"
+   ],
+   "lessons": [
+    "3.7",
+    "3.8"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q9",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena las fases de un pipeline RAG con búsqueda web.",
+   "items": [
+    "Reescritura y fan-out",
+    "Recuperación híbrida",
+    "Reranking y filtros",
+    "Ensamblado del contexto",
+    "Generación",
+    "Citas"
+   ],
+   "explanation": "Del módulo completo.",
+   "concepts": [
+    "rag"
+   ],
+   "lessons": [
+    "3.8"
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "En el simulador RAG, con 150 tokens, la pregunta sobre fugas obtiene «Los pasajes recuperados no contienen información suficiente». ¿Por qué?",
+   "options": [
+    {
+     "id": "a",
+     "text": "El catálogo general, primer candidato, agota el presupuesto y el foro con la respuesta no cabe.",
+     "correct": true,
+     "why": "Presupuesto y orden."
+    },
+    {
+     "id": "b",
+     "text": "El foro no se recupera.",
+     "correct": false,
+     "why": "Está entre los candidatos."
+    },
+    {
+     "id": "c",
+     "text": "El modelo se niega a responder.",
+     "correct": false,
+     "why": "Es una plantilla, y la causa es el contexto."
+    },
+    {
+     "id": "d",
+     "text": "La pregunta no tiene respuesta en el corpus.",
+     "correct": false,
+     "why": "El foro la tiene."
+    }
+   ],
+   "explanation": "Presupuesto de contexto.",
+   "concepts": [
+    "rag",
+    "ventana-contexto"
+   ],
+   "lessons": [
+    "3.8"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q11",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué diferencia a deep research de un RAG de un paso?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Investiga en varios pasos, decide nuevas búsquedas según lo que lee y consulta muchas fuentes durante minutos.",
+     "correct": true,
+     "why": "Sistema agéntico."
+    },
+    {
+     "id": "b",
+     "text": "Que no usa búsqueda.",
+     "correct": false,
+     "why": "Sí la usa."
+    },
+    {
+     "id": "c",
+     "text": "Que no cita.",
+     "correct": false,
+     "why": "Cita."
+    },
+    {
+     "id": "d",
+     "text": "Que siempre es más fiable.",
+     "correct": false,
+     "why": "OpenAI reconoce errores."
+    }
+   ],
+   "explanation": "Repaso de 3.9.",
+   "concepts": [
+    "agentic-rag"
+   ],
+   "lessons": [
+    "3.9"
+   ]
+  },
+  {
+   "id": "q12",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "¿Qué conclusión es correcta sobre los estudios de citas (Liu et al., ALCE, Tow Center)?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Muestran respaldo incompleto frecuente y grandes diferencias entre sistemas; ilustran tipos de fallo, no tasas actuales de un producto.",
+     "correct": true,
+     "why": "Interpretación prudente."
+    },
+    {
+     "id": "b",
+     "text": "Demuestran que los motores actuales fallan el 60 % de las veces.",
+     "correct": false,
+     "why": "Generalización indebida."
+    },
+    {
+     "id": "c",
+     "text": "Demuestran que las citas son fiables.",
+     "correct": false,
+     "why": "Lo contrario."
+    },
+    {
+     "id": "d",
+     "text": "Solo estudian modelos sin búsqueda.",
+     "correct": false,
+     "why": "Estudian buscadores y sistemas con recuperación."
+    }
+   ],
+   "explanation": "Validez externa.",
+   "concepts": [
+    "verificabilidad"
+   ],
+   "lessons": [
+    "3.10"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q13",
+   "type": "single",
+   "label": "Identificación de errores",
+   "prompt": "Un informe recomienda «posicionar en todas las subconsultas de AI Mode que muestra la herramienta X». ¿Qué corrige?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Que las subconsultas de la herramienta son simuladas, que el número real no es observable y que crear páginas por variación puede infringir las políticas de Google.",
+     "correct": true,
+     "why": "Tres correcciones."
+    },
+    {
+     "id": "b",
+     "text": "Nada.",
+     "correct": false,
+     "why": "Hay errores."
+    },
+    {
+     "id": "c",
+     "text": "Que debería usar otra herramienta que sí ve el fan-out real.",
+     "correct": false,
+     "why": "Ninguna lo ve."
+    },
+    {
+     "id": "d",
+     "text": "Que el fan-out solo existe en Bing.",
+     "correct": false,
+     "why": "Google lo documenta."
+    }
+   ],
+   "explanation": "Pensamiento crítico.",
+   "concepts": [
+    "query-fan-out"
+   ],
+   "lessons": [
+    "3.6"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q14",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué recomendaciones de contenido tienen una justificación técnica defendible tras este módulo? Marca todas las correctas.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Incluir los identificadores exactos y una explicación en lenguaje natural.",
+     "correct": true,
+     "why": "Búsqueda híbrida."
+    },
+    {
+     "id": "b",
+     "text": "Secciones autocontenidas que mantienen juntos dato y condición.",
+     "correct": true,
+     "why": "Chunking (C)."
+    },
+    {
+     "id": "c",
+     "text": "Datos clave en texto HTML, no solo en PDF o imágenes.",
+     "correct": true,
+     "why": "Recuperación y contexto."
+    },
+    {
+     "id": "d",
+     "text": "Párrafos de exactamente 50 palabras.",
+     "correct": false,
+     "why": "Sin respaldo (D)."
+    },
+    {
+     "id": "e",
+     "text": "Gestionar el contenido caducado.",
+     "correct": true,
+     "why": "Reranking y contexto."
+    },
+    {
+     "id": "f",
+     "text": "Páginas para cada variación de fan-out.",
+     "correct": false,
+     "why": "Desaconsejado por Google (A)."
+    }
+   ],
+   "explanation": "Síntesis aplicada.",
+   "concepts": [
+    "chunking",
+    "busqueda-hibrida",
+    "reranking"
+   ],
+   "lessons": [
+    "3.4",
+    "3.5",
+    "3.7",
+    "3.8"
+   ]
+  },
+  {
+   "id": "q15",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Un cliente industrial pregunta: «¿Por qué ChatGPT cita a un foro y a un distribuidor en lugar de nuestra web cuando preguntan por fugas en válvulas?». Responde en 10–15 líneas recorriendo las fases del pipeline, indicando qué es evidencia, qué es hipótesis y qué harías.",
+   "model": "Respuesta orientativa: «Un motor con búsqueda transforma la pregunta en consultas (reescritura, fan-out), recupera candidatos con métodos léxicos y semánticos, los reordena, mete unos pocos pasajes en el contexto y genera la respuesta con citas. Su web puede perder en cualquier fase: si no usa el vocabulario de la pregunta («fugas», «gotean») o no tiene una sección que explique causas y soluciones, no es candidata; si la tiene pero es menos directa que el foro, puede perder en el reranking; si el dato está en un PDF, puede no extraerse. La arquitectura general está documentada en investigación (B) y Google documenta el fan-out (A); cómo implementa cada producto estas fases no es público (C). Acciones: crear o mejorar una sección autocontenida sobre fugas tras la limpieza CIP con causas, juntas compatibles y cada cuánto cambiarlas; usar el vocabulario de los clientes; publicar en HTML; medir con protocolo (repeticiones, fechas) citas y exactitud. Sin garantías de aparición.»",
+   "rubric": [
+    "Recorre al menos cuatro fases.",
+    "Relaciona cada fase con una posible causa.",
+    "Clasifica evidencia (A/B) e hipótesis (C).",
+    "Propone acciones concretas sobre lo controlable.",
+    "Propone medición con protocolo.",
+    "No promete apariciones."
+   ],
+   "explanation": "Pregunta integradora.",
+   "concepts": [
+    "rag",
+    "busqueda-hibrida",
+    "reranking",
+    "citacion"
+   ],
+   "lessons": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8",
+    "3.9",
+    "3.10"
+   ]
+  }
+ ]
+}

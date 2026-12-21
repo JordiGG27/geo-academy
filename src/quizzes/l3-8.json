@@ -1,0 +1,307 @@
+{
+ "id": "l3-8",
+ "title": "Evaluación de la lección 3.8",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué dos ventajas destacaron Lewis et al. (2020) en la arquitectura RAG, además de la exactitud?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Procedencia (saber de qué documentos sale la respuesta) y actualización sin reentrenar.",
+     "correct": true,
+     "why": "Centrales para el GEO."
+    },
+    {
+     "id": "b",
+     "text": "Menor coste de entrenamiento y menos parámetros.",
+     "correct": false,
+     "why": "No son las destacadas."
+    },
+    {
+     "id": "c",
+     "text": "Eliminación de las alucinaciones y respuestas más cortas.",
+     "correct": false,
+     "why": "No elimina alucinaciones."
+    },
+    {
+     "id": "d",
+     "text": "Mejor posicionamiento en Google.",
+     "correct": false,
+     "why": "No tiene relación."
+    }
+   ],
+   "explanation": "Evidencia B.",
+   "concepts": [
+    "rag"
+   ],
+   "lessons": [
+    "3.8"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena las etapas de un pipeline RAG actual.",
+   "items": [
+    "Transformar la consulta",
+    "Recuperar pasajes",
+    "Reordenar y filtrar",
+    "Ensamblar el contexto con presupuesto",
+    "Generar la respuesta",
+    "Asociar citas"
+   ],
+   "explanation": "De la pregunta a la respuesta citada.",
+   "concepts": [
+    "rag"
+   ],
+   "lessons": [
+    "3.8"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "single",
+   "label": "Cálculo",
+   "prompt": "Con un presupuesto de 150 tokens, instrucciones y pregunta de 44 tokens y candidatos ordenados de 85, 72 y 51 tokens, ¿qué entra con un ensamblado que salta lo que no cabe y sigue probando?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Solo el primero (85): con él se usan 129; el de 72 y el de 51 superarían 150.",
+     "correct": true,
+     "why": "129 + 72 = 201 y 129 + 51 = 180."
+    },
+    {
+     "id": "b",
+     "text": "El primero y el segundo.",
+     "correct": false,
+     "why": "Sumarían 201."
+    },
+    {
+     "id": "c",
+     "text": "El primero y el tercero.",
+     "correct": false,
+     "why": "Sumarían 180."
+    },
+    {
+     "id": "d",
+     "text": "Ninguno.",
+     "correct": false,
+     "why": "El primero cabe."
+    }
+   ],
+   "explanation": "Es el caso del ejemplo «el pasaje que no cabe».",
+   "concepts": [
+    "ventana-contexto",
+    "rag"
+   ],
+   "lessons": [
+    "3.8"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q4",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "«Si una respuesta se genera con pasajes recuperados en el contexto, todas sus afirmaciones proceden de esos pasajes.»",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "El modelo puede completar con su memoria, leer mal o mezclar."
+    }
+   ],
+   "explanation": "Grounding no es verificación.",
+   "concepts": [
+    "grounding"
+   ],
+   "lessons": [
+    "3.8"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "¿Qué recomienda Anthropic cuando toda la base de conocimiento ocupa menos de unos 200.000 tokens?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Considerar incluirla entera en el prompt en lugar de usar RAG.",
+     "correct": true,
+     "why": "Recomendación de S057."
+    },
+    {
+     "id": "b",
+     "text": "Usar siempre RAG.",
+     "correct": false,
+     "why": "No es lo que indica."
+    },
+    {
+     "id": "c",
+     "text": "Fragmentar en proposiciones.",
+     "correct": false,
+     "why": "No es la recomendación."
+    },
+    {
+     "id": "d",
+     "text": "No usar modelos de lenguaje.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "No aplica a la web, que no cabe en ningún contexto.",
+   "concepts": [
+    "rag",
+    "ventana-contexto"
+   ],
+   "lessons": [
+    "3.8"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q6",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada fallo con la fase en que se produce.",
+   "pairs": [
+    {
+     "left": "La página no está entre los candidatos",
+     "right": "Recuperación"
+    },
+    {
+     "left": "El pasaje no cabe",
+     "right": "Ensamblado del contexto"
+    },
+    {
+     "left": "Datos mezclados de dos fuentes",
+     "right": "Generación"
+    },
+    {
+     "left": "La tarifa antigua supera a la vigente",
+     "right": "Reranking y filtros"
+    }
+   ],
+   "explanation": "Diagnóstico por fases.",
+   "concepts": [
+    "rag"
+   ],
+   "lessons": [
+    "3.8"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Un cliente tiene los plazos de entrega solo en un PDF escaneado. ¿Qué riesgo tiene en un sistema RAG?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Si el texto no se extrae, el dato no puede entrar en el contexto y el sistema lo tomará de otra fuente o lo omitirá.",
+     "correct": true,
+     "why": "Lo que no es texto no se recupera."
+    },
+    {
+     "id": "b",
+     "text": "Ninguno: los modelos leen imágenes siempre.",
+     "correct": false,
+     "why": "Depende del sistema y no es lo habitual en recuperación web."
+    },
+    {
+     "id": "c",
+     "text": "Que el PDF penaliza la web.",
+     "correct": false,
+     "why": "No hay evidencia de penalización."
+    },
+    {
+     "id": "d",
+     "text": "Que el dato se cite dos veces.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "Datos en texto.",
+   "concepts": [
+    "rag"
+   ],
+   "lessons": [
+    "3.8"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Identificación de errores",
+   "prompt": "Un informe concluye: «ChatGPT usa exactamente el pipeline de Lewis et al. (2020)». ¿Cómo lo valoras?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Exagerado: que los motores comerciales sigan un esquema tipo RAG es una hipótesis razonable (C), pero su implementación no está documentada.",
+     "correct": true,
+     "why": "Separa arquitectura general de producto."
+    },
+    {
+     "id": "b",
+     "text": "Correcto (A).",
+     "correct": false,
+     "why": "No hay documentación de ese detalle."
+    },
+    {
+     "id": "c",
+     "text": "Correcto (B), porque Lewis et al. lo demostraron.",
+     "correct": false,
+     "why": "El artículo no estudia ChatGPT."
+    },
+    {
+     "id": "d",
+     "text": "Falso: los motores no recuperan nada.",
+     "correct": false,
+     "why": "Sí documentan búsqueda con fuentes."
+    }
+   ],
+   "explanation": "Clasificación de evidencia.",
+   "concepts": [
+    "rag"
+   ],
+   "lessons": [
+    "3.8"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Usando la tabla «Fase / qué decide / qué influye quien publica», explica en 6–8 líneas dónde debe concentrar el esfuerzo una agencia y por qué.",
+   "model": "Respuesta orientativa: «Quien publica influye mucho en rastreo e indexación (SEO técnico), bastante en la recuperación (vocabulario de los usuarios, pasajes claros y autocontenidos, datos en texto) y algo en el reranking (respuesta directa, actualidad, calidad). Apenas influye en la transformación de consultas, el ensamblado o la generación. El esfuerzo debe concentrarse en las fases con más influencia, medir lo observable (citas y exactitud) y no prometer control sobre la selección final.»",
+   "rubric": [
+    "Identifica las fases con más influencia.",
+    "Da acciones concretas por fase.",
+    "Reconoce las fases sin control.",
+    "Propone medir lo observable.",
+    "No promete resultados."
+   ],
+   "explanation": "Síntesis del módulo.",
+   "concepts": [
+    "rag"
+   ],
+   "lessons": [
+    "3.8"
+   ]
+  }
+ ]
+}

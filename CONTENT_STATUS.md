@@ -2,7 +2,7 @@
 
 > Planificación de módulos y lecciones de GEO Academy y seguimiento de su desarrollo.
 > **Última actualización:** 2026-12-21
-> **Resumen:** 20 módulos y 158 lecciones planificadas. **17 lecciones completas: módulos 1 (1.1–1.7) y 2 (2.1–2.9) enteros, cada uno con examen de módulo, y la 3.2 (piloto).** Módulos completos: M01, M02. El resto, en desarrollo progresivo (fase 7).
+> **Resumen:** 20 módulos y 158 lecciones planificadas. **26 lecciones completas: módulos 1 (1.1–1.7), 2 (2.1–2.9) y 3 (3.1–3.10) enteros, cada uno con examen de módulo.** Módulos completos: M01, M02, M03. La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las tablas de este archivo se regeneran con `regen.sh`. El resto, en desarrollo progresivo (fase 7).
 
 ## Leyenda de estados
 
@@ -35,9 +35,9 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 
 | Módulo | Lecciones | Completas | Evaluación | Estado |
 |---|---:|---:|---|---|
-| M01. Introducción al Generative Engine Optimization | 7 | 0 | Planificada | Planificado |
-| M02. Funcionamiento de los modelos de lenguaje | 9 | 0 | Planificada | Planificado |
-| M03. Recuperación de información y RAG | 10 | 0 | Planificada | Planificado |
+| M01. Introducción al Generative Engine Optimization | 7 | 7 | Publicada | Completo |
+| M02. Funcionamiento de los modelos de lenguaje | 9 | 9 | Publicada | Completo |
+| M03. Recuperación de información y RAG | 10 | 10 | Publicada | Completo |
 | M04. Ecosistema de motores generativos | 9 | 0 | Planificada | Planificado |
 | M05. SEO técnico aplicado al GEO | 13 | 0 | Planificada | Planificado |
 | M06. Entidades y SEO semántico | 8 | 0 | Planificada | Planificado |
@@ -54,7 +54,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M17. Investigación científica y experimentación | 6 | 0 | Planificada | Planificado |
 | M18. Auditoría GEO profesional | 8 | 0 | Planificada | Planificado |
 | M19. Comercialización de servicios GEO | 6 | 0 | Planificada | Planificado |
-| M20. Proyecto final | 7 | 0 | Rúbrica (20.7) | Planificado |
+| M20. Proyecto final | 7 | 0 | Planificada | Planificado |
 
 ## Planificación detallada de lecciones
 
@@ -68,7 +68,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 1.5 | Descubrimiento de marcas y cambios en el funnel de adquisición | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
 | 1.6 | SEO y GEO: qué cambia y qué sigue siendo válido | 40 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | 1.7 | Mercado, oportunidades, limitaciones y falsas promesas | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
-| M01-EV | Evaluación del módulo 1 | 30 min | Sí | Planificada | No | — | — |
+| M01-EV | Evaluación del módulo 1 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M02** | **Funcionamiento de los modelos de lenguaje** | | | | | | |
 | 2.1 | IA generativa y modelos de lenguaje | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
 | 2.2 | Tokens y tokenización | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
@@ -79,19 +79,19 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 2.7 | Ventana de contexto, memoria y contexto conversacional | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
 | 2.8 | Conocimiento paramétrico, información recuperada y alucinaciones | 40 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | 2.9 | Entrenamiento frente a indexación: implicaciones para el GEO | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
-| M02-EV | Evaluación del módulo 2 | 36 min | Sí | Planificada | No | — | — |
+| M02-EV | Evaluación del módulo 2 | 36 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M03** | **Recuperación de información y RAG** | | | | | | |
-| 3.1 | Fundamentos de Information Retrieval: rastreo, indexación y recuperación | 45 min | Sí | Planificada | No | 0/26 | — |
+| 3.1 | Fundamentos de Information Retrieval: rastreo, indexación y recuperación | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | 3.2 | Búsqueda léxica: TF-IDF y BM25 | 1 h 00 min | Sí | Completa (piloto, pendiente de revisión de Jordi) | Sí | 26/26 | 2026-12-21 |
-| 3.3 | Búsqueda semántica: dense retrieval, similitud coseno y vector databases | 55 min | Sí | Planificada | No | 0/26 | — |
-| 3.4 | Sparse, dense y hybrid search | 45 min | Sí | Planificada | No | 0/26 | — |
-| 3.5 | Chunking y passage retrieval | 45 min | Sí | Planificada | No | 0/26 | — |
-| 3.6 | Transformación de consultas: rewriting, decomposition, fan-out y multi-query | 50 min | Sí | Planificada | No | 0/26 | — |
-| 3.7 | Selección de documentos y reranking | 40 min | Sí | Planificada | No | 0/26 | — |
-| 3.8 | RAG: construcción del contexto, grounding y generación | 55 min | Sí | Planificada | No | 0/26 | — |
-| 3.9 | Agentic RAG y búsqueda multi-paso | 30 min | Sí | Planificada | No | 0/26 | — |
-| 3.10 | Citación, atribución y límites de los sistemas comerciales | 40 min | Sí | Planificada | No | 0/26 | — |
-| M03-EV | Evaluación del módulo 3 | 42 min | Sí | Planificada | No | — | — |
+| 3.3 | Búsqueda semántica: dense retrieval, similitud coseno y vector databases | 55 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 3.4 | Sparse, dense y hybrid search | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 3.5 | Chunking y passage retrieval | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 3.6 | Transformación de consultas: rewriting, decomposition, fan-out y multi-query | 50 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 3.7 | Selección de documentos y reranking | 40 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 3.8 | RAG: construcción del contexto, grounding y generación | 55 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 3.9 | Agentic RAG y búsqueda multi-paso | 30 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 3.10 | Citación, atribución y límites de los sistemas comerciales | 40 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| M03-EV | Evaluación del módulo 3 | 42 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M04** | **Ecosistema de motores generativos** | | | | | | |
 | 4.1 | Marco de análisis de plataformas | 30 min | — | Planificada | No | 0/26 | — |
 | 4.2 | ChatGPT | 40 min | — | Planificada | No | 0/26 | — |

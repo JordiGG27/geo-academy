@@ -1,5 +1,14 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-21: versión 0.5.0 (módulo 3 completo)
+
+- `python3 src/build.py --strict`: 0 avisos; 26 lecciones disponibles, 200 entradas de búsqueda.
+- `python3 tests/check_links.py`: 74 páginas, 7183 enlaces internos y anclas correctos; ningún recurso externo. Detectado y corregido: la 3.8 citaba S063 sin incluirla en sus fuentes.
+- `node tests/browser_tests.mjs … dist`: **399 de 399 comprobaciones superadas** (axe claro/oscuro en las 9 lecciones nuevas, el examen y los 6 simuladores; claves de respuesta de los 10 bancos nuevos; almacenamiento; peticiones externas; consola).
+- Nuevas pruebas de los simuladores del M03 con valores calculados de forma independiente (node y Python): índice invertido (AND = [D2], OR = D1, D2, D3, D5, «reparación compresor» sin resultados), híbrida (nDCG@3 q1 0,479 / 0,947 / 0,812; q2 lineal 0,947; q4 RRF 0,579), chunking (con contexto: fijo 50 → 2/2, fijo 30 → 1/2, fijo 20 → 0/2, secciones → 2/2), consultas (1/3/2, 5/6/3, 7/7/4), reranking (q5: D9 primero sin frescura, nDCG 1 → 0,728; con frescura 0,2 y diversidad, contexto D7, D1, D2), RAG (q5 300 tokens → D7, D9, D1 con 227 tokens y conflicto; q4 150 tokens → sin información suficiente; 210 tokens → D3 + D5, 201 tokens).
+- Todos los fragmentos de código de las lecciones 3.1 y 3.3–3.10 ejecutados; salidas idénticas al texto. Cálculos del examen recalculados (p. ej. RRF D5 0,03252 > D2 0,03227).
+- Revisión visual de los simuladores (capturas) y de los 9 diagramas.
+
 ## 2026-12-21: versión 0.4.0 (módulo 2 completo)
 
 - `python3 src/build.py --strict`: 0 avisos; 17 lecciones disponibles, 156 entradas de búsqueda.
