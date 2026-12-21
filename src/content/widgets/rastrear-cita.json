@@ -1,0 +1,19 @@
+{
+ "type": "classifier",
+ "title": "Rastrea la cita hasta su fragmento",
+ "badge": "Ejercicio",
+ "intro": "Cada caso muestra una frase de una respuesta generada y el fragmento de la fuente que cita. Decide si la cita respalda la frase y pulsa «Comprobar». Fuentes y marcas ficticias.",
+ "options": [
+  {"id": "S", "label": "Respaldada por completo"},
+  {"id": "P", "label": "Respaldada en parte"},
+  {"id": "N", "label": "No respaldada"}
+ ],
+ "items": [
+  {"text": "Frase: «La VB-316-CL25 admite limpieza CIP con sosa hasta 85 °C [1]». Fragmento [1]: «El modelo admite limpieza CIP con sosa al 2 % hasta 85 °C y con ácido nítrico al 1 % hasta 60 °C».", "answer": "S", "why": "El fragmento contiene el dato. Omitir la concentración (2 %) simplifica, pero no contradice; en una auditoría estricta se anotaría la pérdida de matiz."},
+  {"text": "Frase: «Las juntas deben cambiarse cada 1.000 ciclos [2]». Fragmento [2]: «Sustituye sus juntas de PTFE cada 2.000 ciclos de limpieza. Si la sosa supera los 80 °C, reduce el intervalo a la mitad».", "answer": "P", "why": "1.000 ciclos solo es correcto con sosa por encima de 80 °C. La frase convierte una condición en regla general: respaldo parcial y engañoso."},
+  {"text": "Frase: «Alfa Válvulas tiene más de 30 años de experiencia [3]». Fragmento [3]: «Este año presentamos en la feria nuestras novedades en automatización».", "answer": "N", "why": "El fragmento no menciona la antigüedad. La cita da apariencia de respaldo a un dato de otra procedencia (o inventado)."},
+  {"text": "Frase: «Una válvula de bola sanitaria DN25 cuesta desde 48 € [4]». Fragmento [4]: «Tarifa 2023: válvula de bola DN25 desde 39 euros».", "answer": "N", "why": "La cita apunta a una fuente con otro precio. Puede que el dato venga de otra fuente (la tarifa 2026), pero la cita mostrada no lo respalda."},
+  {"text": "Frase: «En queserías se usan válvulas de bola sanitarias y de mariposa higiénicas [5]». Fragmento [5]: «Las de bola sanitarias y las de mariposa higiénicas son las más habituales» (en un artículo sobre plantas lácteas y queserías).", "answer": "S", "why": "El fragmento, en su contexto, respalda la afirmación."},
+  {"text": "Frase: «El Reglamento (CE) 1935/2004 obliga a usar acero inoxidable 316L [6]». Fragmento [6]: «Establece los requisitos generales de los materiales en contacto con alimentos: no deben transferir componentes en cantidades que pongan en peligro la salud».", "answer": "N", "why": "El reglamento fija requisitos generales, no un material concreto. La frase atribuye a la fuente una exigencia que no contiene."}
+ ]
+}

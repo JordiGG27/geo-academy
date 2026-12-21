@@ -1,0 +1,19 @@
+{
+ "type": "classifier",
+ "title": "¿RAG de un paso, búsqueda con fan-out o búsqueda agéntica?",
+ "badge": "Ejercicio",
+ "intro": "Para cada situación hipotética, decide qué tipo de sistema describe mejor lo observado y pulsa «Comprobar».",
+ "options": [
+  {"id": "R", "label": "RAG de un paso"},
+  {"id": "F", "label": "Fan-out: varias búsquedas en paralelo"},
+  {"id": "A", "label": "Agéntico: búsquedas que dependen de resultados anteriores"}
+ ],
+ "items": [
+  {"text": "Un asistente de soporte busca una vez en los manuales del fabricante y responde en un segundo con dos citas.", "answer": "R", "why": "Una sola recuperación seguida de generación: el esquema RAG básico."},
+  {"text": "Para «mejor ERP para una clínica dental pequeña», el sistema lanza a la vez búsquedas sobre precios, funciones, normativa de datos de salud y opiniones, y responde con una síntesis.", "answer": "F", "why": "Varias subconsultas decididas al principio y ejecutadas en paralelo: fan-out."},
+  {"text": "Un modo de investigación tarda varios minutos: primero localiza los fabricantes, después busca la ficha técnica de cada uno y, al ver que dos no publican precios, busca distribuidores.", "answer": "A", "why": "Cada búsqueda depende de lo encontrado antes y el sistema decide cuándo parar: bucle agéntico."},
+  {"text": "Una búsqueda interna de una tienda en línea devuelve productos y un resumen generado a partir de sus fichas.", "answer": "R", "why": "Una recuperación sobre un índice propio y un resumen: RAG de un paso."},
+  {"text": "El asistente abre una URL que le ha dado el usuario, encuentra un enlace a un PDF, lo abre y extrae una tabla para responder.", "answer": "A", "why": "Acciones encadenadas sobre lo observado (abrir página, seguir enlace, leer documento): comportamiento agéntico."},
+  {"text": "Para una pregunta comparativa entre tres modelos de compresor, el sistema genera tres consultas, una por modelo, antes de buscar nada.", "answer": "F", "why": "Descomposición decidida de antemano y ejecutada en paralelo: fan-out o descomposición, no un bucle que depende de resultados."}
+ ]
+}
