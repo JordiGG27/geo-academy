@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Renderizado JavaScript: SSR, CSR y qué ven los crawlers · GEO Academy</title>
+<meta name="description" content="Lección 5.5. Renderizado JavaScript: SSR, CSR y qué ven los crawlers — GEO Academy">
+<link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="stylesheet" href="../../../assets/css/highlight.css">
+</head>
+<body class="page-lesson" data-root="../../../">
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><!-- Iconos Lucide (ISC License), ver LICENSE-lucide.txt -->
+<symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol>
+<symbol id="i-clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol>
+<symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol>
+<symbol id="i-book-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /> <path d="m8 13 4-7 4 7" /> <path d="M9.1 11h5.7" /></symbol>
+<symbol id="i-file-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-message-square-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+</svg>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <button type="button" class="icon-btn nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg></button>
+  <a class="brand" href="../../../">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="bm-bg"/><path d="M9 16a7 7 0 1 0 7-7" class="bm-line"/><circle cx="16" cy="16" r="2.6" class="bm-dot"/><path d="M16 9v4M23 16h-4" class="bm-line"/></svg>
+    <span class="brand-name">GEO Academy</span>
+  </a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog" aria-controls="search-dialog">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg><span class="search-trigger-text">Buscar en la formación</span><kbd>/</kbd>
+  </button>
+  <button type="button" class="icon-btn theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro" title="Cambiar entre modo claro y oscuro">
+    <span class="theme-icon-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></span><span class="theme-icon-light"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span>
+  </button>
+</header>
+
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-house"></use></svg><span>Inicio</span></a></li>
+    <li><a class="nav-link" href="../../../programa/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>Programa formativo</span></a></li>
+  </ul>
+  <p class="nav-heading">Bloques</p>
+  <ul class="nav-list nav-tree">
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B1</span><span>Fundamentos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b1-fundamentos-geo/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M01</span><span>Introducción al Generative Engine Optimization</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m01-introduccion-generative-engine-optimization/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-1-geo-definicion-origen-terminologia/"><span class="nav-code">1.1</span><span>Qué es el GEO: definición, origen y terminología</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-2-investigacion-original-geo-aggarwal-et/"><span class="nav-code">1.2</span><span>La investigación original: GEO (Aggarwal et al., KDD 2024)</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-3-evolucion-motores-buscadores-motores-respuesta/"><span class="nav-code">1.3</span><span>Evolución de los motores: buscadores, motores de respuesta y búsqueda conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-4-busquedas-sin-clic-comportamiento-consumidor/"><span class="nav-code">1.4</span><span>Búsquedas sin clic, comportamiento del consumidor e impacto en el tráfico orgánico</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-5-descubrimiento-marcas-cambios-funnel-adquisicion/"><span class="nav-code">1.5</span><span>Descubrimiento de marcas y cambios en el funnel de adquisición</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-6-seo-geo-cambia-sigue-siendo/"><span class="nav-code">1.6</span><span>SEO y GEO: qué cambia y qué sigue siendo válido</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-7-mercado-oportunidades-limitaciones-falsas-promesas/"><span class="nav-code">1.7</span><span>Mercado, oportunidades, limitaciones y falsas promesas</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M02</span><span>Funcionamiento de los modelos de lenguaje</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"><span class="nav-code">2.1</span><span>IA generativa y modelos de lenguaje</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-2-tokens-tokenizacion/"><span class="nav-code">2.2</span><span>Tokens y tokenización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-3-embeddings-vectores-espacios-semanticos/"><span class="nav-code">2.3</span><span>Embeddings, vectores y espacios semánticos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-4-arquitectura-transformer-mecanismo-atencion/"><span class="nav-code">2.4</span><span>Arquitectura Transformer y mecanismo de atención</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-5-preentrenamiento-fine-tuning-postentrenamiento/"><span class="nav-code">2.5</span><span>Preentrenamiento, fine-tuning y postentrenamiento</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-6-inferencia-decodificacion-temperatura-variabilidad/"><span class="nav-code">2.6</span><span>Inferencia: decodificación, temperatura y variabilidad</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-7-ventana-contexto-memoria-contexto-conversacional/"><span class="nav-code">2.7</span><span>Ventana de contexto, memoria y contexto conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-8-conocimiento-parametrico-informacion-recuperada-alucinaciones/"><span class="nav-code">2.8</span><span>Conocimiento paramétrico, información recuperada y alucinaciones</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-9-entrenamiento-indexacion-implicaciones-geo/"><span class="nav-code">2.9</span><span>Entrenamiento frente a indexación: implicaciones para el GEO</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M03</span><span>Recuperación de información y RAG</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m03-recuperacion-informacion-rag/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-1-fundamentos-information-retrieval-rastreo-indexacion/"><span class="nav-code">3.1</span><span>Fundamentos de Information Retrieval: rastreo, indexación y recuperación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"><span class="nav-code">3.2</span><span>Búsqueda léxica: TF-IDF y BM25</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-3-busqueda-semantica-dense-retrieval-similitud/"><span class="nav-code">3.3</span><span>Búsqueda semántica: dense retrieval, similitud coseno y vector databases</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-4-sparse-dense-hybrid-search/"><span class="nav-code">3.4</span><span>Sparse, dense y hybrid search</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-5-chunking-passage-retrieval/"><span class="nav-code">3.5</span><span>Chunking y passage retrieval</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-6-transformacion-consultas-rewriting-decomposition-fan-out/"><span class="nav-code">3.6</span><span>Transformación de consultas: rewriting, decomposition, fan-out y multi-query</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-7-seleccion-documentos-reranking/"><span class="nav-code">3.7</span><span>Selección de documentos y reranking</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-8-rag-construccion-contexto-grounding-generacion/"><span class="nav-code">3.8</span><span>RAG: construcción del contexto, grounding y generación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-9-agentic-rag-busqueda-multi-paso/"><span class="nav-code">3.9</span><span>Agentic RAG y búsqueda multi-paso</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-10-citacion-atribucion-limites-sistemas-comerciales/"><span class="nav-code">3.10</span><span>Citación, atribución y límites de los sistemas comerciales</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M04</span><span>Ecosistema de motores generativos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m04-ecosistema-motores-generativos/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-1-marco-analisis-plataformas/"><span class="nav-code">4.1</span><span>Marco de análisis de plataformas</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-2-chatgpt/"><span class="nav-code">4.2</span><span>ChatGPT</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-3-google-ai-overviews-ai-mode/"><span class="nav-code">4.3</span><span>Google AI Overviews y AI Mode</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-4-gemini/"><span class="nav-code">4.4</span><span>Gemini</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-5-claude/"><span class="nav-code">4.5</span><span>Claude</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-6-perplexity/"><span class="nav-code">4.6</span><span>Perplexity</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-7-microsoft-copilot-bing/"><span class="nav-code">4.7</span><span>Microsoft Copilot y Bing</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-8-grok-otros-motores-relevantes/"><span class="nav-code">4.8</span><span>Grok y otros motores relevantes</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-9-matriz-comparativa-laboratorio-variabilidad/"><span class="nav-code">4.9</span><span>Matriz comparativa y laboratorio de variabilidad</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block" open>
+        <summary><span class="nav-num">B2</span><span>Optimización técnica y semántica</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b2-optimizacion-tecnica-semantica/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module" open>
+              <summary><span class="nav-num">M05</span><span>SEO técnico aplicado al GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m05-seo-tecnico-aplicado-geo/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-1-arquitectura-web-rastreo-profundidad-enlazado/"><span class="nav-code">5.1</span><span>Arquitectura web, rastreo, profundidad y enlazado interno</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-2-control-acceso-robots-txt-meta/"><span class="nav-code">5.2</span><span>Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"><span class="nav-code">5.3</span><span>Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-4-paginacion-navegacion-facetada-parametros-url/"><span class="nav-code">5.4</span><span>Paginación, navegación facetada y parámetros de URL</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson is-current" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/" aria-current="page"><span class="nav-code">5.5</span><span>Renderizado JavaScript: SSR, CSR y qué ven los crawlers</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-6-html-semantico-accesibilidad-jerarquia-encabezados/"><span class="nav-code">5.6</span><span>HTML semántico, accesibilidad y jerarquía de encabezados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-7-seo-internacional-hreflang-webs-multilingues/"><span class="nav-code">5.7</span><span>SEO internacional: hreflang y webs multilingües</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-8-infraestructura-cdn-cache-firewalls-waf/"><span class="nav-code">5.8</span><span>Infraestructura: CDN, caché, firewalls, WAF y Cloudflare</span></a>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.9</span><span>Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.10</span><span>Análisis de logs<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.11</span><span>llms.txt y llms-full.txt: especificación y estado real de adopción<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.12</span><span>MCP, APIs públicas, feeds y rendimiento web<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.13</span><span>Checklist técnico GEO y validación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M06</span><span>Entidades y SEO semántico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m06-entidades-seo-semantico/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.1</span><span>Qué es una entidad: entidades frente a palabras clave<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.2</span><span>NER, entity linking y desambiguación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.3</span><span>Knowledge Graphs: tripletas, RDF y ontologías<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.4</span><span>Wikidata y Wikipedia<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.5</span><span>Identidad digital: Entity Home, consolidación y desambiguación de marca<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.6</span><span>Entidades de autor y de organización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.7</span><span>Topic clusters, autoridad temática y coocurrencia<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.8</span><span>Taller: mapa de entidades de una empresa y traslado a la arquitectura<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M07</span><span>Datos estructurados</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m07-datos-estructurados/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.1</span><span>Schema.org y formatos: JSON-LD, Microdata y RDFa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.2</span><span>Grafos de datos estructurados: @id, @graph, sameAs, mainEntity y mainEntityOfPage<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.3</span><span>Tipos corporativos: Organization, LocalBusiness, ProfessionalService, Person, WebSite y WebPage<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.4</span><span>Tipos de contenido: Article, BlogPosting, FAQPage, BreadcrumbList e ItemList<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.5</span><span>Tipos comerciales: Product, Offer, Service, Review, AggregateRating y SoftwareApplication<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.6</span><span>Validación: válido, elegible y beneficioso no son lo mismo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.7</span><span>Implementación en WordPress y comercio electrónico<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.8</span><span>Relación real entre datos estructurados y GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.9</span><span>Laboratorio: generador de JSON-LD<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M08</span><span>Investigación de prompts</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m08-investigacion-prompts/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.1</span><span>Keyword research frente a prompt research<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.2</span><span>Tipología de intenciones conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.3</span><span>Jobs to Be Done y customer journey como generadores de prompts<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.4</span><span>Universos de prompts: construcción y agrupación temática<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.5</span><span>Priorización comercial y limitaciones de los datos de volumen<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.6</span><span>Muestreo representativo y diseño de baterías de prompts<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.7</span><span>Universos de ejemplo por sector<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M09</span><span>Estrategia de contenidos GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m09-estrategia-contenidos-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.1</span><span>Cómo se recuperan fragmentos: answer-first y contenidos autocontenidos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.2</span><span>Claridad, precisión, jerarquía semántica y formatos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.3</span><span>Datos cuantitativos, estadísticas, citas y fuentes primarias<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.4</span><span>Information gain, experiencia de primera mano y estudios propios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.5</span><span>Cobertura temática, content gaps y actualización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.6</span><span>Autoría, transparencia y contenidos generados con IA<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.7</span><span>Tipologías: servicios, fichas de producto, categorías, comparativas, guías de compra y casos de éxito<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.8</span><span>Contenidos multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.9</span><span>Optimización de contenidos existentes: antes y después<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.10</span><span>Sobreoptimización y nivel de evidencia de cada mejora<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B3</span><span>Estrategia y aplicación sectorial</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b3-estrategia-aplicacion-sectorial/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M10</span><span>Autoridad y reputación digital</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m10-autoridad-reputacion-digital/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.1</span><span>E-E-A-T: qué es y qué no es<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.2</span><span>Autoridad temática, autoridad de marca y métricas de terceros<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.3</span><span>Enlaces, brand mentions y menciones sin enlace<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.4</span><span>Corroboración y fuentes externas: earned media, directorios, asociaciones y medios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.5</span><span>Reseñas, foros, comunidades, Reddit, YouTube y LinkedIn<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.6</span><span>Wikipedia y Wikidata en una estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.7</span><span>Consistencia corporativa y análisis de fuentes externas de competidores<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.8</span><span>Metodología GEO off-page completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M11</span><span>GEO local</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m11-geo-local/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.1</span><span>SEO local aplicado a motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.2</span><span>Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.3</span><span>NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.4</span><span>Reseñas, reputación y personalización geográfica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.5</span><span>Medición de visibilidad local en motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.6</span><span>Casos prácticos: clínica, despacho de abogados, restaurante y empresa de servicios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M12</span><span>GEO para comercio electrónico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m12-geo-comercio-electronico/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.1</span><span>Descubrimiento de productos y búsquedas transaccionales conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.2</span><span>Datos de producto: Product, Offer, GTIN, MPN, SKU, atributos y variantes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.3</span><span>Google Merchant Center, feeds, precios, disponibilidad y políticas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.4</span><span>Reseñas, reputación del vendedor, guías de compra y categorías<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.5</span><span>Agentic commerce: agentes de compra y protocolos emergentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.6</span><span>Implementación en WooCommerce, PrestaShop y Shopify<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.7</span><span>Medición de conversiones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M13</span><span>GEO para empresas B2B e industriales</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.1</span><span>Particularidades B2B: ciclos largos, comité de compra y búsquedas técnicas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.2</span><span>Consultas sobre fabricantes, proveedores y recomendaciones industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.3</span><span>Documentación técnica: fichas, especificaciones, certificaciones, normativas, capacidades y catálogos PDF<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.4</span><span>Contenidos para ingenieros y para responsables de compras; sectores de aplicación y comparativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.5</span><span>Casos de éxito y autoridad en nichos especializados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.6</span><span>Mercados internacionales y estrategias multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.7</span><span>Captación de leads y medición comercial<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.8</span><span>Estrategias para fabricantes, distribuidores y servicios industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.9</span><span>Casos: empresas industriales españolas con distinta madurez digital<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B4</span><span>Medición e investigación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b4-medicion-e-investigacion/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M14</span><span>Análisis de competencia GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m14-analisis-competencia-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.1</span><span>Competidores GEO frente a competidores SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.2</span><span>Análisis de menciones, citaciones y recomendaciones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.3</span><span>Dominios y URLs citados, fuentes externas, cobertura temática, entidades y reputación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.4</span><span>Matrices competitivas, oportunidades y priorización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M15</span><span>Medición y analítica GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m15-medicion-analitica-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.1</span><span>Marco de métricas: AI Visibility, Mention Rate, Citation Rate, Recommendation Rate y Share of Voice<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.2</span><span>Presencia por plataforma, intención y temática; orden, sentimiento y precisión<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.3</span><span>Variabilidad y muestreo: repeticiones, tamaño de muestra e intervalos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.4</span><span>Variables de contexto y sesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.5</span><span>Tráfico procedente de IA en GA4<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.6</span><span>Search Console y análisis de logs para medición<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.7</span><span>Herramientas de seguimiento: Ahrefs Brand Radar y alternativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.8</span><span>Dashboards en Looker Studio y reporting<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M16</span><span>Automatización, APIs y MCP</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m16-automatizacion-apis-mcp/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.1</span><span>Arquitecturas de automatización GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.2</span><span>APIs de modelos de lenguaje y de búsqueda<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.3</span><span>APIs de herramientas SEO y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.4</span><span>Model Context Protocol y agentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.5</span><span>Pipeline de monitorización: extracción de menciones y citaciones y clasificación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.6</span><span>Almacenamiento, comparación histórica e informes; n8n y Make<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.7</span><span>Seguridad, protección de datos y prompt injection<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M17</span><span>Investigación científica y experimentación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m17-investigacion-cientifica-experimentacion/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.1</span><span>Lectura crítica de la investigación sobre GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.2</span><span>Diseño experimental: hipótesis, variables y grupos de control<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.3</span><span>Estadística aplicada: tamaño de muestra, significación y repetibilidad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.4</span><span>Sesgos, factores de confusión, correlación y causalidad; límites de los benchmarks<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.5</span><span>Catálogo de experimentos GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.6</span><span>Laboratorio: diseñador de experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B5</span><span>Aplicación profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b5-aplicacion-profesional/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M18</span><span>Auditoría GEO profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m18-auditoria-geo-profesional/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.1</span><span>Metodología y fases; análisis del negocio, objetivos y público<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.2</span><span>Universo de prompts, visibilidad inicial y análisis de plataformas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.3</span><span>SEO técnico y accesibilidad para crawlers<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.4</span><span>Contenidos, semántica, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.5</span><span>Autoridad externa, reputación, presencia local y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.6</span><span>Registro de hallazgos: confirmados, oportunidades e hipótesis<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.7</span><span>Priorización, roadmap, KPIs y validación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.8</span><span>Auditoría de ejemplo completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M19</span><span>Comercialización de servicios GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m19-comercializacion-servicios-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.1</span><span>Definición del servicio, alcance e integración con SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.2</span><span>Tres modalidades: auditoría inicial, servicio recurrente y SEO+GEO avanzado<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.3</span><span>Estimación de horas, costes y presupuestos orientativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.4</span><span>Equipo, procesos internos, documentación y entregables<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.5</span><span>Propuesta comercial, argumentación, cliente adecuado y riesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.6</span><span>Reporting y retorno<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M20</span><span>Proyecto final</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m20-proyecto-final/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.1</span><span>Brief del proyecto, elección de empresa y reglas de trabajo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.2</span><span>Fase 1: diagnóstico, investigación de prompts y benchmark competitivo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.3</span><span>Fase 2: auditoría técnica, análisis semántico, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.4</span><span>Fase 3: optimización de contenidos y estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.5</span><span>Fase 4: medición, dashboard, automatización y experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.6</span><span>Fase 5: roadmap 30/60/90/180, recursos y presentación ejecutiva<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.7</span><span>Rúbrica de evaluación y solución orientativa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+  <p class="nav-heading">Recursos</p>
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../simuladores/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flask-conical"></use></svg><span>Simuladores</span></a></li>
+    <li><a class="nav-link" href="../../../evaluaciones/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard-check"></use></svg><span>Evaluaciones</span></a></li>
+    <li><a class="nav-link" href="../../../biblioteca/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-library"></use></svg><span>Biblioteca</span></a></li>
+    <li><a class="nav-link" href="../../../glosario/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-a"></use></svg><span>Glosario</span></a></li>
+    <li><a class="nav-link" href="../../../plantillas/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-down"></use></svg><span>Plantillas</span></a></li>
+    <li><a class="nav-link" href="../../../proyecto-final/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg><span>Proyecto final</span></a></li>
+  </ul>
+  <p class="nav-legend"><span class="pending-dot" aria-hidden="true"></span> Lección en preparación</p>
+</nav>  <div class="sidebar-backdrop" hidden></div>
+  <main id="contenido" class="main" tabindex="-1">
+<article class="lesson">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <ol>
+      <li><a href="../../../">Inicio</a></li>
+      <li><a href="../../../bloques/b2-optimizacion-tecnica-semantica/">Bloque 2</a></li>
+      <li><a href="../../../modulos/m05-seo-tecnico-aplicado-geo/">Módulo 5</a></li>
+      <li aria-current="page">Lección 5.5</li>
+    </ol>
+  </nav>
+  <header class="lesson-head">
+    <p class="eyebrow">Bloque 2 · Optimización técnica y semántica &nbsp;/&nbsp; Módulo 5 · SEO técnico aplicado al GEO</p>
+    <h1><span class="lesson-code">5.5</span> Renderizado JavaScript: SSR, CSR y qué ven los crawlers</h1>
+    <ul class="meta-chips" aria-label="Datos de la lección">
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span><strong>40 min</strong> · teoría 25 min, práctica 15 min</span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg><span>Dificultad: <strong>Experto</strong></span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"></use></svg><span>Revisada el <time datetime="2026-12-21">2026-12-21</time></span></li>
+    </ul>
+<p class="lead">Googlebot ejecuta JavaScript; según el único análisis público con cifras, la mayoría de rastreadores de IA no lo hacían en 2024. Para una web construida con React, Vue o Angular sin renderizado en servidor, eso puede significar que ChatGPT, Claude o Perplexity reciben una página vacía. Esta lección explica SSR, CSR, SSG e hidratación, cómo procesa Google el JavaScript, qué sabemos de los demás rastreadores y cómo comprobarlo.</p>  </header>
+
+  <section class="lesson-frame" aria-labelledby="objetivos">
+    <div class="frame-col">
+      <h2 id="objetivos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg> Objetivos de aprendizaje</h2>
+      <ul class="check-list"><li>Diferenciar renderizado en servidor (SSR), en cliente (CSR), generación estática (SSG) e hidratación, y su efecto en lo que recibe un rastreador.</li><li>Explicar las tres fases con las que Google procesa JavaScript y sus limitaciones documentadas (enlaces, noindex, canonical, soft 404 en SPA).</li><li>Valorar con su nivel de evidencia qué rastreadores de IA ejecutan JavaScript.</li><li>Comprobar en una web real qué contenido depende de JavaScript y priorizar la corrección.</li></ul>
+    </div>
+    <div class="frame-col">
+      <h2 id="conocimientos-previos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"></use></svg> Conocimientos previos</h2>
+      <ul class="plain-list">
+<li>Lecciones 5.1 a 5.3; conocimientos básicos de frameworks JavaScript.</li><li><a href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-1-arquitectura-web-rastreo-profundidad-enlazado/">5.1 Arquitectura web, rastreo, profundidad y enlazado interno</a></li><li><a href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-2-control-acceso-robots-txt-meta/">5.2 Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet</a></li><li><a href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/">5.3 Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados</a></li>      </ul>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2 id="introduccion">Introducción</h2>
+<p>En SEO, el JavaScript fue durante años un problema «resuelto»: Googlebot renderiza y, con paciencia, indexa. El GEO reabre la cuestión porque el ecosistema ya no es solo Google. Si la ficha de producto de un cliente se construye en el navegador, el HTML que recibe un rastreador que no ejecuta JavaScript puede ser un <code>&lt;div id="app"&gt;&lt;/div&gt;</code> y nada más.</p>
+<aside class="callout callout-sencillo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightbulb"></use></svg><span>Explicación sencilla</span></p>
+<p><p class="callout-title">En una frase</p></p>
+<p>Lo que no está en el HTML que envía el servidor puede no existir para muchos rastreadores de IA; asegúrate de que el contenido, los enlaces y las metaetiquetas importantes estén ahí.</p>
+</aside>
+<aside class="callout callout-analogia">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightbulb"></use></svg><span>Analogía</span></p>
+<p><p class="callout-title">Analogía: el mueble en piezas</p></p>
+<p>Un sitio con renderizado en cliente envía un mueble en piezas con las instrucciones (JavaScript). Googlebot monta el mueble antes de describirlo. Otros rastreadores, según los datos disponibles, describen la caja tal como llega: piezas sueltas y un manual que no leen.</p>
+</aside>
+<h2 id="desarrollo-teorico">Desarrollo teórico</h2>
+<h3 id="modelos-renderizado">Modelos de renderizado</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Dónde se genera el HTML</th>
+<th>Qué recibe el rastreador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SSG</strong> (generación estática)</td>
+<td>En la compilación, antes de publicar</td>
+<td>HTML completo</td>
+</tr>
+<tr>
+<td><strong>SSR</strong> (renderizado en servidor)</td>
+<td>En el servidor en cada petición</td>
+<td>HTML completo</td>
+</tr>
+<tr>
+<td><strong>CSR</strong> (renderizado en cliente)</td>
+<td>En el navegador, con JavaScript</td>
+<td>HTML casi vacío + scripts</td>
+</tr>
+<tr>
+<td><strong>Hidratación</strong></td>
+<td>SSR o SSG + JavaScript que añade interactividad</td>
+<td>HTML completo; el JS solo añade comportamiento</td>
+</tr>
+<tr>
+<td><strong>Prerenderizado</strong> para bots</td>
+<td>Servicio que sirve una versión renderizada</td>
+<td>HTML completo (debe ser equivalente al de usuarios)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Frameworks como Next.js, Nuxt o Astro permiten SSR o SSG; una SPA clásica con React o Vue sin configuración adicional es CSR.</p>
+<h3 id="como-procesa-google-javascript">Cómo procesa Google el JavaScript</h3>
+<p>Google describe tres fases (S099):</p>
+<ol>
+<li><strong>Rastreo</strong>: pide la URL, comprueba robots.txt y lee el HTML inicial. Los enlaces <code>&lt;a href&gt;</code> del HTML inicial ya se descubren aquí.</li>
+<li><strong>Renderizado</strong>: si la página responde 200, entra en una cola; cuando hay recursos, un <strong>Chromium actualizado</strong> ejecuta el JavaScript.</li>
+<li><strong>Indexación</strong>: Google indexa el DOM renderizado y descubre los enlaces generados por JavaScript.</li>
+</ol>
+<p>Recomendaciones y limitaciones documentadas (S099):</p>
+<ul>
+<li><strong>Renderizado en servidor o prerenderizado</strong> sigue siendo recomendable porque hace la web más rápida para usuarios y rastreadores y porque <strong>no todos los bots pueden ejecutar JavaScript</strong>.</li>
+<li><strong>Enlaces</strong>: solo <code>&lt;a href&gt;</code>; rutas con History API, no con fragmentos <code>#</code>.</li>
+<li><strong>noindex</strong>: si el HTML inicial lo contiene, Google puede no renderizar; quitarlo con JavaScript puede no funcionar.</li>
+<li><strong>Canonical</strong>: puede ponerse con JavaScript, pero es preferible en HTML y, si se cambia, debe coincidir con el original.</li>
+<li><strong>SPA</strong>: evitar soft 404 redirigiendo con JavaScript a una URL que devuelva 404 o añadiendo noindex en las vistas de error.</li>
+</ul>
+<h3 id="sabemos-rastreadores-ia">Qué sabemos de los rastreadores de IA</h3>
+<aside class="callout callout-evidencia">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-microscope"></use></svg><span>Evidencia</span><span class="evidence-badge ev-B" title="Nivel de evidencia B">Evidencia B</span></p>
+<p><p class="callout-title">Análisis de Vercel y MERJ (diciembre de 2024)</p></p>
+<p>En la red de Vercel, <strong>ninguno</strong> de los grandes rastreadores de IA analizados ejecutaba JavaScript: rastreadores de OpenAI, ClaudeBot, Meta-ExternalAgent, Bytespider y PerplexityBot. Las excepciones eran <strong>Gemini</strong>, que usa la infraestructura de Googlebot, y <strong>AppleBot</strong>, que renderiza con un navegador. ChatGPT y Claude <strong>descargaban</strong> archivos JavaScript (11,50 % y 23,84 % de sus peticiones) pero no los ejecutaban (S100).</p>
+</aside>
+<p>Límites de esta evidencia: un proveedor de alojamiento con interés comercial, su propia red, unos meses de 2024. Los proveedores de IA no documentan si renderizan. Apple sí documenta que Applebot puede renderizar (S105). Extrapolarlo a hoy es una hipótesis razonable (nivel C), no un hecho: por eso hay que <strong>comprobarlo en los registros</strong> del cliente (lección 5.10) y no confiar en tablas que circulan sin fecha ni fuente.</p>
+<aside class="callout callout-pregunta">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pregunta para reflexionar</span></p>
+<p class="callout-title">Un cliente con una SPA en React dice: «Google nos indexa bien, así que el JavaScript no es un problema». ¿Qué le respondes?</p>
+<details class="reveal reveal-respuesta">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Ver respuesta razonada</span></summary>
+<p>Que es cierto para Google (S099), pero que los rastreadores de búsqueda de OpenAI, Anthropic y Perplexity no ejecutaban JavaScript en el único análisis público con cifras (S100, nivel B). Para ellos la página puede estar vacía. Lo comprobaría comparando el HTML inicial con el renderizado y revisando qué piden esos rastreadores en los registros.</p>
+</details>
+</aside>
+<h2 id="explicacion-tecnica-avanzada">Explicación técnica avanzada</h2>
+<h3 id="comparar">Qué comparar</h3>
+<p>La prueba básica es comparar dos documentos:</p>
+<ul>
+<li><strong>HTML inicial</strong>: lo que devuelve el servidor («Ver código fuente», <code>curl</code>, o un rastreador en modo texto).</li>
+<li><strong>DOM renderizado</strong>: lo que hay tras ejecutar JavaScript (pestaña Elementos, inspección de URL de Search Console, rastreador con renderizado).</li>
+</ul>
+<p>Señales que deben estar en el HTML inicial: título, meta robots, canonical, h1 y contenido principal, enlaces de navegación a las páginas importantes, datos estructurados y hreflang. El comparador de esta lección hace ese análisis con dos textos que pegues.</p>
+<h3 id="casos-intermedios">Casos intermedios</h3>
+<ul>
+<li><strong>Contenido en pestañas o acordeones</strong>: si está en el HTML y solo se oculta con CSS, está disponible; si se carga al hacer clic (petición posterior), no lo está para quien no ejecuta JavaScript, y Google no hace clic (S098).</li>
+<li><strong>Lazy loading</strong>: imágenes con <code>loading="lazy"</code> no son problema; contenido de texto que se pide al hacer scroll sí lo es.</li>
+<li><strong>Datos estructurados inyectados por JavaScript</strong> (Google Tag Manager): Google puede leerlos tras renderizar; otros probablemente no.</li>
+<li><strong>Recursos bloqueados</strong>: si robots.txt bloquea los JS o CSS necesarios, Google o Applebot no pueden renderizar correctamente (S105).</li>
+</ul>
+<h3 id="diagnostico-registros">Diagnóstico en registros</h3>
+<p>En los registros (lección 5.10), un rastreador que no renderiza pide el HTML y quizá los archivos JS, pero no las llamadas a la API que haría el navegador (<code>/api/productos/123</code>). Si solo Googlebot pide esas rutas de API, es un indicio de que el resto no ejecuta JavaScript.</p>
+<div class="sim-mount" data-sim="renderizado"><p class="noscript-note">Este simulador necesita JavaScript.</p></div>
+
+<h2 id="diagramas-visualizaciones">Diagramas y visualizaciones</h2>
+<figure class="diagram"><svg viewBox="0 0 780 168" role="img" aria-labelledby="m05f-t m05f-d" xmlns="http://www.w3.org/2000/svg">
+<title id="m05f-t">Qué ve cada tipo de rastreador en una página con JavaScript</title>
+<desc id="m05f-d">Cinco pasos: el servidor devuelve el HTML inicial; un rastreador que no ejecuta JavaScript se queda con ese HTML; Googlebot pone la página en cola de renderizado si devuelve 200; un Chromium actualizado ejecuta el JavaScript y produce el DOM; Google indexa el DOM renderizado. Según un análisis de 2024, varios rastreadores de IA no renderizaban.</desc>
+<defs><marker id="m05f-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-box" x="10.0" y="14" width="128.0" height="114" rx="10"/>
+<text class="dg-step" x="74.0" y="36" text-anchor="middle">1</text>
+<text class="dg-title" x="74.0" y="58" text-anchor="middle">HTML del</text>
+<text class="dg-title" x="74.0" y="76" text-anchor="middle">servidor</text>
+<text class="dg-small" x="74.0" y="96" text-anchor="middle">lo que devuelve</text>
+<text class="dg-small" x="74.0" y="112" text-anchor="middle">la petición</text>
+<line class="dg-arrow" x1="140.0" y1="71.0" x2="164.0" y2="71.0" marker-end="url(#m05f-arr)"/>
+<rect class="dg-box-hl" x="168.0" y="14" width="128.0" height="114" rx="10"/>
+<text class="dg-step" x="232.0" y="36" text-anchor="middle">2</text>
+<text class="dg-title" x="232.0" y="58" text-anchor="middle">Sin JavaScript</text>
+<text class="dg-small" x="232.0" y="78" text-anchor="middle">muchos bots de IA</text>
+<text class="dg-small" x="232.0" y="94" text-anchor="middle">(S100, 2024)</text>
+<line class="dg-arrow" x1="298.0" y1="71.0" x2="322.0" y2="71.0" marker-end="url(#m05f-arr)"/>
+<rect class="dg-box" x="326.0" y="14" width="128.0" height="114" rx="10"/>
+<text class="dg-step" x="390.0" y="36" text-anchor="middle">3</text>
+<text class="dg-title" x="390.0" y="58" text-anchor="middle">Cola de render</text>
+<text class="dg-small" x="390.0" y="78" text-anchor="middle">Googlebot, si</text>
+<text class="dg-small" x="390.0" y="94" text-anchor="middle">responde 200</text>
+<line class="dg-arrow" x1="456.0" y1="71.0" x2="480.0" y2="71.0" marker-end="url(#m05f-arr)"/>
+<rect class="dg-box" x="484.0" y="14" width="128.0" height="114" rx="10"/>
+<text class="dg-step" x="548.0" y="36" text-anchor="middle">4</text>
+<text class="dg-title" x="548.0" y="58" text-anchor="middle">Chromium</text>
+<text class="dg-small" x="548.0" y="78" text-anchor="middle">ejecuta JS y</text>
+<text class="dg-small" x="548.0" y="94" text-anchor="middle">construye el DOM</text>
+<line class="dg-arrow" x1="614.0" y1="71.0" x2="638.0" y2="71.0" marker-end="url(#m05f-arr)"/>
+<rect class="dg-box" x="642.0" y="14" width="128.0" height="114" rx="10"/>
+<text class="dg-step" x="706.0" y="36" text-anchor="middle">5</text>
+<text class="dg-title" x="706.0" y="58" text-anchor="middle">Indexación</text>
+<text class="dg-small" x="706.0" y="78" text-anchor="middle">Google usa el DOM</text>
+<text class="dg-small" x="706.0" y="94" text-anchor="middle">renderizado</text>
+</svg>
+</figure>
+
+<h2 id="ejemplos">Ejemplos</h2>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Fabricante con catálogo en SPA (simulación educativa)</p></p>
+<p>El catálogo de valvulas.example es una aplicación React servida en CSR. Google indexa las fichas tras renderizar. En los registros, OAI-SearchBot y PerplexityBot piden las fichas y reciben 200, pero el HTML inicial tiene 0 palabras de contenido y un <code>noindex</code> que el JavaScript cambia a <code>index</code>. Dos problemas: los rastreadores de IA no ven nada, y Google puede no renderizar por el noindex inicial (S099). Solución: SSR con Next.js para fichas y categorías y metaetiquetas correctas desde el servidor.</p>
+</aside>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Clínica con preguntas frecuentes en acordeón (simulación educativa)</p></p>
+<p>Una clínica carga las respuestas de sus preguntas frecuentes con una petición al pulsar cada pregunta. El HTML inicial solo tiene las preguntas. Para un rastreador sin JavaScript (y para Google, que no hace clic) las respuestas no existen. Solución: incluir preguntas y respuestas en el HTML y usar el acordeón solo para mostrar u ocultar.</p>
+</aside>
+<h2 id="aplicaciones-profesionales">Aplicaciones profesionales</h2>
+<aside class="callout callout-aplicacion">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg><span>Aplicación profesional</span></p>
+<p><p class="callout-title">Auditoría de renderizado</p></p>
+<ol>
+<li>Muestra de plantillas (portada, categoría, ficha, artículo, página de servicio).</li>
+<li>Por plantilla: HTML inicial frente a DOM renderizado con el comparador o con Screaming Frog en modo texto y en modo JavaScript.</li>
+<li>Tabla de señales que dependen de JavaScript, con impacto por tipo de rastreador.</li>
+<li>Registros: qué piden los rastreadores de IA y si piden rutas de API.</li>
+<li>Recomendación técnica (SSR, SSG, prerenderizado) con coste estimado por el equipo de desarrollo.</li>
+</ol>
+</aside>
+<h2 id="ejemplos-implementacion">Ejemplos de implementación</h2>
+<ol>
+<li><strong>Next.js / Nuxt</strong>: SSR o SSG para páginas indexables; CSR solo para áreas privadas o interactivas.</li>
+<li><strong>WordPress con constructores</strong>: el contenido suele estar en el HTML; revisar bloques que cargan contenido por AJAX (pestañas de producto en WooCommerce, carruseles de reseñas).</li>
+<li><strong>Shopify</strong>: las plantillas Liquid se renderizan en servidor; revisar apps que inyectan contenido (reseñas, preguntas) solo con JavaScript.</li>
+<li><strong>Prerenderizado</strong>: si no hay SSR, un servicio que sirva HTML renderizado a bots, con el mismo contenido que ven los usuarios (lo contrario sería <em>cloaking</em>).</li>
+<li><strong>Datos estructurados</strong>: generarlos en servidor en lugar de con Tag Manager.</li>
+</ol>
+<h2 id="fragmentos-codigo">Fragmentos de código</h2>
+<p>Extracción de señales del HTML inicial con la biblioteca estándar de Python, como haría un rastreador que no ejecuta JavaScript. Código ejecutado; la salida se muestra debajo (el recuento de palabras incluye el título).</p>
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">html.parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTMLParser</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Senales</span><span class="p">(</span><span class="n">HTMLParser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Extrae lo que un rastreador sin JavaScript obtiene del HTML inicial."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">enlaces</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">encabezados</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">texto</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">robots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">canonical</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_pila</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ignorar</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handle_starttag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">attrs</span><span class="p">):</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">attrs</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"script"</span><span class="p">,</span> <span class="s2">"style"</span><span class="p">,</span> <span class="s2">"template"</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_ignorar</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"a"</span> <span class="ow">and</span> <span class="n">a</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"href"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"/"</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">enlaces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s2">"href"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"meta"</span> <span class="ow">and</span> <span class="n">a</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"robots"</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">robots</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s2">"link"</span> <span class="ow">and</span> <span class="n">a</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rel"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"canonical"</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">canonical</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"href"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_pila</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handle_endtag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tag</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"script"</span><span class="p">,</span> <span class="s2">"style"</span><span class="p">,</span> <span class="s2">"template"</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_ignorar</span> <span class="o">-=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pila</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pila</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">tag</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pila</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handle_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ignorar</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">data</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">return</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">texto</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pila</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pila</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"h1"</span><span class="p">,</span> <span class="s2">"h2"</span><span class="p">,</span> <span class="s2">"h3"</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">encabezados</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_pila</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">CSR</span> <span class="o">=</span> <span class="s1">'&lt;html&gt;&lt;head&gt;&lt;title&gt;Cargando…&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;div id="app"&gt;&lt;/div&gt;&lt;script src="/app.js"&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;'</span>
+<span class="n">SSR</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'&lt;html&gt;&lt;head&gt;&lt;title&gt;Válvula DN50&lt;/title&gt;&lt;link rel="canonical" href="https://valvulas.example/dn50"&gt;&lt;/head&gt;'</span>
+       <span class="s1">'&lt;body&gt;&lt;h1&gt;Válvula de bola DN50&lt;/h1&gt;&lt;p&gt;PN40, de -20 a 180 °C.&lt;/p&gt;&lt;a href="/dn65"&gt;DN65&lt;/a&gt;&lt;/body&gt;&lt;/html&gt;'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">html</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"CSR"</span><span class="p">,</span> <span class="n">CSR</span><span class="p">),</span> <span class="p">(</span><span class="s2">"SSR"</span><span class="p">,</span> <span class="n">SSR</span><span class="p">)):</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">Senales</span><span class="p">();</span> <span class="n">s</span><span class="o">.</span><span class="n">feed</span><span class="p">(</span><span class="n">html</span><span class="p">)</span>
+    <span class="n">palabras</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">texto</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s2">: palabras=</span><span class="si">{</span><span class="n">palabras</span><span class="si">}</span><span class="s2"> encabezados=</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">encabezados</span><span class="si">}</span><span class="s2"> enlaces=</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">enlaces</span><span class="si">}</span><span class="s2"> canonical=</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">canonical</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></div>
+
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code>CSR: palabras=1 encabezados=[] enlaces=[] canonical=None
+SSR: palabras=13 encabezados=['h1: Válvula de bola DN50'] enlaces=['/dn65'] canonical=https://valvulas.example/dn50
+</code></pre></div></div>
+
+<p>En un proyecto real, el HTML inicial se obtiene con <code>curl -A "&lt;agente&gt;" URL</code> o con el rastreador en modo texto; el DOM renderizado, con el modo JavaScript del rastreador o con la inspección de URL de Search Console.</p>
+<h2 id="comparativas">Comparativas</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rastreador</th>
+<th>Ejecuta JavaScript</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Googlebot</td>
+<td>Sí, en fase posterior</td>
+<td>A (S099)</td>
+</tr>
+<tr>
+<td>Gemini (vía Googlebot)</td>
+<td>Sí</td>
+<td>B (S100)</td>
+</tr>
+<tr>
+<td>Applebot</td>
+<td>Puede hacerlo</td>
+<td>A (S105)</td>
+</tr>
+<tr>
+<td>Rastreadores de OpenAI</td>
+<td>No observado en 2024</td>
+<td>B (S100)</td>
+</tr>
+<tr>
+<td>ClaudeBot</td>
+<td>No observado en 2024</td>
+<td>B (S100)</td>
+</tr>
+<tr>
+<td>PerplexityBot</td>
+<td>No observado en 2024</td>
+<td>B (S100)</td>
+</tr>
+<tr>
+<td>Bingbot</td>
+<td>No incluido en ese estudio; sin dato verificado en este curso</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Riesgo GEO</th>
+<th>Coste típico de corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSG / SSR</td>
+<td>Bajo</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SSR + hidratación</td>
+<td>Bajo si el contenido está en el HTML</td>
+<td>Revisar metaetiquetas</td>
+</tr>
+<tr>
+<td>CSR con prerenderizado</td>
+<td>Medio (equivalencia, mantenimiento)</td>
+<td>Medio</td>
+</tr>
+<tr>
+<td>CSR puro</td>
+<td>Alto</td>
+<td>Alto (migración a SSR/SSG)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="errores-habituales">Errores habituales</h2>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Fiarse de la inspección de URL de Search Console</p></p>
+<p>Muestra lo que ve Google tras renderizar, no lo que ven los demás rastreadores.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">noindex inicial que el JavaScript «corrige»</p></p>
+<p>Google puede no renderizar la página (S099).</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Contenido que se carga al hacer clic</p></p>
+<p>Ni Google ni los rastreadores sin JavaScript hacen clic (S098).</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Prerenderizado distinto de lo que ven los usuarios</p></p>
+<p>Servir a los bots un contenido diferente es <em>cloaking</em>; el prerenderizado debe ser equivalente.</p>
+</aside>
+<h2 id="mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</h2>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Todos los rastreadores de IA ejecutan JavaScript hoy»</p></p>
+<p>No está documentado; los datos públicos de 2024 dicen lo contrario para los principales (S100). Nivel D.</p>
+</aside>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Ninguna IA puede leer contenido de JavaScript»</p></p>
+<p>Gemini (vía Googlebot) y Applebot sí renderizan (S100, S105). Y un fetcher de usuario podría usar un navegador. Generalizar es tan incorrecto como lo contrario.</p>
+</aside>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Hay que servir Markdown a los bots de IA»</p></p>
+<p>Google indica que no hace falta para sus funciones de IA (S004). Para otros motores no hay evidencia de beneficio; el HTML con contenido completo es suficiente (lección 5.11).</p>
+</aside>
+<h2 id="ejercicio-practico">Ejercicio práctico</h2>
+<aside class="callout callout-ejercicio">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pencil"></use></svg><span>Ejercicio</span></p>
+<p><p class="callout-title">Diagnóstico con el comparador</p></p>
+<p>Usa el comparador de esta lección con el ejemplo «Híbrido».</p>
+<ol>
+<li>Enumera las señales que cambian entre el HTML inicial y el DOM renderizado.</li>
+<li>Indica qué contenido no verían los rastreadores que no ejecutan JavaScript y qué preguntas de usuarios dejarían de poder responderse con esa página.</li>
+<li>Propón la corrección y cómo la validarías.</li>
+</ol>
+<details class="reveal reveal-solucion">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Solución razonada</span></summary>
+<ol>
+<li>Cambian: palabras visibles, encabezados (aparecen «Especificaciones», «Preguntas frecuentes» y «¿Sirve para vapor?») y el canonical (pasa a una URL con <code>?ref=app</code>, que además no coincide con el original: Google pide que coincidan, S099).</li>
+<li>Los rastreadores sin JavaScript no ven las especificaciones (material AISI 316, junta de PTFE, conexión BSP) ni la respuesta sobre vapor. Preguntas como «¿qué válvula DN50 sirve para vapor a 10 bar?» no podrían responderse con esa página.</li>
+<li>Servir especificaciones y preguntas frecuentes en el HTML inicial (SSR o incluirlas en la plantilla) y eliminar el cambio de canonical en el cliente. Validar con el comparador (sin diferencias en contenido principal), con un rastreo en modo texto y con los registros (los rastreadores de IA reciben 200 en la ficha). No se puede garantizar que la página se cite; solo que pueda leerse.</li>
+</ol>
+</details>
+</aside>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>SSR, SSG e hidratación entregan HTML completo; CSR entrega un HTML casi vacío que depende de JavaScript.</li>
+<li>Google renderiza en una fase posterior con Chromium y recomienda SSR o prerenderizado porque no todos los bots ejecutan JavaScript; noindex inicial y canonical cambiado por JavaScript son riesgos documentados (S099).</li>
+<li>En 2024, los principales rastreadores de IA no ejecutaban JavaScript en la red de Vercel; Gemini y Applebot sí (S100, nivel B; S105).</li>
+<li>Compara HTML inicial y DOM renderizado por plantilla y confirma en los registros.</li>
+<li>La corrección de fondo es servir el contenido importante desde el servidor.</li>
+</ul>
+
+    <h2 id="evaluacion">Preguntas de evaluación</h2>
+    <p>Responde y comprueba cada pregunta. Verás por qué la respuesta correcta lo es y por qué fallan las alternativas. Nada de lo que respondas se guarda: al recargar la página, la evaluación empieza de cero.</p>
+    <div class="quiz-mount" data-quiz="page"></div>
+
+    <h2 id="profundizar-ia">Profundizar con IA (opcional)</h2>
+    <div class="ia-mount"></div>
+
+    <h2 id="conceptos-fundamentales">Conceptos fundamentales</h2>
+    <dl class="concept-list">
+      <div><dt><a href="../../../glosario/#renderizado-js">Renderizado (SSR y CSR)</a></dt><dd>Dónde se construye el HTML: en el servidor (SSR) o en el navegador con JavaScript (CSR).</dd></div>
+      <div><dt><a href="../../../glosario/#rastreador-ia">Rastreador de IA</a></dt><dd>Programa automático de una empresa de IA que descarga páginas web para un fin concreto: indexarlas para su buscador o recoger datos de entrenamiento.</dd></div>
+      <div><dt><a href="../../../glosario/#meta-robots">meta robots y X-Robots-Tag</a></dt><dd>Instrucciones por página (en el HTML o en la cabecera HTTP) sobre indexación y presentación.</dd></div>
+      <div><dt><a href="../../../glosario/#canonical">URL canónica</a></dt><dd>La URL que un buscador elige como representante de un grupo de páginas duplicadas o casi iguales.</dd></div>
+    </dl>
+
+    <h2 id="nivel-evidencia">Nivel de evidencia de las afirmaciones principales</h2>
+    <div class="table-wrap" tabindex="0">
+      <table class="evidence-table">
+        <thead><tr><th scope="col">Afirmación</th><th scope="col">Nivel</th><th scope="col">Tipo</th><th scope="col">Fuentes</th></tr></thead>
+        <tbody>
+          <tr><td>Google procesa JavaScript en tres fases (rastreo, renderizado, indexación) con un Chromium actualizado y recomienda el renderizado en servidor o el prerenderizado porque no todos los bots pueden ejecutar JavaScript.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial (Google)</td><td><a href="#fuente-S099">Google, 2026 (JavaScript SEO)</a></td></tr>
+          <tr><td>Si el HTML inicial contiene noindex, Google puede omitir el renderizado, de modo que eliminar el noindex con JavaScript puede no funcionar.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial (Google)</td><td><a href="#fuente-S099">Google, 2026 (JavaScript SEO)</a></td></tr>
+          <tr><td>En la red de Vercel (2024), los rastreadores de OpenAI, Anthropic, Meta, ByteDance y Perplexity no ejecutaban JavaScript; Gemini (mediante la infraestructura de Googlebot) y AppleBot sí.</td><td><span class="evidence-badge ev-B">B</span></td><td>Estudio de un proveedor de alojamiento (muestra propia, 2024)</td><td><a href="#fuente-S100">Vercel y MERJ, 2024 (rastreadores de IA y JavaScript)</a></td></tr>
+          <tr><td>Applebot puede renderizar páginas en un navegador y recomienda no bloquear recursos necesarios para ello.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial (Apple)</td><td><a href="#fuente-S105">Apple, 2026 (Applebot)</a></td></tr>
+          <tr><td>A fecha de hoy, ningún rastreador de IA distinto de los de Google y Apple ejecuta JavaScript.</td><td><span class="evidence-badge ev-C">C</span></td><td>Extrapolación de un estudio de 2024; sin documentación oficial de los proveedores</td><td><a href="#fuente-S100">Vercel y MERJ, 2024 (rastreadores de IA y JavaScript)</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend-evidence"><span class="evidence-badge ev-A">A</span> Confirmado oficialmente · <span class="evidence-badge ev-B">B</span> Respaldado por evidencia empírica · <span class="evidence-badge ev-C">C</span> Hipótesis razonable · <span class="evidence-badge ev-D">D</span> Especulación o evidencia insuficiente</p>
+
+    <h2 id="fuentes">Fuentes bibliográficas</h2>
+    <ol class="source-list">
+      <li id="fuente-S099">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" rel="noopener noreferrer" target="_blank">Understand the JavaScript SEO basics<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google Search Central · 2026-03-04 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Google procesa JavaScript en tres fases (rastreo, renderizado e indexación) con un Chromium actualizado; recomienda el renderizado en servidor o el prerenderizado porque «no todos los bots pueden ejecutar JavaScript»; solo descubre enlaces &lt;a href&gt;; un noindex en el HTML inicial puede impedir el renderizado; en SPA hay que evitar soft 404.</p>
+        <p><strong>Limitaciones:</strong> Describe Googlebot; no documenta otros rastreadores.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S100">
+        <p class="src-title"><a href="https://vercel.com/blog/the-rise-of-the-ai-crawler" rel="noopener noreferrer" target="_blank">The rise of the AI crawler<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Giacomo Zecchini, Alice Alexandra Moore, Malte Ubl, Ryan Siddle · Vercel (con datos de MERJ) · 2024-12-17 · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> En la red de Vercel, ninguno de los grandes rastreadores de IA analizados (OpenAI, ClaudeBot, Meta-ExternalAgent, Bytespider, PerplexityBot) renderizaba JavaScript; Gemini (infraestructura de Googlebot) y AppleBot sí; ChatGPT y Claude descargaban archivos JS (11,50 % y 23,84 % de peticiones) sin ejecutarlos; tasas de 404 del 34,82 % (ChatGPT) y 34,16 % (Claude) frente al 8,22 % de Googlebot.</p>
+        <p><strong>Limitaciones:</strong> Datos de un proveedor de alojamiento con interés comercial, de unos meses de 2024 y de su red; el comportamiento de los rastreadores puede haber cambiado.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S105">
+        <p class="src-title"><a href="https://support.apple.com/en-us/119829" rel="noopener noreferrer" target="_blank">About Applebot<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Apple · Apple Support · 2026-09-04 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Applebot alimenta la búsqueda de Spotlight, Siri y Safari y sus datos pueden usarse para entrenar modelos de Apple; Applebot-Extended no rastrea: controla el uso para entrenamiento y bloquearlo no saca de los resultados; si robots.txt no menciona Applebot pero sí Googlebot, Applebot sigue las reglas de Googlebot; verificación por DNS inverso (*.applebot.apple.com) o applebot.json; puede renderizar páginas.</p>
+        <p><strong>Limitaciones:</strong> Documentación del proveedor.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S098">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading" rel="noopener noreferrer" target="_blank">Pagination, incremental page loading, and their impact on Google Search<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google Search Central · 2025-12-10 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Google rastrea enlaces &lt;a href&gt; y no hace clic en botones; recomienda enlazar las páginas de forma secuencial, una URL única por página, no usar la primera página como canónica de toda la serie ni fragmentos para el número de página; ya no usa rel=next/prev; las variantes de orden o filtro pueden excluirse con noindex o robots.txt.</p>
+        <p><strong>Limitaciones:</strong> Específico de Google.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S088">
+        <p class="src-title"><a href="https://developers.google.com/crawling/docs/crawlers-fetchers/overview" rel="noopener noreferrer" target="_blank">Overview of Google crawlers and fetchers (user agents)<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google for Developers (Crawling infrastructure) · 2026-06-12 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Google clasifica sus agentes en rastreadores comunes (respetan siempre robots.txt en rastreos automáticos), rastreadores de casos especiales y fetchers activados por el usuario; se identifican por user-agent, IP y DNS inverso; admiten HTTP/1.1 y HTTP/2, gzip, deflate y Brotli; por defecto procesan los primeros 15 MB de un archivo (Googlebot puede usar un límite menor); admiten ETag y Last-Modified para caché.</p>
+        <p><strong>Limitaciones:</strong> Fecha de «última actualización» de la página; los límites pueden variar por producto y tipo de archivo.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S004">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener noreferrer" target="_blank">Optimizing your website for generative AI features on Google Search<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google Search Central · Google · 2026-12-02 (actualización) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Para ser elegible basta con estar indexado y apto para mostrarse con snippet; llms.txt y marcado especial no son necesarios; define el query fan-out; advierte contra crear páginas para variaciones de fan-out.</p>
+        <p><strong>Limitaciones:</strong> Solo aplica a Google Search.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+    </ol>
+
+    <h2 id="fecha-revision">Fecha de última revisión</h2>
+    <p>Contenido revisado el <time datetime="2026-12-21">2026-12-21</time>. Esta lección contiene información de <strong>caducidad media</strong>.</p>
+
+    <h2 id="relacionadas">Contenidos relacionados</h2>
+    <ul class="related-list">
+<li><a href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-6-html-semantico-accesibilidad-jerarquia-encabezados/">5.6 HTML semántico, accesibilidad y jerarquía de encabezados</a></li><li>5.10 Análisis de logs <span class="tag tag-muted">en preparación</span></li><li>5.13 Checklist técnico GEO y validación <span class="tag tag-muted">en preparación</span></li><li>7.7 Implementación en WordPress y comercio electrónico <span class="tag tag-muted">en preparación</span></li><li><a href="../../../simuladores/renderizado/">Simulador: Comparador de HTML inicial y DOM renderizado</a> (versión a pantalla completa)</li>    </ul>
+  </div>
+
+  <nav class="pager" aria-label="Lecciones anterior y siguiente">
+<a class="pager-link prev" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-4-paginacion-navegacion-facetada-parametros-url/" rel="prev"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg><span><small>Anterior</small>5.4 Paginación, navegación facetada y parámetros de URL</span></a><a class="pager-link next" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-6-html-semantico-accesibilidad-jerarquia-encabezados/" rel="next"><span><small>Siguiente</small>5.6 HTML semántico, accesibilidad y jerarquía de encabezados</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></a>  </nav>
+</article>
+<script type="application/json" id="page-terms">{"canonical": {"def": "La URL que un buscador elige como representante de un grupo de p\u00e1ginas duplicadas o casi iguales.", "term": "URL can\u00f3nica"}, "meta-robots": {"def": "Instrucciones por p\u00e1gina (en el HTML o en la cabecera HTTP) sobre indexaci\u00f3n y presentaci\u00f3n.", "term": "meta robots y X-Robots-Tag"}, "rastreador-ia": {"def": "Programa autom\u00e1tico de una empresa de IA que descarga p\u00e1ginas web para un fin concreto: indexarlas para su buscador o recoger datos de entrenamiento.", "term": "Rastreador de IA"}, "renderizado-js": {"def": "D\u00f3nde se construye el HTML: en el servidor (SSR) o en el navegador con JavaScript (CSR).", "term": "Renderizado (SSR y CSR)"}}</script>
+<script type="application/json" id="ia-context">{"block": "Optimizaci\u00f3n t\u00e9cnica y sem\u00e1ntica", "concepts": ["Renderizado (SSR y CSR)", "Rastreador de IA", "meta robots y X-Robots-Tag", "URL can\u00f3nica"], "course": "GEO Academy", "lesson": "Lecci\u00f3n 5.5. Renderizado JavaScript: SSR, CSR y qu\u00e9 ven los crawlers", "module": "M\u00f3dulo 5. SEO t\u00e9cnico aplicado al GEO", "objectives": ["Diferenciar renderizado en servidor (SSR), en cliente (CSR), generaci\u00f3n est\u00e1tica (SSG) e hidrataci\u00f3n, y su efecto en lo que recibe un rastreador.", "Explicar las tres fases con las que Google procesa JavaScript y sus limitaciones documentadas (enlaces, noindex, canonical, soft 404 en SPA).", "Valorar con su nivel de evidencia qu\u00e9 rastreadores de IA ejecutan JavaScript.", "Comprobar en una web real qu\u00e9 contenido depende de JavaScript y priorizar la correcci\u00f3n."]}</script>
+<script type="application/json" id="quiz-data">{"id": "l5-5", "questions": [{"concepts": ["renderizado-js"], "explanation": "\u003cp\u003eS099.\u003c/p\u003e", "id": "q1", "items": ["Rastreo del HTML inicial", "Cola de renderizado", "Ejecuci\u00f3n en Chromium", "Indexaci\u00f3n del DOM renderizado"], "label": "Ordenaci\u00f3n de procesos", "lessonLinks": [{"available": true, "title": "5.5 Renderizado JavaScript: SSR, CSR y qu\u00e9 ven los crawlers", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/"}], "lessons": ["5.5"], "prompt": "\u003cp\u003eOrdena las fases con las que Google procesa una p\u00e1gina con JavaScript.\u003c/p\u003e", "review": [{"term": "Renderizado (SSR y CSR)", "url": "../../../glosario/#renderizado-js"}], "type": "order"}, {"concepts": ["renderizado-js", "rastreador-ia"], "explanation": "\u003cp\u003eNivel B: una red, 2024.\u003c/p\u003e", "id": "q2", "kind": "data", "label": "Interpretaci\u00f3n de datos", "lessonLinks": [{"available": true, "title": "5.5 Renderizado JavaScript: SSR, CSR y qu\u00e9 ven los crawlers", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/"}], "lessons": ["5.5"], "options": [{"correct": true, "id": "a", "text": "Gemini (v\u00eda Googlebot) y AppleBot.", "why": "S100."}, {"correct": false, "id": "b", "text": "GPTBot y ClaudeBot.", "why": "Descargaban JS pero no lo ejecutaban."}, {"correct": false, "id": "c", "text": "PerplexityBot.", "why": "No."}, {"correct": false, "id": "d", "text": "Todos.", "why": "No."}], "prompt": "\u003cp\u003eSeg\u00fan el an\u00e1lisis de Vercel (2024), \u00bfqu\u00e9 rastreadores ejecutaban JavaScript?\u003c/p\u003e", "review": [{"term": "Renderizado (SSR y CSR)", "url": "../../../glosario/#renderizado-js"}, {"term": "Rastreador de IA", "url": "../../../glosario/#rastreador-ia"}], "type": "single"}, {"concepts": ["meta-robots"], "explanation": "\u003cp\u003eMetaetiquetas correctas desde el servidor.\u003c/p\u003e", "id": "q3", "label": "Verdadero o falso", "lessonLinks": [{"available": true, "title": "5.5 Renderizado JavaScript: SSR, CSR y qu\u00e9 ven los crawlers", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/"}], "lessons": ["5.5"], "options": [{"correct": false, "id": "v", "text": "Verdadero", "why": "No: puede omitir el renderizado al ver el noindex."}, {"correct": true, "id": "f", "text": "Falso", "why": "Correcto (S099)."}], "prompt": "\u003cp\u003eSi el HTML inicial tiene noindex y el JavaScript lo cambia a index, Google siempre indexar\u00e1 la p\u00e1gina.\u003c/p\u003e", "review": [{"term": "meta robots y X-Robots-Tag", "url": "../../../glosario/#meta-robots"}], "type": "truefalse"}, {"concepts": ["renderizado-js"], "explanation": "\u003cp\u003eComprueba el HTML inicial.\u003c/p\u003e", "id": "q4", "kind": "case", "label": "Caso pr\u00e1ctico", "lessonLinks": [{"available": true, "title": "5.5 Renderizado JavaScript: SSR, CSR y qu\u00e9 ven los crawlers", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/"}], "lessons": ["5.5"], "options": [{"correct": true, "id": "a", "text": "Que los rastreadores que no ejecutan JavaScript reciban una p\u00e1gina casi vac\u00eda.", "why": "S100."}, {"correct": false, "id": "b", "text": "Ninguno: si Google indexa, todos indexan.", "why": "No."}, {"correct": false, "id": "c", "text": "Que Google deje de indexar.", "why": "No es el riesgo descrito."}, {"correct": false, "id": "d", "text": "Que el sitemap sea inv\u00e1lido.", "why": "No tiene relaci\u00f3n."}], "prompt": "\u003cp\u003eUn cliente con una SPA en CSR dice que Google le indexa bien. \u00bfQu\u00e9 riesgo GEO sigue existiendo?\u003c/p\u003e", "review": [{"term": "Renderizado (SSR y CSR)", "url": "../../../glosario/#renderizado-js"}], "type": "single"}, {"concepts": ["renderizado-js"], "explanation": "\u003cp\u003eLecci\u00f3n 5.5.\u003c/p\u003e", "id": "q5", "label": "Asociaci\u00f3n de conceptos", "lessonLinks": [{"available": true, "title": "5.5 Renderizado JavaScript: SSR, CSR y qu\u00e9 ven los crawlers", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/"}], "lessons": ["5.5"], "pairs": [{"left": "SSG", "right": "HTML completo generado al compilar"}, {"left": "SSR", "right": "HTML completo generado en cada petici\u00f3n"}, {"left": "CSR", "right": "HTML casi vac\u00edo m\u00e1s scripts"}, {"left": "Hidrataci\u00f3n", "right": "HTML completo al que el JS a\u00f1ade interactividad"}], "prompt": "\u003cp\u003eRelaciona cada modelo con lo que recibe un rastreador sin JavaScript.\u003c/p\u003e", "review": [{"term": "Renderizado (SSR y CSR)", "url": "../../../glosario/#renderizado-js"}], "type": "match"}, {"concepts": ["renderizado-js"], "explanation": "\u003cp\u003eContenido en el HTML; el acorde\u00f3n solo muestra u oculta.\u003c/p\u003e", "id": "q6", "kind": "error", "label": "Identificaci\u00f3n de errores", "lessonLinks": [{"available": true, "title": "5.5 Renderizado JavaScript: SSR, CSR y qu\u00e9 ven los crawlers", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/"}], "lessons": ["5.5"], "options": [{"correct": true, "id": "a", "text": "Nadie que no haga clic: ni Google (no hace clic) ni los rastreadores sin JavaScript.", "why": "S098, S099."}, {"correct": false, "id": "b", "text": "Solo Google.", "why": "Google no desencadena acciones de usuario."}, {"correct": false, "id": "c", "text": "Todos los rastreadores.", "why": "No."}, {"correct": false, "id": "d", "text": "Solo los fetchers de usuario.", "why": "No hay base."}], "prompt": "\u003cp\u003eLas respuestas de unas preguntas frecuentes se cargan con una petici\u00f3n al pulsar cada pregunta. \u00bfQui\u00e9n las ve?\u003c/p\u003e", "review": [{"term": "Renderizado (SSR y CSR)", "url": "../../../glosario/#renderizado-js"}], "type": "single"}, {"concepts": ["renderizado-js"], "explanation": "\u003cp\u003eComparador de la lecci\u00f3n.\u003c/p\u003e", "id": "q7", "label": "Respuesta m\u00faltiple", "lessonLinks": [{"available": true, "title": "5.5 Renderizado JavaScript: SSR, CSR y qu\u00e9 ven los crawlers", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/"}], "lessons": ["5.5"], "options": [{"correct": true, "id": "a", "text": "Meta robots y canonical.", "why": "S099."}, {"correct": true, "id": "b", "text": "Contenido principal y h1.", "why": "Para rastreadores sin JS."}, {"correct": true, "id": "c", "text": "Enlaces \u003ca href\u003e a p\u00e1ginas importantes.", "why": "Descubrimiento."}, {"correct": false, "id": "d", "text": "El c\u00f3digo de seguimiento de anal\u00edtica.", "why": "Irrelevante para rastreadores."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 se\u00f1ales deber\u00edan estar en el HTML inicial? Marca todas las correctas.\u003c/p\u003e", "review": [{"term": "Renderizado (SSR y CSR)", "url": "../../../glosario/#renderizado-js"}], "type": "multiple"}, {"concepts": ["renderizado-js"], "explanation": "\u003cp\u003eDiagn\u00f3stico con registros (5.10).\u003c/p\u003e", "id": "q8", "kind": "data", "label": "Interpretaci\u00f3n de datos", "lessonLinks": [{"available": true, "title": "5.5 Renderizado JavaScript: SSR, CSR y qu\u00e9 ven los crawlers", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/"}], "lessons": ["5.5"], "options": [{"correct": true, "id": "a", "text": "Que OAI-SearchBot no ejecuta el JavaScript que hace esa llamada.", "why": "Indicio en registros."}, {"correct": false, "id": "b", "text": "Que OAI-SearchBot est\u00e1 bloqueado.", "why": "Pide la ficha."}, {"correct": false, "id": "c", "text": "Que la API est\u00e1 ca\u00edda.", "why": "No hay base."}, {"correct": false, "id": "d", "text": "Nada.", "why": "Es un indicio \u00fatil."}], "prompt": "\u003cp\u003eEn los registros, solo Googlebot pide /api/productos/123; OAI-SearchBot solo pide la URL de la ficha. \u00bfQu\u00e9 sugiere?\u003c/p\u003e", "review": [{"term": "Renderizado (SSR y CSR)", "url": "../../../glosario/#renderizado-js"}], "type": "single"}, {"concepts": ["renderizado-js"], "explanation": "\u003cp\u003eLecci\u00f3n 5.5.\u003c/p\u003e", "id": "q9", "label": "Pregunta abierta", "lessonLinks": [{"available": true, "title": "5.5 Renderizado JavaScript: SSR, CSR y qu\u00e9 ven los crawlers", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/"}], "lessons": ["5.5"], "model": "\u003cp\u003eServir fichas y categor\u00edas con SSR o SSG (o prerenderizado equivalente), con t\u00edtulo, meta robots, canonical, contenido, enlaces y datos estructurados en el HTML inicial; mantener CSR para el carrito y el \u00e1rea privada. Validar con el comparador y un rastreo en modo texto, y en registros. Basado en S099 (A) y S100 (B, 2024). No garantiza citas: elimina un obst\u00e1culo.\u003c/p\u003e", "prompt": "\u003cp\u003eRedacta en 5 l\u00edneas la recomendaci\u00f3n t\u00e9cnica para un ecommerce en CSR que quiere poder citarse en asistentes con b\u00fasqueda.\u003c/p\u003e", "review": [{"term": "Renderizado (SSR y CSR)", "url": "../../../glosario/#renderizado-js"}], "rubric": ["Propone SSR/SSG/prerenderizado", "Enumera se\u00f1ales en el HTML inicial", "Propone validaci\u00f3n", "Cita evidencia con nivel", "No promete citas"], "type": "open"}], "title": "Evaluaci\u00f3n de la lecci\u00f3n 5.5"}</script>    <footer class="site-footer">
+      <p><strong>GEO Academy</strong> · Formación profesional avanzada en Generative Engine Optimization.</p>
+      <p>Formación abierta y gratuita. Sin cuentas, sin cookies, sin seguimiento: no se guarda ningún progreso ni resultado. <a href="../../../acerca/">Metodología, evidencia y privacidad</a>.</p>
+      <p class="muted">Versión 0.6.0. Las afirmaciones sobre plataformas indican su fecha de consulta y pueden quedar desactualizadas.</p>
+    </footer>
+  </main>
+<aside class="toc" aria-labelledby="toc-title">
+  <p id="toc-title" class="toc-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg> En esta lección</p>
+  <ol>
+    <li><a href="#objetivos">Objetivos y conocimientos previos</a></li>
+<li><a href="#introduccion">Introducción</a>
+    </li><li><a href="#desarrollo-teorico">Desarrollo teórico</a>
+<ol><li><a href="#modelos-renderizado">Modelos de renderizado</a></li><li><a href="#como-procesa-google-javascript">Cómo procesa Google el JavaScript</a></li><li><a href="#sabemos-rastreadores-ia">Qué sabemos de los rastreadores de IA</a></li></ol>    </li><li><a href="#explicacion-tecnica-avanzada">Explicación técnica avanzada</a>
+<ol><li><a href="#comparar">Qué comparar</a></li><li><a href="#casos-intermedios">Casos intermedios</a></li><li><a href="#diagnostico-registros">Diagnóstico en registros</a></li></ol>    </li><li><a href="#diagramas-visualizaciones">Diagramas y visualizaciones</a>
+    </li><li><a href="#ejemplos">Ejemplos</a>
+    </li><li><a href="#aplicaciones-profesionales">Aplicaciones profesionales</a>
+    </li><li><a href="#ejemplos-implementacion">Ejemplos de implementación</a>
+    </li><li><a href="#fragmentos-codigo">Fragmentos de código</a>
+    </li><li><a href="#comparativas">Comparativas</a>
+    </li><li><a href="#errores-habituales">Errores habituales</a>
+    </li><li><a href="#mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</a>
+    </li><li><a href="#ejercicio-practico">Ejercicio práctico</a>
+    </li><li><a href="#resumen">Resumen</a>
+    </li>    <li><a href="#evaluacion">Preguntas de evaluación</a></li>
+    <li><a href="#profundizar-ia">Profundizar con IA</a></li>
+    <li><a href="#conceptos-fundamentales">Conceptos fundamentales</a></li>
+    <li><a href="#nivel-evidencia">Nivel de evidencia</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+  </ol>
+</aside>
+</div>
+
+<div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 id="search-title" class="visually-hidden">Buscar</h2>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <input type="search" id="search-input" placeholder="Busca lecciones, conceptos, fuentes…" autocomplete="off" spellcheck="false" aria-describedby="search-help" aria-controls="search-results">
+      <button type="button" class="icon-btn search-close" aria-label="Cerrar búsqueda"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+    </div>
+    <p id="search-help" class="search-help">La búsqueda funciona en tu navegador. Usa ↑ ↓ para moverte y Intro para abrir.</p>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Resultados"></ul>
+  </div>
+</div>
+<script src="../../../assets/js/core.js" defer></script>
+<script src="../../../assets/js/glossary-tips.js" defer></script>
+<script src="../../../assets/js/quiz.js" defer></script><script src="../../../assets/js/ai-prompt.js" defer></script>
+<script src="../../../assets/js/sim/renderizado.js" defer></script></body>
+</html>

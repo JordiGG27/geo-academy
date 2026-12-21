@@ -1,0 +1,304 @@
+{
+ "id": "l5-5",
+ "title": "Evaluación de la lección 5.5",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena las fases con las que Google procesa una página con JavaScript.",
+   "items": [
+    "Rastreo del HTML inicial",
+    "Cola de renderizado",
+    "Ejecución en Chromium",
+    "Indexación del DOM renderizado"
+   ],
+   "explanation": "S099.",
+   "concepts": [
+    "renderizado-js"
+   ],
+   "lessons": [
+    "5.5"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "Según el análisis de Vercel (2024), ¿qué rastreadores ejecutaban JavaScript?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Gemini (vía Googlebot) y AppleBot.",
+     "correct": true,
+     "why": "S100."
+    },
+    {
+     "id": "b",
+     "text": "GPTBot y ClaudeBot.",
+     "correct": false,
+     "why": "Descargaban JS pero no lo ejecutaban."
+    },
+    {
+     "id": "c",
+     "text": "PerplexityBot.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "Todos.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "Nivel B: una red, 2024.",
+   "concepts": [
+    "renderizado-js",
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "5.5"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q3",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Si el HTML inicial tiene noindex y el JavaScript lo cambia a index, Google siempre indexará la página.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No: puede omitir el renderizado al ver el noindex."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto (S099)."
+    }
+   ],
+   "explanation": "Metaetiquetas correctas desde el servidor.",
+   "concepts": [
+    "meta-robots"
+   ],
+   "lessons": [
+    "5.5"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Un cliente con una SPA en CSR dice que Google le indexa bien. ¿Qué riesgo GEO sigue existiendo?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Que los rastreadores que no ejecutan JavaScript reciban una página casi vacía.",
+     "correct": true,
+     "why": "S100."
+    },
+    {
+     "id": "b",
+     "text": "Ninguno: si Google indexa, todos indexan.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "c",
+     "text": "Que Google deje de indexar.",
+     "correct": false,
+     "why": "No es el riesgo descrito."
+    },
+    {
+     "id": "d",
+     "text": "Que el sitemap sea inválido.",
+     "correct": false,
+     "why": "No tiene relación."
+    }
+   ],
+   "explanation": "Comprueba el HTML inicial.",
+   "concepts": [
+    "renderizado-js"
+   ],
+   "lessons": [
+    "5.5"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q5",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Relaciona cada modelo con lo que recibe un rastreador sin JavaScript.",
+   "pairs": [
+    {
+     "left": "SSG",
+     "right": "HTML completo generado al compilar"
+    },
+    {
+     "left": "SSR",
+     "right": "HTML completo generado en cada petición"
+    },
+    {
+     "left": "CSR",
+     "right": "HTML casi vacío más scripts"
+    },
+    {
+     "left": "Hidratación",
+     "right": "HTML completo al que el JS añade interactividad"
+    }
+   ],
+   "explanation": "Lección 5.5.",
+   "concepts": [
+    "renderizado-js"
+   ],
+   "lessons": [
+    "5.5"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Identificación de errores",
+   "prompt": "Las respuestas de unas preguntas frecuentes se cargan con una petición al pulsar cada pregunta. ¿Quién las ve?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Nadie que no haga clic: ni Google (no hace clic) ni los rastreadores sin JavaScript.",
+     "correct": true,
+     "why": "S098, S099."
+    },
+    {
+     "id": "b",
+     "text": "Solo Google.",
+     "correct": false,
+     "why": "Google no desencadena acciones de usuario."
+    },
+    {
+     "id": "c",
+     "text": "Todos los rastreadores.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "Solo los fetchers de usuario.",
+     "correct": false,
+     "why": "No hay base."
+    }
+   ],
+   "explanation": "Contenido en el HTML; el acordeón solo muestra u oculta.",
+   "concepts": [
+    "renderizado-js"
+   ],
+   "lessons": [
+    "5.5"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q7",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué señales deberían estar en el HTML inicial? Marca todas las correctas.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Meta robots y canonical.",
+     "correct": true,
+     "why": "S099."
+    },
+    {
+     "id": "b",
+     "text": "Contenido principal y h1.",
+     "correct": true,
+     "why": "Para rastreadores sin JS."
+    },
+    {
+     "id": "c",
+     "text": "Enlaces <a href> a páginas importantes.",
+     "correct": true,
+     "why": "Descubrimiento."
+    },
+    {
+     "id": "d",
+     "text": "El código de seguimiento de analítica.",
+     "correct": false,
+     "why": "Irrelevante para rastreadores."
+    }
+   ],
+   "explanation": "Comparador de la lección.",
+   "concepts": [
+    "renderizado-js"
+   ],
+   "lessons": [
+    "5.5"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "En los registros, solo Googlebot pide /api/productos/123; OAI-SearchBot solo pide la URL de la ficha. ¿Qué sugiere?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Que OAI-SearchBot no ejecuta el JavaScript que hace esa llamada.",
+     "correct": true,
+     "why": "Indicio en registros."
+    },
+    {
+     "id": "b",
+     "text": "Que OAI-SearchBot está bloqueado.",
+     "correct": false,
+     "why": "Pide la ficha."
+    },
+    {
+     "id": "c",
+     "text": "Que la API está caída.",
+     "correct": false,
+     "why": "No hay base."
+    },
+    {
+     "id": "d",
+     "text": "Nada.",
+     "correct": false,
+     "why": "Es un indicio útil."
+    }
+   ],
+   "explanation": "Diagnóstico con registros (5.10).",
+   "concepts": [
+    "renderizado-js"
+   ],
+   "lessons": [
+    "5.5"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Redacta en 5 líneas la recomendación técnica para un ecommerce en CSR que quiere poder citarse en asistentes con búsqueda.",
+   "model": "Servir fichas y categorías con SSR o SSG (o prerenderizado equivalente), con título, meta robots, canonical, contenido, enlaces y datos estructurados en el HTML inicial; mantener CSR para el carrito y el área privada. Validar con el comparador y un rastreo en modo texto, y en registros. Basado en S099 (A) y S100 (B, 2024). No garantiza citas: elimina un obstáculo.",
+   "rubric": [
+    "Propone SSR/SSG/prerenderizado",
+    "Enumera señales en el HTML inicial",
+    "Propone validación",
+    "Cita evidencia con nivel",
+    "No promete citas"
+   ],
+   "explanation": "Lección 5.5.",
+   "concepts": [
+    "renderizado-js"
+   ],
+   "lessons": [
+    "5.5"
+   ]
+  }
+ ]
+}

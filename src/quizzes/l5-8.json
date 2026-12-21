@@ -1,0 +1,313 @@
+{
+ "id": "l5-8",
+ "title": "Evaluación de la lección 5.8",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "robots.txt permite OAI-SearchBot, pero la CDN tiene una regla de «bloquear bots de IA». ¿Qué ocurre?",
+   "options": [
+    {
+     "id": "a",
+     "text": "La CDN bloquea la petición antes de que llegue al servidor: robots.txt no lo evita.",
+     "correct": true,
+     "why": "Bloqueo técnico frente a petición voluntaria."
+    },
+    {
+     "id": "b",
+     "text": "Prevalece robots.txt.",
+     "correct": false,
+     "why": "robots.txt no controla la CDN."
+    },
+    {
+     "id": "c",
+     "text": "OAI-SearchBot ignora la CDN.",
+     "correct": false,
+     "why": "No puede."
+    },
+    {
+     "id": "d",
+     "text": "Solo afecta a GPTBot.",
+     "correct": false,
+     "why": "Depende de la regla."
+    }
+   ],
+   "explanation": "El portero manda.",
+   "concepts": [
+    "waf"
+   ],
+   "lessons": [
+    "5.8"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué código recomienda Google para limitar temporalmente el ritmo de rastreo?",
+   "options": [
+    {
+     "id": "a",
+     "text": "429 o 503",
+     "correct": true,
+     "why": "S093."
+    },
+    {
+     "id": "b",
+     "text": "403",
+     "correct": false,
+     "why": "Google dice que 401 y 403 no deben usarse para eso."
+    },
+    {
+     "id": "c",
+     "text": "404",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "301",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "5xx y 429 reducen el ritmo.",
+   "concepts": [
+    "waf"
+   ],
+   "lessons": [
+    "5.8"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué hace el robots.txt gestionado de Cloudflare según su documentación? Marca todas las correctas.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Antepone Disallow para agentes como GPTBot, ClaudeBot y Google-Extended.",
+     "correct": true,
+     "why": "S103."
+    },
+    {
+     "id": "b",
+     "text": "Añade una línea Content-signal.",
+     "correct": true,
+     "why": "S103."
+    },
+    {
+     "id": "c",
+     "text": "Crea un robots.txt si el origen no tiene.",
+     "correct": true,
+     "why": "S103."
+    },
+    {
+     "id": "d",
+     "text": "Bloquea OAI-SearchBot.",
+     "correct": false,
+     "why": "No figura en la lista documentada."
+    }
+   ],
+   "explanation": "Revisa siempre el robots.txt público.",
+   "concepts": [
+    "robots-txt",
+    "waf"
+   ],
+   "lessons": [
+    "5.8"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Los proveedores de IA estudiados en el curso documentan que respetan la línea Content-signal.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No: es una propuesta de Cloudflare sin adopción documentada."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto (S103)."
+    }
+   ],
+   "explanation": "Usa Disallow por agente.",
+   "concepts": [
+    "waf"
+   ],
+   "lessons": [
+    "5.8"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena los pasos de verificación de un rastreador por DNS.",
+   "items": [
+    "Leer el agente declarado",
+    "Tomar la IP de la petición",
+    "DNS inverso de la IP",
+    "Comprobar el dominio del nombre",
+    "DNS directo del nombre y comparar con la IP"
+   ],
+   "explanation": "S091, S106.",
+   "concepts": [
+    "dns-inverso"
+   ],
+   "lessons": [
+    "5.8"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Identificación de errores",
+   "prompt": "¿Por qué Search Console puede no mostrar que Claude-SearchBot recibe 403?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Porque solo informa de Googlebot; otros agentes pueden estar bloqueados sin que Google lo vea.",
+     "correct": true,
+     "why": "Usa registros."
+    },
+    {
+     "id": "b",
+     "text": "Porque Claude-SearchBot no existe.",
+     "correct": false,
+     "why": "Existe (S003)."
+    },
+    {
+     "id": "c",
+     "text": "Porque los 403 no se registran.",
+     "correct": false,
+     "why": "Se registran en el servidor."
+    },
+    {
+     "id": "d",
+     "text": "Porque Google lo oculta.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "Registros y panel de la CDN.",
+   "concepts": [
+    "waf"
+   ],
+   "lessons": [
+    "5.8"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "Una IP con agente «Googlebot» no está en los rangos publicados ni resuelve a googlebot.com. ¿Qué haces?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Tratarla como sospechosa y no contarla como Googlebot.",
+     "correct": true,
+     "why": "S091."
+    },
+    {
+     "id": "b",
+     "text": "Permitirla: el agente lo dice.",
+     "correct": false,
+     "why": "Se falsifica."
+    },
+    {
+     "id": "c",
+     "text": "Bloquear Googlebot entero.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "Ignorarlo.",
+     "correct": false,
+     "why": "Afecta a los datos."
+    }
+   ],
+   "explanation": "Verifica antes de decidir.",
+   "concepts": [
+    "dns-inverso"
+   ],
+   "lessons": [
+    "5.8"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué nivel de evidencia tiene «muchos sitios invisibles en IA tienen bloqueos involuntarios en la CDN»?",
+   "options": [
+    {
+     "id": "a",
+     "text": "C: experiencia profesional sin cifras verificadas.",
+     "correct": true,
+     "why": "Lección 5.8."
+    },
+    {
+     "id": "b",
+     "text": "A: documentado por Cloudflare.",
+     "correct": false,
+     "why": "Cloudflare documenta funciones, no frecuencias."
+    },
+    {
+     "id": "c",
+     "text": "B: estudio con muestra.",
+     "correct": false,
+     "why": "No lo hemos verificado."
+    },
+    {
+     "id": "d",
+     "text": "D: imposible.",
+     "correct": false,
+     "why": "Es técnicamente posible."
+    }
+   ],
+   "explanation": "Hecho técnico frente a frecuencia.",
+   "concepts": [
+    "waf"
+   ],
+   "lessons": [
+    "5.8"
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Redacta en 5 líneas la política de infraestructura para un cliente que quiere aparecer en asistentes con búsqueda pero no contribuir al entrenamiento.",
+   "model": "Decisión por agente: permitir rastreadores de búsqueda y verificados (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot, Bingbot, Applebot); bloquear entrenamiento (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended) en robots.txt y, si se desea, en la CDN; reglas de CDN coherentes con robots.txt y basadas en IP verificada; revisión de robots.txt público y registros mensual. No garantiza apariciones.",
+   "rubric": [
+    "Distingue búsqueda y entrenamiento",
+    "Coherencia CDN y robots.txt",
+    "Verificación por IP",
+    "Monitorización",
+    "No promete"
+   ],
+   "explanation": "Lección 5.8.",
+   "concepts": [
+    "waf",
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "5.8"
+   ]
+  }
+ ]
+}
