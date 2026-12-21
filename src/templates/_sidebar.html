@@ -1,0 +1,48 @@
+{% set cur_lesson = lesson.code if lesson is defined else None %}
+{% set cur_module = (lesson.module.id if lesson is defined else (module.id if module is defined else None)) %}
+{% set cur_block = (lesson.block.id if lesson is defined else (module.block.id if module is defined else (block.id if block is defined else None))) %}
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <ul class="nav-list">
+    <li><a class="nav-link{% if section == 'home' %} is-current{% endif %}" href="{{ root }}"{% if section == 'home' %} aria-current="page"{% endif %}>{{ icon('house')|safe }}<span>Inicio</span></a></li>
+    <li><a class="nav-link{% if section == 'program' %} is-current{% endif %}" href="{{ root }}programa/"{% if section == 'program' %} aria-current="page"{% endif %}>{{ icon('list')|safe }}<span>Programa formativo</span></a></li>
+  </ul>
+  <p class="nav-heading">Bloques</p>
+  <ul class="nav-list nav-tree">
+    {% for b in S.blocks %}
+    <li>
+      <details class="nav-block"{% if b.id == cur_block %} open{% endif %}>
+        <summary><span class="nav-num">B{{ b.num }}</span><span>{{ b.nav }}</span>{{ icon('chevron-down', 'icon chev')|safe }}</summary>
+        <ul>
+          <li><a class="nav-link nav-sub{% if section == 'block' and block.id == b.id %} is-current{% endif %}" href="{{ root }}{{ b.url }}"{% if section == 'block' and block.id == b.id %} aria-current="page"{% endif %}>Presentación del bloque</a></li>
+          {% for m in b.modules %}
+          <li>
+            <details class="nav-module"{% if m.id == cur_module %} open{% endif %}>
+              <summary><span class="nav-num">M{{ '%02d' % m.id }}</span><span>{{ m.title }}</span>{{ icon('chevron-down', 'icon chev')|safe }}</summary>
+              <ul>
+                <li><a class="nav-link nav-sub{% if section == 'module' and module.id == m.id %} is-current{% endif %}" href="{{ root }}{{ m.url }}"{% if section == 'module' and module.id == m.id %} aria-current="page"{% endif %}>Visión general del módulo</a></li>
+                {% for l in m.lessons %}
+                <li>
+                  {% if l.available %}
+                  <a class="nav-link nav-lesson{% if l.code == cur_lesson %} is-current{% endif %}" href="{{ root }}{{ l.url }}"{% if l.code == cur_lesson %} aria-current="page"{% endif %}><span class="nav-code">{{ l.code }}</span><span>{{ l.title }}</span></a>
+                  {% else %}
+                  <span class="nav-link nav-lesson is-pending" title="Lección en preparación"><span class="nav-code">{{ l.code }}</span><span>{{ l.title }}</span><span class="pending-dot" aria-label="en preparación"></span></span>
+                  {% endif %}
+                </li>
+                {% endfor %}
+              </ul>
+            </details>
+          </li>
+          {% endfor %}
+        </ul>
+      </details>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="nav-heading">Recursos</p>
+  <ul class="nav-list">
+    {% for key, label, ic, href in [('simulators','Simuladores','flask-conical','simuladores/'),('evaluations','Evaluaciones','clipboard-check','evaluaciones/'),('library','Biblioteca','library','biblioteca/'),('glossary','Glosario','book-a','glosario/'),('templates','Plantillas','file-down','plantillas/'),('project','Proyecto final','target','proyecto-final/')] %}
+    <li><a class="nav-link{% if section == key %} is-current{% endif %}" href="{{ root }}{{ href }}"{% if section == key %} aria-current="page"{% endif %}>{{ icon(ic)|safe }}<span>{{ label }}</span></a></li>
+    {% endfor %}
+  </ul>
+  <p class="nav-legend"><span class="pending-dot"></span> Lección en preparación</p>
+</nav>

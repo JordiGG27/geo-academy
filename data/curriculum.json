@@ -1,0 +1,2499 @@
+{
+ "blocks": [
+  {
+   "id": "B1",
+   "title": "Fundamentos del GEO",
+   "modules": [
+    {
+     "id": 1,
+     "code": "M01",
+     "title": "Introducción al Generative Engine Optimization",
+     "goal": "Entender qué cambia realmente con los motores generativos, qué principios del SEO siguen vigentes y separar evidencia de promesa comercial.",
+     "evalMinutes": 30,
+     "lessons": [
+      {
+       "code": "1.1",
+       "title": "Qué es el GEO: definición, origen y terminología",
+       "theoryMinutes": 25,
+       "practiceMinutes": 10,
+       "level": "Intermedio",
+       "topics": [
+        "Definición de GEO",
+        "origen académico del término",
+        "AEO, LLMO, AI Search Optimization y otras etiquetas",
+        "por qué la terminología no está estandarizada"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "1.2",
+       "title": "La investigación original: GEO (Aggarwal et al., KDD 2024)",
+       "theoryMinutes": 40,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Problema planteado",
+        "GEO-bench (10K consultas, 25 dominios)",
+        "motor experimental (top-5 de Google + gpt-3.5-turbo)",
+        "métricas Position-Adjusted Word Count y Subjective Impression",
+        "nueve métodos",
+        "resultados (Quotation Addition, Statistics Addition, Keyword Stuffing)",
+        "prueba en Perplexity",
+        "limitaciones y validez externa"
+       ],
+       "interactive": "Lector guiado de la tabla de resultados",
+       "status": "planificada"
+      },
+      {
+       "code": "1.3",
+       "title": "Evolución de los motores: buscadores, motores de respuesta y búsqueda conversacional",
+       "theoryMinutes": 25,
+       "practiceMinutes": 10,
+       "level": "Intermedio",
+       "topics": [
+        "Motores de búsqueda tradicionales",
+        "featured snippets y Knowledge Panels",
+        "motores de respuesta",
+        "búsqueda conversacional multi-turno",
+        "línea temporal documentada"
+       ],
+       "interactive": "Línea temporal interactiva",
+       "status": "planificada"
+      },
+      {
+       "code": "1.4",
+       "title": "Búsquedas sin clic, comportamiento del consumidor e impacto en el tráfico orgánico",
+       "theoryMinutes": 25,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Zero-click",
+        "evidencia disponible sobre CTR con AI Overviews y sus límites metodológicos",
+        "cómo leer estudios de terceros",
+        "impacto por tipo de consulta"
+       ],
+       "interactive": "Ejercicio de interpretación de datos",
+       "status": "planificada"
+      },
+      {
+       "code": "1.5",
+       "title": "Descubrimiento de marcas y cambios en el funnel de adquisición",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Intermedio",
+       "topics": [
+        "Nuevos puntos de descubrimiento",
+        "consideración asistida",
+        "funnel comprimido frente a funnel no lineal",
+        "atribución difícil"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "1.6",
+       "title": "SEO y GEO: qué cambia y qué sigue siendo válido",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Rastreo, indexación y calidad siguen siendo prerrequisito",
+        "diferencias en la unidad de resultado (respuesta frente a lista)",
+        "citación frente a ranking",
+        "relación de dependencia SEO→GEO"
+       ],
+       "interactive": "Comparador SEO/GEO",
+       "status": "planificada"
+      },
+      {
+       "code": "1.7",
+       "title": "Mercado, oportunidades, limitaciones y falsas promesas",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Intermedio",
+       "topics": [
+        "Situación del mercado de herramientas y servicios",
+        "oportunidades comerciales reales",
+        "límites de control",
+        "catálogo de afirmaciones no demostradas"
+       ],
+       "interactive": "Clasificador de afirmaciones A/B/C/D",
+       "status": "planificada"
+      }
+     ],
+     "theory": 180,
+     "practice": 105
+    },
+    {
+     "id": 2,
+     "code": "M02",
+     "title": "Funcionamiento de los modelos de lenguaje",
+     "goal": "Comprender desde los fundamentos hasta el nivel técnico cómo un LLM aprende, genera texto y por qué eso condiciona el GEO.",
+     "evalMinutes": 36,
+     "lessons": [
+      {
+       "code": "2.1",
+       "title": "IA generativa y modelos de lenguaje",
+       "theoryMinutes": 25,
+       "practiceMinutes": 10,
+       "level": "Intermedio",
+       "topics": [
+        "Qué es un modelo de lenguaje",
+        "predicción del siguiente token",
+        "de n-gramas a redes neuronales",
+        "modelos base frente a asistentes"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "2.2",
+       "title": "Tokens y tokenización",
+       "theoryMinutes": 25,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Subword tokenization",
+        "BPE",
+        "impacto en idiomas distintos al inglés",
+        "coste y longitud de contexto"
+       ],
+       "interactive": "Simulador educativo de tokenización BPE",
+       "status": "planificada"
+      },
+      {
+       "code": "2.3",
+       "title": "Embeddings, vectores y espacios semánticos",
+       "theoryMinutes": 30,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Representación vectorial",
+        "similitud",
+        "espacios semánticos",
+        "limitaciones de la intuición geométrica"
+       ],
+       "interactive": "Visualizador 2D de embeddings precalculados",
+       "status": "planificada"
+      },
+      {
+       "code": "2.4",
+       "title": "Arquitectura Transformer y mecanismo de atención",
+       "theoryMinutes": 35,
+       "practiceMinutes": 15,
+       "level": "Experto",
+       "topics": [
+        "Self-attention",
+        "query/key/value",
+        "multi-head",
+        "posición",
+        "decoder-only",
+        "explicación sencilla y explicación técnica"
+       ],
+       "interactive": "Diagrama interactivo de pesos de atención",
+       "status": "planificada"
+      },
+      {
+       "code": "2.5",
+       "title": "Preentrenamiento, fine-tuning y postentrenamiento",
+       "theoryMinutes": 30,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Datos de entrenamiento",
+        "fecha de corte",
+        "instruction tuning",
+        "RLHF y variantes",
+        "qué se sabe y qué no de los datos de los proveedores"
+       ],
+       "interactive": "Diagrama del ciclo de vida de un modelo",
+       "status": "planificada"
+      },
+      {
+       "code": "2.6",
+       "title": "Inferencia: decodificación, temperatura y variabilidad",
+       "theoryMinutes": 25,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Distribución de probabilidad",
+        "greedy, top-k, top-p",
+        "temperatura",
+        "por qué la misma pregunta da respuestas distintas"
+       ],
+       "interactive": "Simulador de muestreo con temperatura",
+       "status": "planificada"
+      },
+      {
+       "code": "2.7",
+       "title": "Ventana de contexto, memoria y contexto conversacional",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Contexto como memoria de trabajo",
+        "memoria persistente de producto",
+        "efectos de posición en contextos largos"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "2.8",
+       "title": "Conocimiento paramétrico, información recuperada y alucinaciones",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Conocimiento aprendido frente a recuperado",
+        "causas de alucinación",
+        "limitaciones temporales",
+        "grounding"
+       ],
+       "interactive": "Comparador de respuesta paramétrica frente a fundamentada",
+       "status": "planificada"
+      },
+      {
+       "code": "2.9",
+       "title": "Entrenamiento frente a indexación: implicaciones para el GEO",
+       "theoryMinutes": 25,
+       "practiceMinutes": 20,
+       "level": "Experto",
+       "topics": [
+        "Por qué un LLM puede conocer una empresa sin consultar su web",
+        "por qué publicar no implica que un modelo aprenda",
+        "crawlers de entrenamiento frente a búsqueda",
+        "implicaciones estratégicas"
+       ],
+       "interactive": "Ejercicio de diagnóstico: ¿paramétrico o recuperado?",
+       "status": "planificada"
+      }
+     ],
+     "theory": 240,
+     "practice": 140
+    },
+    {
+     "id": 3,
+     "code": "M03",
+     "title": "Recuperación de información y RAG",
+     "goal": "Dominar la cadena de recuperación (de la consulta a la cita) con profundidad técnica, distinguiendo mecanismos documentados de simulaciones educativas.",
+     "evalMinutes": 42,
+     "lessons": [
+      {
+       "code": "3.1",
+       "title": "Fundamentos de Information Retrieval: rastreo, indexación y recuperación",
+       "theoryMinutes": 30,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Índice invertido",
+        "pipeline de un buscador",
+        "recuperación de documentos",
+        "precisión y exhaustividad"
+       ],
+       "interactive": "Constructor de índice invertido",
+       "status": "planificada"
+      },
+      {
+       "code": "3.2",
+       "title": "Búsqueda léxica: TF-IDF y BM25",
+       "theoryMinutes": 35,
+       "practiceMinutes": 25,
+       "level": "Experto",
+       "topics": [
+        "Frecuencia de término",
+        "IDF",
+        "saturación (k1) y normalización por longitud (b) en BM25",
+        "cálculo paso a paso"
+       ],
+       "interactive": "Calculadora BM25 sobre un corpus de ejemplo",
+       "status": "planificada"
+      },
+      {
+       "code": "3.3",
+       "title": "Búsqueda semántica: dense retrieval, similitud coseno y vector databases",
+       "theoryMinutes": 35,
+       "practiceMinutes": 20,
+       "level": "Experto",
+       "topics": [
+        "Bi-encoders",
+        "similitud coseno",
+        "búsqueda aproximada (ANN, HNSW)",
+        "bases de datos vectoriales",
+        "fallos típicos"
+       ],
+       "interactive": "Calculadora de similitud coseno",
+       "status": "planificada"
+      },
+      {
+       "code": "3.4",
+       "title": "Sparse, dense y hybrid search",
+       "theoryMinutes": 25,
+       "practiceMinutes": 20,
+       "level": "Experto",
+       "topics": [
+        "Sparse retrieval aprendido",
+        "búsqueda híbrida",
+        "fusión de rankings (Reciprocal Rank Fusion)"
+       ],
+       "interactive": "Simulador de fusión híbrida",
+       "status": "planificada"
+      },
+      {
+       "code": "3.5",
+       "title": "Chunking y passage retrieval",
+       "theoryMinutes": 25,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Estrategias de fragmentación",
+        "tamaño y solapamiento",
+        "recuperación de pasajes",
+        "implicaciones para la redacción"
+       ],
+       "interactive": "Simulador de chunking",
+       "status": "planificada"
+      },
+      {
+       "code": "3.6",
+       "title": "Transformación de consultas: rewriting, decomposition, fan-out y multi-query",
+       "theoryMinutes": 30,
+       "practiceMinutes": 20,
+       "level": "Experto",
+       "topics": [
+        "Query rewriting",
+        "descomposición",
+        "query fan-out (documentado por Google para AI Mode/AI Overviews)",
+        "multi-query retrieval"
+       ],
+       "interactive": "Simulador de transformación de consultas",
+       "status": "planificada"
+      },
+      {
+       "code": "3.7",
+       "title": "Selección de documentos y reranking",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Experto",
+       "topics": [
+        "Cross-encoders",
+        "reranking en dos fases",
+        "filtros de calidad y frescura",
+        "selección de fragmentos"
+       ],
+       "interactive": "Simulador de reranking",
+       "status": "planificada"
+      },
+      {
+       "code": "3.8",
+       "title": "RAG: construcción del contexto, grounding y generación",
+       "theoryMinutes": 30,
+       "practiceMinutes": 25,
+       "level": "Experto",
+       "topics": [
+        "Arquitectura RAG (Lewis et al., 2020)",
+        "ensamblado del contexto",
+        "context grounding",
+        "generación condicionada"
+       ],
+       "interactive": "Simulador de pipeline RAG completo (consulta→respuesta)",
+       "status": "planificada"
+      },
+      {
+       "code": "3.9",
+       "title": "Agentic RAG y búsqueda multi-paso",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Experto",
+       "topics": [
+        "Agentes que planifican búsquedas",
+        "iteración",
+        "herramientas",
+        "deep research"
+       ],
+       "interactive": "Diagrama de flujo agéntico",
+       "status": "planificada"
+      },
+      {
+       "code": "3.10",
+       "title": "Citación, atribución y límites de los sistemas comerciales",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Experto",
+       "topics": [
+        "Recuperar una fuente frente a citarla",
+        "atribución a nivel de frase",
+        "errores de citación",
+        "opacidad de sistemas comerciales"
+       ],
+       "interactive": "Ejercicio: rastrear una cita hasta su fragmento",
+       "status": "planificada"
+      }
+     ],
+     "theory": 280,
+     "practice": 185
+    },
+    {
+     "id": 4,
+     "code": "M04",
+     "title": "Ecosistema de motores generativos",
+     "goal": "Analizar cada plataforma con un marco común que separe lo documentado de lo desconocido.",
+     "evalMinutes": 30,
+     "lessons": [
+      {
+       "code": "4.1",
+       "title": "Marco de análisis de plataformas",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Dimensiones de análisis",
+        "búsqueda frente a conocimiento paramétrico",
+        "cómo verificar documentación",
+        "caducidad de la información"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "4.2",
+       "title": "ChatGPT",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "ChatGPT search",
+        "OAI-SearchBot, ChatGPT-User, GPTBot, OAI-AdsBot",
+        "citaciones",
+        "recomendaciones de productos y empresas",
+        "variabilidad",
+        "medición"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "4.3",
+       "title": "Google AI Overviews y AI Mode",
+       "theoryMinutes": 30,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Requisitos documentados (indexada y elegible con snippet)",
+        "query fan-out",
+        "controles en Search Console",
+        "Google-Extended (no afecta a AI Overviews)",
+        "informe de IA generativa"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "4.4",
+       "title": "Gemini",
+       "theoryMinutes": 15,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Grounding con Google Search",
+        "Google-Extended",
+        "diferencias con AI Mode",
+        "aspectos no documentados"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "4.5",
+       "title": "Claude",
+       "theoryMinutes": 15,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Búsqueda web",
+        "ClaudeBot, Claude-SearchBot, Claude-User",
+        "señal de preferencia de entrenamiento",
+        "aspectos no documentados"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "4.6",
+       "title": "Perplexity",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "PerplexityBot y Perplexity-User",
+        "citaciones visibles",
+        "controversias documentadas sobre rastreo",
+        "medición"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "4.7",
+       "title": "Microsoft Copilot y Bing",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Índice de Bing",
+        "Bing Webmaster Tools",
+        "Copilot",
+        "IndexNow",
+        "aspectos no documentados"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "4.8",
+       "title": "Grok y otros motores relevantes",
+       "theoryMinutes": 15,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Grok",
+        "Meta AI",
+        "DeepSeek",
+        "Mistral Le Chat",
+        "motores verticales",
+        "criterios para decidir si monitorizar una plataforma"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "4.9",
+       "title": "Matriz comparativa y laboratorio de variabilidad",
+       "theoryMinutes": 10,
+       "practiceMinutes": 25,
+       "level": "Experto",
+       "topics": [
+        "Matriz comparativa completa",
+        "protocolo manual para observar variabilidad entre plataformas"
+       ],
+       "interactive": "Matriz comparativa filtrable",
+       "status": "planificada"
+      }
+     ],
+     "theory": 170,
+     "practice": 115
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "title": "Optimización técnica y semántica",
+   "modules": [
+    {
+     "id": 5,
+     "code": "M05",
+     "title": "SEO técnico aplicado al GEO",
+     "goal": "Garantizar que los sistemas de búsqueda y de IA pueden acceder, interpretar y atribuir el contenido, con métodos de análisis, corrección y validación.",
+     "evalMinutes": 36,
+     "lessons": [
+      {
+       "code": "5.1",
+       "title": "Arquitectura web, rastreo, profundidad y enlazado interno",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Arquitectura",
+        "profundidad de rastreo",
+        "enlazado interno",
+        "presupuesto de rastreo"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "5.2",
+       "title": "Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet",
+       "theoryMinutes": 25,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Sintaxis y precedencia en robots.txt (RFC 9309)",
+        "meta robots",
+        "X-Robots-Tag",
+        "nosnippet, max-snippet, data-nosnippet y su efecto en funciones de IA de Google"
+       ],
+       "interactive": "Comprobador de robots.txt local",
+       "status": "planificada"
+      },
+      {
+       "code": "5.3",
+       "title": "Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Sitemaps XML",
+        "rel=canonical",
+        "301/302/307/308",
+        "4xx/5xx",
+        "soft 404",
+        "contenido duplicado"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "5.4",
+       "title": "Paginación, navegación facetada y parámetros de URL",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Patrones de paginación",
+        "facetas indexables y no indexables",
+        "control de parámetros"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "5.5",
+       "title": "Renderizado JavaScript: SSR, CSR y qué ven los crawlers",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Experto",
+       "topics": [
+        "SSR, CSR, SSG, hidratación",
+        "renderizado de Googlebot",
+        "crawlers que no ejecutan JavaScript",
+        "cómo comprobarlo"
+       ],
+       "interactive": "Comparador HTML inicial frente a DOM renderizado",
+       "status": "planificada"
+      },
+      {
+       "code": "5.6",
+       "title": "HTML semántico, accesibilidad y jerarquía de encabezados",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Elementos semánticos",
+        "landmarks",
+        "encabezados",
+        "tablas accesibles",
+        "relación con extracción de pasajes"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "5.7",
+       "title": "SEO internacional: hreflang y webs multilingües",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Hreflang",
+        "estructuras de URL",
+        "contenido multilingüe y motores generativos"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "5.8",
+       "title": "Infraestructura: CDN, caché, firewalls, WAF y Cloudflare",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Experto",
+       "topics": [
+        "Bloqueos involuntarios de bots de IA",
+        "reglas de WAF",
+        "funciones de gestión de bots de IA en CDN",
+        "verificación por IP y rDNS"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "5.9",
+       "title": "Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda",
+       "theoryMinutes": 30,
+       "practiceMinutes": 15,
+       "level": "Experto",
+       "topics": [
+        "Tabla documentada por proveedor (Google, OpenAI, Anthropic, Perplexity, Microsoft, Apple y otros)",
+        "qué controla cada token",
+        "consecuencias de bloquear cada uno"
+       ],
+       "interactive": "Generador de políticas robots.txt para bots de IA",
+       "status": "planificada"
+      },
+      {
+       "code": "5.10",
+       "title": "Análisis de logs",
+       "theoryMinutes": 20,
+       "practiceMinutes": 25,
+       "level": "Experto",
+       "topics": [
+        "Formatos de log",
+        "identificación y verificación de crawlers",
+        "frecuencia",
+        "códigos devueltos",
+        "recuperación bajo demanda"
+       ],
+       "interactive": "Analizador de logs con datos de ejemplo",
+       "status": "planificada"
+      },
+      {
+       "code": "5.11",
+       "title": "llms.txt y llms-full.txt: especificación y estado real de adopción",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Propuesta llmstxt.org",
+        "posicionamiento de Google (lo ignora)",
+        "estudios de adopción y lectura",
+        "casos de uso legítimos (documentación técnica)"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "5.12",
+       "title": "MCP, APIs públicas, feeds y rendimiento web",
+       "theoryMinutes": 25,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Exposición de datos estructurados mediante APIs y feeds",
+        "MCP como canal para agentes (no como factor de visibilidad)",
+        "Core Web Vitals"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "5.13",
+       "title": "Checklist técnico GEO y validación",
+       "theoryMinutes": 10,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Checklist completo",
+        "método de análisis, detección, solución y validación por elemento"
+       ],
+       "interactive": "Checklist interactivo (sin guardar estado)",
+       "status": "planificada"
+      }
+     ],
+     "theory": 290,
+     "practice": 205
+    },
+    {
+     "id": 6,
+     "code": "M06",
+     "title": "Entidades y SEO semántico",
+     "goal": "Modelar una empresa como entidad y como red de relaciones, y trasladar ese modelo a la arquitectura web y a fuentes externas.",
+     "evalMinutes": 30,
+     "lessons": [
+      {
+       "code": "6.1",
+       "title": "Qué es una entidad: entidades frente a palabras clave",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Intermedio",
+       "topics": [
+        "Entidad, atributo, relación",
+        "de strings a things",
+        "ejemplos por sector"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "6.2",
+       "title": "NER, entity linking y desambiguación",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Named Entity Recognition",
+        "entity linking",
+        "desambiguación",
+        "ejemplos de errores con marcas homónimas"
+       ],
+       "interactive": "Demostración de NER y desambiguación",
+       "status": "planificada"
+      },
+      {
+       "code": "6.3",
+       "title": "Knowledge Graphs: tripletas, RDF y ontologías",
+       "theoryMinutes": 30,
+       "practiceMinutes": 15,
+       "level": "Experto",
+       "topics": [
+        "Sujeto-predicado-objeto",
+        "RDF",
+        "ontologías",
+        "Google Knowledge Graph y Knowledge Graph Search API (solo lectura)"
+       ],
+       "interactive": "Editor de tripletas",
+       "status": "planificada"
+      },
+      {
+       "code": "6.4",
+       "title": "Wikidata y Wikipedia",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Funcionamiento de Wikidata",
+        "criterios de relevancia",
+        "conflicto de interés",
+        "cuándo no intentarlo"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "6.5",
+       "title": "Identidad digital: Entity Home, consolidación y desambiguación de marca",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Experto",
+       "topics": [
+        "Entity Home",
+        "consolidación de entidades corporativas",
+        "fuentes externas de corroboración",
+        "consistencia"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "6.6",
+       "title": "Entidades de autor y de organización",
+       "theoryMinutes": 15,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Autoría verificable",
+        "perfiles",
+        "relaciones Person-Organization"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "6.7",
+       "title": "Topic clusters, autoridad temática y coocurrencia",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Clusters",
+        "cobertura",
+        "coocurrencia de entidades",
+        "límites del concepto de autoridad temática"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "6.8",
+       "title": "Taller: mapa de entidades de una empresa y traslado a la arquitectura",
+       "theoryMinutes": 10,
+       "practiceMinutes": 40,
+       "level": "Experto",
+       "topics": [
+        "Metodología paso a paso",
+        "caso de fabricante industrial",
+        "de mapa a arquitectura, enlazado y datos estructurados"
+       ],
+       "interactive": "Visualizador interactivo de grafo de entidades",
+       "status": "planificada"
+      }
+     ],
+     "theory": 165,
+     "practice": 135
+    },
+    {
+     "id": 7,
+     "code": "M07",
+     "title": "Datos estructurados",
+     "goal": "Implementar grafos de datos estructurados correctos y distinguir validez sintáctica, elegibilidad para resultados enriquecidos y posibles beneficios semánticos.",
+     "evalMinutes": 30,
+     "lessons": [
+      {
+       "code": "7.1",
+       "title": "Schema.org y formatos: JSON-LD, Microdata y RDFa",
+       "theoryMinutes": 25,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Vocabulario Schema.org",
+        "formatos",
+        "por qué JSON-LD es el recomendado por Google"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "7.2",
+       "title": "Grafos de datos estructurados: @id, @graph, sameAs, mainEntity y mainEntityOfPage",
+       "theoryMinutes": 25,
+       "practiceMinutes": 20,
+       "level": "Experto",
+       "topics": [
+        "Nodos y referencias",
+        "consolidación de entidades en el grafo",
+        "errores de referencias"
+       ],
+       "interactive": "Visor de grafo JSON-LD",
+       "status": "planificada"
+      },
+      {
+       "code": "7.3",
+       "title": "Tipos corporativos: Organization, LocalBusiness, ProfessionalService, Person, WebSite y WebPage",
+       "theoryMinutes": 20,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Incluye AboutPage y ContactPage",
+        "propiedades recomendadas",
+        "ejemplos completos"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "7.4",
+       "title": "Tipos de contenido: Article, BlogPosting, FAQPage, BreadcrumbList e ItemList",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Requisitos actuales de Google",
+        "cambios en la visibilidad de FAQ rich results",
+        "ejemplos"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "7.5",
+       "title": "Tipos comerciales: Product, Offer, Service, Review, AggregateRating y SoftwareApplication",
+       "theoryMinutes": 25,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Product snippets y merchant listings",
+        "reseñas autoatribuidas",
+        "ejemplos"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "7.6",
+       "title": "Validación: válido, elegible y beneficioso no son lo mismo",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Schema Markup Validator frente a Rich Results Test",
+        "informes de Search Console",
+        "errores habituales"
+       ],
+       "interactive": "Validador sintáctico local de JSON-LD",
+       "status": "planificada"
+      },
+      {
+       "code": "7.7",
+       "title": "Implementación en WordPress y comercio electrónico",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Plugins SEO (Yoast, Rank Math)",
+        "WooCommerce",
+        "PrestaShop",
+        "Shopify",
+        "conflictos y duplicidades"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "7.8",
+       "title": "Relación real entre datos estructurados y GEO",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Experto",
+       "topics": [
+        "Qué dice la documentación oficial",
+        "qué está demostrado",
+        "hipótesis razonables",
+        "cómo experimentar"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "7.9",
+       "title": "Laboratorio: generador de JSON-LD",
+       "theoryMinutes": 5,
+       "practiceMinutes": 30,
+       "level": "Avanzado",
+       "topics": [
+        "Construcción guiada de grafos para organización, servicio, producto y artículo"
+       ],
+       "interactive": "Generador interactivo de JSON-LD (local)",
+       "status": "planificada"
+      }
+     ],
+     "theory": 180,
+     "practice": 155
+    },
+    {
+     "id": 8,
+     "code": "M08",
+     "title": "Investigación de prompts",
+     "goal": "Construir universos de prompts representativos y priorizarlos por relevancia comercial, no por volúmenes supuestos.",
+     "evalMinutes": 30,
+     "lessons": [
+      {
+       "code": "8.1",
+       "title": "Keyword research frente a prompt research",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Intermedio",
+       "topics": [
+        "Diferencias de longitud, intención y contexto",
+        "por qué no existe un volumen de prompts fiable y público"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "8.2",
+       "title": "Tipología de intenciones conversacionales",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Descubrimiento, comparativa, recomendación, transaccional, validación, marca, local y consultas complejas"
+       ],
+       "interactive": "Clasificador de intenciones (ejercicio)",
+       "status": "planificada"
+      },
+      {
+       "code": "8.3",
+       "title": "Jobs to Be Done y customer journey como generadores de prompts",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "JTBD",
+        "etapas del journey",
+        "roles en compras B2B"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "8.4",
+       "title": "Universos de prompts: construcción y agrupación temática",
+       "theoryMinutes": 20,
+       "practiceMinutes": 25,
+       "level": "Avanzado",
+       "topics": [
+        "Fuentes de entrada (GSC, ventas, soporte, foros)",
+        "plantillas",
+        "agrupación por tema e intención"
+       ],
+       "interactive": "Constructor de universo de prompts",
+       "status": "planificada"
+      },
+      {
+       "code": "8.5",
+       "title": "Priorización comercial y limitaciones de los datos de volumen",
+       "theoryMinutes": 20,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Matriz valor comercial × probabilidad de influencia × esfuerzo",
+        "por qué los volúmenes estimados de herramientas son proxies"
+       ],
+       "interactive": "Matriz de priorización interactiva",
+       "status": "planificada"
+      },
+      {
+       "code": "8.6",
+       "title": "Muestreo representativo y diseño de baterías de prompts",
+       "theoryMinutes": 25,
+       "practiceMinutes": 20,
+       "level": "Experto",
+       "topics": [
+        "Población y muestra",
+        "estratificación",
+        "formulaciones variantes",
+        "tamaño de batería"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "8.7",
+       "title": "Universos de ejemplo por sector",
+       "theoryMinutes": 10,
+       "practiceMinutes": 25,
+       "level": "Avanzado",
+       "topics": [
+        "Industrial, e-commerce, clínica, despacho profesional, SaaS, negocio local"
+       ],
+       "interactive": "Biblioteca de universos de ejemplo",
+       "status": "planificada"
+      }
+     ],
+     "theory": 140,
+     "practice": 130
+    },
+    {
+     "id": 9,
+     "code": "M09",
+     "title": "Estrategia de contenidos GEO",
+     "goal": "Diseñar y optimizar contenidos que sean recuperables, citables y útiles, separando prácticas SEO consolidadas de hipótesis GEO.",
+     "evalMinutes": 30,
+     "lessons": [
+      {
+       "code": "9.1",
+       "title": "Cómo se recuperan fragmentos: answer-first y contenidos autocontenidos",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Implicaciones del passage retrieval para la redacción",
+        "respuestas directas",
+        "secciones autocontenidas"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "9.2",
+       "title": "Claridad, precisión, jerarquía semántica y formatos",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Definiciones, listas, tablas y preguntas frecuentes",
+        "cuándo usarlos y cuándo no"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "9.3",
+       "title": "Datos cuantitativos, estadísticas, citas y fuentes primarias",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Resultados del estudio GEO y su alcance",
+        "referencias",
+        "fuentes primarias",
+        "trazabilidad"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "9.4",
+       "title": "Information gain, experiencia de primera mano y estudios propios",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Aportación original",
+        "estudios propios con metodología",
+        "experiencia demostrable"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "9.5",
+       "title": "Cobertura temática, content gaps y actualización",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Análisis de gaps",
+        "mantenimiento",
+        "fechas visibles y cambios reales"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "9.6",
+       "title": "Autoría, transparencia y contenidos generados con IA",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Políticas de Google sobre IA y scaled content abuse",
+        "supervisión editorial",
+        "riesgos"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "9.7",
+       "title": "Tipologías: servicios, fichas de producto, categorías, comparativas, guías de compra y casos de éxito",
+       "theoryMinutes": 25,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Estructuras recomendadas por tipología",
+        "elementos de evidencia"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "9.8",
+       "title": "Contenidos multilingües",
+       "theoryMinutes": 15,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Traducción frente a localización",
+        "coherencia de entidades entre idiomas"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "9.9",
+       "title": "Optimización de contenidos existentes: antes y después",
+       "theoryMinutes": 10,
+       "practiceMinutes": 30,
+       "level": "Avanzado",
+       "topics": [
+        "Proceso de revisión",
+        "ejemplos completos antes/después con justificación por cambio"
+       ],
+       "interactive": "Comparador antes/después anotado",
+       "status": "planificada"
+      },
+      {
+       "code": "9.10",
+       "title": "Sobreoptimización y nivel de evidencia de cada mejora",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Experto",
+       "topics": [
+        "Riesgos",
+        "tabla SEO consolidado / GEO con evidencia / hipótesis / especulación"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      }
+     ],
+     "theory": 200,
+     "practice": 155
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "title": "Estrategia y aplicación sectorial",
+   "modules": [
+    {
+     "id": 10,
+     "code": "M10",
+     "title": "Autoridad y reputación digital",
+     "goal": "Construir autoridad demostrable y presencia editorial legítima en las fuentes que los motores consultan.",
+     "evalMinutes": 30,
+     "lessons": [
+      {
+       "code": "10.1",
+       "title": "E-E-A-T: qué es y qué no es",
+       "theoryMinutes": 25,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Search Quality Rater Guidelines",
+        "E-E-A-T no es un factor de ranking único",
+        "cómo se traduce en señales"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "10.2",
+       "title": "Autoridad temática, autoridad de marca y métricas de terceros",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "DR, DA, Authority Score como métricas propietarias",
+        "autoridad demostrable"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "10.3",
+       "title": "Enlaces, brand mentions y menciones sin enlace",
+       "theoryMinutes": 25,
+       "practiceMinutes": 10,
+       "level": "Experto",
+       "topics": [
+        "Evidencia disponible sobre enlaces y menciones",
+        "hipótesis",
+        "cómo medirlo"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "10.4",
+       "title": "Corroboración y fuentes externas: earned media, directorios, asociaciones y medios",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Evidencia empírica sobre preferencia por earned media (Chen et al., 2025)",
+        "directorios generales y especializados",
+        "publicaciones sectoriales"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "10.5",
+       "title": "Reseñas, foros, comunidades, Reddit, YouTube y LinkedIn",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Participación legítima",
+        "políticas de cada plataforma",
+        "riesgos de manipulación"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "10.6",
+       "title": "Wikipedia y Wikidata en una estrategia de autoridad",
+       "theoryMinutes": 15,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Límites éticos y normativos",
+        "conflicto de interés",
+        "alternativas"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "10.7",
+       "title": "Consistencia corporativa y análisis de fuentes externas de competidores",
+       "theoryMinutes": 15,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Auditoría de consistencia",
+        "análisis de dónde se menciona a la competencia"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "10.8",
+       "title": "Metodología GEO off-page completa",
+       "theoryMinutes": 15,
+       "practiceMinutes": 25,
+       "level": "Experto",
+       "topics": [
+        "Identificación, priorización y obtención de presencia en fuentes externas",
+        "seguimiento"
+       ],
+       "interactive": "Plantilla de plan off-page",
+       "status": "planificada"
+      }
+     ],
+     "theory": 155,
+     "practice": 115
+    },
+    {
+     "id": 11,
+     "code": "M11",
+     "title": "GEO local",
+     "goal": "Aplicar SEO local y gestión de entidades geográficas a las recomendaciones locales de los motores generativos.",
+     "evalMinutes": 24,
+     "lessons": [
+      {
+       "code": "11.1",
+       "title": "SEO local aplicado a motores generativos",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Relevancia, distancia y prominencia",
+        "consultas de proximidad en asistentes"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "11.2",
+       "title": "Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Configuración",
+        "categorías",
+        "consistencia",
+        "fuentes de datos locales de cada plataforma cuando estén documentadas"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "11.3",
+       "title": "NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio",
+       "theoryMinutes": 25,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Empresas con múltiples ubicaciones",
+        "service area businesses",
+        "marcado"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "11.4",
+       "title": "Reseñas, reputación y personalización geográfica",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Gestión de reseñas conforme a políticas",
+        "personalización por ubicación"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "11.5",
+       "title": "Medición de visibilidad local en motores generativos",
+       "theoryMinutes": 15,
+       "practiceMinutes": 15,
+       "level": "Experto",
+       "topics": [
+        "Control de ubicación en pruebas",
+        "muestreo por zona"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "11.6",
+       "title": "Casos prácticos: clínica, despacho de abogados, restaurante y empresa de servicios",
+       "theoryMinutes": 5,
+       "practiceMinutes": 30,
+       "level": "Avanzado",
+       "topics": [
+        "Cuatro casos hipotéticos identificados como tales"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      }
+     ],
+     "theory": 110,
+     "practice": 105
+    },
+    {
+     "id": 12,
+     "code": "M12",
+     "title": "GEO para comercio electrónico",
+     "goal": "Preparar catálogos y tiendas para el descubrimiento conversacional de productos y diferenciar lo disponible de lo experimental.",
+     "evalMinutes": 24,
+     "lessons": [
+      {
+       "code": "12.1",
+       "title": "Descubrimiento de productos y búsquedas transaccionales conversacionales",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Recomendaciones comerciales",
+        "comparativas de compra",
+        "experiencias de compra en asistentes"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "12.2",
+       "title": "Datos de producto: Product, Offer, GTIN, MPN, SKU, atributos y variantes",
+       "theoryMinutes": 25,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Identificadores",
+        "ProductGroup y variantes",
+        "calidad de atributos"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "12.3",
+       "title": "Google Merchant Center, feeds, precios, disponibilidad y políticas",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Feeds",
+        "listados gratuitos",
+        "políticas de envío y devolución",
+        "consistencia feed–web"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "12.4",
+       "title": "Reseñas, reputación del vendedor, guías de compra y categorías",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Señales de reputación",
+        "contenido de categoría útil"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "12.5",
+       "title": "Agentic commerce: agentes de compra y protocolos emergentes",
+       "theoryMinutes": 25,
+       "practiceMinutes": 10,
+       "level": "Experto",
+       "topics": [
+        "Estado de los protocolos de comercio agéntico",
+        "clasificación disponible / experimental / futuro con fecha de verificación"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "12.6",
+       "title": "Implementación en WooCommerce, PrestaShop y Shopify",
+       "theoryMinutes": 10,
+       "practiceMinutes": 25,
+       "level": "Avanzado",
+       "topics": [
+        "Configuraciones, plugins/apps y problemas típicos por plataforma"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "12.7",
+       "title": "Medición de conversiones",
+       "theoryMinutes": 15,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Atribución de tráfico IA",
+        "conversiones asistidas",
+        "límites"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      }
+     ],
+     "theory": 140,
+     "practice": 110
+    },
+    {
+     "id": 13,
+     "code": "M13",
+     "title": "GEO para empresas B2B e industriales",
+     "goal": "Diseñar estrategias GEO para fabricantes, distribuidores y servicios industriales con ciclos de venta largos.",
+     "evalMinutes": 30,
+     "lessons": [
+      {
+       "code": "13.1",
+       "title": "Particularidades B2B: ciclos largos, comité de compra y búsquedas técnicas",
+       "theoryMinutes": 25,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Roles de compra",
+        "investigación técnica",
+        "consultas sobre proveedores"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "13.2",
+       "title": "Consultas sobre fabricantes, proveedores y recomendaciones industriales",
+       "theoryMinutes": 20,
+       "practiceMinutes": 20,
+       "level": "Experto",
+       "topics": [
+        "Universo de prompts industrial",
+        "recomendación de proveedores",
+        "búsqueda de capacidades"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "13.3",
+       "title": "Documentación técnica: fichas, especificaciones, certificaciones, normativas, capacidades y catálogos PDF",
+       "theoryMinutes": 30,
+       "practiceMinutes": 20,
+       "level": "Experto",
+       "topics": [
+        "Accesibilidad de PDFs",
+        "HTML frente a PDF",
+        "normativas (ISO, EN, UNE)",
+        "capacidades productivas"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "13.4",
+       "title": "Contenidos para ingenieros y para responsables de compras; sectores de aplicación y comparativas",
+       "theoryMinutes": 20,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Arquitectura de contenidos por rol",
+        "páginas de aplicación",
+        "comparativas de soluciones"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "13.5",
+       "title": "Casos de éxito y autoridad en nichos especializados",
+       "theoryMinutes": 15,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Casos verificables",
+        "publicaciones sectoriales",
+        "ferias y asociaciones"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "13.6",
+       "title": "Mercados internacionales y estrategias multilingües",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Priorización de mercados",
+        "idioma",
+        "entidades locales"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "13.7",
+       "title": "Captación de leads y medición comercial",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Integración con CRM",
+        "preguntas de origen en formularios",
+        "atribución en ciclos largos"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "13.8",
+       "title": "Estrategias para fabricantes, distribuidores y servicios industriales",
+       "theoryMinutes": 15,
+       "practiceMinutes": 20,
+       "level": "Experto",
+       "topics": [
+        "Diferencias estratégicas por modelo de negocio"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "13.9",
+       "title": "Casos: empresas industriales españolas con distinta madurez digital",
+       "theoryMinutes": 5,
+       "practiceMinutes": 30,
+       "level": "Experto",
+       "topics": [
+        "Tres perfiles hipotéticos claramente identificados (madurez baja, media y alta)"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      }
+     ],
+     "theory": 170,
+     "practice": 165
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "title": "Medición e investigación",
+   "modules": [
+    {
+     "id": 14,
+     "code": "M14",
+     "title": "Análisis de competencia GEO",
+     "goal": "Identificar competidores y fuentes que ocupan las respuestas, y detectar oportunidades sin confundir correlación con causalidad.",
+     "evalMinutes": 24,
+     "lessons": [
+      {
+       "code": "14.1",
+       "title": "Competidores GEO frente a competidores SEO",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Competidores comerciales",
+        "fuentes informativas",
+        "intermediarios y agregadores"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "14.2",
+       "title": "Análisis de menciones, citaciones y recomendaciones",
+       "theoryMinutes": 20,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Codificación de respuestas",
+        "unidades de análisis",
+        "registro"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "14.3",
+       "title": "Dominios y URLs citados, fuentes externas, cobertura temática, entidades y reputación",
+       "theoryMinutes": 20,
+       "practiceMinutes": 20,
+       "level": "Experto",
+       "topics": [
+        "Análisis de fuentes",
+        "patrones",
+        "tipos de fuente"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "14.4",
+       "title": "Matrices competitivas, oportunidades y priorización",
+       "theoryMinutes": 20,
+       "practiceMinutes": 30,
+       "level": "Experto",
+       "topics": [
+        "Matrices",
+        "detección de oportunidades",
+        "correlación frente a causalidad"
+       ],
+       "interactive": "Matriz competitiva con datos de ejemplo",
+       "status": "planificada"
+      }
+     ],
+     "theory": 80,
+     "practice": 85
+    },
+    {
+     "id": 15,
+     "code": "M15",
+     "title": "Medición y analítica GEO",
+     "goal": "Medir visibilidad y tráfico procedente de IA con métricas definidas, muestreo adecuado y honestidad sobre sus límites.",
+     "evalMinutes": 30,
+     "lessons": [
+      {
+       "code": "15.1",
+       "title": "Marco de métricas: AI Visibility, Mention Rate, Citation Rate, Recommendation Rate y Share of Voice",
+       "theoryMinutes": 30,
+       "practiceMinutes": 15,
+       "level": "Experto",
+       "topics": [
+        "Definición, fórmula, fuente, limitaciones, frecuencia, interpretación y utilidad comercial de cada métrica"
+       ],
+       "interactive": "Calculadora de métricas GEO",
+       "status": "planificada"
+      },
+      {
+       "code": "15.2",
+       "title": "Presencia por plataforma, intención y temática; orden, sentimiento y precisión",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Experto",
+       "topics": [
+        "Cobertura de prompts",
+        "orden de aparición",
+        "sentimiento",
+        "precisión de la información",
+        "dominios y URLs citados"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "15.3",
+       "title": "Variabilidad y muestreo: repeticiones, tamaño de muestra e intervalos",
+       "theoryMinutes": 30,
+       "practiceMinutes": 25,
+       "level": "Experto",
+       "topics": [
+        "Proporciones e intervalos de confianza (Wilson)",
+        "cuántas repeticiones",
+        "comparar periodos"
+       ],
+       "interactive": "Calculadora de tamaño de muestra e intervalos",
+       "status": "planificada"
+      },
+      {
+       "code": "15.4",
+       "title": "Variables de contexto y sesgos",
+       "theoryMinutes": 25,
+       "practiceMinutes": 10,
+       "level": "Experto",
+       "topics": [
+        "Ubicación, idioma, personalización, sesiones nuevas, versiones de modelo, fecha, búsqueda web activada, diferencias API/interfaz"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "15.5",
+       "title": "Tráfico procedente de IA en GA4",
+       "theoryMinutes": 20,
+       "practiceMinutes": 25,
+       "level": "Avanzado",
+       "topics": [
+        "Referral",
+        "segmentos",
+        "agrupaciones de canales personalizadas",
+        "expresiones regulares",
+        "tráfico no atribuido"
+       ],
+       "interactive": "Probador de regex de referrers",
+       "status": "planificada"
+      },
+      {
+       "code": "15.6",
+       "title": "Search Console y análisis de logs para medición",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Informes de IA generativa en Search Console",
+        "logs como señal de recuperación"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "15.7",
+       "title": "Herramientas de seguimiento: Ahrefs Brand Radar y alternativas",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Metodologías de herramientas",
+        "métricas propietarias frente a estándares",
+        "criterios de selección"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "15.8",
+       "title": "Dashboards en Looker Studio y reporting",
+       "theoryMinutes": 10,
+       "practiceMinutes": 25,
+       "level": "Avanzado",
+       "topics": [
+        "Diseño de dashboard",
+        "estructura de informe",
+        "comunicar incertidumbre"
+       ],
+       "interactive": "Maqueta de dashboard con Chart.js y datos de ejemplo",
+       "status": "planificada"
+      }
+     ],
+     "theory": 180,
+     "practice": 140
+    },
+    {
+     "id": 16,
+     "code": "M16",
+     "title": "Automatización, APIs y MCP",
+     "goal": "Diseñar sistemas de automatización y monitorización GEO con código y arquitecturas reales, sin integrar servicios externos en la plataforma.",
+     "evalMinutes": 24,
+     "lessons": [
+      {
+       "code": "16.1",
+       "title": "Arquitecturas de automatización GEO",
+       "theoryMinutes": 25,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Componentes: entrada, ejecución, extracción, clasificación, almacenamiento, informe"
+       ],
+       "interactive": "Diagrama de arquitectura",
+       "status": "planificada"
+      },
+      {
+       "code": "16.2",
+       "title": "APIs de modelos de lenguaje y de búsqueda",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Experto",
+       "topics": [
+        "Funcionamiento",
+        "parámetros",
+        "herramientas de búsqueda web en APIs",
+        "costes y límites",
+        "diferencias con la interfaz pública"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "16.3",
+       "title": "APIs de herramientas SEO y analítica",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Search Console API",
+        "GA4 Data API",
+        "Ahrefs",
+        "Semrush",
+        "WordPress REST API"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "16.4",
+       "title": "Model Context Protocol y agentes",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Experto",
+       "topics": [
+        "Arquitectura cliente-servidor de MCP",
+        "herramientas y recursos",
+        "agentes",
+        "riesgos"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "16.5",
+       "title": "Pipeline de monitorización: extracción de menciones y citaciones y clasificación",
+       "theoryMinutes": 15,
+       "practiceMinutes": 30,
+       "level": "Experto",
+       "topics": [
+        "Código Python con respuestas de ejemplo locales",
+        "extracción",
+        "clasificación",
+        "JSON"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "16.6",
+       "title": "Almacenamiento, comparación histórica e informes; n8n y Make",
+       "theoryMinutes": 15,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Esquemas de datos",
+        "series temporales",
+        "flujos en n8n y Make"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "16.7",
+       "title": "Seguridad, protección de datos y prompt injection",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Experto",
+       "topics": [
+        "RGPD",
+        "claves de API",
+        "datos de clientes",
+        "inyección de instrucciones"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      }
+     ],
+     "theory": 145,
+     "practice": 115
+    },
+    {
+     "id": 17,
+     "code": "M17",
+     "title": "Investigación científica y experimentación",
+     "goal": "Leer críticamente investigaciones y diseñar experimentos reproducibles que distingan resultados interesantes de resultados sólidos.",
+     "evalMinutes": 30,
+     "lessons": [
+      {
+       "code": "17.1",
+       "title": "Lectura crítica de la investigación sobre GEO",
+       "theoryMinutes": 30,
+       "practiceMinutes": 15,
+       "level": "Experto",
+       "topics": [
+        "Estudio GEO original",
+        "estudios posteriores (p. ej. Chen et al., 2025)",
+        "estudios de proveedores",
+        "cómo evaluar metodología"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "17.2",
+       "title": "Diseño experimental: hipótesis, variables y grupos de control",
+       "theoryMinutes": 25,
+       "practiceMinutes": 20,
+       "level": "Experto",
+       "topics": [
+        "Hipótesis falsables",
+        "variables independientes y dependientes",
+        "control",
+        "aleatorización"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "17.3",
+       "title": "Estadística aplicada: tamaño de muestra, significación y repetibilidad",
+       "theoryMinutes": 30,
+       "practiceMinutes": 25,
+       "level": "Experto",
+       "topics": [
+        "Pruebas de proporciones",
+        "p-valores e intervalos",
+        "potencia",
+        "comparaciones múltiples"
+       ],
+       "interactive": "Analizador de datos de ejemplo",
+       "status": "planificada"
+      },
+      {
+       "code": "17.4",
+       "title": "Sesgos, factores de confusión, correlación y causalidad; límites de los benchmarks",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Experto",
+       "topics": [
+        "Confusión",
+        "sesgo de selección",
+        "estacionalidad",
+        "actualizaciones de modelos",
+        "validez externa"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "17.5",
+       "title": "Catálogo de experimentos GEO",
+       "theoryMinutes": 15,
+       "practiceMinutes": 30,
+       "level": "Experto",
+       "topics": [
+        "Experimentos sobre contenidos, citas, estadísticas, Schema, menciones externas y recuperación"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "17.6",
+       "title": "Laboratorio: diseñador de experimentos",
+       "theoryMinutes": 5,
+       "practiceMinutes": 30,
+       "level": "Experto",
+       "topics": [
+        "Diseño completo de un experimento y análisis con datos de ejemplo"
+       ],
+       "interactive": "Diseñador interactivo de experimentos",
+       "status": "planificada"
+      }
+     ],
+     "theory": 130,
+     "practice": 135
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "title": "Aplicación profesional",
+   "modules": [
+    {
+     "id": 18,
+     "code": "M18",
+     "title": "Auditoría GEO profesional",
+     "goal": "Ejecutar una auditoría GEO completa y reutilizable con hallazgos trazables y priorizados.",
+     "evalMinutes": 30,
+     "lessons": [
+      {
+       "code": "18.1",
+       "title": "Metodología y fases; análisis del negocio, objetivos y público",
+       "theoryMinutes": 25,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Fases de la auditoría",
+        "entrevista de descubrimiento",
+        "objetivos comerciales"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "18.2",
+       "title": "Universo de prompts, visibilidad inicial y análisis de plataformas",
+       "theoryMinutes": 15,
+       "practiceMinutes": 25,
+       "level": "Experto",
+       "topics": [
+        "Línea base",
+        "protocolo de muestreo",
+        "competidores y fuentes citadas"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "18.3",
+       "title": "SEO técnico y accesibilidad para crawlers",
+       "theoryMinutes": 15,
+       "practiceMinutes": 25,
+       "level": "Experto",
+       "topics": [
+        "Aplicación del checklist del módulo 5"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "18.4",
+       "title": "Contenidos, semántica, entidades y datos estructurados",
+       "theoryMinutes": 15,
+       "practiceMinutes": 25,
+       "level": "Experto",
+       "topics": [
+        "Aplicación de los módulos 6, 7 y 9"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "18.5",
+       "title": "Autoridad externa, reputación, presencia local y analítica",
+       "theoryMinutes": 15,
+       "practiceMinutes": 20,
+       "level": "Experto",
+       "topics": [
+        "Aplicación de los módulos 10, 11 y 15"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "18.6",
+       "title": "Registro de hallazgos: confirmados, oportunidades e hipótesis",
+       "theoryMinutes": 15,
+       "practiceMinutes": 20,
+       "level": "Experto",
+       "topics": [
+        "Ficha de hallazgo (problema, evidencia, URL, impacto SEO/GEO/comercial, confianza, solución, prioridad, esfuerzo, responsable, validación)"
+       ],
+       "interactive": "Plantilla de hallazgos",
+       "status": "planificada"
+      },
+      {
+       "code": "18.7",
+       "title": "Priorización, roadmap, KPIs y validación",
+       "theoryMinutes": 15,
+       "practiceMinutes": 20,
+       "level": "Experto",
+       "topics": [
+        "Modelos de priorización",
+        "roadmap",
+        "KPIs",
+        "validación"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "18.8",
+       "title": "Auditoría de ejemplo completa",
+       "theoryMinutes": 5,
+       "practiceMinutes": 30,
+       "level": "Experto",
+       "topics": [
+        "Auditoría de una empresa ficticia claramente identificada como tal"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      }
+     ],
+     "theory": 120,
+     "practice": 180
+    },
+    {
+     "id": 19,
+     "code": "M19",
+     "title": "Comercialización de servicios GEO",
+     "goal": "Definir, presupuestar y vender servicios GEO con expectativas realistas.",
+     "evalMinutes": 18,
+     "lessons": [
+      {
+       "code": "19.1",
+       "title": "Definición del servicio, alcance e integración con SEO",
+       "theoryMinutes": 20,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Qué incluye y qué no",
+        "dependencia del SEO"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "19.2",
+       "title": "Tres modalidades: auditoría inicial, servicio recurrente y SEO+GEO avanzado",
+       "theoryMinutes": 20,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Alcance, entregables y periodicidad de cada modalidad"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "19.3",
+       "title": "Estimación de horas, costes y presupuestos orientativos",
+       "theoryMinutes": 15,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Modelo de estimación",
+        "ejemplos orientativos identificados como ejemplos"
+       ],
+       "interactive": "Calculadora de estimación de horas",
+       "status": "planificada"
+      },
+      {
+       "code": "19.4",
+       "title": "Equipo, procesos internos, documentación y entregables",
+       "theoryMinutes": 15,
+       "practiceMinutes": 10,
+       "level": "Avanzado",
+       "topics": [
+        "Roles",
+        "responsabilidades",
+        "plantillas"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "19.5",
+       "title": "Propuesta comercial, argumentación, cliente adecuado y riesgos",
+       "theoryMinutes": 15,
+       "practiceMinutes": 20,
+       "level": "Avanzado",
+       "topics": [
+        "Argumentación honesta",
+        "gestión de expectativas",
+        "señales de cliente no adecuado",
+        "riesgos comerciales"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "19.6",
+       "title": "Reporting y retorno",
+       "theoryMinutes": 10,
+       "practiceMinutes": 15,
+       "level": "Avanzado",
+       "topics": [
+        "Informes para dirección",
+        "retorno esperado y su incertidumbre"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      }
+     ],
+     "theory": 95,
+     "practice": 90
+    },
+    {
+     "id": 20,
+     "code": "M20",
+     "title": "Proyecto final",
+     "goal": "Aplicar la metodología completa a una empresa real y obtener una metodología reutilizable.",
+     "evalMinutes": 0,
+     "lessons": [
+      {
+       "code": "20.1",
+       "title": "Brief del proyecto, elección de empresa y reglas de trabajo",
+       "theoryMinutes": 15,
+       "practiceMinutes": 10,
+       "level": "Experto",
+       "topics": [
+        "Criterios de elección",
+        "uso de datos públicos",
+        "ética"
+       ],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "20.2",
+       "title": "Fase 1: diagnóstico, investigación de prompts y benchmark competitivo",
+       "theoryMinutes": 0,
+       "practiceMinutes": 120,
+       "level": "Experto",
+       "topics": [],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "20.3",
+       "title": "Fase 2: auditoría técnica, análisis semántico, entidades y datos estructurados",
+       "theoryMinutes": 0,
+       "practiceMinutes": 120,
+       "level": "Experto",
+       "topics": [],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "20.4",
+       "title": "Fase 3: optimización de contenidos y estrategia de autoridad",
+       "theoryMinutes": 0,
+       "practiceMinutes": 95,
+       "level": "Experto",
+       "topics": [],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "20.5",
+       "title": "Fase 4: medición, dashboard, automatización y experimentos",
+       "theoryMinutes": 0,
+       "practiceMinutes": 95,
+       "level": "Experto",
+       "topics": [],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "20.6",
+       "title": "Fase 5: roadmap 30/60/90/180, recursos y presentación ejecutiva",
+       "theoryMinutes": 0,
+       "practiceMinutes": 95,
+       "level": "Experto",
+       "topics": [],
+       "interactive": null,
+       "status": "planificada"
+      },
+      {
+       "code": "20.7",
+       "title": "Rúbrica de evaluación y solución orientativa",
+       "theoryMinutes": 10,
+       "practiceMinutes": 40,
+       "level": "Experto",
+       "topics": [
+        "Autoevaluación con rúbrica detallada y comparación con solución orientativa"
+       ],
+       "interactive": "Rúbrica interactiva de autoevaluación",
+       "status": "planificada"
+      }
+     ],
+     "theory": 25,
+     "practice": 575
+    }
+   ]
+  }
+ ],
+ "cumulative": [
+  {
+   "title": "Evaluación acumulativa Bloque 1",
+   "minutes": 30
+  },
+  {
+   "title": "Evaluación acumulativa Bloque 2",
+   "minutes": 30
+  },
+  {
+   "title": "Evaluación acumulativa Bloque 3",
+   "minutes": 30
+  },
+  {
+   "title": "Evaluación acumulativa Bloque 4",
+   "minutes": 30
+  },
+  {
+   "title": "Examen final (Bloques 1–5)",
+   "minutes": 120
+  }
+ ]
+}

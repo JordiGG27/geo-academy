@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block description %}Lección {{ lesson.code }}. {{ lesson.title }} — {{ site.name }}{% endblock %}
+{% block layoutclass %} has-toc{% endblock %}
+{% block main %}
+<article class="lesson">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <ol>
+      <li><a href="{{ root }}">Inicio</a></li>
+      <li><a href="{{ root }}{{ lesson.block.url }}">Bloque {{ lesson.block.num }}</a></li>
+      <li><a href="{{ root }}{{ lesson.module.url }}">Módulo {{ lesson.module.id }}</a></li>
+      <li aria-current="page">Lección {{ lesson.code }}</li>
+    </ol>
+  </nav>
+  <header class="lesson-head">
+    <p class="eyebrow">Bloque {{ lesson.block.num }} · {{ lesson.block.title }} &nbsp;/&nbsp; Módulo {{ lesson.module.id }} · {{ lesson.module.title }}</p>
+    <h1><span class="lesson-code">{{ lesson.code }}</span> {{ lesson.title }}</h1>
+    <ul class="meta-chips" aria-label="Datos de la lección">
+      <li>{{ icon('clock')|safe }}<span><strong>{{ fmt_minutes(lesson.minutes) }}</strong> · teoría {{ lesson.theoryMinutes }} min, práctica {{ lesson.practiceMinutes }} min</span></li>
+      <li>{{ icon('gauge')|safe }}<span>Dificultad: <strong>{{ lesson.level }}</strong></span></li>
+      <li>{{ icon('rotate-ccw')|safe }}<span>Revisada el <time datetime="{{ fm.revision }}">{{ fm.revision }}</time></span></li>
+    </ul>
+    {% if intro %}<p class="lead">{{ intro|safe }}</p>{% endif %}
+  </header>
+
+  <section class="lesson-frame" aria-labelledby="objetivos">
+    <div class="frame-col">
+      <h2 id="objetivos" class="frame-title">{{ icon('target')|safe }} Objetivos de aprendizaje</h2>
+      <ul class="check-list">{% for o in objectives %}<li>{{ o|safe }}</li>{% endfor %}</ul>
+    </div>
+    <div class="frame-col">
+      <h2 id="conocimientos-previos" class="frame-title">{{ icon('book-open')|safe }} Conocimientos previos</h2>
+      <ul class="plain-list">
+        {% for p in fm.previos_texto or [] %}<li>{{ p }}</li>{% endfor %}
+        {% for p in prereq %}<li>{% if p.available %}<a href="{{ root }}{{ p.url }}">{{ p.code }} {{ p.title }}</a>{% else %}{{ p.code }} {{ p.title }} <span class="tag tag-muted">en preparación</span>{% endif %}</li>{% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <div class="prose">
+    {{ body|safe }}
+
+    <h2 id="evaluacion">Preguntas de evaluación</h2>
+    {% if quiz %}
+    <p>Responde y comprueba cada pregunta. Verás por qué la respuesta correcta lo es y por qué fallan las alternativas. Nada de lo que respondas se guarda: al recargar la página, la evaluación empieza de cero.</p>
+    <div class="quiz-mount" data-quiz="page"></div>
+    {% else %}
+    <p class="muted">Evaluación en preparación.</p>
+    {% endif %}
+
+    <h2 id="profundizar-ia">Profundizar con IA (opcional)</h2>
+    <div class="ia-mount"></div>
+
+    <h2 id="conceptos-fundamentales">Conceptos fundamentales</h2>
+    <dl class="concept-list">
+      {% for c in concepts %}
+      <div><dt><a href="{{ root }}glosario/#{{ c.id }}">{{ c.term }}</a></dt><dd>{{ c.simple }}</dd></div>
+      {% endfor %}
+    </dl>
+
+    <h2 id="nivel-evidencia">Nivel de evidencia de las afirmaciones principales</h2>
+    <div class="table-wrap" tabindex="0">
+      <table class="evidence-table">
+        <thead><tr><th scope="col">Afirmación</th><th scope="col">Nivel</th><th scope="col">Tipo</th><th scope="col">Fuentes</th></tr></thead>
+        <tbody>
+        {% for e in evidence %}
+          <tr><td>{{ e.claim|safe }}</td><td><span class="evidence-badge ev-{{ e.level }}">{{ e.level }}</span></td><td>{{ e.kind }}</td><td>{% for x in e.src %}<a href="#fuente-{{ x.id }}">{{ x.short or x.id }}</a>{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="legend-evidence"><span class="evidence-badge ev-A">A</span> Confirmado oficialmente · <span class="evidence-badge ev-B">B</span> Respaldado por evidencia empírica · <span class="evidence-badge ev-C">C</span> Hipótesis razonable · <span class="evidence-badge ev-D">D</span> Especulación o evidencia insuficiente</p>
+
+    <h2 id="fuentes">Fuentes bibliográficas</h2>
+    <ol class="source-list">
+      {% for x in sources %}
+      <li id="fuente-{{ x.id }}">
+        <p class="src-title"><a href="{{ x.url }}" rel="noopener noreferrer" target="_blank">{{ x.title }}{{ icon('external-link', 'icon icon-xs')|safe }}</a></p>
+        <p class="src-meta">{{ x.authors }} · {{ x.organization }} · {{ x.date }} · <span class="evidence-badge ev-{{ x.evidence }}">{{ x.evidence }}</span></p>
+        <p><strong>Respalda:</strong> {{ x.supports }}</p>
+        <p><strong>Limitaciones:</strong> {{ x.limitations }}</p>
+        <p class="muted">Consultada el {{ x.accessed }}.</p>
+      </li>
+      {% endfor %}
+    </ol>
+
+    <h2 id="fecha-revision">Fecha de última revisión</h2>
+    <p>Contenido revisado el <time datetime="{{ fm.revision }}">{{ fm.revision }}</time>. {% if fm.caducidad %}Esta lección contiene información de <strong>caducidad {{ fm.caducidad }}</strong>.{% endif %}</p>
+
+    {% if related %}
+    <h2 id="relacionadas">Contenidos relacionados</h2>
+    <ul class="related-list">
+      {% for p in related %}<li>{% if p.available %}<a href="{{ root }}{{ p.url }}">{{ p.code }} {{ p.title }}</a>{% else %}{{ p.code }} {{ p.title }} <span class="tag tag-muted">en preparación</span>{% endif %}</li>{% endfor %}
+      {% for sim in sims %}<li><a href="{{ root }}simuladores/{{ sim.id }}/">Simulador: {{ sim.title }}</a> (versión a pantalla completa)</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+
+  <nav class="pager" aria-label="Lecciones anterior y siguiente">
+    {% if lesson.prev %}<a class="pager-link prev" href="{{ root }}{{ lesson.prev.url }}" rel="prev">{{ icon('chevron-left')|safe }}<span><small>Anterior</small>{{ lesson.prev.code }} {{ lesson.prev.title }}</span></a>{% else %}<a class="pager-link prev" href="{{ root }}{{ lesson.module.url }}">{{ icon('chevron-left')|safe }}<span><small>Volver</small>Módulo {{ lesson.module.id }}</span></a>{% endif %}
+    {% if lesson.next %}<a class="pager-link next" href="{{ root }}{{ lesson.next.url }}" rel="next"><span><small>Siguiente</small>{{ lesson.next.code }} {{ lesson.next.title }}</span>{{ icon('chevron-right')|safe }}</a>{% else %}<a class="pager-link next" href="{{ root }}programa/"><span><small>Siguiente</small>Programa formativo</span>{{ icon('chevron-right')|safe }}</a>{% endif %}
+  </nav>
+</article>
+<script type="application/json" id="page-terms">{{ term_data|tojson }}</script>
+<script type="application/json" id="ia-context">{{ ia_ctx|tojson }}</script>
+{% if quiz %}<script type="application/json" id="quiz-data">{{ quiz|tojson }}</script>{% endif %}
+{% endblock %}
+
+{% block aside %}
+<aside class="toc" aria-labelledby="toc-title">
+  <p id="toc-title" class="toc-title">{{ icon('list')|safe }} En esta lección</p>
+  <ol>
+    <li><a href="#objetivos">Objetivos y conocimientos previos</a></li>
+    {% for t in toc %}<li><a href="#{{ t.id }}">{{ t.name|striptags }}</a>
+      {% if t.children %}<ol>{% for c in t.children %}<li><a href="#{{ c.id }}">{{ c.name|striptags }}</a></li>{% endfor %}</ol>{% endif %}
+    </li>{% endfor %}
+    <li><a href="#evaluacion">Preguntas de evaluación</a></li>
+    <li><a href="#profundizar-ia">Profundizar con IA</a></li>
+    <li><a href="#conceptos-fundamentales">Conceptos fundamentales</a></li>
+    <li><a href="#nivel-evidencia">Nivel de evidencia</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+  </ol>
+</aside>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ root }}assets/js/glossary-tips.js" defer></script>
+{% if quiz %}<script src="{{ root }}assets/js/quiz.js" defer></script>{% endif %}
+<script src="{{ root }}assets/js/ai-prompt.js" defer></script>
+{% for sim in sims %}<script src="{{ root }}assets/js/sim/{{ sim.id }}.js" defer></script>{% endfor %}
+{% endblock %}
