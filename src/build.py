@@ -200,6 +200,7 @@ class Renderer:
         return EMBED_RE.sub(rep, text)
 
     def md(self, text: str, toc: bool = False):
+        check_raw_html(text)
         text = self.embeds(text)
         text = self.terms(text)
         text = preprocess_blocks(text)
@@ -221,6 +222,20 @@ class Renderer:
         html_out, _ = self.md(text)
         m = re.fullmatch(r"<p>(.*)</p>", html_out.strip(), re.S)
         return m.group(1) if m else html_out
+
+
+# Etiquetas HTML que el contenido puede escribir en bruto (fórmulas). Cualquier otra etiqueta fuera de
+# código (`…` o bloques ```) se interpreta como HTML real: hay que escribirla entre comillas invertidas.
+RAW_HTML_OK = {"div", "sub", "sup"}
+RAW_TAG_RE = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9-]*)(\s[^>\n]*)?>")
+
+
+def check_raw_html(text: str) -> None:
+    plain = re.sub(r"```.*?```", "", text, flags=re.S)
+    plain = re.sub(r"`[^`\n]*`", "", plain)
+    for m in RAW_TAG_RE.finditer(plain):
+        if m.group(2).lower() not in RAW_HTML_OK:
+            warn(f"Etiqueta HTML en bruto fuera de código (usa `…`): {m.group(0)[:40]} en «{text[:50]}…»")
 
 
 WIDGET_MD_KEYS = {"intro", "text", "why", "note", "a", "b", "detail", "caveat"}
