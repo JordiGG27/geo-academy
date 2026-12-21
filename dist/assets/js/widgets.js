@@ -224,18 +224,36 @@
     var body = frame(mount, d, "Comparador");
     var wrap = el("div", "table-wrap");
     wrap.setAttribute("tabindex", "0");
-    var t = el("table", "w-compare");
-    t.innerHTML = "<thead><tr><th scope=\"col\">Dimensión</th><th scope=\"col\">" + esc(d.columns[0]) + "</th><th scope=\"col\">" + esc(d.columns[1]) + "</th>" + (d.showLevel ? '<th scope="col">Evidencia</th>' : "") + "</tr></thead>";
+    var t = el("table", d.columns.length > 2 ? "w-compare w-wide" : "w-compare");
+    t.innerHTML = "<thead><tr><th scope=\"col\">Dimensión</th>" + d.columns.map(function (c, ci) { return '<th scope="col" data-col="' + ci + '">' + esc(c) + "</th>"; }).join("") + (d.showLevel ? '<th scope="col">Evidencia</th>' : "") + "</tr></thead>";
     var tb = el("tbody");
     d.rows.forEach(function (r) {
       var tr = el("tr");
       tr.setAttribute("data-cat", r.cat || "");
-      tr.innerHTML = '<th scope="row">' + esc(r.dim) + "</th><td>" + r.a + "</td><td>" + r.b + "</td>" + (d.showLevel ? '<td><span class="evidence-badge ev-' + esc(r.level || "C") + '">' + esc(r.level || "") + "</span></td>" : "");
+      tr.innerHTML = '<th scope="row">' + esc(r.dim) + "</th>" + (r.cells || [r.a, r.b]).map(function (c, ci) { return '<td data-col="' + ci + '">' + c + "</td>"; }).join("") + (d.showLevel ? '<td><span class="evidence-badge ev-' + esc(r.level || "C") + '">' + esc(r.level || "") + "</span></td>" : "");
       tb.appendChild(tr);
     });
     t.appendChild(tb);
     var status = el("p", "w-status");
     status.setAttribute("aria-live", "polite");
+    if (d.columnToggle) {
+      // Casillas para mostrar u ocultar columnas (p. ej. plataformas de una matriz).
+      var fs = el("fieldset", "w-coltoggle");
+      fs.appendChild(el("legend", "", "Columnas visibles"));
+      d.columns.forEach(function (c, ci) {
+        var lab = el("label", "sim-check");
+        var cb = el("input");
+        cb.type = "checkbox"; cb.checked = true;
+        cb.setAttribute("data-col", String(ci));
+        cb.addEventListener("change", function () {
+          t.querySelectorAll('[data-col="' + ci + '"]').forEach(function (x) { x.hidden = !cb.checked; });
+        });
+        lab.appendChild(cb);
+        lab.appendChild(document.createTextNode(" " + c));
+        fs.appendChild(lab);
+      });
+      body.appendChild(fs);
+    }
     if (d.filters) {
       filterBar(body, d.filters, function (id) {
         var n = 0;

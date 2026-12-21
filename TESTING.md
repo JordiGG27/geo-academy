@@ -1,5 +1,14 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-21: versión 0.6.0 (módulo 4 completo)
+
+- `python3 src/build.py --strict`: 0 avisos; 35 lecciones disponibles, 237 entradas de búsqueda.
+- `python3 tests/check_links.py`: 84 páginas, 9176 enlaces internos y anclas correctos; ningún recurso externo.
+- `node tests/browser_tests.mjs … dist`: **474 de 474 comprobaciones superadas** (axe claro/oscuro en las 9 lecciones nuevas y el examen; claves de respuesta de los 10 bancos nuevos; matriz comparativa: 6 columnas, 11 dimensiones, ocultar una columna oculta cabecera y 11 celdas, filtro «Controles» deja 1 fila; almacenamiento; peticiones externas; consola).
+- Error detectado y corregido: las tablas Markdown con columnas alineadas generaban `style="text-align"`, bloqueado por la CSP (aviso de consola en 4.7 y 4.9).
+- Fragmentos de código de 4.1–4.9 ejecutados (Python 3.13) y salidas idénticas al texto. Comprobaciones: desplazamientos de las citas por tramos (4.4), orden de reglas para que el analizador de Python y RFC 9309 coincidan (4.5), puntuaciones ponderadas (4.8), intervalos de Wilson recalculados a mano (14/20 → 48–85 %) y tamaños de muestra (97 y 43 ejecuciones) (4.9), cuota de citas 15 % → 12 % (4.7).
+- Revisión visual de los 5 diagramas y de la matriz; corregido el orden de las capas del diagrama del marco y el ancho de la matriz.
+
 ## 2026-12-21: versión 0.5.0 (módulo 3 completo)
 
 - `python3 src/build.py --strict`: 0 avisos; 26 lecciones disponibles, 200 entradas de búsqueda.

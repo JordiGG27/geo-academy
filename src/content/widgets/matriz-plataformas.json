@@ -1,0 +1,176 @@
+{
+ "type": "compare",
+ "title": "Matriz comparativa de plataformas generativas (consulta 2026-12-21)",
+ "badge": "Matriz",
+ "columns": [
+  "AI Overviews / AI Mode",
+  "ChatGPT",
+  "Gemini",
+  "Claude",
+  "Perplexity",
+  "Copilot / Bing"
+ ],
+ "showLevel": false,
+ "columnToggle": true,
+ "intro": "Filtra por dimensión y oculta las plataformas que no necesites. Cada celda resume la documentación oficial consultada el 2026-12-21; «No documentado» significa que no se encontró en fuentes oficiales. Los datos de las plataformas caducan pronto: verifica antes de usarlos con clientes.",
+ "filters": [
+  {
+   "id": "acceso",
+   "label": "Acceso"
+  },
+  {
+   "id": "fuente",
+   "label": "Fuente y activación"
+  },
+  {
+   "id": "presentacion",
+   "label": "Presentación"
+  },
+  {
+   "id": "controles",
+   "label": "Controles"
+  },
+  {
+   "id": "medicion",
+   "label": "Medición"
+  },
+  {
+   "id": "documentacion",
+   "label": "Fuentes"
+  }
+ ],
+ "rows": [
+  {
+   "dim": "Rastreador de búsqueda",
+   "cat": "acceso",
+   "cells": [
+    "Googlebot",
+    "OAI-SearchBot",
+    "Googlebot (grounding con Google Search)",
+    "Claude-SearchBot",
+    "PerplexityBot",
+    "Bingbot"
+   ]
+  },
+  {
+   "dim": "Entrenamiento",
+   "cat": "acceso",
+   "cells": [
+    "Google-Extended (token; no afecta a la Búsqueda)",
+    "GPTBot",
+    "Google-Extended (token)",
+    "ClaudeBot + señal de preferencia (aipref)",
+    "Declara que PerplexityBot no entrena modelos",
+    "Control «AI Training» anunciado (en transición, C)"
+   ]
+  },
+  {
+   "dim": "Agente a petición del usuario",
+   "cat": "acceso",
+   "cells": [
+    "—",
+    "ChatGPT-User (robots.txt puede no aplicarse)",
+    "No documentado",
+    "Claude-User (respeta robots.txt)",
+    "Perplexity-User (generalmente ignora robots.txt)",
+    "No documentado"
+   ]
+  },
+  {
+   "dim": "Índice de búsqueda",
+   "cat": "fuente",
+   "cells": [
+    "Índice de Google",
+    "Propio + proveedores externos «como Bing»",
+    "Google Search (API)",
+    "No documentado",
+    "Propio (PerplexityBot)",
+    "Índice de Bing"
+   ]
+  },
+  {
+   "dim": "Cuándo busca",
+   "cat": "fuente",
+   "cells": [
+    "Funciones de IA de la Búsqueda; fan-out documentado",
+    "Automático si la pregunta lo necesita, o a petición",
+    "El modelo decide (API)",
+    "El modelo decide; puede buscar varias veces (API)",
+    "Motor de respuestas con citas; criterio no documentado",
+    "Grounding en Copilot y Bing"
+   ]
+  },
+  {
+   "dim": "Citas",
+   "cat": "presentacion",
+   "cells": [
+    "Enlaces de apoyo",
+    "Citas en línea y botón «Sources»",
+    "Citas por tramos (API)",
+    "Siempre en la búsqueda web; texto citado (API)",
+    "Citas visibles",
+    "Citas en las respuestas"
+   ]
+  },
+  {
+   "dim": "Productos",
+   "cat": "presentacion",
+   "cells": [
+    "Merchant Center (se estudia en el módulo 12)",
+    "Resultados de producto no publicitarios; feeds de comerciantes",
+    "No documentado",
+    "No documentado",
+    "No documentado",
+    "No documentado"
+   ]
+  },
+  {
+   "dim": "Salir de la función de IA",
+   "cat": "controles",
+   "cells": [
+    "Control de IA generativa de Search Console; nosnippet / max-snippet",
+    "Bloquear OAI-SearchBot",
+    "Google-Extended (fuera de la Búsqueda)",
+    "Bloquear Claude-SearchBot y Claude-User",
+    "Bloquear PerplexityBot (+ WAF para el agente de usuario)",
+    "NOARCHIVE / NOCACHE (en transición a «AI Grounding»)"
+   ]
+  },
+  {
+   "dim": "Informe para editores",
+   "cat": "medicion",
+   "cells": [
+    "Informe de IA generativa de Search Console (impresiones, clics, CTR)",
+    "No",
+    "No (la app no está en Search Console)",
+    "No",
+    "No",
+    "AI Performance en Bing Webmaster Tools (citas, consultas de grounding, cuota de citas)"
+   ]
+  },
+  {
+   "dim": "Señal en analítica",
+   "cat": "medicion",
+   "cells": [
+    "Incluido en el tráfico orgánico de Google; informe propio en Search Console",
+    "Referencia chatgpt.com o utm_source (no siempre, C)",
+    "Referencias de Gemini (no siempre, C)",
+    "Referencias de claude.ai (no siempre, C)",
+    "Referencia perplexity.ai (C)",
+    "Referencias de Bing o Copilot (C)"
+   ]
+  },
+  {
+   "dim": "Fuentes principales",
+   "cat": "documentacion",
+   "cells": [
+    "S004, S030, S068, S083",
+    "S002, S066, S067",
+    "S005, S069",
+    "S003, S070, S085",
+    "S006, S071, S072",
+    "S073, S074, S075, S076, S087"
+   ]
+  }
+ ]
+}

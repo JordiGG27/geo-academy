@@ -1,0 +1,299 @@
+{
+ "id": "l4-2",
+ "title": "Evaluación de la lección 4.2",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Un cliente quiere aparecer en ChatGPT search pero no que se entrene con su contenido. ¿Qué configuración de robots.txt corresponde?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Permitir OAI-SearchBot y bloquear GPTBot.",
+     "correct": true,
+     "why": "Cada agente se controla por separado."
+    },
+    {
+     "id": "b",
+     "text": "Bloquear OAI-SearchBot y permitir GPTBot.",
+     "correct": false,
+     "why": "Es justo lo contrario."
+    },
+    {
+     "id": "c",
+     "text": "Bloquear ChatGPT-User.",
+     "correct": false,
+     "why": "No decide la búsqueda ni el entrenamiento."
+    },
+    {
+     "id": "d",
+     "text": "Bloquear todos los agentes de OpenAI.",
+     "correct": false,
+     "why": "Saldría de la búsqueda."
+    }
+   ],
+   "explanation": "Documentado por OpenAI (S002).",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "4.2"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q2",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Bloquear GPTBot hace que una web desaparezca de las respuestas de ChatGPT search.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No: GPTBot es el agente de entrenamiento."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto: la búsqueda depende de OAI-SearchBot."
+    }
+   ],
+   "explanation": "Es el error técnico más frecuente en auditorías.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "4.2"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "Según la ayuda de OpenAI, ¿qué hace ChatGPT search? Marca todas las correctas.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Busca automáticamente si la pregunta puede beneficiarse de la web.",
+     "correct": true,
+     "why": "Documentado."
+    },
+    {
+     "id": "b",
+     "text": "Comparte consultas desasociadas con proveedores externos como Bing.",
+     "correct": true,
+     "why": "Documentado."
+    },
+    {
+     "id": "c",
+     "text": "Incluye citas en línea y un botón de fuentes.",
+     "correct": true,
+     "why": "Documentado."
+    },
+    {
+     "id": "d",
+     "text": "Publica el criterio con el que elige qué fuentes citar.",
+     "correct": false,
+     "why": "No documentado."
+    }
+   ],
+   "explanation": "S066, consulta 2026-12-21.",
+   "concepts": [
+    "citacion",
+    "motor-generativo"
+   ],
+   "lessons": [
+    "4.2"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué dice OpenAI sobre los resultados de producto de ChatGPT?",
+   "options": [
+    {
+     "id": "a",
+     "text": "No son anuncios y se basan, entre otros, en metadatos estructurados de terceros o de los comerciantes.",
+     "correct": true,
+     "why": "S067."
+    },
+    {
+     "id": "b",
+     "text": "Son anuncios pagados por los comerciantes.",
+     "correct": false,
+     "why": "OpenAI dice que no."
+    },
+    {
+     "id": "c",
+     "text": "Se basan solo en reseñas verificadas por OpenAI.",
+     "correct": false,
+     "why": "Las reseñas no se verifican."
+    },
+    {
+     "id": "d",
+     "text": "Solo incluyen tiendas Shopify.",
+     "correct": false,
+     "why": "Otros comercios pueden solicitar feed."
+    }
+   ],
+   "explanation": "Disponibilidad, precio, calidad y si es fabricante o vendedor principal también cuentan.",
+   "concepts": [
+    "motor-generativo"
+   ],
+   "lessons": [
+    "4.2"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "single",
+   "label": "Identificación de errores",
+   "prompt": "En el registro aparece `ChatGPT-User/1.0` visitando una página bloqueada en robots.txt. ¿Qué indica la documentación?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Las visitas iniciadas por usuarios pueden no aplicar robots.txt.",
+     "correct": true,
+     "why": "Documentado en S002."
+    },
+    {
+     "id": "b",
+     "text": "Es necesariamente una suplantación.",
+     "correct": false,
+     "why": "Puede ser legítima; verifica la IP."
+    },
+    {
+     "id": "c",
+     "text": "Es el rastreo de búsqueda de OpenAI.",
+     "correct": false,
+     "why": "Ese es OAI-SearchBot."
+    },
+    {
+     "id": "d",
+     "text": "Es el rastreo para entrenamiento.",
+     "correct": false,
+     "why": "Ese es GPTBot."
+    }
+   ],
+   "explanation": "Para impedir accesos hay que actuar en el servidor; verifica IP contra los rangos publicados.",
+   "concepts": [
+    "fetcher-usuario"
+   ],
+   "lessons": [
+    "4.2"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "En el estudio de SparkToro y Gumshoe, ¿qué fue más estable entre ejecuciones?",
+   "options": [
+    {
+     "id": "a",
+     "text": "El porcentaje de respuestas en que aparecía una marca.",
+     "correct": true,
+     "why": "La tasa fue más estable que la posición."
+    },
+    {
+     "id": "b",
+     "text": "El orden de las marcas.",
+     "correct": false,
+     "why": "El mismo orden se vio del orden de 1 vez entre 1.000."
+    },
+    {
+     "id": "c",
+     "text": "La longitud de la lista.",
+     "correct": false,
+     "why": "Variaba mucho."
+    },
+    {
+     "id": "d",
+     "text": "La lista completa.",
+     "correct": false,
+     "why": "Menos de 1 entre 100."
+    }
+   ],
+   "explanation": "Por eso se miden tasas de aparición.",
+   "concepts": [
+    "tasa-aparicion"
+   ],
+   "lessons": [
+    "4.2"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q7",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Permitir OAI-SearchBot en robots.txt basta para que pueda rastrear la web.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No: el WAF o la CDN pueden bloquearlo."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto: hay que revisar también el WAF y verificar en registros."
+    }
+   ],
+   "explanation": "OpenAI recomienda permitir las peticiones desde sus rangos de IP publicados.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "4.2"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena una auditoría básica de acceso de OpenAI.",
+   "items": [
+    "Leer robots.txt y los grupos que afectan a cada agente",
+    "Buscar las peticiones de cada agente en los registros",
+    "Verificar las IP con los rangos publicados",
+    "Revisar reglas del WAF o la CDN",
+    "Redactar la recomendación con el efecto documentado"
+   ],
+   "explanation": "De la regla declarada a la evidencia y a la recomendación.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "4.2"
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Explica a un cliente de comercio electrónico por qué no puedes prometerle aparecer en las recomendaciones de producto de ChatGPT y qué sí puedes hacer.",
+   "model": "OpenAI documenta que los productos se muestran si los considera relevantes, con metadatos de terceros o del comerciante y factores como disponibilidad, precio y calidad, pero no publica cómo decide. Podemos asegurar el acceso de OAI-SearchBot, mejorar la calidad y coherencia de los datos de producto, valorar la solicitud de feed directo y medir con repeticiones y analítica.",
+   "rubric": [
+    "No promete apariciones.",
+    "Cita lo documentado (S067).",
+    "Propone acciones controlables.",
+    "Propone medición con repeticiones."
+   ],
+   "explanation": "Separar controlable de no controlable.",
+   "concepts": [
+    "motor-generativo"
+   ],
+   "lessons": [
+    "4.2"
+   ]
+  }
+ ]
+}

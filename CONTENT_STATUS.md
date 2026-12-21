@@ -2,7 +2,7 @@
 
 > Planificación de módulos y lecciones de GEO Academy y seguimiento de su desarrollo.
 > **Última actualización:** 2026-12-21
-> **Resumen:** 20 módulos y 158 lecciones planificadas. **26 lecciones completas: módulos 1 (1.1–1.7), 2 (2.1–2.9) y 3 (3.1–3.10) enteros, cada uno con examen de módulo.** Módulos completos: M01, M02, M03. La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las tablas de este archivo se regeneran con `regen.sh`. El resto, en desarrollo progresivo (fase 7).
+> **Resumen:** 20 módulos y 158 lecciones planificadas. **35 lecciones completas: módulos 1 (1.1–1.7), 2 (2.1–2.9), 3 (3.1–3.10) y 4 (4.1–4.9) enteros, cada uno con examen de módulo.** Módulos completos: M01–M04 (bloque 1 completo salvo su evaluación acumulativa). La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las tablas de este archivo se regeneran con `regen.sh`. El resto, en desarrollo progresivo (fase 7).
 
 ## Leyenda de estados
 
@@ -38,7 +38,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M01. Introducción al Generative Engine Optimization | 7 | 7 | Publicada | Completo |
 | M02. Funcionamiento de los modelos de lenguaje | 9 | 9 | Publicada | Completo |
 | M03. Recuperación de información y RAG | 10 | 10 | Publicada | Completo |
-| M04. Ecosistema de motores generativos | 9 | 0 | Planificada | Planificado |
+| M04. Ecosistema de motores generativos | 9 | 9 | Publicada | Completo |
 | M05. SEO técnico aplicado al GEO | 13 | 0 | Planificada | Planificado |
 | M06. Entidades y SEO semántico | 8 | 0 | Planificada | Planificado |
 | M07. Datos estructurados | 9 | 0 | Planificada | Planificado |
@@ -93,16 +93,16 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 3.10 | Citación, atribución y límites de los sistemas comerciales | 40 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | M03-EV | Evaluación del módulo 3 | 42 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M04** | **Ecosistema de motores generativos** | | | | | | |
-| 4.1 | Marco de análisis de plataformas | 30 min | — | Planificada | No | 0/26 | — |
-| 4.2 | ChatGPT | 40 min | — | Planificada | No | 0/26 | — |
-| 4.3 | Google AI Overviews y AI Mode | 45 min | — | Planificada | No | 0/26 | — |
-| 4.4 | Gemini | 25 min | — | Planificada | No | 0/26 | — |
-| 4.5 | Claude | 25 min | — | Planificada | No | 0/26 | — |
-| 4.6 | Perplexity | 30 min | — | Planificada | No | 0/26 | — |
-| 4.7 | Microsoft Copilot y Bing | 30 min | — | Planificada | No | 0/26 | — |
-| 4.8 | Grok y otros motores relevantes | 25 min | — | Planificada | No | 0/26 | — |
-| 4.9 | Matriz comparativa y laboratorio de variabilidad | 35 min | Sí | Planificada | No | 0/26 | — |
-| M04-EV | Evaluación del módulo 4 | 30 min | Sí | Planificada | No | — | — |
+| 4.1 | Marco de análisis de plataformas | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 4.2 | ChatGPT | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 4.3 | Google AI Overviews y AI Mode | 45 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 4.4 | Gemini | 25 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 4.5 | Claude | 25 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 4.6 | Perplexity | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 4.7 | Microsoft Copilot y Bing | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 4.8 | Grok y otros motores relevantes | 25 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 4.9 | Matriz comparativa y laboratorio de variabilidad | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| M04-EV | Evaluación del módulo 4 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M05** | **SEO técnico aplicado al GEO** | | | | | | |
 | 5.1 | Arquitectura web, rastreo, profundidad y enlazado interno | 40 min | — | Planificada | No | 0/26 | — |
 | 5.2 | Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet | 45 min | Sí | Planificada | No | 0/26 | — |

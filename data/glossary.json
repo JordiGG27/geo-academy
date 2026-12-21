@@ -475,7 +475,8 @@
   ],
   "lessons": [
    "1.1",
-   "1.3"
+   "1.3",
+   "4.1"
   ],
   "sources": [
    "S001",
@@ -548,7 +549,8 @@
   "lessons": [
    "1.3",
    "1.4",
-   "1.6"
+   "1.6",
+   "4.3"
   ],
   "sources": [
    "S019",
@@ -575,7 +577,8 @@
   ],
   "lessons": [
    "1.3",
-   "1.6"
+   "1.6",
+   "4.3"
   ],
   "sources": [
    "S021",
@@ -1193,7 +1196,8 @@
   ],
   "lessons": [
    "2.8",
-   "3.8"
+   "3.8",
+   "4.4"
   ],
   "sources": [
    "S046"
@@ -1516,6 +1520,127 @@
   "sources": [
    "S063",
    "S064"
+  ]
+ },
+ {
+  "id": "rastreador-ia",
+  "term": "Rastreador de IA",
+  "en": "AI crawler",
+  "aliases": [
+   "bot de IA",
+   "AI bot"
+  ],
+  "simple": "Programa automático de una empresa de IA que descarga páginas web para un fin concreto: indexarlas para su buscador o recoger datos de entrenamiento.",
+  "technical": "Cada proveedor publica agentes de usuario separados por función (por ejemplo, OAI-SearchBot para búsqueda y GPTBot para entrenamiento) y, a menudo, sus rangos de IP. robots.txt permite tratarlos por separado; el efecto de bloquear cada uno lo define la documentación del proveedor.",
+  "example": "Bloquear GPTBot y permitir OAI-SearchBot indica que no se quiere entrenamiento pero sí aparecer en ChatGPT search.",
+  "application": "Revisar robots.txt, el WAF y los registros del servidor por agente es el primer paso de una auditoría técnica GEO.",
+  "related": [
+   "fetcher-usuario",
+   "google-extended",
+   "motor-generativo"
+  ],
+  "lessons": [
+   "4.1",
+   "4.2",
+   "4.5",
+   "4.6"
+  ],
+  "sources": [
+   "S002",
+   "S003",
+   "S006"
+  ]
+ },
+ {
+  "id": "fetcher-usuario",
+  "term": "Fetcher activado por el usuario",
+  "en": "User-triggered fetcher",
+  "aliases": [
+   "ChatGPT-User",
+   "Claude-User",
+   "Perplexity-User"
+  ],
+  "simple": "Agente que visita una página en el momento en que un usuario pide algo al asistente, en lugar de rastrear la web por su cuenta.",
+  "technical": "Como la visita la origina una persona, varios proveedores indican que robots.txt puede no aplicarse (OpenAI para ChatGPT-User, Perplexity para Perplexity-User). Anthropic indica que Claude-User respeta robots.txt. No decide la inclusión en el índice de búsqueda del proveedor.",
+  "example": "Un usuario pega la URL de una ficha técnica en el chat y el asistente la descarga para resumirla.",
+  "application": "En los registros del servidor ayuda a distinguir visitas originadas por usuarios de un asistente de un rastreo masivo.",
+  "related": [
+   "rastreador-ia"
+  ],
+  "lessons": [
+   "4.2",
+   "4.5",
+   "4.6"
+  ],
+  "sources": [
+   "S002",
+   "S003",
+   "S006",
+   "S072"
+  ]
+ },
+ {
+  "id": "google-extended",
+  "term": "Google-Extended",
+  "en": "Google-Extended",
+  "aliases": [],
+  "simple": "Nombre que se usa en robots.txt para indicar a Google si el contenido puede usarse para entrenar y fundamentar sus productos de IA generativa fuera de la Búsqueda.",
+  "technical": "No es un rastreador distinto, sino un token de producto: el rastreo lo hace Googlebot. Según Google, no afecta a la inclusión ni a la posición en la Búsqueda y no controla AI Overviews ni AI Mode, que se gestionan con el control de IA generativa de Search Console.",
+  "example": "Disallow para Google-Extended no saca una web de AI Overviews.",
+  "application": "Evita una recomendación errónea frecuente: bloquear Google-Extended para «salir» de AI Overviews.",
+  "related": [
+   "rastreador-ia",
+   "ai-overviews"
+  ],
+  "lessons": [
+   "4.3",
+   "4.4"
+  ],
+  "sources": [
+   "S005",
+   "S030"
+  ]
+ },
+ {
+  "id": "indexnow",
+  "term": "IndexNow",
+  "en": "IndexNow",
+  "aliases": [],
+  "simple": "Protocolo para avisar a varios buscadores de que una URL se ha creado, cambiado o eliminado.",
+  "technical": "El sitio publica una clave y envía URL a un endpoint; la notificación se comparte entre los buscadores participantes (Bing, Yandex, Naver, Seznam.cz, Yep, Amazon según indexnow.org). No garantiza indexación inmediata. Google no participa.",
+  "example": "Una tienda envía por IndexNow las fichas cuyo precio cambió hoy.",
+  "application": "Útil para que el índice de Bing, que alimenta Copilot, refleje antes los cambios de contenidos con fecha o precio.",
+  "related": [
+   "rastreador-ia"
+  ],
+  "lessons": [
+   "4.7"
+  ],
+  "sources": [
+   "S076"
+  ]
+ },
+ {
+  "id": "tasa-aparicion",
+  "term": "Tasa de aparición",
+  "en": "Visibility rate, mention rate",
+  "aliases": [
+   "cuota de aparición"
+  ],
+  "simple": "Porcentaje de respuestas, sobre varias ejecuciones del mismo prompt, en las que aparece una marca o una URL.",
+  "technical": "Se estima como apariciones / ejecuciones y debe acompañarse de un intervalo de confianza (por ejemplo, de Wilson) porque las respuestas varían entre ejecuciones. Es más estable que la posición dentro de la respuesta.",
+  "example": "Una marca aparece en 14 de 20 ejecuciones: tasa del 70 %, con un intervalo amplio por el tamaño de muestra.",
+  "application": "Es la métrica base de un seguimiento manual o con herramientas; un único pantallazo no mide visibilidad.",
+  "related": [
+   "motor-generativo",
+   "citacion"
+  ],
+  "lessons": [
+   "4.2",
+   "4.9"
+  ],
+  "sources": [
+   "S080"
   ]
  }
 ]

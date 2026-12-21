@@ -1,0 +1,307 @@
+{
+ "id": "l4-5",
+ "title": "Evaluación de la lección 4.5",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Relaciona cada agente de Anthropic con su función.",
+   "pairs": [
+    {
+     "left": "ClaudeBot",
+     "right": "Entrenamiento"
+    },
+    {
+     "left": "Claude-SearchBot",
+     "right": "Indexación para búsqueda"
+    },
+    {
+     "left": "Claude-User",
+     "right": "Recuperación cuando un usuario pregunta"
+    }
+   ],
+   "explanation": "S003, fechado el 2026-11-04.",
+   "concepts": [
+    "rastreador-ia",
+    "fetcher-usuario"
+   ],
+   "lessons": [
+    "4.5"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Según Anthropic, sus bots respetan las directivas estándar de robots.txt.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": true,
+     "why": "Correcto (S003)."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": false,
+     "why": "No: Anthropic lo documenta."
+    }
+   ],
+   "explanation": "Diferencia con OpenAI y Perplexity, que advierten de excepciones para sus agentes de usuario.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "4.5"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "Si robots.txt nombra a ClaudeBot y la nueva señal de preferencia de entrenamiento dice otra cosa, ¿qué aplica Anthropic?",
+   "options": [
+    {
+     "id": "a",
+     "text": "La regla de robots.txt para ClaudeBot.",
+     "correct": true,
+     "why": "Prevalece según S003."
+    },
+    {
+     "id": "b",
+     "text": "La señal de preferencia.",
+     "correct": false,
+     "why": "Solo si robots.txt no nombra a ClaudeBot."
+    },
+    {
+     "id": "c",
+     "text": "La más restrictiva siempre.",
+     "correct": false,
+     "why": "No es lo documentado."
+    },
+    {
+     "id": "d",
+     "text": "Ninguna de las dos.",
+     "correct": false,
+     "why": "Se aplica una."
+    }
+   ],
+   "explanation": "La señal sigue un borrador del IETF (aipref) y su interpretación puede cambiar.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "4.5"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "single",
+   "label": "Identificación de errores",
+   "prompt": "Un robots.txt tiene un grupo para Claude-SearchBot con solo `Allow: /` y un grupo `*` que bloquea /area-clientes/. ¿Qué ocurre?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Claude-SearchBot puede rastrear /area-clientes/, porque ya no aplica el grupo *.",
+     "correct": true,
+     "why": "Con grupo propio, no se hereda *."
+    },
+    {
+     "id": "b",
+     "text": "Claude-SearchBot hereda también el bloqueo de *.",
+     "correct": false,
+     "why": "RFC 9309: se sigue el grupo que coincide."
+    },
+    {
+     "id": "c",
+     "text": "Ningún agente puede rastrear la web.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "Claude-User queda bloqueado en toda la web.",
+     "correct": false,
+     "why": "Claude-User usa el grupo *."
+    }
+   ],
+   "explanation": "Hay que repetir las exclusiones en los grupos propios.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "4.5"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q5",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué documenta Anthropic sobre la búsqueda web en la API? Marca todas las correctas.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Claude decide cuándo buscar según el prompt.",
+     "correct": true,
+     "why": "S085."
+    },
+    {
+     "id": "b",
+     "text": "Puede buscar varias veces en una petición.",
+     "correct": true,
+     "why": "S085."
+    },
+    {
+     "id": "c",
+     "text": "Las citas están siempre activadas e incluyen el texto citado.",
+     "correct": true,
+     "why": "S085."
+    },
+    {
+     "id": "d",
+     "text": "El índice web usado es el de Google.",
+     "correct": false,
+     "why": "No documentado."
+    }
+   ],
+   "explanation": "max_uses limita las búsquedas; allowed_domains o blocked_domains filtran dominios.",
+   "concepts": [
+    "agentic-rag",
+    "citacion"
+   ],
+   "lessons": [
+    "4.5"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Un cliente bloquea ClaudeBot pensando que así no aparecerá en Claude. ¿Qué le dices?",
+   "options": [
+    {
+     "id": "a",
+     "text": "ClaudeBot es el agente de entrenamiento; la visibilidad en búsqueda depende de Claude-SearchBot y Claude-User.",
+     "correct": true,
+     "why": "S003."
+    },
+    {
+     "id": "b",
+     "text": "Es correcto: ClaudeBot hace todas las funciones.",
+     "correct": false,
+     "why": "Hay tres agentes."
+    },
+    {
+     "id": "c",
+     "text": "Debe bloquear Googlebot.",
+     "correct": false,
+     "why": "No tiene relación."
+    },
+    {
+     "id": "d",
+     "text": "Debe usar Google-Extended.",
+     "correct": false,
+     "why": "Es de Google."
+    }
+   ],
+   "explanation": "Política por funciones, no por empresa.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "4.5"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q7",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "robots.txt es suficiente para proteger un área de clientes con datos personales.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No: es una petición pública, no un control de acceso."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto: hace falta autenticación."
+    }
+   ],
+   "explanation": "En sectores regulados se documenta la decisión y se protege con autenticación.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "4.5"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "¿Qué coste documenta Anthropic para la búsqueda web de la API?",
+   "options": [
+    {
+     "id": "a",
+     "text": "10 $ por cada 1.000 búsquedas, más los tokens.",
+     "correct": true,
+     "why": "S085."
+    },
+    {
+     "id": "b",
+     "text": "14 $ por cada 1.000 consultas.",
+     "correct": false,
+     "why": "Es la tarifa de Gemini 3 (S069)."
+    },
+    {
+     "id": "c",
+     "text": "Gratis sin límite.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "Por número de resultados devueltos.",
+     "correct": false,
+     "why": "Cada búsqueda cuenta como un uso."
+    }
+   ],
+   "explanation": "Las búsquedas fallidas no se facturan.",
+   "concepts": [
+    "agentic-rag"
+   ],
+   "lessons": [
+    "4.5"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Diseña la política de Anthropic en robots.txt para una clínica que quiere ser citada, no quiere entrenamiento y tiene /pacientes/. Justifica cada grupo.",
+   "model": "Grupo ClaudeBot con Disallow: / (no entrenamiento). Grupo Claude-SearchBot con Disallow: /pacientes/ y Allow: / (búsqueda permitida, repitiendo la exclusión). Grupo * con Disallow: /pacientes/ (aplica a Claude-User y al resto). Además, /pacientes/ protegido con autenticación, porque robots.txt no es seguridad.",
+   "rubric": [
+    "Tres agentes tratados por función.",
+    "Repite la exclusión en el grupo propio.",
+    "Menciona que Claude-User hereda *.",
+    "Añade autenticación."
+   ],
+   "explanation": "S003, S086.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "4.5"
+   ]
+  }
+ ]
+}

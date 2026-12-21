@@ -10,6 +10,7 @@ Plataforma educativa estática **GEO Academy** (https://geo.jordigomez.es): form
 - Prohibido: backend, PHP, bases de datos, autenticación, registro, paneles, APIs externas (incluidas las de IA), SaaS de pago, seguimiento, cookies de seguimiento, analítica externa.
 - Prohibido usar localStorage, sessionStorage o cookies. El tema claro/oscuro tampoco se guarda.
 - Debe funcionar copiando `dist/` al directorio público del subdominio, sin compilar en el servidor.
+- Las tablas Markdown con columnas alineadas se convierten a clases `ta-*` en el build (la CSP bloquea `style`).
 - CSP en `<meta>`: `script-src 'self'`, `style-src 'self'`, `connect-src 'none'`. No uses `style="…"` ni scripts en línea: los estilos dinámicos se aplican con CSSOM (`el.style.width = …`) o clases utilitarias de `main.css`.
 - `noindex` en todo el HTML mientras `data/site.json` tenga `"noindex": true`. `robots.txt` permite el rastreo (si se bloquea, Google no puede leer el noindex).
 
@@ -44,8 +45,8 @@ Las pruebas de navegador necesitan `playwright-core` y `axe-core` en una carpeta
 - Bloques: `:::tipo Título` … `:::`. Tipos de recuadro: concepto, ejemplo, advertencia, `evidencia A|B|C|D`, error, hipotesis, aplicacion, ejercicio, mito, sencillo, tecnico, analogia, simulacion, info. Desplegables: solucion, pista, alternativa, faq. Anidar con más dos puntos (`::::pista`).
 - `:::pregunta` … `?>>` … `:::`: pregunta intercalada con respuesta razonada desplegable.
 - `[[id-termino|texto]]`: enlace al glosario con definición emergente.
-- Incrustaciones: `{{sim:id}}`, `{{svg:nombre}}` (de `src/content/diagrams/`), `{{ia}}`, `{{quiz}}`, `{{widget:id}}` (componente interactivo ligero definido en `src/content/widgets/<id>.json`; tipos `timeline`, `classifier`, `bars`, `compare`, `estimator`; lógica en `static/assets/js/widgets.js`).
-- Diagramas SVG: se generan con `src/devtools/svgkit.py` (funciones `flow`, `stack`, `columns`) desde scripts por módulo (`src/devtools/diagrams_m01.py` … `diagrams_m03.py`; ejecútalos desde `src/devtools`).
+- Incrustaciones: `{{sim:id}}`, `{{svg:nombre}}` (de `src/content/diagrams/`), `{{ia}}`, `{{quiz}}`, `{{widget:id}}` (componente interactivo ligero definido en `src/content/widgets/<id>.json`; tipos `timeline`, `classifier`, `bars`, `compare` (2 columnas con `a`/`b` o N columnas con `cells` y `columnToggle`), `estimator`; lógica en `static/assets/js/widgets.js`).
+- Diagramas SVG: se generan con `src/devtools/svgkit.py` (funciones `flow`, `stack`, `columns`) desde scripts por módulo (`src/devtools/diagrams_m01.py` … `diagrams_m04.py`; ejecútalos desde `src/devtools`).
 - Exámenes de módulo: `src/quizzes/exams/modulo-XX.json` (mismo formato que las preguntas de lección más `minutes` e `intro`); se publican en `evaluaciones/modulo-XX/` y se enlazan desde el módulo.
 
 ## Contenido y rigor
@@ -68,4 +69,4 @@ Las pruebas de navegador necesitan `playwright-core` y `axe-core` en una carpeta
 ## Estado de las decisiones
 - Programa formativo y especificaciones visuales/funcionales: recibidos (2026-12-21).
 - Tema claro por defecto, conmutador a oscuro sin persistencia (decisión de Jordi).
-- Lección piloto 3.2 (BM25) entregada. M01–M03 completos (v0.5.0). Jordi pidió (2026-12-21) avanzar por fases sin esperar revisión: producir módulo a módulo y preguntar solo decisiones imprescindibles.
+- Lección piloto 3.2 (BM25) entregada. M01–M04 completos (v0.6.0). Las fichas de plataformas del M04 caducan pronto: revisarlas cada trimestre. Jordi pidió (2026-12-21) avanzar por fases sin esperar revisión: producir módulo a módulo y preguntar solo decisiones imprescindibles.

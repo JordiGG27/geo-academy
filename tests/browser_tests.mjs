@@ -255,6 +255,21 @@ const total100 = await page.$$eval(".sim-explain td.num:nth-child(2)", l => l.re
 ok("Muestreo: 100 respuestas simuladas suman 100", total100 === 100, String(total100));
 await page.locator(".sim-mount").first().screenshot({ path: SHOTS + "/simulador-muestreo.png" });
 
+// 5f. Matriz comparativa del módulo 4 (componente compare con columnas conmutables)
+await page.goto(BASE + "modulos/m04-ecosistema-motores-generativos/4-9-matriz-comparativa-laboratorio-variabilidad/", { waitUntil: "load" });
+const mx = page.locator(".w-compare").first();
+ok("Matriz: 6 plataformas en la cabecera", (await mx.locator("thead th[data-col]").count()) === 6);
+ok("Matriz: 11 dimensiones", (await mx.locator("tbody tr").count()) === 11);
+await page.locator('.w-coltoggle input[data-col="2"]').first().uncheck();
+const hiddenCells = await mx.locator('[data-col="2"]').evaluateAll(l => l.filter(e => e.hidden && getComputedStyle(e).display === "none").length);
+ok("Matriz: ocultar Gemini oculta su cabecera y sus 11 celdas", hiddenCells === 12, String(hiddenCells));
+await page.locator('.w-coltoggle input[data-col="2"]').first().check();
+const btn = page.locator('button', { hasText: "Controles" }).first();
+await btn.click();
+const mxVis = await mx.locator("tbody tr:not([hidden])").count();
+ok("Matriz: el filtro «Controles» deja 1 dimensión visible", mxVis === 1, String(mxVis));
+await page.locator(".w-compare").first().screenshot({ path: SHOTS + "/matriz-plataformas.png" });
+
 // 5e. Simuladores del módulo 3 (valores verificados de forma independiente en node y Python)
 const m3 = async (slug, fn) => { await page.goto(BASE + "simuladores/" + slug + "/", { waitUntil: "load" }); const r = await page.evaluate(fn); await page.locator(".sim-mount").first().screenshot({ path: SHOTS + "/simulador-" + slug + ".png" }); return r; };
 let r3 = await m3("indice-invertido", () => { const A = window.GeoInvIndex, o = { stop: true, stem: true }, ix = A.build(A.DOCS, o);

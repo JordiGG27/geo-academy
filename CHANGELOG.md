@@ -1,5 +1,15 @@
 # CHANGELOG.md
 
+## [0.6.0] — 2026-12-21
+### Añadido
+- Módulo 4 completo: lecciones 4.1–4.9 (marco de análisis de plataformas, ChatGPT, AI Overviews y AI Mode, Gemini, Claude, Perplexity, Copilot y Bing, Grok y otros, matriz comparativa y laboratorio de variabilidad) con las 26 secciones, fragmentos de código ejecutados y 9 bancos de preguntas; examen del módulo 4 (15 preguntas, 30 min).
+- Matriz comparativa filtrable de seis plataformas: el componente `compare` admite ahora N columnas (`cells`) y casillas para ocultar columnas (`columnToggle`).
+- Cinco diagramas SVG (`src/devtools/diagrams_m04.py`).
+- Fuentes S066–S087 (documentación oficial de OpenAI, Google, Anthropic, Perplexity, Microsoft, xAI e IndexNow; Cloudflare y Perplexity sobre la controversia de rastreo; SparkToro sobre variabilidad; Wilson 1927; RFC 9309) y 5 términos de glosario nuevos (68).
+
+### Cambiado
+- La alineación de columnas de las tablas Markdown se convierte en clases (`ta-left`, `ta-right`, `ta-center`) para cumplir la CSP sin estilos en línea.
+
 ## [0.5.0] — 2026-12-21
 ### Añadido
 - Módulo 3 completo: lecciones 3.1 y 3.3–3.10 (fundamentos de IR, búsqueda densa, híbrida, chunking, transformación de consultas, reranking, RAG, agentic RAG y citación) con las 26 secciones, fragmentos de código ejecutados y 9 bancos de preguntas; examen del módulo 3 (15 preguntas, 42 min).

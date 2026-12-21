@@ -55,7 +55,7 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Fecha:** Sin fecha visible
 - **URL:** https://docs.perplexity.ai/docs/resources/perplexity-crawlers.md
 - **Respalda:** PerplexityBot (muestra y enlaza webs en resultados; no se usa para entrenar modelos fundacionales; robots.txt; cambios hasta 24 h); Perplexity-User (peticiones de usuario; generalmente ignora robots.txt); listas de IP publicadas.
-- **Limitaciones:** Existe controversia pública sobre rastreo no declarado (ver P17, pendiente). Fecha de la copia desconocida.
+- **Limitaciones:** Existe controversia pública sobre rastreo no declarado (ver S071 y S072). Fecha de la copia desconocida.
 - **Nivel:** A (lo que la empresa declara). **Consulta:** 2026-12-21.
 
 ### S007 — We Analyzed 137K Sites: 97% of llms.txt Files Never Get Read
@@ -598,6 +598,206 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** Tarea concreta (identificar el artículo original de un extracto), no búsquedas generales; productos de marzo de 2025.
 - **Nivel:** B. **Consulta:** 2026-12-21.
 
+### Añadidas para el módulo 4
+
+### S066 — ChatGPT search (Searching the web with ChatGPT)
+- **Autores:** OpenAI
+- **Organización:** OpenAI Help Center
+- **Fecha:** Sin fecha visible («Updated over a month ago»)
+- **URL:** https://help.openai.com/en/articles/9237897-chatgpt-search
+- **Respalda:** ChatGPT busca automáticamente cuando la pregunta puede beneficiarse de información web (o cuando el usuario lo pide); las respuestas con búsqueda incluyen citas en línea y un botón «Sources»; las consultas se comparten de forma desasociada con proveedores de búsqueda externos como Bing; se usa una ubicación general derivada de la IP.
+- **Limitaciones:** Documentación de producto sin fecha exacta; no explica cómo se reescriben las consultas ni cómo se eligen las fuentes.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S067 — Shopping with ChatGPT Search (Improved shopping results from ChatGPT search)
+- **Autores:** OpenAI
+- **Organización:** OpenAI Help Center
+- **Fecha:** Sin fecha absoluta visible
+- **URL:** https://help.openai.com/en/articles/11128490
+- **Respalda:** Los productos se muestran cuando ChatGPT los considera relevantes para la intención; se usan metadatos estructurados de terceros (precio, descripción), respuestas previas del modelo y políticas de OpenAI; los resultados de producto no son anuncios; los comerciantes se ordenan por disponibilidad, precio, calidad y si son fabricante o vendedor principal; las reseñas son resúmenes generados no verificados por OpenAI; los comercios pueden solicitar acceso de feed de producto directo (Shopify mediante Shopify Catalog).
+- **Limitaciones:** No detalla pesos ni proveedores; el producto cambia con frecuencia y el título del artículo ha variado.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S068 — Generative AI performance report (Search)
+- **Autores:** Google
+- **Organización:** Google Search Console Help
+- **Fecha:** Consulta 2026-12-21 (informe presentado en junio de 2026)
+- **URL:** https://support.google.com/webmasters/answer/16984139
+- **Respalda:** El informe cubre AI Overviews y AI Mode en la Búsqueda de Google (no Search Labs ni la app de Gemini); métricas de clics, impresiones y CTR; dimensiones páginas, países, fechas y dispositivos; dos resultados del mismo sitio en una función de IA cuentan como una sola impresión; puede no mostrarse si hay pocas impresiones.
+- **Limitaciones:** No ofrece posición dentro de la respuesta ni texto de la respuesta; límite de 1.000 filas; los datos recientes son provisionales.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S069 — Grounding with Google Search
+- **Autores:** Google
+- **Organización:** Google AI for Developers (Gemini API)
+- **Fecha:** 2026-10-28 (última actualización)
+- **URL:** https://ai.google.dev/gemini-api/docs/google-search
+- **Respalda:** Con la herramienta activada, el modelo decide si una búsqueda mejoraría la respuesta, genera y ejecuta una o varias consultas, sintetiza los resultados y devuelve una respuesta con citas en línea y las consultas ejecutadas; en Gemini 3 y posteriores se factura por consulta ejecutada (5.000 gratuitas al mes y después 14 $ por 1.000).
+- **Limitaciones:** Describe la API, no la app de consumo de Gemini; los nombres de campos y precios cambian entre versiones.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S070 — Enable and use web search
+- **Autores:** Anthropic
+- **Organización:** Claude Help Center
+- **Fecha:** Sin fecha absoluta («Updated this week»)
+- **URL:** https://support.claude.com/en/articles/10684626-enable-and-use-web-search
+- **Respalda:** Claude invoca una herramienta de búsqueda para fundamentar sus respuestas con contenido de la web en directo; cada respuesta con búsqueda incluye citas; web fetch recupera páginas completas cuando el usuario da una URL; la disponibilidad depende del plan y de la configuración de la organización.
+- **Limitaciones:** No indica el proveedor del índice de búsqueda web (solo que las imágenes las proporciona Bing) ni cómo se eligen las fuentes.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S071 — Perplexity is using stealth, undeclared crawlers to evade website no-crawl directives
+- **Autores:** Gabriel Corral, Vaibhav Singhal, Brian Mitchell, Reid Tatoris
+- **Organización:** Cloudflare
+- **Fecha:** 2025-08-04
+- **URL:** https://blog.cloudflare.com/perplexity-is-using-stealth-undeclared-crawlers-to-evade-website-no-crawl-directives/
+- **Respalda:** Cloudflare afirma haber observado que, cuando se bloqueaba su rastreador declarado, Perplexity accedía con un agente de usuario genérico de Chrome en macOS desde IP no publicadas (3–6 millones de peticiones diarias frente a 20–25 millones del agente declarado) y que respondió con detalle sobre dominios nuevos con robots.txt que prohibía todo; Cloudflare retiró a Perplexity de su lista de bots verificados.
+- **Limitaciones:** Parte interesada (Cloudflare vende control de bots); Perplexity rechazó la atribución (S072); no hay verificación independiente publicada.
+- **Nivel:** C (fuente comercial o parte interesada). **Consulta:** 2026-12-21.
+
+### S072 — Agents or Bots? Making Sense of AI on the Open Web
+- **Autores:** Perplexity Team
+- **Organización:** Perplexity
+- **Fecha:** 2025-08-04
+- **URL:** https://hub-prod.perplexity.ai/hub/blog/agents-or-bots-making-sense-of-ai-on-the-open-web
+- **Respalda:** Perplexity sostiene que los agentes que actúan a petición de un usuario no son rastreadores, los compara con los fetchers activados por usuarios de Google y atribuye el tráfico de 3–6 millones de peticiones diarias a un servicio de navegador en la nube de terceros (BrowserBase), que dice usar para menos de 45.000 peticiones diarias.
+- **Limitaciones:** Parte interesada; sin verificación independiente; URL del espacio de blog de Perplexity tal como se consultó.
+- **Nivel:** C (fuente comercial o parte interesada). **Consulta:** 2026-12-21.
+
+### S073 — Introducing AI Performance in Bing Webmaster Tools Public Preview
+- **Autores:** Krishna Madhavan, Meenaz Merchant, Fabrice Canel, Saral Nigam
+- **Organización:** Microsoft Bing (Bing Webmaster Blog)
+- **Fecha:** 2026-02-10
+- **URL:** https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview
+- **Respalda:** El informe muestra citas en Microsoft Copilot, resúmenes generados por IA en Bing e integraciones de socios seleccionados: total de citas, media de páginas citadas por día, consultas de grounding (muestra), actividad por URL y tendencias; no indica posición ni papel de la página en la respuesta.
+- **Limitaciones:** Vista previa pública; los datos de consultas de grounding son una muestra; métricas en evolución (se añadieron intenciones, temas y cuota de citas en junio de 2026).
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S074 — Bing Adds GEO To Official Guidelines, Expands AI Abuse Definitions
+- **Autores:** Matt G. Southern
+- **Organización:** Search Engine Journal
+- **Fecha:** 2026-02-27 (modificado 2026-03-02)
+- **URL:** https://www.searchenginejournal.com/bing-adds-geo-to-official-guidelines-expands-ai-abuse-definitions/568442/
+- **Respalda:** Las directrices de Bing mencionan el GEO y dicen que no garantiza citas; describen el efecto de NOARCHIVE (excluye de respuestas de Copilot y grounding), NOCACHE (limita a URL, título y fragmento) y nosnippet/data-nosnippet; recomiendan hechos directos, nombres de entidades coherentes y una URL por tema; añaden «Prompt Injection and AI Manipulation» como abuso.
+- **Limitaciones:** Fuente secundaria: la página oficial (bing.com/webmasters/help/webmaster-guidelines-30fba23a) requiere JavaScript y no se pudo leer directamente; los controles NOARCHIVE/NOCACHE están en transición (ver S075).
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S075 — Bing Webmaster Tools Rolls Out Temporary AI Preferences
+- **Autores:** Barry Schwartz
+- **Organización:** Search Engine Roundtable
+- **Fecha:** 2026-12-15
+- **URL:** https://www.seroundtable.com/bing-webmaster-tools-temporary-ai-preferences-42774.html
+- **Respalda:** Bing sustituye progresivamente NOARCHIVE y NOCACHE por controles separados de «AI Training» (robots.txt o etiquetas) y «AI Grounding» (meta etiquetas o cabeceras HTTP); preferencia temporal de grounding en Bing Webmaster Tools desde el 15 de diciembre de 2026, fechas clave 1 de febrero y 1 de marzo de 2027; no afecta a la elegibilidad en la búsqueda tradicional.
+- **Limitaciones:** Fuente secundaria basada en una publicación de un responsable de Microsoft en LinkedIn; no se ha podido consultar documentación oficial de la sintaxis; información muy reciente y sujeta a cambios.
+- **Nivel:** C. **Consulta:** 2026-12-21.
+
+### S076 — IndexNow — FAQ
+- **Autores:** IndexNow
+- **Organización:** indexnow.org (iniciativa de Microsoft Bing y otros buscadores)
+- **Fecha:** Consulta 2026-12-21
+- **URL:** https://www.indexnow.org/faq
+- **Respalda:** IndexNow permite notificar URL añadidas, actualizadas o eliminadas; los buscadores participantes listados son Amazon, Bing, Naver, Seznam.cz, Yandex y Yep; las URL enviadas se comparten entre todos; enviar una URL no garantiza su indexación inmediata. La documentación del protocolo (https://www.indexnow.org/documentation) fija el envío por lotes en JSON con los campos host, key, keyLocation y urlList, hasta 10.000 URL por envío, claves de 8 a 128 caracteres y respuestas 200, 202, 400, 403, 422 y 429.
+- **Limitaciones:** Google no figura como participante; no dice nada sobre motores generativos que no sean buscadores participantes.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S077 — Web Search (xAI API tools)
+- **Autores:** xAI
+- **Organización:** xAI Docs
+- **Fecha:** 2026-12-16 (última actualización)
+- **URL:** https://docs.grok.com/developers/tools/web-search
+- **Respalda:** Grok puede buscar en la web en tiempo real y navegar por páginas como herramienta ejecutada en el servidor de xAI; admite restringir o excluir hasta 5 dominios, localizar por ubicación y devuelve citas con URL.
+- **Limitaciones:** Describe el API, no la app de consumo ni X; no documenta rastreadores ni criterios de selección de fuentes.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S078 — Purr-fectly informed (acuerdo de Mistral AI con AFP)
+- **Autores:** Mistral team
+- **Organización:** Mistral AI
+- **Fecha:** 2025-01-16
+- **URL:** https://mistral.ai/news/mistral-afp/
+- **Respalda:** Le Chat tendrá acceso a los despachos de AFP (unos 2.300 al día en seis idiomas, incluido el español) para respuestas basadas en información periodística.
+- **Limitaciones:** Anuncio comercial; no describe la búsqueda web de Le Chat ni cómo se combinan las fuentes.
+- **Nivel:** A (fuente comercial o parte interesada). **Consulta:** 2026-12-21.
+
+### S079 — Meta AI adds Google Search results
+- **Autores:** Danny Goodwin
+- **Organización:** Search Engine Land
+- **Fecha:** 2024 (sin fecha visible en la copia consultada)
+- **URL:** https://searchengineland.com/meta-ai-google-search-results-439825
+- **Respalda:** Meta AI incorpora resultados de Google además de Bing para consultas que necesitan información actual, mostrando enlaces en «Sources».
+- **Limitaciones:** Fuente secundaria de 2024; los acuerdos de Meta con proveedores de búsqueda pueden haber cambiado; no hay documentación oficial para editores.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S080 — New Research: AIs are highly inconsistent when recommending brands or products; marketers should take care when tracking AI visibility
+- **Autores:** Rand Fishkin; Patrick O'Donnell (Gumshoe.ai)
+- **Organización:** SparkToro
+- **Fecha:** 2026-01-27
+- **URL:** https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/
+- **Respalda:** 600 voluntarios ejecutaron 12 prompts (2.961 ejecuciones, 60–100 por herramienta); la probabilidad de obtener dos veces la misma lista fue inferior a 1 entre 100 y la de obtener la misma lista en el mismo orden, del orden de 1 entre 1.000; el porcentaje de apariciones de una marca fue más estable que su posición.
+- **Limitaciones:** Sin revisión por pares; configuración, ubicación e historial no controlados; datos de noviembre y diciembre de 2025; posible conflicto de interés de Gumshoe (proveedor de medición) reconocido por los autores.
+- **Nivel:** B (fuente comercial o parte interesada). **Consulta:** 2026-12-21.
+
+### S081 — Elevating the Role of Grounding on the AI Web
+- **Autores:** Jordi Ribas
+- **Organización:** Microsoft Bing (Bing Search Blog)
+- **Fecha:** 2026-02-12
+- **URL:** https://blogs.bing.com/search/February-2026/Elevating-the-Role-of-Grounding-on-the-AI-Web
+- **Respalda:** Microsoft define el grounding como el sistema que conecta la IA con información actual y fiable, afirma que su grounding da servicio a casi todos los grandes asistentes del mercado y presenta el GEO y la nueva visibilidad en Bing Webmaster Tools.
+- **Limitaciones:** Afirmación corporativa sin datos verificables sobre qué asistentes usan Bing; no describe cómo se seleccionan las fuentes.
+- **Nivel:** C (fuente comercial o parte interesada). **Consulta:** 2026-12-21.
+
+### S082 — Probable Inference, the Law of Succession, and Statistical Inference
+- **Autores:** Edwin B. Wilson
+- **Organización:** Journal of the American Statistical Association
+- **Fecha:** 1927-06
+- **URL:** https://doi.org/10.1080/01621459.1927.10502953
+- **Respalda:** Fórmula del intervalo de confianza de Wilson para una proporción binomial, que se comporta mejor que el intervalo normal simple con muestras pequeñas o proporciones cercanas a 0 o 1.
+- **Limitaciones:** Supone ejecuciones independientes con la misma probabilidad; en motores generativos las ejecuciones pueden no ser independientes (caché, personalización).
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S083 — Robots meta tag, data-nosnippet, and X-Robots-Tag specifications
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2026-03-24 (última actualización)
+- **URL:** https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
+- **Respalda:** nosnippet se aplica a todas las formas de resultados (búsqueda web, Imágenes, Discover, AI Overviews, AI Mode) e impide que el contenido se use como entrada directa de AI Overviews y AI Mode; max-snippet limita también cuánto contenido puede usarse como entrada directa de esas funciones; data-nosnippet excluye partes de la página como fragmento.
+- **Limitaciones:** Limitar fragmentos también reduce la presentación en resultados clásicos; no es un control específico solo para IA.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S084 — Our approach to website controls for Search AI features
+- **Autores:** Ron Eden
+- **Organización:** Google (The Keyword)
+- **Fecha:** 2026-01-28
+- **URL:** https://blog.google/products-and-platforms/products/search/search-ai-features-controls/
+- **Respalda:** Google explica que los controles de fragmentos destacados y vistas previas también se aplican a AI Overviews, que Google-Extended gestiona el uso para entrenar Gemini y que estudiaba un control específico de exclusión de las funciones de IA generativa de la Búsqueda, en el contexto de una consulta de la CMA del Reino Unido.
+- **Limitaciones:** Anterior al despliegue del control de Search Console (S030, completo el 31 de agosto de 2026); posición corporativa.
+- **Nivel:** A (fuente corporativa). **Consulta:** 2026-12-21.
+
+### S085 — Web search tool
+- **Autores:** Anthropic
+- **Organización:** Claude Platform Docs
+- **Fecha:** Sin fecha visible
+- **URL:** https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool
+- **Respalda:** Claude decide cuándo buscar según el prompt; la API ejecuta las búsquedas y el proceso puede repetirse varias veces en una misma petición; la respuesta final incluye fuentes citadas y las citas están siempre activadas (URL, título y texto citado); max_uses limita las búsquedas; allowed_domains o blocked_domains; localización aproximada; 10 $ por 1.000 búsquedas más tokens.
+- **Limitaciones:** Describe la API, no la app de consumo; no nombra el proveedor del índice de búsqueda.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S086 — RFC 9309: Robots Exclusion Protocol
+- **Autores:** M. Koster, G. Illyes, H. Zeller, L. Sassman
+- **Organización:** IETF (Standards Track)
+- **Fecha:** 2022-09
+- **URL:** https://www.rfc-editor.org/rfc/rfc9309.html
+- **Respalda:** Los rastreadores deben seguir el grupo cuyo user-agent coincide con su token de producto (sin distinguir mayúsculas) y, si no hay ninguno, el grupo «*»; prevalece la coincidencia más específica (la de más octetos); ante reglas allow y disallow equivalentes debería usarse allow; no deberían usar la copia en caché más de 24 horas salvo que robots.txt sea inaccesible.
+- **Limitaciones:** Es un protocolo voluntario: no impide técnicamente el acceso; las extensiones (Crawl-delay, señales de IA) quedan fuera del estándar.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S087 — New AI Visibility Insights in Bing Webmaster Tools: Intents, Topics, Citation Share, Compare
+- **Autores:** Krishna Madhavan, Meenaz Merchant, Saral Nigam, Trishna Shah
+- **Organización:** Microsoft Bing (Bing Search Blog)
+- **Fecha:** 2026-06-16
+- **URL:** https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare
+- **Respalda:** Bing añade intenciones (informacional, comercial, navegacional) y temas para las consultas de grounding, comparación con un periodo anterior y la cuota de citas: porcentaje de citas atribuidas al sitio sobre todas las citas mostradas para la misma consulta de grounding; Microsoft la describe como métrica observacional, no un ranking.
+- **Limitaciones:** Vista previa; no muestra dominios competidores, cuota de tráfico ni puntuaciones de calidad; etiquetas de tema amplias en nichos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.
@@ -614,17 +814,17 @@ Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL,
 | P08 | ~~Ouyang et al., InstructGPT / RLHF (2022)~~ → verificada como S039 | M02 postentrenamiento |
 | P09 | Google Search Central: «Top ways to ensure your content performs well in Google's AI experiences on Search» (blog, mayo 2025) | M01, M09 |
 | P10 | Google: lista de crawlers comunes y fetchers | M05 |
-| P11 | RFC 9309 Robots Exclusion Protocol (IETF, 2022) | M05 |
+| P11 | ~~RFC 9309 Robots Exclusion Protocol (IETF, 2022)~~ → verificada como S086 | M05 |
 | P12 | Propuesta llms.txt (llmstxt.org, Jeremy Howard, 2024) | M05 |
 | P13 | Especificación de Model Context Protocol (modelcontextprotocol.io) | M05, M16 |
 | P14 | Schema.org y documentación de datos estructurados de Google | M07 |
 | P15 | Políticas de spam de Google (scaled content abuse) | M09 |
 | P16 | Search Quality Rater Guidelines (Google) | M10 |
-| P17 | Cloudflare: documentación de AI Crawl Control y entrada de blog sobre Perplexity (2025) | M05 |
-| P18 | Documentación de Bing Webmaster Tools / Copilot | M04 |
+| P17 | Cloudflare: documentación de AI Crawl Control (pendiente); la entrada de blog sobre Perplexity está verificada como S071 | M05 |
+| P18 | ~~Documentación de Bing Webmaster Tools / Copilot~~ → verificada como S073 (y S074, S075 secundarias) | M04 |
 | P19 | Documentación de Google Merchant Center | M12 |
 | P20 | Protocolos de agentic commerce vigentes (verificar estado a fecha de redacción) | M12 |
 | P21 | Wikidata: políticas de notabilidad; Wikipedia: conflicto de interés | M06, M10 |
 | P22 | Ahrefs Brand Radar: documentación de metodología | M15 |
-| P23 | Search Console: documentación del informe de IA generativa | M15 |
-| P24 | Wilson (1927) intervalo de puntuación para proporciones | M15, M17 |
+| P23 | ~~Search Console: documentación del informe de IA generativa~~ → verificada como S068 | M15 |
+| P24 | ~~Wilson (1927) intervalo de puntuación para proporciones~~ → verificada como S082 | M15, M17 |

@@ -213,6 +213,8 @@ class Renderer:
         out = wrap_code(out)
         out = wrap_tables(out)
         out = out.replace("<pre>", '<pre tabindex="0">')
+        # La CSP prohíbe estilos en línea: la alineación de columnas de las tablas Markdown pasa a clases.
+        out = re.sub(r' style="text-align: (left|right|center);"', r' class="ta-\1"', out)
         return out, (getattr(mdp, "toc_tokens", []) if toc else [])
 
     def inline(self, text: str) -> str:
