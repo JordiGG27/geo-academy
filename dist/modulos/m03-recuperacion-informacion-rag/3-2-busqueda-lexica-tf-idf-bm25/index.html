@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Búsqueda léxica: TF-IDF y BM25 · GEO Academy</title>
+<meta name="description" content="Lección 3.2. Búsqueda léxica: TF-IDF y BM25 — GEO Academy">
+<link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="stylesheet" href="../../../assets/css/highlight.css">
+</head>
+<body class="page-lesson" data-root="../../../">
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><!-- Iconos Lucide (ISC License), ver LICENSE-lucide.txt -->
+<symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol>
+<symbol id="i-clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol>
+<symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol>
+<symbol id="i-book-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /> <path d="m8 13 4-7 4 7" /> <path d="M9.1 11h5.7" /></symbol>
+<symbol id="i-file-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-message-square-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+</svg>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <button type="button" class="icon-btn nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg></button>
+  <a class="brand" href="../../../">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="bm-bg"/><path d="M9 16a7 7 0 1 0 7-7" class="bm-line"/><circle cx="16" cy="16" r="2.6" class="bm-dot"/><path d="M16 9v4M23 16h-4" class="bm-line"/></svg>
+    <span class="brand-name">GEO Academy</span>
+  </a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog" aria-controls="search-dialog">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg><span class="search-trigger-text">Buscar en la formación</span><kbd>/</kbd>
+  </button>
+  <button type="button" class="icon-btn theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro" title="Cambiar entre modo claro y oscuro">
+    <span class="theme-icon-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></span><span class="theme-icon-light"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span>
+  </button>
+</header>
+
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-house"></use></svg><span>Inicio</span></a></li>
+    <li><a class="nav-link" href="../../../programa/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>Programa formativo</span></a></li>
+  </ul>
+  <p class="nav-heading">Bloques</p>
+  <ul class="nav-list nav-tree">
+    <li>
+      <details class="nav-block" open>
+        <summary><span class="nav-num">B1</span><span>Fundamentos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b1-fundamentos-geo/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M01</span><span>Introducción al Generative Engine Optimization</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m01-introduccion-generative-engine-optimization/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">1.1</span><span>Qué es el GEO: definición, origen y terminología<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">1.2</span><span>La investigación original: GEO (Aggarwal et al., KDD 2024)<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">1.3</span><span>Evolución de los motores: buscadores, motores de respuesta y búsqueda conversacional<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">1.4</span><span>Búsquedas sin clic, comportamiento del consumidor e impacto en el tráfico orgánico<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">1.5</span><span>Descubrimiento de marcas y cambios en el funnel de adquisición<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">1.6</span><span>SEO y GEO: qué cambia y qué sigue siendo válido<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">1.7</span><span>Mercado, oportunidades, limitaciones y falsas promesas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M02</span><span>Funcionamiento de los modelos de lenguaje</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">2.1</span><span>IA generativa y modelos de lenguaje<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">2.2</span><span>Tokens y tokenización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">2.3</span><span>Embeddings, vectores y espacios semánticos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">2.4</span><span>Arquitectura Transformer y mecanismo de atención<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">2.5</span><span>Preentrenamiento, fine-tuning y postentrenamiento<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">2.6</span><span>Inferencia: decodificación, temperatura y variabilidad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">2.7</span><span>Ventana de contexto, memoria y contexto conversacional<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">2.8</span><span>Conocimiento paramétrico, información recuperada y alucinaciones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">2.9</span><span>Entrenamiento frente a indexación: implicaciones para el GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module" open>
+              <summary><span class="nav-num">M03</span><span>Recuperación de información y RAG</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m03-recuperacion-informacion-rag/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.1</span><span>Fundamentos de Information Retrieval: rastreo, indexación y recuperación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson is-current" href="../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/" aria-current="page"><span class="nav-code">3.2</span><span>Búsqueda léxica: TF-IDF y BM25</span></a>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.3</span><span>Búsqueda semántica: dense retrieval, similitud coseno y vector databases<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.4</span><span>Sparse, dense y hybrid search<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.5</span><span>Chunking y passage retrieval<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.6</span><span>Transformación de consultas: rewriting, decomposition, fan-out y multi-query<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.7</span><span>Selección de documentos y reranking<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.8</span><span>RAG: construcción del contexto, grounding y generación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.9</span><span>Agentic RAG y búsqueda multi-paso<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.10</span><span>Citación, atribución y límites de los sistemas comerciales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M04</span><span>Ecosistema de motores generativos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m04-ecosistema-motores-generativos/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.1</span><span>Marco de análisis de plataformas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.2</span><span>ChatGPT<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.3</span><span>Google AI Overviews y AI Mode<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.4</span><span>Gemini<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.5</span><span>Claude<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.6</span><span>Perplexity<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.7</span><span>Microsoft Copilot y Bing<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.8</span><span>Grok y otros motores relevantes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.9</span><span>Matriz comparativa y laboratorio de variabilidad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B2</span><span>Optimización técnica y semántica</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b2-optimizacion-tecnica-semantica/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M05</span><span>SEO técnico aplicado al GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m05-seo-tecnico-aplicado-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.1</span><span>Arquitectura web, rastreo, profundidad y enlazado interno<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.2</span><span>Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.3</span><span>Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.4</span><span>Paginación, navegación facetada y parámetros de URL<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.5</span><span>Renderizado JavaScript: SSR, CSR y qué ven los crawlers<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.6</span><span>HTML semántico, accesibilidad y jerarquía de encabezados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.7</span><span>SEO internacional: hreflang y webs multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.8</span><span>Infraestructura: CDN, caché, firewalls, WAF y Cloudflare<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.9</span><span>Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.10</span><span>Análisis de logs<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.11</span><span>llms.txt y llms-full.txt: especificación y estado real de adopción<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.12</span><span>MCP, APIs públicas, feeds y rendimiento web<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.13</span><span>Checklist técnico GEO y validación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M06</span><span>Entidades y SEO semántico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m06-entidades-seo-semantico/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.1</span><span>Qué es una entidad: entidades frente a palabras clave<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.2</span><span>NER, entity linking y desambiguación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.3</span><span>Knowledge Graphs: tripletas, RDF y ontologías<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.4</span><span>Wikidata y Wikipedia<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.5</span><span>Identidad digital: Entity Home, consolidación y desambiguación de marca<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.6</span><span>Entidades de autor y de organización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.7</span><span>Topic clusters, autoridad temática y coocurrencia<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.8</span><span>Taller: mapa de entidades de una empresa y traslado a la arquitectura<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M07</span><span>Datos estructurados</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m07-datos-estructurados/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.1</span><span>Schema.org y formatos: JSON-LD, Microdata y RDFa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.2</span><span>Grafos de datos estructurados: @id, @graph, sameAs, mainEntity y mainEntityOfPage<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.3</span><span>Tipos corporativos: Organization, LocalBusiness, ProfessionalService, Person, WebSite y WebPage<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.4</span><span>Tipos de contenido: Article, BlogPosting, FAQPage, BreadcrumbList e ItemList<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.5</span><span>Tipos comerciales: Product, Offer, Service, Review, AggregateRating y SoftwareApplication<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.6</span><span>Validación: válido, elegible y beneficioso no son lo mismo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.7</span><span>Implementación en WordPress y comercio electrónico<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.8</span><span>Relación real entre datos estructurados y GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.9</span><span>Laboratorio: generador de JSON-LD<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M08</span><span>Investigación de prompts</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m08-investigacion-prompts/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.1</span><span>Keyword research frente a prompt research<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.2</span><span>Tipología de intenciones conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.3</span><span>Jobs to Be Done y customer journey como generadores de prompts<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.4</span><span>Universos de prompts: construcción y agrupación temática<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.5</span><span>Priorización comercial y limitaciones de los datos de volumen<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.6</span><span>Muestreo representativo y diseño de baterías de prompts<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.7</span><span>Universos de ejemplo por sector<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M09</span><span>Estrategia de contenidos GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m09-estrategia-contenidos-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.1</span><span>Cómo se recuperan fragmentos: answer-first y contenidos autocontenidos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.2</span><span>Claridad, precisión, jerarquía semántica y formatos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.3</span><span>Datos cuantitativos, estadísticas, citas y fuentes primarias<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.4</span><span>Information gain, experiencia de primera mano y estudios propios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.5</span><span>Cobertura temática, content gaps y actualización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.6</span><span>Autoría, transparencia y contenidos generados con IA<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.7</span><span>Tipologías: servicios, fichas de producto, categorías, comparativas, guías de compra y casos de éxito<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.8</span><span>Contenidos multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.9</span><span>Optimización de contenidos existentes: antes y después<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.10</span><span>Sobreoptimización y nivel de evidencia de cada mejora<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B3</span><span>Estrategia y aplicación sectorial</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b3-estrategia-aplicacion-sectorial/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M10</span><span>Autoridad y reputación digital</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m10-autoridad-reputacion-digital/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.1</span><span>E-E-A-T: qué es y qué no es<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.2</span><span>Autoridad temática, autoridad de marca y métricas de terceros<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.3</span><span>Enlaces, brand mentions y menciones sin enlace<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.4</span><span>Corroboración y fuentes externas: earned media, directorios, asociaciones y medios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.5</span><span>Reseñas, foros, comunidades, Reddit, YouTube y LinkedIn<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.6</span><span>Wikipedia y Wikidata en una estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.7</span><span>Consistencia corporativa y análisis de fuentes externas de competidores<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.8</span><span>Metodología GEO off-page completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M11</span><span>GEO local</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m11-geo-local/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.1</span><span>SEO local aplicado a motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.2</span><span>Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.3</span><span>NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.4</span><span>Reseñas, reputación y personalización geográfica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.5</span><span>Medición de visibilidad local en motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.6</span><span>Casos prácticos: clínica, despacho de abogados, restaurante y empresa de servicios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M12</span><span>GEO para comercio electrónico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m12-geo-comercio-electronico/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.1</span><span>Descubrimiento de productos y búsquedas transaccionales conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.2</span><span>Datos de producto: Product, Offer, GTIN, MPN, SKU, atributos y variantes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.3</span><span>Google Merchant Center, feeds, precios, disponibilidad y políticas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.4</span><span>Reseñas, reputación del vendedor, guías de compra y categorías<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.5</span><span>Agentic commerce: agentes de compra y protocolos emergentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.6</span><span>Implementación en WooCommerce, PrestaShop y Shopify<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.7</span><span>Medición de conversiones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M13</span><span>GEO para empresas B2B e industriales</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.1</span><span>Particularidades B2B: ciclos largos, comité de compra y búsquedas técnicas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.2</span><span>Consultas sobre fabricantes, proveedores y recomendaciones industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.3</span><span>Documentación técnica: fichas, especificaciones, certificaciones, normativas, capacidades y catálogos PDF<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.4</span><span>Contenidos para ingenieros y para responsables de compras; sectores de aplicación y comparativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.5</span><span>Casos de éxito y autoridad en nichos especializados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.6</span><span>Mercados internacionales y estrategias multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.7</span><span>Captación de leads y medición comercial<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.8</span><span>Estrategias para fabricantes, distribuidores y servicios industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.9</span><span>Casos: empresas industriales españolas con distinta madurez digital<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B4</span><span>Medición e investigación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b4-medicion-e-investigacion/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M14</span><span>Análisis de competencia GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m14-analisis-competencia-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.1</span><span>Competidores GEO frente a competidores SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.2</span><span>Análisis de menciones, citaciones y recomendaciones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.3</span><span>Dominios y URLs citados, fuentes externas, cobertura temática, entidades y reputación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.4</span><span>Matrices competitivas, oportunidades y priorización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M15</span><span>Medición y analítica GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m15-medicion-analitica-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.1</span><span>Marco de métricas: AI Visibility, Mention Rate, Citation Rate, Recommendation Rate y Share of Voice<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.2</span><span>Presencia por plataforma, intención y temática; orden, sentimiento y precisión<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.3</span><span>Variabilidad y muestreo: repeticiones, tamaño de muestra e intervalos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.4</span><span>Variables de contexto y sesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.5</span><span>Tráfico procedente de IA en GA4<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.6</span><span>Search Console y análisis de logs para medición<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.7</span><span>Herramientas de seguimiento: Ahrefs Brand Radar y alternativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.8</span><span>Dashboards en Looker Studio y reporting<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M16</span><span>Automatización, APIs y MCP</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m16-automatizacion-apis-mcp/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.1</span><span>Arquitecturas de automatización GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.2</span><span>APIs de modelos de lenguaje y de búsqueda<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.3</span><span>APIs de herramientas SEO y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.4</span><span>Model Context Protocol y agentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.5</span><span>Pipeline de monitorización: extracción de menciones y citaciones y clasificación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.6</span><span>Almacenamiento, comparación histórica e informes; n8n y Make<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.7</span><span>Seguridad, protección de datos y prompt injection<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M17</span><span>Investigación científica y experimentación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m17-investigacion-cientifica-experimentacion/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.1</span><span>Lectura crítica de la investigación sobre GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.2</span><span>Diseño experimental: hipótesis, variables y grupos de control<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.3</span><span>Estadística aplicada: tamaño de muestra, significación y repetibilidad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.4</span><span>Sesgos, factores de confusión, correlación y causalidad; límites de los benchmarks<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.5</span><span>Catálogo de experimentos GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.6</span><span>Laboratorio: diseñador de experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B5</span><span>Aplicación profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b5-aplicacion-profesional/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M18</span><span>Auditoría GEO profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m18-auditoria-geo-profesional/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.1</span><span>Metodología y fases; análisis del negocio, objetivos y público<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.2</span><span>Universo de prompts, visibilidad inicial y análisis de plataformas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.3</span><span>SEO técnico y accesibilidad para crawlers<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.4</span><span>Contenidos, semántica, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.5</span><span>Autoridad externa, reputación, presencia local y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.6</span><span>Registro de hallazgos: confirmados, oportunidades e hipótesis<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.7</span><span>Priorización, roadmap, KPIs y validación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.8</span><span>Auditoría de ejemplo completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M19</span><span>Comercialización de servicios GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m19-comercializacion-servicios-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.1</span><span>Definición del servicio, alcance e integración con SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.2</span><span>Tres modalidades: auditoría inicial, servicio recurrente y SEO+GEO avanzado<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.3</span><span>Estimación de horas, costes y presupuestos orientativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.4</span><span>Equipo, procesos internos, documentación y entregables<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.5</span><span>Propuesta comercial, argumentación, cliente adecuado y riesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.6</span><span>Reporting y retorno<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M20</span><span>Proyecto final</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m20-proyecto-final/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.1</span><span>Brief del proyecto, elección de empresa y reglas de trabajo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.2</span><span>Fase 1: diagnóstico, investigación de prompts y benchmark competitivo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.3</span><span>Fase 2: auditoría técnica, análisis semántico, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.4</span><span>Fase 3: optimización de contenidos y estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.5</span><span>Fase 4: medición, dashboard, automatización y experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.6</span><span>Fase 5: roadmap 30/60/90/180, recursos y presentación ejecutiva<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.7</span><span>Rúbrica de evaluación y solución orientativa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+  <p class="nav-heading">Recursos</p>
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../simuladores/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flask-conical"></use></svg><span>Simuladores</span></a></li>
+    <li><a class="nav-link" href="../../../evaluaciones/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard-check"></use></svg><span>Evaluaciones</span></a></li>
+    <li><a class="nav-link" href="../../../biblioteca/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-library"></use></svg><span>Biblioteca</span></a></li>
+    <li><a class="nav-link" href="../../../glosario/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-a"></use></svg><span>Glosario</span></a></li>
+    <li><a class="nav-link" href="../../../plantillas/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-down"></use></svg><span>Plantillas</span></a></li>
+    <li><a class="nav-link" href="../../../proyecto-final/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg><span>Proyecto final</span></a></li>
+  </ul>
+  <p class="nav-legend"><span class="pending-dot" aria-hidden="true"></span> Lección en preparación</p>
+</nav>  <div class="sidebar-backdrop" hidden></div>
+  <main id="contenido" class="main" tabindex="-1">
+<article class="lesson">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <ol>
+      <li><a href="../../../">Inicio</a></li>
+      <li><a href="../../../bloques/b1-fundamentos-geo/">Bloque 1</a></li>
+      <li><a href="../../../modulos/m03-recuperacion-informacion-rag/">Módulo 3</a></li>
+      <li aria-current="page">Lección 3.2</li>
+    </ol>
+  </nav>
+  <header class="lesson-head">
+    <p class="eyebrow">Bloque 1 · Fundamentos del GEO &nbsp;/&nbsp; Módulo 3 · Recuperación de información y RAG</p>
+    <h1><span class="lesson-code">3.2</span> Búsqueda léxica: TF-IDF y BM25</h1>
+    <ul class="meta-chips" aria-label="Datos de la lección">
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span><strong>1 h</strong> · teoría 35 min, práctica 25 min</span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg><span>Dificultad: <strong>Experto</strong></span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"></use></svg><span>Revisada el <time datetime="2026-12-21">2026-12-21</time></span></li>
+    </ul>
+<p class="lead">Antes de que un motor generativo pueda citar una página, algún sistema tiene que encontrarla. Esta lección explica la familia de algoritmos que lleva décadas haciendo ese trabajo con palabras: TF-IDF y, sobre todo, <a class="term" href="../../../glosario/#bm25" data-term="bm25">BM25</a>.</p>  </header>
+
+  <section class="lesson-frame" aria-labelledby="objetivos">
+    <div class="frame-col">
+      <h2 id="objetivos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg> Objetivos de aprendizaje</h2>
+      <ul class="check-list"><li>Explicar qué miden la <a class="term" href="../../../glosario/#tf" data-term="tf">frecuencia de término</a> y la <a class="term" href="../../../glosario/#idf" data-term="idf">frecuencia inversa de documento</a> y por qué se combinan.</li><li>Calcular a mano la puntuación BM25 de un documento sencillo e interpretar cada componente.</li><li>Predecir cómo cambia un ranking al modificar los parámetros k1 y b.</li><li>Explicar por qué repetir una palabra clave tiene rendimientos decrecientes en BM25 y qué limita la búsqueda léxica (el desajuste de vocabulario).</li><li>Distinguir lo que está documentado sobre BM25 de lo que se desconoce sobre su uso en motores generativos comerciales.</li></ul>
+    </div>
+    <div class="frame-col">
+      <h2 id="conocimientos-previos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"></use></svg> Conocimientos previos</h2>
+      <ul class="plain-list">
+<li>Nociones de SEO on-page: palabras clave, intención de búsqueda, contenido duplicado.</li><li>2.2 Tokens y tokenización <span class="tag tag-muted">en preparación</span></li><li>3.1 Fundamentos de Information Retrieval: rastreo, indexación y recuperación <span class="tag tag-muted">en preparación</span></li>      </ul>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2 id="introduccion">Introducción</h2>
+<p>Cuando un asistente responde «¿qué fabricantes de estructuras metálicas tienen certificación EN 1090 en Aragón?», el modelo de lenguaje no lee Internet entero. Un sistema de búsqueda le entrega antes un puñado de documentos o fragmentos candidatos. Si tu página no está entre ellos, no existe para esa respuesta, por bien escrita que esté.</p>
+<p>Hay dos grandes familias de recuperadores: los <strong>léxicos</strong>, que comparan palabras, y los <strong>semánticos</strong>, que comparan significados mediante vectores. Esta lección trata la primera. Es la más antigua, pero no está obsoleta: BM25 es la similitud por defecto de Elasticsearch, aparece como componente de muchos sistemas de búsqueda híbrida y en el benchmark BEIR se mostró como una línea base difícil de batir fuera de dominio.</p>
+<p><strong>Por qué importa para un consultor SEO/GEO:</strong> entender BM25 te da un modelo mental preciso de tres cosas que verás en todo el curso: por qué la terminología específica pesa más que la genérica, por qué repetir una palabra clave deja de ayudar muy pronto y por qué los documentos centrados en un tema compiten bien contra documentos enormes.</p>
+<aside class="callout callout-advertencia">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Advertencia</span></p>
+<p><p class="callout-title">Lo que esta lección no afirma</p></p>
+<p>Ningún proveedor de motores generativos (OpenAI, Google, Anthropic, Perplexity, Microsoft) ha documentado públicamente que use BM25, ni con qué parámetros. Aquí estudiamos el mecanismo porque es la base de la recuperación léxica y de la búsqueda híbrida, no porque sepamos que un motor concreto lo aplique tal cual.</p>
+</aside>
+<h2 id="desarrollo-teorico">Desarrollo teórico</h2>
+<h3 id="problema-ordenar-documentos-relevancia">El problema: ordenar documentos por relevancia</h3>
+<p>Un sistema de recuperación recibe una consulta y una colección de documentos, y debe devolverlos <strong>ordenados</strong> de más a menos relevante. Para eso necesita una función que asigne a cada documento una puntuación. La búsqueda léxica construye esa puntuación a partir de una pregunta sencilla: ¿qué palabras de la consulta aparecen en el documento, y cuánto informan esas palabras?</p>
+<aside class="callout callout-sencillo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightbulb"></use></svg><span>Explicación sencilla</span></p>
+<p>Imagina que buscas en la biblioteca de una ingeniería todos los informes sobre «certificación EN 1090». Un informe que menciona «EN 1090» varias veces probablemente trata del tema. Pero «certificación» aparece en cientos de informes, así que te dice poco; «EN 1090» aparece en pocos, así que es una pista muy valiosa. Y si un informe de 400 páginas la menciona tres veces, seguramente es menos específico que una nota de dos páginas que la menciona dos. BM25 convierte esas tres intuiciones en una fórmula.</p>
+</aside>
+<h3 id="frecuencia-termino-tf-cuanto-aparece-palabra-documento">Frecuencia de término (TF): ¿cuánto aparece la palabra en el documento?</h3>
+<p>La <a class="term" href="../../../glosario/#tf" data-term="tf">frecuencia de término</a> es el número de veces que un término aparece en un documento. La intuición es razonable: un documento que dice «válvula» diez veces probablemente trata de válvulas.</p>
+<p>Pero tiene un problema obvio. Si la puntuación creciera en línea recta con la frecuencia, bastaría con repetir una palabra para subir en el ranking. Es exactamente lo que hacía el <em>keyword stuffing</em> en los buscadores de los años noventa.</p>
+<h3 id="frecuencia-inversa-documento-idf-cuanto-informa-palabra">Frecuencia inversa de documento (IDF): ¿cuánto informa la palabra?</h3>
+<p>Karen Spärck Jones propuso en 1972 ponderar los términos según <strong>en cuántos documentos de la colección aparecen</strong>: cuanto más raro es un término, más discrimina y más debe pesar. Es la <a class="term" href="../../../glosario/#idf" data-term="idf">frecuencia inversa de documento</a>.</p>
+<p>En un catálogo industrial, «acero» puede aparecer en el 60 % de las fichas; «EN 1090» o «S275JR», en el 1 %. Una coincidencia en «S275JR» dice mucho más sobre la relevancia que una coincidencia en «acero».</p>
+<aside class="callout callout-concepto">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightbulb"></use></svg><span>Concepto fundamental</span></p>
+<p><p class="callout-title">La IDF depende de la colección, no del documento</p></p>
+<p>El mismo término tiene una IDF distinta en colecciones distintas. «EN 1090» es rarísimo en la web general y muy común en el sitio de un fabricante de estructuras. Por eso no tiene sentido hablar de la «IDF de una palabra clave» sin decir respecto a qué colección.</p>
+</aside>
+<h3 id="tf-idf-primera-combinacion">TF-IDF: la primera combinación</h3>
+<p>Multiplicar ambas ideas da <a class="term" href="../../../glosario/#tf-idf" data-term="tf-idf">TF-IDF</a>: un término pesa mucho si aparece a menudo en el documento y en pocos documentos de la colección. TF-IDF funcionó durante décadas y todavía se usa como representación de textos. Sin embargo, como función de ranking tiene dos defectos:</p>
+<ol>
+<li><strong>No satura.</strong> Diez apariciones valen el doble que cinco. Repetir sigue sumando.</li>
+<li><strong>No controla bien la longitud.</strong> Un documento muy largo acumula más apariciones de casi cualquier término solo por tener más texto.</li>
+</ol>
+<h3 id="bm25-saturacion-normalizacion-longitud">BM25: saturación y normalización por longitud</h3>
+<p>BM25 (de <em>Best Matching</em>, la función número 25 de una serie desarrollada en el sistema Okapi) nace del marco probabilístico de relevancia de Robertson y colaboradores y corrige ambos defectos con dos parámetros:</p>
+<ul>
+<li><strong>k1 controla la <a class="term" href="../../../glosario/#saturacion-tf" data-term="saturacion-tf">saturación</a>.</strong> La contribución de la frecuencia crece rápido al principio y luego se aplana. Con el valor habitual k1 = 1,2, la primera aparición aporta el 45 % del máximo posible para ese término, la tercera ya lleva al 71 % y la décima al 89 %.</li>
+<li><strong>b controla la <a class="term" href="../../../glosario/#normalizacion-longitud" data-term="normalizacion-longitud">normalización por longitud</a>.</strong> Compara la longitud del documento con la media de la colección. Con b = 0,75, un documento el doble de largo que la media necesita más apariciones para obtener la misma contribución.</li>
+</ul>
+<p>La puntuación final de un documento es la <strong>suma</strong> de las contribuciones de los términos de la consulta que contiene. Cada contribución es la IDF del término multiplicada por su frecuencia saturada y normalizada.</p>
+<aside class="callout callout-pregunta">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pregunta para reflexionar</span></p>
+<p class="callout-title">Antes de seguir, piensa</p>
+<p>Una ficha técnica de 300 palabras menciona «EN 1090» dos veces. Un catálogo PDF de 12.000 palabras la menciona seis veces. Con BM25 y parámetros por defecto, ¿cuál crees que puntuará más para la consulta «EN 1090»? ¿Por qué?</p>
+<details class="reveal reveal-respuesta">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Ver respuesta razonada</span></summary>
+<p>Muy probablemente la ficha. El catálogo tiene tres veces más apariciones, pero la saturación hace que pasar de 2 a 6 apariciones aporte relativamente poco, y su longitud (unas 40 veces la de la ficha) multiplica el denominador de la fórmula. El resultado exacto depende de la longitud media de la colección, pero el efecto conjunto de saturación y normalización favorece al documento centrado en el tema. Puedes comprobarlo en el simulador añadiendo dos documentos con esas características.</p>
+</details>
+</aside>
+<details class="reveal reveal-alternativa">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightbulb"></use></svg><span>Otra forma de verlo: el presupuesto de atención</span></summary>
+<p>Piensa en BM25 como un evaluador con un presupuesto limitado de «puntos de interés» por término. La primera mención de un término raro le convence mucho; la segunda, algo; la décima, casi nada (saturación). Y si el documento es enorme, desconfía: hay más probabilidades de que la mención sea de pasada (normalización por longitud). Además, los términos frecuentes en toda la colección apenas le impresionan (IDF).</p>
+</details>
+<h3 id="relacion-seo">Relación con el SEO</h3>
+<p>Para un SEO, BM25 explica con precisión matemática varias prácticas consolidadas:</p>
+<ul>
+<li>La <strong>repetición tiene rendimientos decrecientes</strong>. No hay una «densidad ideal» de palabra clave.</li>
+<li>Los <strong>términos específicos</strong> (normas, referencias, modelos, materiales) discriminan más que los genéricos.</li>
+<li>Las <strong>páginas centradas en un tema</strong> compiten bien frente a páginas largas y dispersas.</li>
+</ul>
+<p>Pero conviene no ir más allá: Google no ha documentado que su ranking sea BM25 y sus sistemas usan muchas señales más. BM25 es un <strong>modelo didáctico</strong> de la recuperación léxica, no una descripción del algoritmo de Google.</p>
+<h3 id="relacion-geo">Relación con el GEO</h3>
+<p>Los motores generativos que buscan en la web dependen de un <strong>paso de recuperación</strong> antes de generar. Google documenta que AI Overviews y AI Mode lanzan varias búsquedas relacionadas (<em>query fan-out</em>) y que el requisito para aparecer es estar indexado y ser apto para mostrarse con fragmento en la Búsqueda. Lo que no está documentado es qué funciones de relevancia concretas usa cada sistema.</p>
+<p>Lo que sí sabemos es que:</p>
+<ol>
+<li>Si un documento no es recuperado, no puede llegar al contexto del modelo ni ser citado (mecanismo de RAG, lección 3.8).</li>
+<li>Los sistemas de recuperación modernos suelen combinar señales léxicas y semánticas (lección 3.4). Una página que no contiene el término exacto que el usuario utiliza (por ejemplo, la referencia de una norma) solo puede encontrarse por la vía semántica.</li>
+<li>Un estudio empírico observó que, para entidades de nicho, el contenido recuperado condiciona la respuesta más que el conocimiento preentrenado (Chen et al., 2026). Es justo el caso de muchas pymes industriales.</li>
+</ol>
+<aside class="callout callout-hipotesis">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Hipótesis</span></p>
+<p><p class="callout-title">Hipótesis profesional (nivel C)</p></p>
+<p>Incluir la terminología exacta que usan los compradores (normas, códigos, referencias, nombres de modelos) en páginas HTML centradas en un tema puede favorecer la recuperación en sistemas con componente léxico. Es coherente con el mecanismo de BM25 y con la búsqueda híbrida, pero no hay evidencia publicada que lo demuestre en motores generativos comerciales. Se puede contrastar con el diseño experimental del Módulo 17.</p>
+</aside>
+<h2 id="explicacion-tecnica-avanzada">Explicación técnica avanzada</h2>
+<h3 id="formula">La fórmula</h3>
+<p>Para una consulta <em>Q</em> con términos <em>q₁…qₙ</em> y un documento <em>D</em>:</p>
+<div class="formula" tabindex="0" role="math" aria-label="score de D dado Q igual al sumatorio para cada término de IDF del término por tf por k1 más uno, dividido entre tf más k1 por uno menos b más b por dl entre avgdl">score(D, Q) = Σᵢ IDF(qᵢ) · [ tf(qᵢ, D) · (k1 + 1) ] / [ tf(qᵢ, D) + k1 · (1 − b + b · |D| / avgdl) ]</div>
+
+<p>donde:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tf(qᵢ, D)</td>
+<td>Número de apariciones del término en el documento</td>
+</tr>
+<tr>
+<td>|D| (dl)</td>
+<td>Longitud del documento, en términos tras el análisis</td>
+</tr>
+<tr>
+<td>avgdl</td>
+<td>Longitud media de los documentos de la colección</td>
+</tr>
+<tr>
+<td>k1</td>
+<td>Saturación de la frecuencia (≥ 0). Por defecto 1,2 en Lucene y Elasticsearch</td>
+</tr>
+<tr>
+<td>b</td>
+<td>Normalización por longitud (0 a 1). Por defecto 0,75</td>
+</tr>
+<tr>
+<td>IDF(qᵢ)</td>
+<td>Peso del término en la colección</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="variantes-idf">Variantes de la IDF</h3>
+<p>La IDF clásica del marco probabilístico (Robertson-Spärck Jones) es log((N − n + 0,5) / (n + 0,5)), con <em>N</em> documentos en la colección y <em>n</em> documentos que contienen el término. Tiene un inconveniente: si un término aparece en más de la mitad de los documentos, la IDF se vuelve <strong>negativa</strong> y su presencia <em>resta</em> puntuación.</p>
+<p>Lucene, y por tanto Elasticsearch y OpenSearch, usan una variante que lo evita sumando 1 dentro del logaritmo:</p>
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre><code>IDF(q) = ln( 1 + (N − n + 0,5) / (n + 0,5) )
+</code></pre></div></div>
+
+<p>Esta es la variante que usa el simulador. Otras bibliotecas implementan otras variantes; por eso dos herramientas «BM25» pueden dar puntuaciones distintas para el mismo texto.</p>
+<h3 id="comportamiento-k1-b-extremos">Comportamiento de k1 y b en los extremos</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Configuración</th>
+<th>Efecto</th>
+<th>Equivale a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k1 = 0</td>
+<td>La frecuencia deja de importar: cada término presente aporta solo su IDF</td>
+<td>Modelo binario «aparece / no aparece»</td>
+</tr>
+<tr>
+<td>k1 → ∞</td>
+<td>La contribución crece casi linealmente con tf</td>
+<td>TF-IDF sin saturación</td>
+</tr>
+<tr>
+<td>b = 0</td>
+<td>La longitud no afecta</td>
+<td>Sin normalización</td>
+</tr>
+<tr>
+<td>b = 1</td>
+<td>Normalización completa por dl / avgdl</td>
+<td>Penalización máxima a documentos largos</td>
+</tr>
+</tbody>
+</table></div>
+<p>El factor (k1 + 1) del numerador es una constante para todos los documentos, así que <strong>no altera el orden</strong> del ranking; solo escala las puntuaciones. Algunas implementaciones lo omiten.</p>
+<h3 id="limite-superior-termino">Límite superior por término</h3>
+<p>Cuando tf crece, la fracción tf·(k1+1) / (tf + K) tiende a (k1 + 1). Por tanto, <strong>la contribución máxima de un término es (k1 + 1) × IDF</strong>, por muchas veces que se repita. Es la formalización de por qué el keyword stuffing tiene un techo.</p>
+<h3 id="bm25f-documentos-campos">BM25F: documentos con campos</h3>
+<p>Un documento web tiene campos: título, encabezados, cuerpo, texto de anclaje. BM25F, descrito en la misma revisión de Robertson y Zaragoza (2009), combina las frecuencias de cada campo con pesos distintos <strong>antes</strong> de aplicar la saturación. Es la justificación técnica de que una coincidencia en el título pueda valer más que en el cuerpo en sistemas que lo implementan. Ni Google ni los proveedores de motores generativos han publicado si usan BM25F ni qué pesos aplicarían.</p>
+<h3 id="analisis-texto-paso-mas-cambia-resultados">Análisis de texto: el paso que más cambia los resultados</h3>
+<p>Antes de puntuar, el texto pasa por un <strong>analizador</strong>: minúsculas, eliminación de acentos, división en términos, <a class="term" href="../../../glosario/#stemming" data-term="stemming">Stemming</a> o lematización, sinónimos y, a veces, eliminación de <a class="term" href="../../../glosario/#stopwords" data-term="stopwords">palabras vacías</a>. Las decisiones del analizador cambian las frecuencias y, con ellas, todo el ranking.</p>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Un error real de análisis, reproducido en el simulador</p></p>
+<p>El analizador simplificado del simulador elimina «en» como palabra vacía. Por eso, en la consulta «certificación EN 1090», el término «EN» desaparece y solo cuenta «1090». Los analizadores profesionales configuran excepciones o usan <em>tokenizers</em> que conservan códigos como «EN 1090» o «S275JR». Al analizar contenido técnico, comprobar cómo se tokenizan las referencias es una de las primeras cosas que hay que mirar.</p>
+</aside>
+<h3 id="limitacion-estructural-desajuste-vocabulario">Limitación estructural: el desajuste de vocabulario</h3>
+<p>BM25 solo puntúa términos que <strong>coinciden</strong>. Si el usuario busca «certificar una nave de acero» y el documento habla de «marcado CE de estructuras metálicas», la puntuación léxica es baja aunque el documento sea perfecto. Este problema, conocido como <em>vocabulary mismatch</em>, es la principal motivación de la búsqueda semántica (lección 3.3) y de la expansión y reescritura de consultas (lección 3.6).</p>
+<h3 id="donde-usa-bm25-hoy">Dónde se usa BM25 hoy</h3>
+<ul>
+<li><strong>Motores de búsqueda de código abierto:</strong> es la similitud por defecto de Elasticsearch, y por tanto la que usan muchos buscadores internos de tiendas y webs corporativas basados en él.</li>
+<li><strong>Sistemas RAG:</strong> se usa como recuperador léxico, solo o combinado con recuperadores densos en búsqueda híbrida.</li>
+<li><strong>Investigación:</strong> es la línea base estándar. En BEIR (Thakur et al., 2021), BM25 resultó robusto fuera de dominio, y los modelos de reranking y <em>late interaction</em> obtuvieron los mejores resultados medios a mayor coste computacional.</li>
+</ul>
+<h2 id="diagramas-visualizaciones">Diagramas y visualizaciones</h2>
+<figure class="diagram"><svg viewBox="0 0 780 200" role="img" aria-labelledby="pipe-t pipe-d" xmlns="http://www.w3.org/2000/svg">
+<title id="pipe-t">Flujo de una búsqueda léxica con BM25</title>
+<desc id="pipe-d">Cinco pasos en secuencia: la consulta se analiza (minúsculas, división en términos, stemming), se buscan en el índice invertido los documentos que contienen cada término, se calcula la puntuación BM25 combinando IDF, frecuencia saturada y longitud del documento, y se obtiene un ranking de documentos.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-box" x="10" y="50" width="128" height="96" rx="10"/>
+<text class="dg-step" x="74.0" y="76" text-anchor="middle">1</text>
+<text class="dg-title" x="74.0" y="100" text-anchor="middle">Consulta</text>
+<text class="dg-small" x="74.0" y="120" text-anchor="middle">«certificación EN</text>
+<text class="dg-small" x="74.0" y="136" text-anchor="middle">1090»</text>
+<line class="dg-arrow" x1="140" y1="98" x2="165" y2="98" marker-end="url(#arr)"/>
+<rect class="dg-box" x="168" y="50" width="128" height="96" rx="10"/>
+<text class="dg-step" x="232.0" y="76" text-anchor="middle">2</text>
+<text class="dg-title" x="232.0" y="100" text-anchor="middle">Análisis</text>
+<text class="dg-small" x="232.0" y="120" text-anchor="middle">minúsculas,</text>
+<text class="dg-small" x="232.0" y="136" text-anchor="middle">tokens, stemming</text>
+<line class="dg-arrow" x1="298" y1="98" x2="323" y2="98" marker-end="url(#arr)"/>
+<rect class="dg-box" x="326" y="50" width="128" height="96" rx="10"/>
+<text class="dg-step" x="390.0" y="76" text-anchor="middle">3</text>
+<text class="dg-title" x="390.0" y="100" text-anchor="middle">Índice invertido</text>
+<text class="dg-small" x="390.0" y="120" text-anchor="middle">documentos con</text>
+<text class="dg-small" x="390.0" y="136" text-anchor="middle">cada término</text>
+<line class="dg-arrow" x1="456" y1="98" x2="481" y2="98" marker-end="url(#arr)"/>
+<rect class="dg-box dg-box-hl" x="484" y="50" width="128" height="96" rx="10"/>
+<text class="dg-step" x="548.0" y="76" text-anchor="middle">4</text>
+<text class="dg-title" x="548.0" y="100" text-anchor="middle">Puntuación</text>
+<text class="dg-small" x="548.0" y="120" text-anchor="middle">IDF × TF saturada</text>
+<text class="dg-small" x="548.0" y="136" text-anchor="middle">÷ longitud</text>
+<line class="dg-arrow" x1="614" y1="98" x2="639" y2="98" marker-end="url(#arr)"/>
+<rect class="dg-box" x="642" y="50" width="128" height="96" rx="10"/>
+<text class="dg-step" x="706.0" y="76" text-anchor="middle">5</text>
+<text class="dg-title" x="706.0" y="100" text-anchor="middle">Ranking</text>
+<text class="dg-small" x="706.0" y="120" text-anchor="middle">documentos</text>
+<text class="dg-small" x="706.0" y="136" text-anchor="middle">ordenados</text>
+<text class="dg-small" x="548.0" y="172" text-anchor="middle">Lo explica esta lección</text>
+<text class="dg-small" x="232.0" y="30" text-anchor="middle">Simplificado en el simulador</text>
+</svg>
+</figure>
+
+<p>El diagrama resume el flujo de una búsqueda léxica. En esta lección nos centramos en el paso 4: la puntuación.</p>
+<figure class="diagram"><svg viewBox="0 0 720 380" role="img" aria-labelledby="sat-t sat-d" xmlns="http://www.w3.org/2000/svg">
+<title id="sat-t">Saturación de la frecuencia de término en BM25</title>
+<desc id="sat-d">Gráfico de la contribución tf·(k1+1)/(tf+k1) frente a la frecuencia de término, de 0 a 20 apariciones, para k1 = 0,5, 1,2 y 2,0, con longitud de documento igual a la media. Las tres curvas crecen rápido al principio y se aplanan: cada aparición adicional aporta menos. La línea discontinua muestra un crecimiento lineal, como el de un TF-IDF sin saturación, que no se aplana.</desc>
+<line class="dg-grid" x1="70" y1="320.0" x2="690" y2="320.0"/><text class="dg-axis" x="60" y="325.0" text-anchor="end">0</text>
+<line class="dg-grid" x1="70" y1="229.4" x2="690" y2="229.4"/><text class="dg-axis" x="60" y="234.4" text-anchor="end">1</text>
+<line class="dg-grid" x1="70" y1="138.8" x2="690" y2="138.8"/><text class="dg-axis" x="60" y="143.8" text-anchor="end">2</text>
+<line class="dg-grid" x1="70" y1="48.1" x2="690" y2="48.1"/><text class="dg-axis" x="60" y="53.1" text-anchor="end">3</text>
+<text class="dg-axis" x="70.0" y="342" text-anchor="middle">0</text>
+<text class="dg-axis" x="225.0" y="342" text-anchor="middle">5</text>
+<text class="dg-axis" x="380.0" y="342" text-anchor="middle">10</text>
+<text class="dg-axis" x="535.0" y="342" text-anchor="middle">15</text>
+<text class="dg-axis" x="690.0" y="342" text-anchor="middle">20</text>
+<line class="dg-axisline" x1="70" y1="320" x2="690" y2="320"/><line class="dg-axisline" x1="70" y1="30" x2="70" y2="320"/>
+<text class="dg-label" x="380.0" y="368" text-anchor="middle">Frecuencia del término en el documento (tf)</text>
+<text class="dg-label" transform="translate(18 175.0) rotate(-90)" text-anchor="middle">Contribución (sin IDF)</text>
+<polyline class="dg-lin" points="70.0,320.0 690.0,30.0"/><text class="dg-small" x="491.6" y="162.3">lineal (sin saturación)</text>
+<polyline class="dg-curve dg-c1" points="70.0,320.0 77.8,274.7 85.5,252.0 93.2,238.4 101.0,229.4 108.8,222.9 116.5,218.0 124.2,214.3 132.0,211.2 139.8,208.8 147.5,206.7 155.2,205.0 163.0,203.5 170.8,202.2 178.5,201.1 186.2,200.1 194.0,199.2 201.8,198.4 209.5,197.7 217.2,197.0 225.0,196.4 232.8,195.9 240.5,195.4 248.2,194.9 256.0,194.5 263.8,194.1 271.5,193.8 279.2,193.4 287.0,193.1 294.8,192.8 302.5,192.6 310.2,192.3 318.0,192.1 325.8,191.8 333.5,191.6 341.2,191.4 349.0,191.2 356.8,191.0 364.5,190.9 372.2,190.7 380.0,190.5 387.8,190.4 395.5,190.2 403.2,190.1 411.0,190.0 418.8,189.8 426.5,189.7 434.2,189.6 442.0,189.5 449.8,189.4 457.5,189.3 465.2,189.2 473.0,189.1 480.8,189.0 488.5,188.9 496.2,188.8 504.0,188.8 511.8,188.7 519.5,188.6 527.2,188.5 535.0,188.4 542.8,188.4 550.5,188.3 558.2,188.2 566.0,188.2 573.8,188.1 581.5,188.1 589.2,188.0 597.0,187.9 604.8,187.9 612.5,187.8 620.2,187.8 628.0,187.7 635.8,187.7 643.5,187.6 651.2,187.6 659.0,187.5 666.8,187.5 674.5,187.5 682.2,187.4 690.0,187.4"/>
+<text class="dg-small dg-c1-t" x="686.0" y="179.4" text-anchor="end">k1 = 0,5</text>
+<polyline class="dg-curve dg-c2" points="70.0,320.0 77.8,285.6 85.5,261.4 93.2,243.3 101.0,229.4 108.8,218.3 116.5,209.2 124.2,201.7 132.0,195.4 139.8,190.0 147.5,185.3 155.2,181.2 163.0,177.6 170.8,174.4 178.5,171.5 186.2,169.0 194.0,166.6 201.8,164.5 209.5,162.6 217.2,160.8 225.0,159.2 232.8,157.7 240.5,156.3 248.2,155.0 256.0,153.9 263.8,152.7 271.5,151.7 279.2,150.7 287.0,149.8 294.8,148.9 302.5,148.1 310.2,147.4 318.0,146.6 325.8,145.9 333.5,145.3 341.2,144.7 349.0,144.1 356.8,143.5 364.5,143.0 372.2,142.5 380.0,142.0 387.8,141.5 395.5,141.1 403.2,140.6 411.0,140.2 418.8,139.8 426.5,139.5 434.2,139.1 442.0,138.7 449.8,138.4 457.5,138.1 465.2,137.8 473.0,137.5 480.8,137.2 488.5,136.9 496.2,136.6 504.0,136.4 511.8,136.1 519.5,135.9 527.2,135.6 535.0,135.4 542.8,135.2 550.5,135.0 558.2,134.7 566.0,134.5 573.8,134.3 581.5,134.1 589.2,134.0 597.0,133.8 604.8,133.6 612.5,133.4 620.2,133.3 628.0,133.1 635.8,132.9 643.5,132.8 651.2,132.6 659.0,132.5 666.8,132.3 674.5,132.2 682.2,132.0 690.0,131.9"/>
+<text class="dg-small dg-c2-t" x="686.0" y="123.9" text-anchor="end">k1 = 1,2 (por defecto)</text>
+<polyline class="dg-curve dg-c3" points="70.0,320.0 77.8,289.8 85.5,265.6 93.2,245.9 101.0,229.4 108.8,215.4 116.5,203.5 124.2,193.1 132.0,184.1 139.8,176.1 147.5,169.0 155.2,162.6 163.0,156.9 170.8,151.7 178.5,147.0 186.2,142.7 194.0,138.8 201.8,135.1 209.5,131.8 217.2,128.7 225.0,125.8 232.8,123.1 240.5,120.6 248.2,118.3 256.0,116.1 263.8,114.0 271.5,112.1 279.2,110.3 287.0,108.5 294.8,106.9 302.5,105.4 310.2,103.9 318.0,102.5 325.8,101.2 333.5,99.9 341.2,98.7 349.0,97.6 356.8,96.5 364.5,95.4 372.2,94.4 380.0,93.4 387.8,92.5 395.5,91.6 403.2,90.8 411.0,90.0 418.8,89.2 426.5,88.4 434.2,87.7 442.0,87.0 449.8,86.3 457.5,85.6 465.2,85.0 473.0,84.4 480.8,83.8 488.5,83.2 496.2,82.6 504.0,82.1 511.8,81.6 519.5,81.1 527.2,80.6 535.0,80.1 542.8,79.6 550.5,79.2 558.2,78.8 566.0,78.3 573.8,77.9 581.5,77.5 589.2,77.1 597.0,76.7 604.8,76.4 612.5,76.0 620.2,75.7 628.0,75.3 635.8,75.0 643.5,74.6 651.2,74.3 659.0,74.0 666.8,73.7 674.5,73.4 682.2,73.1 690.0,72.8"/>
+<text class="dg-small dg-c3-t" x="686.0" y="64.8" text-anchor="end">k1 = 2,0</text>
+</svg>
+</figure>
+
+<p>La curva muestra la saturación: con k1 = 1,2, pasar de 1 a 3 apariciones aumenta la contribución un 57 %, mientras que pasar de 10 a 20 apenas la aumenta un 6 %. La línea discontinua representa un crecimiento lineal sin saturación, como el de un TF-IDF simple.</p>
+<h3 id="simulador">Simulador</h3>
+<p>Modifica la consulta, los documentos y los parámetros, y observa el desglose del cálculo. Algunas pruebas recomendadas:</p>
+<ol>
+<li>Pon <strong>k1 = 0</strong> y observa cómo el blog con la norma repetida siete veces empata con la ficha técnica.</li>
+<li>Pon <strong>b = 0</strong> y observa cómo mejora el catálogo largo.</li>
+<li>Cambia la consulta a «certificar estructuras de acero» y fíjate en qué documentos pierden la coincidencia de «1090».</li>
+</ol>
+<div class="sim-mount" data-sim="bm25"><p class="noscript-note">Este simulador necesita JavaScript.</p></div>
+
+<h2 id="ejemplos">Ejemplos</h2>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Caso hipotético 1: fabricante de estructuras metálicas</p></p>
+<p><strong>Situación.</strong> Un fabricante tiene seis contenidos relevantes, los mismos del simulador: una ficha técnica, un catálogo general, una entrada de blog, una página de servicios, una guía sobre certificación y una noticia. La consulta es «certificación EN 1090 estructuras acero».</p>
+<p><strong>Resultado con parámetros por defecto</strong> (k1 = 1,2; b = 0,75; análisis del simulador):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Posición</th>
+<th>Documento</th>
+<th>Puntuación</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Blog: qué es la EN 1090</td>
+<td>3,004</td>
+<td>Contiene todos los términos y repite «1090» siete veces</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ficha técnica EN 1090</td>
+<td>2,596</td>
+<td>Todos los términos, «1090» tres veces, longitud media</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Guía: certificar estructuras de acero</td>
+<td>1,636</td>
+<td>No contiene «1090»</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Catálogo general</td>
+<td>1,006</td>
+<td>Le falta «certificación» y es el doble de largo que la media</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Servicios de soldadura</td>
+<td>0,363</td>
+<td>Solo «estructuras»</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Noticia de feria</td>
+<td>0</td>
+<td>Ningún término</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lectura profesional.</strong></p>
+<ul>
+<li>El blog gana, pero sus siete repeticiones solo le dan un 19 % más de contribución en «1090» que las tres de la ficha (1,315 frente a 1,101). La saturación limita el efecto, aunque no lo anula.</li>
+<li>La guía es probablemente <strong>la mejor respuesta</strong> para alguien que quiere certificar una nave, pero pierde la coincidencia exacta con «1090». Es el desajuste de vocabulario en acción.</li>
+<li>El catálogo general sufre por partida doble: le falta un término y su longitud lo penaliza. Si se mueve b a 0, sube de 1,006 a 1,376.</li>
+</ul>
+</aside>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Caso hipotético 2: buscador interno de una tienda de material deportivo</p></p>
+<p>Una tienda online con un buscador interno basado en Elasticsearch recibe la consulta «zapatillas trail impermeables mujer». Las fichas que dicen «Gore-Tex» pero no «impermeable» no obtienen puntuación por ese término. El equipo lo detecta revisando las búsquedas internas sin clic y lo corrige añadiendo sinónimos en el analizador. No hace falta reescribir cien fichas.</p>
+<p><strong>Lección para GEO:</strong> el mismo desajuste puede darse en cualquier sistema con componente léxico. La pregunta profesional es si el contenido usa <strong>también</strong> el vocabulario del comprador, no si «repite la palabra clave».</p>
+</aside>
+<h2 id="aplicaciones-profesionales">Aplicaciones profesionales</h2>
+<aside class="callout callout-aplicacion">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg><span>Aplicación profesional</span></p>
+<p><p class="callout-title">1. Auditoría de terminología en contenido técnico B2B</p></p>
+<p>Compara el vocabulario que usan los compradores (consultas de Search Console, preguntas de comerciales, RFQ, foros sectoriales) con el de las páginas del cliente. Busca normas, códigos, materiales y nombres de producto que el cliente <strong>no</strong> menciona en HTML. Es una aplicación directa del concepto de IDF: los términos específicos son los que discriminan.</p>
+<p><strong>Cómo medirlo:</strong> cobertura de términos clave por URL (presente o ausente) y evolución de impresiones en Search Console para consultas que contienen esos términos. No mide el efecto en motores generativos, pero sí en la Búsqueda.</p>
+</aside>
+<aside class="callout callout-aplicacion">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg><span>Aplicación profesional</span></p>
+<p><p class="callout-title">2. Fichas centradas frente a catálogos PDF</p></p>
+<p>Si la información técnica solo existe en un PDF largo, la normalización por longitud y la falta de estructura juegan en contra en la recuperación léxica. Recomendación con base SEO consolidada: publicar en HTML una página por producto, gama o norma, con la información específica. La lección 13.3 desarrolla el caso de la documentación técnica.</p>
+</aside>
+<aside class="callout callout-aplicacion">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg><span>Aplicación profesional</span></p>
+<p><p class="callout-title">3. Diagnóstico de buscadores internos</p></p>
+<p>Muchas tiendas y portales corporativos usan buscadores basados en Elasticsearch u OpenSearch, cuya similitud por defecto es BM25. Las búsquedas internas sin resultados o sin clic son un laboratorio barato para detectar desajustes de vocabulario que probablemente también afecten a otros sistemas.</p>
+</aside>
+<aside class="callout callout-aplicacion">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg><span>Aplicación profesional</span></p>
+<p><p class="callout-title">4. Explicar al cliente por qué no hay que repetir palabras clave</p></p>
+<p>La curva de saturación es un argumento visual y verificable para frenar peticiones de «más densidad de palabra clave», con mejor base que una opinión.</p>
+</aside>
+<h2 id="ejemplos-implementacion">Ejemplos de implementación</h2>
+<h3 id="analizar-tus-propios-contenidos-bm25-local">Analizar tus propios contenidos con BM25 en local</h3>
+<p>Un flujo reproducible que no depende de ninguna API:</p>
+<ol>
+<li><strong>Extraer el texto</strong> de las URL relevantes. Por ejemplo, con la extracción personalizada de Screaming Frog o exportando el contenido del CMS. Guarda un CSV con <code>url</code> y <code>texto</code>.</li>
+<li><strong>Definir un conjunto de consultas</strong> reales: Search Console, búsquedas internas o el universo de prompts del Módulo 8.</li>
+<li><strong>Puntuar</strong> cada URL para cada consulta con el script de la sección siguiente.</li>
+<li><strong>Interpretar</strong> qué URL serían recuperadas léxicamente para cada consulta y qué consultas no tienen ningún documento con buena puntuación. Esos huecos son candidatos a mejora de contenido o de terminología.</li>
+</ol>
+<aside class="callout callout-advertencia">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Advertencia</span></p>
+<p><p class="callout-title">Qué te dice y qué no te dice este análisis</p></p>
+<p>Te dice cómo ordenaría tu colección un recuperador BM25. <strong>No</strong> te dice cómo te ordenará Google ni ningún motor generativo: su colección es la web entera, combinan muchas señales y sus algoritmos no son públicos. Úsalo como herramienta de diagnóstico de vocabulario, no como predicción de posiciones.</p>
+</aside>
+<h3 id="configurar-bm25-elasticsearch">Configurar BM25 en Elasticsearch</h3>
+<p>Si un cliente usa Elasticsearch u OpenSearch, k1 y b se pueden ajustar definiendo una similitud personalizada en la configuración del índice y asignándola a un campo:</p>
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"settings"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"index"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"similarity"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"bm25_fichas"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BM25"</span><span class="p">,</span><span class="w"> </span><span class="nt">"k1"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2</span><span class="p">,</span><span class="w"> </span><span class="nt">"b"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="w"> </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"mappings"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"descripcion"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nt">"similarity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bm25_fichas"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Bajar b (aquí a 0,5) reduce la penalización por longitud, lo que puede tener sentido si las fichas largas son también las más completas. Cualquier cambio debe validarse con un conjunto de consultas y juicios de relevancia, nunca a ojo. Consulta la documentación de tu versión: la sintaxis de similitudes puede cambiar entre versiones.</p>
+<h2 id="fragmentos-codigo">Fragmentos de código</h2>
+<h3 id="bm25-desde-cero-python">BM25 desde cero en Python</h3>
+<p>Implementación didáctica sin dependencias externas, con la variante de IDF de Lucene. Sirve para entender la fórmula y para analizar colecciones pequeñas.</p>
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">analizar</span><span class="p">(</span><span class="n">texto</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Analizador mínimo: minúsculas, sin acentos, divide por caracteres no alfanuméricos."""</span>
+    <span class="n">texto</span> <span class="o">=</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFD"</span><span class="p">,</span> <span class="n">texto</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+    <span class="n">texto</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">texto</span> <span class="k">if</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">category</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"Mn"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[^a-z0-9]+"</span><span class="p">,</span> <span class="n">texto</span><span class="p">)</span> <span class="k">if</span> <span class="n">t</span><span class="p">]</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">BM25</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">documentos</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">k1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.2</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.75</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">k1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="o">=</span> <span class="n">k1</span><span class="p">,</span> <span class="n">b</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">docs</span> <span class="o">=</span> <span class="p">[</span><span class="n">Counter</span><span class="p">(</span><span class="n">analizar</span><span class="p">(</span><span class="n">d</span><span class="p">))</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">documentos</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">longitudes</span> <span class="o">=</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">docs</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">avgdl</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">longitudes</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">docs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">docs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">df</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">t</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">docs</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">c</span><span class="p">)</span>  <span class="c1"># nº de documentos con cada término</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">idf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">termino</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">df</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">termino</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">N</span> <span class="o">-</span> <span class="n">n</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">puntuar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">consulta</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">i</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="n">tf_doc</span><span class="p">,</span> <span class="n">dl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">docs</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">longitudes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">K</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">k1</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="o">*</span> <span class="n">dl</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">avgdl</span><span class="p">)</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">analizar</span><span class="p">(</span><span class="n">consulta</span><span class="p">)):</span>
+            <span class="n">tf</span> <span class="o">=</span> <span class="n">tf_doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">tf</span><span class="p">:</span>
+                <span class="n">total</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">idf</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">*</span> <span class="n">tf</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">k1</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">tf</span> <span class="o">+</span> <span class="n">K</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">total</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">ranking</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">consulta</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
+        <span class="n">puntuaciones</span> <span class="o">=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">puntuar</span><span class="p">(</span><span class="n">consulta</span><span class="p">,</span> <span class="n">i</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">N</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">puntuaciones</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">docs</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"Ficha técnica: válvula de mariposa DN100 en acero inoxidable"</span><span class="p">,</span>
+        <span class="s2">"Catálogo de válvulas industriales: bola, compuerta, retención y mariposa"</span><span class="p">,</span>
+        <span class="s2">"Cómo elegir una válvula para agua potable"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">motor</span> <span class="o">=</span> <span class="n">BM25</span><span class="p">(</span><span class="n">docs</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">motor</span><span class="o">.</span><span class="n">ranking</span><span class="p">(</span><span class="s2">"válvula mariposa inoxidable"</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"D</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>Ejecútalo con Python 3.10 o superior. Para colecciones grandes usa un motor real (Elasticsearch, OpenSearch) o una biblioteca mantenida. Esta implementación recorre todos los documentos y no usa índice invertido.</p>
+<aside class="callout callout-pregunta">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pregunta para reflexionar</span></p>
+<p class="callout-title">¿Por qué «válvulas» y «válvula» no coinciden en el ejemplo?</p>
+<p>Ejecuta el script mentalmente con la consulta «válvula mariposa inoxidable». ¿Qué pasa con el documento 2?</p>
+<details class="reveal reveal-respuesta">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Ver respuesta razonada</span></summary>
+<p>El analizador mínimo no hace stemming, así que «valvulas» (plural) y «valvula» son términos distintos. El documento 2 solo coincide en «mariposa». Es un buen ejemplo de cómo el analizador condiciona el resultado. Para español, un analizador profesional aplicaría un stemmer (por ejemplo, Snowball) o lematización.</p>
+</details>
+</aside>
+<h2 id="comparativas">Comparativas</h2>
+<h3 id="tf-idf-bm25-busqueda-densa-e-hibrida">TF-IDF, BM25, búsqueda densa e híbrida</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>TF-IDF</th>
+<th>BM25</th>
+<th>Búsqueda densa (embeddings)</th>
+<th>Híbrida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué compara</td>
+<td>Palabras</td>
+<td>Palabras</td>
+<td>Significado (vectores)</td>
+<td>Ambos</td>
+</tr>
+<tr>
+<td>Saturación de la frecuencia</td>
+<td>No</td>
+<td>Sí (k1)</td>
+<td>No aplica</td>
+<td>Parcial</td>
+</tr>
+<tr>
+<td>Normalización por longitud</td>
+<td>Limitada</td>
+<td>Sí (b)</td>
+<td>Implícita en el modelo</td>
+<td>Parcial</td>
+</tr>
+<tr>
+<td>Sinónimos y paráfrasis</td>
+<td>No</td>
+<td>No (salvo analizador)</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Códigos exactos (EN 1090, S275JR)</td>
+<td>Bien</td>
+<td>Bien</td>
+<td>Irregular</td>
+<td>Bien</td>
+</tr>
+<tr>
+<td>Explicabilidad</td>
+<td>Alta</td>
+<td>Alta</td>
+<td>Baja</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>Coste computacional</td>
+<td>Bajo</td>
+<td>Bajo</td>
+<td>Medio-alto</td>
+<td>Alto</td>
+</tr>
+<tr>
+<td>Necesita entrenamiento</td>
+<td>No</td>
+<td>No</td>
+<td>Sí (modelo preentrenado)</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="efecto-parametros-caso-fabricante">Efecto de los parámetros en el caso del fabricante</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Configuración</th>
+<th>Primer puesto</th>
+<th>Qué cambia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k1 = 1,2; b = 0,75 (por defecto)</td>
+<td>Blog (3,004)</td>
+<td>Referencia</td>
+</tr>
+<tr>
+<td>k1 = 0; b = 0,75</td>
+<td>Empate blog y ficha (2,069)</td>
+<td>La repetición deja de contar</td>
+</tr>
+<tr>
+<td>k1 = 3; b = 0,75</td>
+<td>Blog (3,862) con más distancia</td>
+<td>La repetición pesa más</td>
+</tr>
+<tr>
+<td>k1 = 1,2; b = 0</td>
+<td>Blog (2,938); el catálogo sube a 1,376</td>
+<td>La longitud deja de penalizar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="errores-habituales">Errores habituales</h2>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">1. Confundir BM25 con «el algoritmo de Google» o de ChatGPT</p></p>
+<p>BM25 es un componente de recuperación muy extendido, pero ningún buscador comercial se reduce a él y los motores generativos no han documentado qué funciones de relevancia usan. Usa BM25 para razonar, no para prometer posiciones.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">2. Optimizar «densidad de palabra clave» con herramientas TF-IDF</p></p>
+<p>Muchas herramientas calculan un «TF-IDF» comparando tu página con las primeras posiciones. Su colección, su analizador y su fórmula no son los de ningún buscador. Pueden servir para descubrir términos que faltan, pero no para fijar un número de repeticiones.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">3. Olvidar que la IDF depende de la colección</p></p>
+<p>Un término «raro» en la web puede ser omnipresente en el sitio del cliente. Si lo usas en todas las páginas, su capacidad de distinguir <strong>entre tus propias páginas</strong> cae, aunque siga siendo útil frente a la web en general.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">4. Ignorar el analizador</p></p>
+<p>Códigos como «EN 1090», «DN100» o «S275JR» pueden partirse, perderse o confundirse con palabras vacías. Antes de sacar conclusiones de un análisis léxico, revisa cómo se tokenizan los términos importantes.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">5. Confundir el token de un LLM con el término de un índice</p></p>
+<p>Ambos se llaman <a class="term" href="../../../glosario/#token" data-term="token">token</a>, pero son cosas distintas: el término de un índice invertido es una palabra normalizada; el token de un LLM es una subpalabra (lección 2.2).</p>
+</aside>
+<h2 id="mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</h2>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Los motores generativos eligen sus fuentes con BM25»</p></p>
+<p><strong>Nivel D.</strong> No hay documentación pública de OpenAI, Google, Anthropic, Perplexity ni Microsoft que lo confirme o lo describa. Google documenta el <em>query fan-out</em> y los requisitos de elegibilidad, no sus funciones internas de relevancia. <strong>Cómo podría comprobarse:</strong> no se puede verificar directamente desde fuera. Como mucho, se pueden diseñar experimentos que comparen la sensibilidad a coincidencias exactas frente a paráfrasis, con las limitaciones del Módulo 17.</p>
+</aside>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Cuantas más veces aparezca la palabra clave, más posibilidades de ser citado»</p></p>
+<p><strong>Falso para BM25 (nivel A):</strong> la contribución de un término tiene un máximo de (k1 + 1) × IDF. <strong>Evidencia GEO (nivel B):</strong> en el estudio GEO original, el método <em>Keyword Stuffing</em> obtuvo una visibilidad inferior a la del contenido sin optimizar en su motor experimental. Ese motor no es un motor comercial, pero el resultado contradice la intuición de «más repetición, más visibilidad».</p>
+</aside>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«La búsqueda léxica ha muerto con los embeddings»</p></p>
+<p><strong>Nivel B en contra.</strong> BM25 sigue siendo una línea base robusta fuera de dominio (BEIR) y la búsqueda híbrida combina ambas familias precisamente porque se complementan. Que un sistema use embeddings no implica que haya abandonado las señales léxicas.</p>
+</aside>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Existe una densidad de palabra clave óptima (por ejemplo, del 2 %)»</p></p>
+<p><strong>Nivel D.</strong> No hay ninguna fuente oficial ni estudio reproducible que la respalde. En BM25 el efecto de la frecuencia depende de k1, b, la longitud del documento, la longitud media de la colección y la IDF. Un porcentaje fijo no tiene sentido matemático.</p>
+</aside>
+<h2 id="ejercicio-practico">Ejercicio práctico</h2>
+<aside class="callout callout-ejercicio">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pencil"></use></svg><span>Ejercicio</span></p>
+<p><p class="callout-title">Calcula BM25 a mano y compáralo con TF-IDF</p></p>
+<p>Una distribuidora de válvulas tiene cuatro documentos. La consulta es <strong>«válvula mariposa»</strong>. Usa k1 = 1,2, b = 0,75 y la IDF de Lucene: ln(1 + (N − n + 0,5) / (n + 0,5)).</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Documento</th>
+<th>Longitud (términos)</th>
+<th>tf «válvula»</th>
+<th>tf «mariposa»</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Ficha de válvula de mariposa</td>
+<td>100</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B. Ficha de válvula de bola</td>
+<td>50</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>C. Catálogo de válvulas</td>
+<td>200</td>
+<td>6</td>
+<td>0</td>
+</tr>
+<tr>
+<td>D. Página de contacto</td>
+<td>50</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>La longitud media es avgdl = 100.</p>
+<ol>
+<li>Calcula la IDF de «válvula» (aparece en 3 de 4 documentos) y de «mariposa» (en 1 de 4).</li>
+<li>Calcula la puntuación BM25 de A, B y C.</li>
+<li>Calcula una puntuación TF-IDF simple (tf × IDF, sumando ambos términos) y compara el orden.</li>
+<li>Explica en dos frases qué documento debería ganar para un comprador y qué mecanismo de BM25 lo consigue.</li>
+</ol>
+</aside>
+<details class="reveal reveal-pista">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pista 1: la IDF</span></summary>
+<p>Para «válvula», N = 4 y n = 3: ln(1 + 1,5 / 3,5) = ln(1,4286). Para «mariposa», n = 1: ln(1 + 3,5 / 1,5) = ln(3,3333).</p>
+</details>
+<details class="reveal reveal-pista">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pista 2: el factor de longitud</span></summary>
+<p>Calcula primero K = k1 · (1 − b + b · dl / avgdl) para cada documento. Para A (dl = avgdl), K = 1,2. Para B (dl = 50), K = 1,2 · (0,25 + 0,375) = 0,75.</p>
+</details>
+<details class="reveal reveal-pista">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pista 3: la contribución de cada término</span></summary>
+<p>Contribución = IDF × tf · 2,2 / (tf + K). Haz una tabla con una fila por documento y una columna por término.</p>
+</details>
+<details class="reveal reveal-solucion">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Solución razonada</span></summary>
+<p><strong>1. IDF.</strong>
+- válvula: ln(1,4286) = <strong>0,357</strong>
+- mariposa: ln(3,3333) = <strong>1,204</strong></p>
+<p><strong>2. BM25.</strong></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Doc.</th>
+<th>K</th>
+<th>válvula</th>
+<th>mariposa</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1,2</td>
+<td>0,357 · (2 · 2,2) / (2 + 1,2) = 0,490</td>
+<td>1,204 · (1 · 2,2) / (1 + 1,2) = 1,204</td>
+<td><strong>1,694</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>0,75</td>
+<td>0,357 · 2,2 / 1,75 = 0,448</td>
+<td>0</td>
+<td><strong>0,448</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>2,1</td>
+<td>0,357 · 13,2 / 8,1 = 0,581</td>
+<td>0</td>
+<td><strong>0,581</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td>0,75</td>
+<td>0</td>
+<td>0</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Orden BM25: <strong>A &gt; C &gt; B &gt; D</strong>.</p>
+<p><strong>3. TF-IDF simple.</strong>
+- A: 2 · 0,357 + 1 · 1,204 = 1,917
+- B: 1 · 0,357 = 0,357
+- C: 6 · 0,357 = <strong>2,140</strong></p>
+<p>Orden TF-IDF: <strong>C &gt; A &gt; B &gt; D</strong>. El catálogo gana solo por repetir «válvula» seis veces.</p>
+<p><strong>4. Interpretación.</strong> Un comprador que busca «válvula mariposa» necesita la ficha A. BM25 la sitúa primera por tres mecanismos: la IDF da mucho más peso a «mariposa», que es el término raro; la saturación impide que las seis menciones de «válvula» del catálogo compensen esa diferencia; y la normalización por longitud penaliza al catálogo, que dobla la longitud media. TF-IDF sin saturación ni normalización cae en la trampa de la repetición.</p>
+<p><strong>Comprobación:</strong> puedes reproducir estos cálculos con el script de Python de la lección, generando textos con esas frecuencias, o con el simulador.</p>
+</details>
+<aside class="callout callout-ejercicio">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pencil"></use></svg><span>Ejercicio</span></p>
+<p><p class="callout-title">Ejercicio de aplicación profesional (abierto)</p></p>
+<p>Elige un cliente industrial o de comercio electrónico. Selecciona cinco consultas reales de Search Console que contengan un término específico (norma, referencia, material, modelo). Para cada una, localiza la URL del cliente que debería responderla y comprueba si contiene ese término en el HTML visible. Documenta los huecos y propón una acción para cada uno.</p>
+</aside>
+<details class="reveal reveal-solucion">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Criterios para revisar tu ejercicio</span></summary>
+<p>Una buena respuesta:</p>
+<ul>
+<li>Distingue entre términos <strong>específicos</strong> (alta IDF) y genéricos.</li>
+<li>Comprueba el <strong>HTML renderizado</strong>, no solo el PDF o una imagen.</li>
+<li>Propone acciones de contenido útiles para el usuario (una ficha, una tabla de especificaciones, una sección), no repeticiones.</li>
+<li>Indica cómo medirá el resultado (impresiones y clics en Search Console para esas consultas, búsquedas internas) y reconoce que eso no mide directamente la visibilidad en motores generativos.</li>
+</ul>
+</details>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>La búsqueda léxica puntúa documentos según las palabras de la consulta que contienen. BM25 es su función de referencia.</li>
+<li>La <strong>IDF</strong> da más peso a los términos raros en la colección. Los términos específicos discriminan más que los genéricos.</li>
+<li>La <strong>saturación (k1)</strong> hace que repetir un término aporte cada vez menos, con un máximo de (k1 + 1) × IDF por término.</li>
+<li>La <strong>normalización por longitud (b)</strong> evita que los documentos largos ganen solo por tamaño.</li>
+<li>El <strong>analizador</strong> (tokenización, stemming, palabras vacías) cambia los resultados tanto como los parámetros.</li>
+<li>La gran limitación es el <strong>desajuste de vocabulario</strong>, que motiva la búsqueda semántica e híbrida.</li>
+<li>BM25 es la similitud por defecto de Elasticsearch y una línea base robusta en investigación. <strong>No está documentado</strong> que los motores generativos comerciales lo usen ni cómo.</li>
+<li>Para el GEO aporta un modelo mental útil: cubrir con precisión la terminología real de los usuarios en páginas centradas, sin repetir por repetir.</li>
+</ul>
+
+    <h2 id="evaluacion">Preguntas de evaluación</h2>
+    <p>Responde y comprueba cada pregunta. Verás por qué la respuesta correcta lo es y por qué fallan las alternativas. Nada de lo que respondas se guarda: al recargar la página, la evaluación empieza de cero.</p>
+    <div class="quiz-mount" data-quiz="page"></div>
+
+    <h2 id="profundizar-ia">Profundizar con IA (opcional)</h2>
+    <div class="ia-mount"></div>
+
+    <h2 id="conceptos-fundamentales">Conceptos fundamentales</h2>
+    <dl class="concept-list">
+      <div><dt><a href="../../../glosario/#recuperacion-informacion">Recuperación de información</a></dt><dd>Disciplina que estudia cómo encontrar, en una colección grande, los documentos que responden a una necesidad de información.</dd></div>
+      <div><dt><a href="../../../glosario/#indice-invertido">Índice invertido</a></dt><dd>Estructura que, para cada palabra, guarda la lista de documentos donde aparece. Es como el índice alfabético al final de un libro.</dd></div>
+      <div><dt><a href="../../../glosario/#busqueda-lexica">Búsqueda léxica</a></dt><dd>Búsqueda que compara las palabras exactas (o normalizadas) de la consulta con las de los documentos.</dd></div>
+      <div><dt><a href="../../../glosario/#tf">Frecuencia de término</a></dt><dd>Número de veces que una palabra aparece en un documento.</dd></div>
+      <div><dt><a href="../../../glosario/#idf">Frecuencia inversa de documento</a></dt><dd>Medida de lo rara que es una palabra en la colección. Cuanto menos documentos la contienen, más peso tiene.</dd></div>
+      <div><dt><a href="../../../glosario/#tf-idf">TF-IDF</a></dt><dd>Forma clásica de puntuar palabras: frecuente en el documento y rara en la colección = importante.</dd></div>
+      <div><dt><a href="../../../glosario/#bm25">BM25</a></dt><dd>Fórmula de relevancia léxica que puntúa un documento según cuántas veces contiene las palabras de la consulta, lo raras que son esas palabras y lo largo que es el documento.</dd></div>
+      <div><dt><a href="../../../glosario/#saturacion-tf">Saturación de la frecuencia de término</a></dt><dd>Idea de que repetir una palabra aporta cada vez menos relevancia.</dd></div>
+      <div><dt><a href="../../../glosario/#normalizacion-longitud">Normalización por longitud</a></dt><dd>Ajuste que evita que los documentos largos ganen solo por contener más palabras.</dd></div>
+      <div><dt><a href="../../../glosario/#stemming">Stemming</a></dt><dd>Reducir las palabras a una raíz común para que «válvula» y «válvulas» coincidan.</dd></div>
+      <div><dt><a href="../../../glosario/#stopwords">Palabras vacías</a></dt><dd>Palabras muy frecuentes y poco informativas («de», «la», «que») que a veces se eliminan antes de indexar.</dd></div>
+      <div><dt><a href="../../../glosario/#busqueda-hibrida">Búsqueda híbrida</a></dt><dd>Combinación de búsqueda léxica y semántica para aprovechar lo mejor de ambas.</dd></div>
+    </dl>
+
+    <h2 id="nivel-evidencia">Nivel de evidencia de las afirmaciones principales</h2>
+    <div class="table-wrap" tabindex="0">
+      <table class="evidence-table">
+        <thead><tr><th scope="col">Afirmación</th><th scope="col">Nivel</th><th scope="col">Tipo</th><th scope="col">Fuentes</th></tr></thead>
+        <tbody>
+          <tr><td>BM25 suma, para cada término de la consulta, IDF × frecuencia saturada normalizada por longitud.</td><td><span class="evidence-badge ev-A">A</span></td><td>Definición del algoritmo</td><td><a href="#fuente-S010">Robertson y Zaragoza, 2009</a>, <a href="#fuente-S012">Lucene BM25Similarity</a></td></tr>
+          <tr><td>BM25 es la similitud por defecto de Elasticsearch, con k1 = 1,2 y b = 0,75.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial</td><td><a href="#fuente-S013">Elasticsearch, similarity</a>, <a href="#fuente-S012">Lucene BM25Similarity</a></td></tr>
+          <tr><td>BM25 es una línea base robusta en recuperación fuera de dominio (zero-shot); muchos modelos densos no la superan en todos los conjuntos de datos.</td><td><span class="evidence-badge ev-B">B</span></td><td>Investigación revisada (2021)</td><td><a href="#fuente-S014">Thakur et al., 2021</a></td></tr>
+          <tr><td>Repetir un término aporta cada vez menos puntuación en BM25 (saturación).</td><td><span class="evidence-badge ev-A">A</span></td><td>Propiedad matemática de la fórmula</td><td><a href="#fuente-S010">Robertson y Zaragoza, 2009</a>, <a href="#fuente-S013">Elasticsearch, similarity</a></td></tr>
+          <tr><td>Añadir keyword stuffing a un contenido no mejoró su visibilidad en el motor experimental de GEO-bench.</td><td><span class="evidence-badge ev-B">B</span></td><td>Estudio GEO (entorno experimental)</td><td><a href="#fuente-S001">Aggarwal et al., 2024</a></td></tr>
+          <tr><td>Los motores generativos comerciales (ChatGPT, Gemini, Claude, Perplexity, AI Overviews) usan BM25 para seleccionar fuentes.</td><td><span class="evidence-badge ev-D">D</span></td><td>No documentado públicamente</td><td>—</td></tr>
+          <tr><td>Usar la terminología exacta de los usuarios (normas, referencias, modelos) puede favorecer la recuperación en sistemas que incluyen un componente léxico.</td><td><span class="evidence-badge ev-C">C</span></td><td>Hipótesis profesional coherente con el mecanismo</td><td><a href="#fuente-S010">Robertson y Zaragoza, 2009</a>, <a href="#fuente-S014">Thakur et al., 2021</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend-evidence"><span class="evidence-badge ev-A">A</span> Confirmado oficialmente · <span class="evidence-badge ev-B">B</span> Respaldado por evidencia empírica · <span class="evidence-badge ev-C">C</span> Hipótesis razonable · <span class="evidence-badge ev-D">D</span> Especulación o evidencia insuficiente</p>
+
+    <h2 id="fuentes">Fuentes bibliográficas</h2>
+    <ol class="source-list">
+      <li id="fuente-S010">
+        <p class="src-title"><a href="https://nowpublishers.com/article/Details/INR-019" rel="noopener noreferrer" target="_blank">The Probabilistic Relevance Framework: BM25 and Beyond<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Stephen Robertson, Hugo Zaragoza · Foundations and Trends in Information Retrieval 3(4), 333-389 · DOI 10.1561/1500000019 · 2009-12-17 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Fundamentos teóricos de BM25: saturación de la frecuencia de término, normalización por longitud y ponderación IDF; extensión BM25F para documentos con campos.</p>
+        <p><strong>Limitaciones:</strong> Texto teórico; no describe implementaciones comerciales actuales.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S011">
+        <p class="src-title"><a href="https://www.doi.org/10.1108/EB026526" rel="noopener noreferrer" target="_blank">A Statistical Interpretation of Term Specificity and Its Application in Retrieval<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Karen Spärck Jones · Journal of Documentation 28(1), 11-21 · DOI 10.1108/eb026526 · 1972-01 · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> Los términos que aparecen en menos documentos de la colección son más discriminantes y deben pesar más en la recuperación.</p>
+        <p><strong>Limitaciones:</strong> Experimentos con colecciones de prueba de la época; texto completo de pago.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S012">
+        <p class="src-title"><a href="https://lucene.apache.org/core/10_4_0/core/org/apache/lucene/search/similarities/BM25Similarity.html" rel="noopener noreferrer" target="_blank">Class BM25Similarity (Apache Lucene 10.4.0)<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Apache Software Foundation · Apache Lucene · Versión 10.4.0 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> IDF implementado como log(1 + (N − n + 0,5) / (n + 0,5)); valores por defecto k1 = 1,2 y b = 0,75.</p>
+        <p><strong>Limitaciones:</strong> Documenta una implementación concreta; otras variantes de BM25 usan fórmulas de IDF distintas.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S013">
+        <p class="src-title"><a href="https://elastic.co/guide/en/elasticsearch/reference/current/index-modules-similarity.html" rel="noopener noreferrer" target="_blank">Similarity settings (Elasticsearch Reference)<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Elastic · Elastic · Documentación vigente · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> BM25 es la similitud por defecto; k1 controla la saturación no lineal de la frecuencia de término (1,2 por defecto) y b el grado de normalización por longitud (0,75 por defecto).</p>
+        <p><strong>Limitaciones:</strong> Documenta un producto concreto.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S014">
+        <p class="src-title"><a href="https://arxiv.org/abs/2104.08663" rel="noopener noreferrer" target="_blank">BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Nandan Thakur, Nils Reimers, Andreas Rücklé, Abhishek Srivastava, Iryna Gurevych · NeurIPS 2021 (Datasets and Benchmarks) · arXiv · 2021-04-17 (v1) · 2021-10-21 (v4) · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> BM25 es una línea base robusta; los modelos densos y dispersos aprendidos a menudo no la superan fuera de su dominio; reranking y late interaction obtienen mejores resultados a mayor coste.</p>
+        <p><strong>Limitaciones:</strong> Resultados de 2021; los modelos de embeddings han mejorado desde entonces.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S001">
+        <p class="src-title"><a href="https://arxiv.org/abs/2311.09735" rel="noopener noreferrer" target="_blank">GEO: Generative Engine Optimization<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Pranjal Aggarwal, Vishvak Murahari, Tanmay Rajpurohit, Ashwin Kalyan, Karthik Narasimhan, Ameet Deshpande · KDD 2024 (ACM SIGKDD) · arXiv · 2023-11-16 (v1) · 2024-06-28 (v3) · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> Definición académica de GEO; métricas Position-Adjusted Word Count y Subjective Impression; mejores resultados para añadir citas textuales y estadísticas; el keyword stuffing no mejora la visibilidad.</p>
+        <p><strong>Limitaciones:</strong> Motor experimental simplificado (top-5 de Google + gpt-3.5-turbo); métricas definidas por los propios autores; consultas mayoritariamente informacionales; modelos de 2023-2024; sin competencia real ni efectos de ranking.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S004">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener noreferrer" target="_blank">Optimizing your website for generative AI features on Google Search<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google Search Central · Google · 2026-12-02 (actualización) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Para ser elegible basta con estar indexado y apto para mostrarse con snippet; llms.txt y marcado especial no son necesarios; define el query fan-out; advierte contra crear páginas para variaciones de fan-out.</p>
+        <p><strong>Limitaciones:</strong> Solo aplica a Google Search.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S009">
+        <p class="src-title"><a href="https://arxiv.org/pdf/2601.16858" rel="noopener noreferrer" target="_blank">Navigating the Shift: A Comparative Analysis of Web Search and Generative AI Response Generation<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Mahe Chen, Xiaoxuan Wang, Kaiwen Chen, Nick Koudas · Universidad de Toronto · Workshop EDBT/ICDT 2026 · 2026-03 · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> Bajo solapamiento con el top-10 de Google; para entidades populares predomina el conocimiento preentrenado y para entidades de nicho la recuperación determina la respuesta.</p>
+        <p><strong>Limitaciones:</strong> Workshop; modelos y sectores concretos.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+    </ol>
+
+    <h2 id="fecha-revision">Fecha de última revisión</h2>
+    <p>Contenido revisado el <time datetime="2026-12-21">2026-12-21</time>. Esta lección contiene información de <strong>caducidad baja</strong>.</p>
+
+    <h2 id="relacionadas">Contenidos relacionados</h2>
+    <ul class="related-list">
+<li>3.1 Fundamentos de Information Retrieval: rastreo, indexación y recuperación <span class="tag tag-muted">en preparación</span></li><li>3.3 Búsqueda semántica: dense retrieval, similitud coseno y vector databases <span class="tag tag-muted">en preparación</span></li><li>3.4 Sparse, dense y hybrid search <span class="tag tag-muted">en preparación</span></li><li>3.5 Chunking y passage retrieval <span class="tag tag-muted">en preparación</span></li><li>9.1 Cómo se recuperan fragmentos: answer-first y contenidos autocontenidos <span class="tag tag-muted">en preparación</span></li><li>13.3 Documentación técnica: fichas, especificaciones, certificaciones, normativas, capacidades y catálogos PDF <span class="tag tag-muted">en preparación</span></li><li><a href="../../../simuladores/bm25/">Simulador: Simulador BM25</a> (versión a pantalla completa)</li>    </ul>
+  </div>
+
+  <nav class="pager" aria-label="Lecciones anterior y siguiente">
+<a class="pager-link prev" href="../../../modulos/m03-recuperacion-informacion-rag/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg><span><small>Volver</small>Módulo 3</span></a><a class="pager-link next" href="../../../programa/"><span><small>Siguiente</small>Programa formativo</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></a>  </nav>
+</article>
+<script type="application/json" id="page-terms">{"bm25": {"def": "F\u00f3rmula de relevancia l\u00e9xica que punt\u00faa un documento seg\u00fan cu\u00e1ntas veces contiene las palabras de la consulta, lo raras que son esas palabras y lo largo que es el documento.", "term": "BM25"}, "busqueda-hibrida": {"def": "Combinaci\u00f3n de b\u00fasqueda l\u00e9xica y sem\u00e1ntica para aprovechar lo mejor de ambas.", "term": "B\u00fasqueda h\u00edbrida"}, "busqueda-lexica": {"def": "B\u00fasqueda que compara las palabras exactas (o normalizadas) de la consulta con las de los documentos.", "term": "B\u00fasqueda l\u00e9xica"}, "idf": {"def": "Medida de lo rara que es una palabra en la colecci\u00f3n. Cuanto menos documentos la contienen, m\u00e1s peso tiene.", "term": "Frecuencia inversa de documento"}, "indice-invertido": {"def": "Estructura que, para cada palabra, guarda la lista de documentos donde aparece. Es como el \u00edndice alfab\u00e9tico al final de un libro.", "term": "\u00cdndice invertido"}, "normalizacion-longitud": {"def": "Ajuste que evita que los documentos largos ganen solo por contener m\u00e1s palabras.", "term": "Normalizaci\u00f3n por longitud"}, "recuperacion-informacion": {"def": "Disciplina que estudia c\u00f3mo encontrar, en una colecci\u00f3n grande, los documentos que responden a una necesidad de informaci\u00f3n.", "term": "Recuperaci\u00f3n de informaci\u00f3n"}, "saturacion-tf": {"def": "Idea de que repetir una palabra aporta cada vez menos relevancia.", "term": "Saturaci\u00f3n de la frecuencia de t\u00e9rmino"}, "stemming": {"def": "Reducir las palabras a una ra\u00edz com\u00fan para que \u00abv\u00e1lvula\u00bb y \u00abv\u00e1lvulas\u00bb coincidan.", "term": "Stemming"}, "stopwords": {"def": "Palabras muy frecuentes y poco informativas (\u00abde\u00bb, \u00abla\u00bb, \u00abque\u00bb) que a veces se eliminan antes de indexar.", "term": "Palabras vac\u00edas"}, "tf": {"def": "N\u00famero de veces que una palabra aparece en un documento.", "term": "Frecuencia de t\u00e9rmino"}, "tf-idf": {"def": "Forma cl\u00e1sica de puntuar palabras: frecuente en el documento y rara en la colecci\u00f3n = importante.", "term": "TF-IDF"}, "token": {"def": "Unidad m\u00ednima en que se divide un texto para procesarlo: una palabra, parte de una palabra o un signo.", "term": "Token"}}</script>
+<script type="application/json" id="ia-context">{"block": "Fundamentos del GEO", "concepts": ["Recuperaci\u00f3n de informaci\u00f3n", "\u00cdndice invertido", "B\u00fasqueda l\u00e9xica", "Frecuencia de t\u00e9rmino", "Frecuencia inversa de documento", "TF-IDF", "BM25", "Saturaci\u00f3n de la frecuencia de t\u00e9rmino", "Normalizaci\u00f3n por longitud", "Stemming", "Palabras vac\u00edas", "B\u00fasqueda h\u00edbrida"], "course": "GEO Academy", "lesson": "Lecci\u00f3n 3.2. B\u00fasqueda l\u00e9xica: TF-IDF y BM25", "module": "M\u00f3dulo 3. Recuperaci\u00f3n de informaci\u00f3n y RAG", "objectives": ["Explicar qu\u00e9 miden la frecuencia de t\u00e9rmino y la frecuencia inversa de documento y por qu\u00e9 se combinan.", "Calcular a mano la puntuaci\u00f3n BM25 de un documento sencillo e interpretar cada componente.", "Predecir c\u00f3mo cambia un ranking al modificar los par\u00e1metros k1 y b.", "Explicar por qu\u00e9 repetir una palabra clave tiene rendimientos decrecientes en BM25 y qu\u00e9 limita la b\u00fasqueda l\u00e9xica (el desajuste de vocabulario).", "Distinguir lo que est\u00e1 documentado sobre BM25 de lo que se desconoce sobre su uso en motores generativos comerciales."]}</script>
+<script type="application/json" id="quiz-data">{"id": "l3-2", "questions": [{"concepts": ["saturacion-tf", "bm25"], "explanation": "\u003cp\u003eLa saturaci\u00f3n controlada por k1 hace que la contribuci\u00f3n de un t\u00e9rmino tienda a un m\u00e1ximo. Repetir una expresi\u00f3n tiene rendimientos decrecientes y alarga el documento. Adem\u00e1s, el estudio GEO observ\u00f3 que el \u003cem\u003ekeyword stuffing\u003c/em\u003e no mejor\u00f3 la visibilidad en su motor experimental.\u003c/p\u003e", "id": "q1", "label": "Caso pr\u00e1ctico", "lessonLinks": [{"available": true, "title": "3.2 B\u00fasqueda l\u00e9xica: TF-IDF y BM25", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"}, {"available": false, "title": "9.10 Sobreoptimizaci\u00f3n y nivel de evidencia de cada mejora", "url": "../../../modulos/m09-estrategia-contenidos-geo/9-10-sobreoptimizacion-nivel-evidencia-cada-mejora/"}], "lessons": ["3.2", "9.10"], "options": [{"correct": false, "id": "a", "text": "Tiene sentido: la puntuaci\u00f3n crece en proporci\u00f3n al n\u00famero de menciones.", "why": "Eso describe un TF-IDF sin saturaci\u00f3n. En BM25 la contribuci\u00f3n de la frecuencia se aplana: con k1 = 1,2 pasar de 3 a 12 menciones aumenta poco la puntuaci\u00f3n de ese t\u00e9rmino."}, {"correct": true, "id": "b", "text": "Aporta poco: la contribuci\u00f3n de un t\u00e9rmino est\u00e1 limitada a (k1 + 1) \u00d7 IDF y cada menci\u00f3n adicional suma menos. Es mejor a\u00f1adir informaci\u00f3n espec\u00edfica \u00fatil.", "why": "Es la propiedad de saturaci\u00f3n de BM25. Adem\u00e1s, a\u00f1adir texto repetido alarga el documento y aumenta la normalizaci\u00f3n por longitud."}, {"correct": false, "id": "c", "text": "Es perjudicial porque BM25 resta puntos por cada repetici\u00f3n por encima del 2 %.", "why": "BM25 no tiene umbrales de densidad ni penalizaciones por porcentaje. La repetici\u00f3n deja de sumar, pero no resta por s\u00ed misma."}, {"correct": false, "id": "d", "text": "No importa: BM25 solo tiene en cuenta si el t\u00e9rmino aparece o no.", "why": "Eso solo ocurre con k1 = 0. Con los valores habituales, la frecuencia s\u00ed cuenta, aunque con saturaci\u00f3n."}], "prompt": "\u003cp\u003eUn cliente industrial te pide \u00absubir la densidad\u00bb de la expresi\u00f3n \u003cem\u003ev\u00e1lvula de mariposa\u003c/em\u003e en su ficha de producto, de 3 a 12 menciones, porque \u00abas\u00ed los buscadores y las IA entender\u00e1n mejor de qu\u00e9 trata\u00bb. Desde el punto de vista de BM25, \u00bfqu\u00e9 respuesta es m\u00e1s correcta?\u003c/p\u003e", "review": [{"term": "Saturaci\u00f3n de la frecuencia de t\u00e9rmino", "url": "../../../glosario/#saturacion-tf"}, {"term": "BM25", "url": "../../../glosario/#bm25"}], "type": "single"}, {"concepts": ["idf"], "data": "\u003cdiv class=\"table-wrap\" tabindex=\"0\"\u003e\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth\u003eT\u00e9rmino\u003c/th\u003e\n\u003cth\u003eDocumentos que lo contienen\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd\u003eacero\u003c/td\u003e\n\u003ctd\u003e640\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003egalvanizado\u003c/td\u003e\n\u003ctd\u003e210\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eS275JR\u003c/td\u003e\n\u003ctd\u003e35\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eEN 1090\u003c/td\u003e\n\u003ctd\u003e12\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\u003c/div\u003e", "explanation": "\u003cp\u003eLa IDF crece cuanto menos documentos contienen el t\u00e9rmino. Con la f\u00f3rmula de Lucene, la IDF de \u00abEN 1090\u00bb es ln(1 + 988,5 / 12,5) \u2248 4,38, mientras que la de \u00abacero\u00bb es ln(1 + 360,5 / 640,5) \u2248 0,45.\u003c/p\u003e", "id": "q2", "label": "Interpretaci\u00f3n de datos", "lessonLinks": [{"available": true, "title": "3.2 B\u00fasqueda l\u00e9xica: TF-IDF y BM25", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"}], "lessons": ["3.2"], "options": [{"correct": false, "id": "a", "text": "acero", "why": "Aparece en el 64 % de los documentos: es el t\u00e9rmino menos discriminante y el de IDF m\u00e1s baja."}, {"correct": false, "id": "b", "text": "galvanizado", "why": "Es m\u00e1s raro que \u00abacero\u00bb, pero mucho m\u00e1s frecuente que los c\u00f3digos t\u00e9cnicos."}, {"correct": false, "id": "c", "text": "S275JR", "why": "Tiene una IDF alta, pero \u00abEN 1090\u00bb aparece en menos documentos."}, {"correct": true, "id": "d", "text": "EN 1090", "why": "Es el t\u00e9rmino que aparece en menos documentos (12 de 1.000), as\u00ed que su IDF es la m\u00e1s alta."}], "prompt": "\u003cp\u003eEn una colecci\u00f3n de 1.000 fichas t\u00e9cnicas, \u00bfqu\u00e9 t\u00e9rmino tendr\u00e1 mayor IDF?\u003c/p\u003e", "review": [{"term": "Frecuencia inversa de documento", "url": "../../../glosario/#idf"}], "type": "single"}, {"concepts": ["bm25", "normalizacion-longitud"], "explanation": "\u003cp\u003eHay que distinguir entre la definici\u00f3n y las implementaciones documentadas de BM25 (A) y su supuesto uso en motores comerciales, que no est\u00e1 documentado (D).\u003c/p\u003e", "id": "q3", "label": "Respuesta m\u00faltiple", "lessonLinks": [{"available": true, "title": "3.2 B\u00fasqueda l\u00e9xica: TF-IDF y BM25", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"}, {"available": false, "title": "4.2 ChatGPT", "url": "../../../modulos/m04-ecosistema-motores-generativos/4-2-chatgpt/"}, {"available": false, "title": "4.3 Google AI Overviews y AI Mode", "url": "../../../modulos/m04-ecosistema-motores-generativos/4-3-google-ai-overviews-ai-mode/"}], "lessons": ["3.2", "4.2", "4.3"], "options": [{"correct": true, "id": "a", "text": "Es la similitud por defecto de Elasticsearch, con k1 = 1,2 y b = 0,75.", "why": "Lo indica la documentaci\u00f3n oficial de Elasticsearch y de Lucene."}, {"correct": true, "id": "b", "text": "La contribuci\u00f3n de cada t\u00e9rmino tiene un l\u00edmite superior de (k1 + 1) \u00d7 IDF.", "why": "Es una propiedad matem\u00e1tica de la f\u00f3rmula: cuando tf crece, la fracci\u00f3n tiende a (k1 + 1)."}, {"correct": false, "id": "c", "text": "ChatGPT usa BM25 con k1 = 1,2 para elegir qu\u00e9 p\u00e1ginas cita.", "why": "No hay documentaci\u00f3n p\u00fablica de OpenAI que lo indique. Afirmarlo ser\u00eda especulaci\u00f3n (nivel D)."}, {"correct": false, "id": "d", "text": "Google AI Overviews ordena las fuentes con BM25F.", "why": "Google documenta el query fan-out y los requisitos de elegibilidad, pero no sus funciones de relevancia internas."}, {"correct": true, "id": "e", "text": "Con b = 0 la longitud del documento deja de influir en la puntuaci\u00f3n.", "why": "Con b = 0 el factor de longitud se reduce a k1, igual para todos los documentos."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 afirmaciones sobre BM25 est\u00e1n \u003cstrong\u003edocumentadas\u003c/strong\u003e (nivel de evidencia A)? Marca todas las correctas.\u003c/p\u003e", "review": [{"term": "BM25", "url": "../../../glosario/#bm25"}, {"term": "Normalizaci\u00f3n por longitud", "url": "../../../glosario/#normalizacion-longitud"}], "type": "multiple"}, {"concepts": ["idf"], "explanation": "\u003cp\u003eIDF = ln(1 + (N \u2212 n + 0,5)/(n + 0,5)) depende del n\u00famero de documentos de la colecci\u00f3n (N) y de cu\u00e1ntos contienen el t\u00e9rmino (n).\u003c/p\u003e", "id": "q4", "label": "Verdadero o falso", "lessonLinks": [{"available": true, "title": "3.2 B\u00fasqueda l\u00e9xica: TF-IDF y BM25", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"}], "lessons": ["3.2"], "options": [{"correct": false, "id": "v", "text": "Verdadero", "why": "La IDF depende de N y de n, que son propiedades de la colecci\u00f3n."}, {"correct": true, "id": "f", "text": "Falso", "why": "El mismo t\u00e9rmino puede ser raro en la web y muy com\u00fan en el sitio de un fabricante especializado. Su IDF cambia con la colecci\u00f3n."}], "prompt": "\u003cp\u003e\u00abLa IDF de un t\u00e9rmino es una propiedad fija de ese t\u00e9rmino, igual en cualquier colecci\u00f3n de documentos.\u00bb\u003c/p\u003e", "review": [{"term": "Frecuencia inversa de documento", "url": "../../../glosario/#idf"}], "type": "truefalse"}, {"concepts": ["bm25", "saturacion-tf", "normalizacion-longitud", "idf", "stemming"], "explanation": "\u003cp\u003eLos par\u00e1metros k1 y b modelan la frecuencia y la longitud; la IDF modela la rareza en la colecci\u00f3n; avgdl es la referencia de longitud; el analizador decide qu\u00e9 t\u00e9rminos existen.\u003c/p\u003e", "id": "q5", "label": "Asociaci\u00f3n de conceptos", "lessonLinks": [{"available": true, "title": "3.2 B\u00fasqueda l\u00e9xica: TF-IDF y BM25", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"}], "lessons": ["3.2"], "pairs": [{"left": "k1", "right": "Controla la saturaci\u00f3n de la frecuencia de t\u00e9rmino"}, {"left": "b", "right": "Controla cu\u00e1nto penaliza la longitud del documento"}, {"left": "IDF", "right": "Da m\u00e1s peso a los t\u00e9rminos raros en la colecci\u00f3n"}, {"left": "avgdl", "right": "Longitud media que sirve de referencia para normalizar"}, {"left": "Analizador", "right": "Convierte el texto en t\u00e9rminos (min\u00fasculas, stemming, palabras vac\u00edas)"}], "prompt": "\u003cp\u003eAsocia cada elemento de BM25 con su funci\u00f3n.\u003c/p\u003e", "review": [{"term": "BM25", "url": "../../../glosario/#bm25"}, {"term": "Saturaci\u00f3n de la frecuencia de t\u00e9rmino", "url": "../../../glosario/#saturacion-tf"}, {"term": "Normalizaci\u00f3n por longitud", "url": "../../../glosario/#normalizacion-longitud"}, {"term": "Frecuencia inversa de documento", "url": "../../../glosario/#idf"}, {"term": "Stemming", "url": "../../../glosario/#stemming"}], "type": "match"}, {"concepts": ["indice-invertido", "bm25"], "explanation": "\u003cp\u003eLa consulta se analiza con el mismo analizador que los documentos, el \u00edndice invertido limita el c\u00e1lculo a los documentos candidatos, se punt\u00faa t\u00e9rmino a t\u00e9rmino y se ordena por la suma.\u003c/p\u003e", "id": "q6", "items": ["Recibir la consulta del usuario", "Analizar la consulta (min\u00fasculas, tokens, stemming)", "Localizar en el \u00edndice invertido los documentos que contienen cada t\u00e9rmino", "Calcular la contribuci\u00f3n de cada t\u00e9rmino (IDF \u00d7 frecuencia saturada y normalizada)", "Sumar las contribuciones y ordenar los documentos por puntuaci\u00f3n"], "label": "Ordenaci\u00f3n de procesos", "lessonLinks": [{"available": false, "title": "3.1 Fundamentos de Information Retrieval: rastreo, indexaci\u00f3n y recuperaci\u00f3n", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-1-fundamentos-information-retrieval-rastreo-indexacion/"}, {"available": true, "title": "3.2 B\u00fasqueda l\u00e9xica: TF-IDF y BM25", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"}], "lessons": ["3.1", "3.2"], "prompt": "\u003cp\u003eOrdena los pasos de una b\u00fasqueda l\u00e9xica con BM25, del primero al \u00faltimo.\u003c/p\u003e", "review": [{"term": "\u00cdndice invertido", "url": "../../../glosario/#indice-invertido"}, {"term": "BM25", "url": "../../../glosario/#bm25"}], "type": "order"}, {"concepts": ["normalizacion-longitud"], "explanation": "\u003cp\u003eEl factor correcto es K = k1 \u00b7 (1 \u2212 b + b \u00b7 dl/avgdl). Un documento m\u00e1s largo que la media obtiene un K mayor y, por tanto, una contribuci\u00f3n menor para la misma frecuencia.\u003c/p\u003e", "id": "q7", "label": "Identificaci\u00f3n de errores", "lessonLinks": [{"available": true, "title": "3.2 B\u00fasqueda l\u00e9xica: TF-IDF y BM25", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"}], "lessons": ["3.2"], "options": [{"correct": true, "id": "a", "text": "El cociente de longitudes est\u00e1 invertido: debe ser dl / avgdl.", "why": "Con avgdl / dl, los documentos largos tendr\u00edan un factor menor y ser\u00edan favorecidos, justo lo contrario de lo que pretende la normalizaci\u00f3n."}, {"correct": false, "id": "b", "text": "Falta multiplicar el resultado por la longitud del documento.", "why": "BM25 no multiplica por la longitud; la longitud solo interviene en el factor de normalizaci\u00f3n."}, {"correct": false, "id": "c", "text": "El t\u00e9rmino (k1 + 1) hace que la f\u00f3rmula no sature.", "why": "(k1 + 1) es una constante que escala la puntuaci\u00f3n sin cambiar el orden; la saturaci\u00f3n viene del denominador tf + K."}, {"correct": false, "id": "d", "text": "La IDF deber\u00eda sumarse en lugar de multiplicarse.", "why": "En BM25 la IDF multiplica la frecuencia saturada de cada t\u00e9rmino."}], "prompt": "\u003cp\u003eEste fragmento pretende calcular la contribuci\u00f3n BM25 de un t\u00e9rmino. \u00bfCu\u00e1l es el error?\u003c/p\u003e\n\u003cdiv class=\"code-block\"\u003e\u003cbutton type=\"button\" class=\"copy-btn\" aria-label=\"Copiar c\u00f3digo\"\u003e\u003csvg class=\"icon\" aria-hidden=\"true\" focusable=\"false\"\u003e\u003cuse href=\"#i-copy\"\u003e\u003c/use\u003e\u003c/svg\u003e\u003cspan\u003eCopiar\u003c/span\u003e\u003c/button\u003e\u003cdiv class=\"hl\"\u003e\u003cpre\u003e\u003ccode\u003e\u003cspan class=\"n\"\u003eK\u003c/span\u003e \u003cspan class=\"o\"\u003e=\u003c/span\u003e \u003cspan class=\"n\"\u003ek1\u003c/span\u003e \u003cspan class=\"o\"\u003e*\u003c/span\u003e \u003cspan class=\"p\"\u003e(\u003c/span\u003e\u003cspan class=\"mi\"\u003e1\u003c/span\u003e \u003cspan class=\"o\"\u003e-\u003c/span\u003e \u003cspan class=\"n\"\u003eb\u003c/span\u003e \u003cspan class=\"o\"\u003e+\u003c/span\u003e \u003cspan class=\"n\"\u003eb\u003c/span\u003e \u003cspan class=\"o\"\u003e*\u003c/span\u003e \u003cspan class=\"n\"\u003eavgdl\u003c/span\u003e \u003cspan class=\"o\"\u003e/\u003c/span\u003e \u003cspan class=\"n\"\u003edl\u003c/span\u003e\u003cspan class=\"p\"\u003e)\u003c/span\u003e\n\u003cspan class=\"n\"\u003econtribucion\u003c/span\u003e \u003cspan class=\"o\"\u003e=\u003c/span\u003e \u003cspan class=\"n\"\u003eidf\u003c/span\u003e \u003cspan class=\"o\"\u003e*\u003c/span\u003e \u003cspan class=\"n\"\u003etf\u003c/span\u003e \u003cspan class=\"o\"\u003e*\u003c/span\u003e \u003cspan class=\"p\"\u003e(\u003c/span\u003e\u003cspan class=\"n\"\u003ek1\u003c/span\u003e \u003cspan class=\"o\"\u003e+\u003c/span\u003e \u003cspan class=\"mi\"\u003e1\u003c/span\u003e\u003cspan class=\"p\"\u003e)\u003c/span\u003e \u003cspan class=\"o\"\u003e/\u003c/span\u003e \u003cspan class=\"p\"\u003e(\u003c/span\u003e\u003cspan class=\"n\"\u003etf\u003c/span\u003e \u003cspan class=\"o\"\u003e+\u003c/span\u003e \u003cspan class=\"n\"\u003eK\u003c/span\u003e\u003cspan class=\"p\"\u003e)\u003c/span\u003e\n\u003c/code\u003e\u003c/pre\u003e\u003c/div\u003e\u003c/div\u003e", "review": [{"term": "Normalizaci\u00f3n por longitud", "url": "../../../glosario/#normalizacion-longitud"}], "type": "single"}, {"concepts": ["normalizacion-longitud", "bm25"], "data": "\u003cdiv class=\"table-wrap\" tabindex=\"0\"\u003e\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth\u003eDocumento\u003c/th\u003e\n\u003cth\u003eConfiguraci\u00f3n A\u003c/th\u003e\n\u003cth\u003eConfiguraci\u00f3n B\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd\u003eFicha t\u00e9cnica (22 t\u00e9rminos)\u003c/td\u003e\n\u003ctd\u003e2,596\u003c/td\u003e\n\u003ctd\u003e2,556\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eCat\u00e1logo general (44 t\u00e9rminos)\u003c/td\u003e\n\u003ctd\u003e1,006\u003c/td\u003e\n\u003ctd\u003e1,376\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\u003c/div\u003e\n\u003cp\u003eLa longitud media de la colecci\u00f3n es de 23 t\u00e9rminos.\u003c/p\u003e", "explanation": "\u003cp\u003eSon los valores del caso del fabricante: A es la configuraci\u00f3n por defecto (b = 0,75) y B usa b = 0. El documento largo es el m\u00e1s beneficiado cuando la longitud deja de penalizar.\u003c/p\u003e", "id": "q8", "label": "Interpretaci\u00f3n de datos", "lessonLinks": [{"available": true, "title": "3.2 B\u00fasqueda l\u00e9xica: TF-IDF y BM25", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"}], "lessons": ["3.2"], "options": [{"correct": false, "id": "a", "text": "En B se ha subido k1.", "why": "Subir k1 aumentar\u00eda el efecto de las repeticiones, pero no explicar\u00eda que el documento largo sea el que m\u00e1s mejora."}, {"correct": true, "id": "b", "text": "En B se ha bajado b, posiblemente a 0.", "why": "El documento de longitud casi media apenas cambia, mientras que el que dobla la media mejora claramente: es la firma de reducir la normalizaci\u00f3n por longitud."}, {"correct": false, "id": "c", "text": "En B se ha cambiado la f\u00f3rmula de la IDF.", "why": "Un cambio en la IDF afectar\u00eda a todos los documentos que comparten t\u00e9rminos, no de forma selectiva seg\u00fan su longitud."}, {"correct": false, "id": "d", "text": "En B se han eliminado las palabras vac\u00edas.", "why": "Eso cambiar\u00eda las longitudes de todos los documentos y probablemente el orden, no favorecer\u00eda espec\u00edficamente al m\u00e1s largo."}], "prompt": "\u003cp\u003eCon la misma consulta y la misma colecci\u00f3n, un analista obtiene estos resultados al cambiar un par\u00e1metro:\u003c/p\u003e", "review": [{"term": "Normalizaci\u00f3n por longitud", "url": "../../../glosario/#normalizacion-longitud"}, {"term": "BM25", "url": "../../../glosario/#bm25"}], "type": "single"}, {"concepts": ["busqueda-lexica", "busqueda-hibrida"], "explanation": "\u003cp\u003eEs el problema de \u003cem\u003evocabulary mismatch\u003c/em\u003e que motiva la b\u00fasqueda sem\u00e1ntica e h\u00edbrida. Profesionalmente, la acci\u00f3n correcta es que el contenido use tambi\u00e9n el vocabulario del comprador, sin repetici\u00f3n artificial.\u003c/p\u003e", "id": "q9", "label": "Caso pr\u00e1ctico", "lessonLinks": [{"available": true, "title": "3.2 B\u00fasqueda l\u00e9xica: TF-IDF y BM25", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"}, {"available": false, "title": "3.3 B\u00fasqueda sem\u00e1ntica: dense retrieval, similitud coseno y vector databases", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-3-busqueda-semantica-dense-retrieval-similitud/"}, {"available": false, "title": "3.4 Sparse, dense y hybrid search", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-4-sparse-dense-hybrid-search/"}], "lessons": ["3.2", "3.3", "3.4"], "options": [{"correct": true, "id": "a", "text": "Desajuste de vocabulario: la gu\u00eda no contiene \u00abEN 1090\u00bb. Conviene incorporar la referencia de forma natural donde aporte (por ejemplo, al explicar la norma aplicable).", "why": "BM25 solo punt\u00faa t\u00e9rminos coincidentes. Mencionar la norma donde es pertinente mejora la coincidencia l\u00e9xica sin degradar el texto."}, {"correct": false, "id": "b", "text": "La gu\u00eda es demasiado corta; hay que ampliarla a 5.000 palabras.", "why": "La longitud no resuelve la falta del t\u00e9rmino. Adem\u00e1s, en BM25 un documento m\u00e1s largo que la media se penaliza."}, {"correct": false, "id": "c", "text": "La IDF de \u00abcertificaci\u00f3n\u00bb es negativa en esa colecci\u00f3n.", "why": "Con la variante de Lucene la IDF nunca es negativa. Y la gu\u00eda s\u00ed contiene \u00abcertificaci\u00f3n\u00bb."}, {"correct": false, "id": "d", "text": "BM25 penaliza las gu\u00edas frente a las fichas t\u00e9cnicas.", "why": "BM25 no conoce tipos de p\u00e1gina; solo t\u00e9rminos, frecuencias y longitudes."}], "prompt": "\u003cp\u003eUna gu\u00eda excelente sobre \u00abc\u00f3mo certificar estructuras de acero\u00bb no aparece entre los primeros resultados l\u00e9xicos para la consulta \u00abcertificaci\u00f3n EN 1090\u00bb. \u00bfCu\u00e1l es la explicaci\u00f3n m\u00e1s probable y la acci\u00f3n m\u00e1s adecuada?\u003c/p\u003e", "review": [{"term": "B\u00fasqueda l\u00e9xica", "url": "../../../glosario/#busqueda-lexica"}, {"term": "B\u00fasqueda h\u00edbrida", "url": "../../../glosario/#busqueda-hibrida"}], "type": "single"}, {"concepts": ["bm25", "busqueda-semantica"], "explanation": "\u003cp\u003eBEIR es una evidencia de nivel B sobre el rendimiento comparativo de recuperadores. No permite inferir qu\u00e9 usan los motores comerciales.\u003c/p\u003e", "id": "q10", "label": "Respuesta \u00fanica", "lessonLinks": [{"available": true, "title": "3.2 B\u00fasqueda l\u00e9xica: TF-IDF y BM25", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"}, {"available": false, "title": "3.3 B\u00fasqueda sem\u00e1ntica: dense retrieval, similitud coseno y vector databases", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-3-busqueda-semantica-dense-retrieval-similitud/"}], "lessons": ["3.2", "3.3"], "options": [{"correct": false, "id": "a", "text": "Los modelos densos superan a BM25 en todos los conjuntos de datos.", "why": "BEIR mostr\u00f3 lo contrario: muchos modelos densos no superaban a BM25 fuera de su dominio de entrenamiento."}, {"correct": true, "id": "b", "text": "BM25 es una l\u00ednea base robusta en evaluaci\u00f3n zero-shot, y los modelos de reranking obtuvieron los mejores resultados medios a mayor coste.", "why": "Es la conclusi\u00f3n principal de los autores sobre BM25 y los rerankers."}, {"correct": false, "id": "c", "text": "BM25 dej\u00f3 de usarse en investigaci\u00f3n a partir de 2021.", "why": "Sigue siendo la l\u00ednea base est\u00e1ndar."}, {"correct": false, "id": "d", "text": "BEIR demuestra que los motores generativos comerciales usan BM25.", "why": "BEIR eval\u00faa modelos de recuperaci\u00f3n en conjuntos de datos p\u00fablicos; no dice nada de motores comerciales."}], "prompt": "\u003cp\u003eSeg\u00fan el benchmark BEIR (Thakur et al., 2021), \u00bfqu\u00e9 afirmaci\u00f3n es correcta?\u003c/p\u003e", "review": [{"term": "BM25", "url": "../../../glosario/#bm25"}, {"term": "B\u00fasqueda sem\u00e1ntica", "url": "../../../glosario/#busqueda-semantica"}], "type": "single"}, {"concepts": ["busqueda-hibrida", "busqueda-semantica", "busqueda-lexica"], "id": "q11", "label": "Pregunta abierta", "lessonLinks": [{"available": true, "title": "3.2 B\u00fasqueda l\u00e9xica: TF-IDF y BM25", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"}, {"available": false, "title": "3.4 Sparse, dense y hybrid search", "url": "../../../modulos/m03-recuperacion-informacion-rag/3-4-sparse-dense-hybrid-search/"}], "lessons": ["3.2", "3.4"], "model": "\u003cp\u003eUna respuesta orientativa: \u00abEs cierto que muchos sistemas de b\u00fasqueda con IA usan representaciones sem\u00e1nticas (embeddings) que captan sin\u00f3nimos y par\u00e1frasis. Pero no sabemos qu\u00e9 combinaci\u00f3n de se\u00f1ales usa cada motor comercial, porque no lo han publicado. En investigaci\u00f3n, la b\u00fasqueda l\u00e9xica (BM25) sigue siendo una referencia robusta, y en la pr\u00e1ctica es habitual combinar ambas (b\u00fasqueda h\u00edbrida). Adem\u00e1s, los t\u00e9rminos exactos, como normas, referencias o modelos, son justo donde los embeddings pueden ser menos fiables. Por eso recomendamos que nuestras p\u00e1ginas usen con naturalidad el vocabulario real de los compradores, sin repetirlo artificialmente. Es una buena pr\u00e1ctica SEO consolidada y una hip\u00f3tesis razonable para GEO, no una garant\u00eda.\u00bb\u003c/p\u003e", "prompt": "\u003cp\u003eUn director de marketing te dice: \u00abSi las IA usan embeddings, ya no hace falta preocuparse por las palabras exactas\u00bb. Redacta una respuesta de 5 a 8 l\u00edneas, rigurosa y sin exagerar, que puedas enviarle.\u003c/p\u003e", "review": [{"term": "B\u00fasqueda h\u00edbrida", "url": "../../../glosario/#busqueda-hibrida"}, {"term": "B\u00fasqueda sem\u00e1ntica", "url": "../../../glosario/#busqueda-semantica"}, {"term": "B\u00fasqueda l\u00e9xica", "url": "../../../glosario/#busqueda-lexica"}], "rubric": ["Reconoce que los sistemas sem\u00e1nticos captan sin\u00f3nimos y par\u00e1frasis.", "Indica que no est\u00e1 documentado qu\u00e9 se\u00f1ales usa cada motor comercial.", "Menciona la b\u00fasqueda h\u00edbrida o la vigencia de la b\u00fasqueda l\u00e9xica, con alguna base (por ejemplo, BEIR).", "Se\u00f1ala el caso de los t\u00e9rminos exactos (c\u00f3digos, normas, referencias).", "Recomienda usar el vocabulario del comprador sin repetici\u00f3n artificial.", "No promete resultados ni usa lenguaje absoluto."], "type": "open"}], "title": "Evaluaci\u00f3n de la lecci\u00f3n 3.2"}</script>    <footer class="site-footer">
+      <p><strong>GEO Academy</strong> · Formación profesional avanzada en Generative Engine Optimization.</p>
+      <p>Formación abierta y gratuita. Sin cuentas, sin cookies, sin seguimiento: no se guarda ningún progreso ni resultado. <a href="../../../acerca/">Metodología, evidencia y privacidad</a>.</p>
+      <p class="muted">Versión 0.2.0. Las afirmaciones sobre plataformas indican su fecha de consulta y pueden quedar desactualizadas.</p>
+    </footer>
+  </main>
+<aside class="toc" aria-labelledby="toc-title">
+  <p id="toc-title" class="toc-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg> En esta lección</p>
+  <ol>
+    <li><a href="#objetivos">Objetivos y conocimientos previos</a></li>
+<li><a href="#introduccion">Introducción</a>
+    </li><li><a href="#desarrollo-teorico">Desarrollo teórico</a>
+<ol><li><a href="#problema-ordenar-documentos-relevancia">El problema: ordenar documentos por relevancia</a></li><li><a href="#frecuencia-termino-tf-cuanto-aparece-palabra-documento">Frecuencia de término (TF): ¿cuánto aparece la palabra en el documento?</a></li><li><a href="#frecuencia-inversa-documento-idf-cuanto-informa-palabra">Frecuencia inversa de documento (IDF): ¿cuánto informa la palabra?</a></li><li><a href="#tf-idf-primera-combinacion">TF-IDF: la primera combinación</a></li><li><a href="#bm25-saturacion-normalizacion-longitud">BM25: saturación y normalización por longitud</a></li><li><a href="#relacion-seo">Relación con el SEO</a></li><li><a href="#relacion-geo">Relación con el GEO</a></li></ol>    </li><li><a href="#explicacion-tecnica-avanzada">Explicación técnica avanzada</a>
+<ol><li><a href="#formula">La fórmula</a></li><li><a href="#variantes-idf">Variantes de la IDF</a></li><li><a href="#comportamiento-k1-b-extremos">Comportamiento de k1 y b en los extremos</a></li><li><a href="#limite-superior-termino">Límite superior por término</a></li><li><a href="#bm25f-documentos-campos">BM25F: documentos con campos</a></li><li><a href="#analisis-texto-paso-mas-cambia-resultados">Análisis de texto: el paso que más cambia los resultados</a></li><li><a href="#limitacion-estructural-desajuste-vocabulario">Limitación estructural: el desajuste de vocabulario</a></li><li><a href="#donde-usa-bm25-hoy">Dónde se usa BM25 hoy</a></li></ol>    </li><li><a href="#diagramas-visualizaciones">Diagramas y visualizaciones</a>
+<ol><li><a href="#simulador">Simulador</a></li></ol>    </li><li><a href="#ejemplos">Ejemplos</a>
+    </li><li><a href="#aplicaciones-profesionales">Aplicaciones profesionales</a>
+    </li><li><a href="#ejemplos-implementacion">Ejemplos de implementación</a>
+<ol><li><a href="#analizar-tus-propios-contenidos-bm25-local">Analizar tus propios contenidos con BM25 en local</a></li><li><a href="#configurar-bm25-elasticsearch">Configurar BM25 en Elasticsearch</a></li></ol>    </li><li><a href="#fragmentos-codigo">Fragmentos de código</a>
+<ol><li><a href="#bm25-desde-cero-python">BM25 desde cero en Python</a></li></ol>    </li><li><a href="#comparativas">Comparativas</a>
+<ol><li><a href="#tf-idf-bm25-busqueda-densa-e-hibrida">TF-IDF, BM25, búsqueda densa e híbrida</a></li><li><a href="#efecto-parametros-caso-fabricante">Efecto de los parámetros en el caso del fabricante</a></li></ol>    </li><li><a href="#errores-habituales">Errores habituales</a>
+    </li><li><a href="#mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</a>
+    </li><li><a href="#ejercicio-practico">Ejercicio práctico</a>
+    </li><li><a href="#resumen">Resumen</a>
+    </li>    <li><a href="#evaluacion">Preguntas de evaluación</a></li>
+    <li><a href="#profundizar-ia">Profundizar con IA</a></li>
+    <li><a href="#conceptos-fundamentales">Conceptos fundamentales</a></li>
+    <li><a href="#nivel-evidencia">Nivel de evidencia</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+  </ol>
+</aside>
+</div>
+
+<div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 id="search-title" class="visually-hidden">Buscar</h2>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <input type="search" id="search-input" placeholder="Busca lecciones, conceptos, fuentes…" autocomplete="off" spellcheck="false" aria-describedby="search-help" aria-controls="search-results">
+      <button type="button" class="icon-btn search-close" aria-label="Cerrar búsqueda"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+    </div>
+    <p id="search-help" class="search-help">La búsqueda funciona en tu navegador. Usa ↑ ↓ para moverte y Intro para abrir.</p>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Resultados"></ul>
+  </div>
+</div>
+<script src="../../../assets/js/core.js" defer></script>
+<script src="../../../assets/js/glossary-tips.js" defer></script>
+<script src="../../../assets/js/quiz.js" defer></script><script src="../../../assets/js/ai-prompt.js" defer></script>
+<script src="../../../assets/js/sim/bm25.js" defer></script></body>
+</html>

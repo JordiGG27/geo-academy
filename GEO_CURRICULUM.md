@@ -167,8 +167,8 @@ Cada lección incluye las 26 secciones siguientes. Si una sección no aplica (p.
 | B5 | M18. Auditoría GEO profesional | 8 | 2,0 | 3,0 | 0,5 | 5,5 |
 | B5 | M19. Comercialización de servicios GEO | 6 | 1,6 | 1,5 | 0,3 | 3,4 |
 | B5 | M20. Proyecto final | 7 | 0,4 | 9,6 | 0,0 | 10,0 |
-| — | Evaluaciones acumulativas y examen final | — | — | — | 4,0 | 4,0 |
-| **Total** | | **158** | **53,2** | **52,3** | **13,3** | **118,9** |
+| — | Evaluaciones acumulativas y examen final | — | — | — | 4,3 | 4,3 |
+| **Total** | | **158** | **53,2** | **52,3** | **13,6** | **119,2** |
 
 | Bloque | Horas |
 |---|---:|

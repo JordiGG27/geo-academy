@@ -407,6 +407,7 @@ BLOCKS = [
 
 # Evaluaciones acumulativas (horas)
 CUMULATIVE = [
+ ("Evaluación inicial (diagnóstico)", 1/3),
  ("Evaluación acumulativa Bloque 1", 0.5),
  ("Evaluación acumulativa Bloque 2", 0.5),
  ("Evaluación acumulativa Bloque 3", 0.5),
@@ -415,3 +416,8 @@ CUMULATIVE = [
 ]
 
 LEVELS = {"I": "Intermedio", "A": "Avanzado", "E": "Experto"}
+
+# Estado de desarrollo por lección: código -> (estado, fuentes verificadas, secciones, fecha de revisión)
+STATUS = {
+ "3.2": ("Completa (piloto, pendiente de revisión de Jordi)", "Sí", "26/26", "2026-12-21"),
+}

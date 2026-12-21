@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-wrap">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li><a href="{{ root }}programa/">Programa</a></li><li aria-current="page">Bloque {{ block.num }}</li></ol></nav>
+  <p class="eyebrow">Bloque {{ block.num }} de 5</p>
+  <h1>{{ block.title }}</h1>
+  <ul class="meta-chips"><li>{{ icon('clock')|safe }}<span><strong>{{ hours(block.minutes) }} h</strong> · {{ block.modules|length }} módulos</span></li></ul>
+  <div class="card-grid">
+    {% for m in block.modules %}
+    <a class="card card-link" href="{{ root }}{{ m.url }}">
+      <span class="card-kicker">Módulo {{ m.id }}</span>
+      <span class="card-title">{{ m.title }}</span>
+      <span class="card-text">{{ m.goal }}</span>
+      <span class="card-meta">{{ hours(m.minutes) }} h · {{ m.lessons|length }} lecciones · {{ m.available_count }} disponibles</span>
+    </a>
+    {% endfor %}
+  </div>
+  <h2>Evaluación acumulativa</h2>
+  {% if block.num < 5 %}<p>Al terminar el bloque, una evaluación de 30 minutos integra los módulos con casos profesionales. <span class="tag tag-muted">en preparación</span></p>{% else %}<p>Este bloque culmina con el examen final y el proyecto final.</p>{% endif %}
+</div>
+{% endblock %}

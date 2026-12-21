@@ -1,10 +1,50 @@
-# TESTING.md — Pruebas realizadas
+# TESTING.md: pruebas realizadas
 
-## 2026-12-21 — Programa formativo
+## 2026-12-21: versión 0.2.0 (plataforma base + lección piloto 3.2)
+
+Entorno: Chrome estable (headless) con playwright-core, axe-core 4.x, servidor `python3 -m http.server` sobre `dist/`. Ventana de escritorio 1366×900 y móvil 390×844.
+
+### Resultado global
+- `python3 src/build.py --strict`: 0 avisos (incluye la comprobación de los 13 `h2` obligatorios de la lección).
+- `python3 tests/check_links.py`: 36 páginas, 1906 enlaces internos y anclas correctos. Los únicos dominios externos aparecen en enlaces `<a>` a fuentes (arXiv, Google, OpenAI, Anthropic, Lucene, Elastic, DOI…); ningún script, estilo, fuente ni imagen externa.
+- `node tests/browser_tests.mjs`: **107 de 107 comprobaciones superadas.**
+
+### Qué cubre `browser_tests.mjs`
+| Área | Comprobaciones |
+|---|---|
+| Inicio y páginas principales | Las 13 páginas cargan (inicio, programa, bloque, módulo, lección, simuladores, simulador BM25, evaluaciones, biblioteca, glosario, plantillas, proyecto final, acerca de) |
+| noindex | `<meta name="robots" content="noindex, nofollow">` en todas |
+| Estructura | Un único `h1` por página |
+| Menú | La página actual lleva `aria-current` en el menú lateral |
+| Accesibilidad | axe-core sin infracciones en las 13 páginas, en tema claro y en tema oscuro |
+| Tema | El conmutador cambia a oscuro y vuelve a claro; no se guarda nada |
+| Buscador | Abre con atajo, encuentra resultados sin acentos y Enter navega al resultado |
+| Lección | Migas de pan, objetivos, índice lateral con enlaces, botones de copiar código con confirmación, definiciones emergentes del glosario, desplegables de solución |
+| Simulador BM25 | Valores por defecto (blog 3,004), k1 = 0 (empate 2,069) y b = 0 (catálogo 1,376), iguales a los calculados a mano en la lección |
+| Profundizar con IA | El prompt incluye curso, módulo, lección, objetivos, conceptos y la pregunta escrita |
+| Evaluación | Todo correcto da 10,0 y 100 %; todo incorrecto da 0,0 y recomienda repasar; retroalimentación en las 11 preguntas; explicación de alternativas incorrectas; rúbrica de la abierta; «Comprobar» sin responder pide respuesta; «Repetir» reinicia |
+| Almacenamiento | Instrumentación de `localStorage`, `sessionStorage` y `document.cookie`: ninguna escritura durante toda la sesión de pruebas |
+| Glosario y biblioteca | Los filtros reducen resultados (glosario: 2 visibles al buscar; biblioteca: 8 fuentes con evidencia A) |
+| Responsive | Sin desbordamiento horizontal en lección e inicio a 390 px; el botón de menú abre el menú lateral |
+| Peticiones | Ninguna petición a dominios externos |
+| Consola | Sin errores ni avisos, incluidas infracciones de la CSP |
+
+### Comprobaciones manuales
+- Capturas revisadas a ojo de inicio, lección, simulador y evaluación con resumen.
+- Diagramas SVG de la lección: etiquetas sin solapamientos ni recortes.
+- Cálculos de la lección 3.2 recalculados con un script independiente (ejemplo resuelto, variaciones de k1 y b, ejercicio). El fragmento de Python de la lección se ha ejecutado y su salida coincide con el texto (D1 1.860, D3 0.503, D2 0.455).
+- `file://`: menú, buscador, simulador y evaluación funcionan; las fuentes web se bloquean (limitación del navegador) y se usa la tipografía del sistema.
+
+### Limitaciones de las pruebas
+- Solo Chrome. No se ha probado en Safari, Firefox ni dispositivos iOS/Android reales; el móvil es emulado.
+- axe-core detecta una parte de los problemas de accesibilidad; no sustituye una revisión con lector de pantalla.
+- No hay mediciones de rendimiento con Lighthouse; solo tamaños de archivo (lección ≈ 196 KB sin comprimir).
+- La cabecera `X-Robots-Tag` de `.htaccess` no se puede probar sin un servidor Apache; hay que verificarla tras publicar (`curl -I https://geo.jordigomez.es/robots.txt`).
+- Las pruebas de evaluación cubren la lección 3.2; cada evaluación nueva necesitará su propia comprobación de respuestas correctas.
+
+## 2026-12-21: programa formativo (v0.1.0)
 | Prueba | Resultado |
 |---|---|
-| Suma de horas de `data/curriculum.json` dentro de 80–120 h | Correcto: 118,9 h |
+| Suma de horas de `data/curriculum.json` dentro de 80–120 h | Correcto: 118,9 h (119,2 h tras añadir la evaluación inicial en 0.2.0) |
 | 20 módulos en 5 bloques | Correcto |
 | Cada lección del JSON aparece en `GEO_CURRICULUM.md` y `CONTENT_STATUS.md` | Correcto (158 lecciones; tablas generadas desde la misma fuente) |
-
-No hay pruebas de la plataforma: no existe código todavía.

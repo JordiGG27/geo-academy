@@ -25,7 +25,7 @@
                   {% if l.available %}
                   <a class="nav-link nav-lesson{% if l.code == cur_lesson %} is-current{% endif %}" href="{{ root }}{{ l.url }}"{% if l.code == cur_lesson %} aria-current="page"{% endif %}><span class="nav-code">{{ l.code }}</span><span>{{ l.title }}</span></a>
                   {% else %}
-                  <span class="nav-link nav-lesson is-pending" title="Lección en preparación"><span class="nav-code">{{ l.code }}</span><span>{{ l.title }}</span><span class="pending-dot" aria-label="en preparación"></span></span>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">{{ l.code }}</span><span>{{ l.title }}<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
                   {% endif %}
                 </li>
                 {% endfor %}
@@ -44,5 +44,5 @@
     <li><a class="nav-link{% if section == key %} is-current{% endif %}" href="{{ root }}{{ href }}"{% if section == key %} aria-current="page"{% endif %}>{{ icon(ic)|safe }}<span>{{ label }}</span></a></li>
     {% endfor %}
   </ul>
-  <p class="nav-legend"><span class="pending-dot"></span> Lección en preparación</p>
+  <p class="nav-legend"><span class="pending-dot" aria-hidden="true"></span> Lección en preparación</p>
 </nav>

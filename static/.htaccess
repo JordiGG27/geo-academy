@@ -1,0 +1,6 @@
+# GEO Academy: evita la indexación también de los archivos que no son HTML
+# (CSV, JSON, Markdown descargables). Solo actúa en Apache con mod_headers.
+# El build lo elimina automáticamente si data/site.json tiene "noindex": false.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

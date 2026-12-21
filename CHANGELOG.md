@@ -1,10 +1,31 @@
 # CHANGELOG.md
 
+## [0.2.0] — 2026-12-21
+### Añadido
+- Generador estático `src/build.py` (Python, solo desarrollo) con plantillas Jinja2 y Markdown ampliado (recuadros, desplegables, preguntas intercaladas, enlaces al glosario, incrustaciones).
+- Plataforma en `dist/`: inicio, programa, 5 páginas de bloque, 20 de módulo, simuladores, evaluaciones, biblioteca, glosario, plantillas, proyecto final y «acerca de».
+- Menú lateral desplegable por bloques y módulos, migas de pan, índice lateral con resaltado de la sección activa.
+- Buscador interno en el navegador (sin acentos, teclado, atajos `/` y Ctrl+K).
+- Tema claro por defecto y oscuro opcional, sin guardar la preferencia.
+- Motor de evaluaciones en memoria: elección única y múltiple, verdadero/falso, relacionar, ordenar, interpretación de datos, identificación de errores, casos y preguntas abiertas con rúbrica de autoevaluación. Retroalimentación por pregunta, resumen con nota sobre 10 y botón de repetir.
+- «Profundizar con IA»: generador local de prompts con botón de copiar, sin llamadas a ninguna API.
+- Simulador BM25 (documentos editables, k1, b, stopwords y stemming, tabla IDF y desglose por documento).
+- Lección piloto 3.2 «Búsqueda léxica: TF-IDF y BM25» completa, con 2 diagramas SVG, ejemplo resuelto, ejercicio, fragmento de Python probado y 11 preguntas.
+- Glosario de 18 términos y biblioteca de 14 fuentes verificadas (S010–S014 nuevas).
+- `noindex` en todo el HTML, `robots.txt` que permite el rastreo, `.htaccess` con `X-Robots-Tag`.
+- CSP estricta en cada página (`connect-src 'none'`, sin scripts ni estilos en línea).
+- Pruebas: `tests/check_links.py` y `tests/browser_tests.mjs` (Playwright + axe-core).
+- `requirements-dev.txt`.
+
+### Cambiado
+- El generador del programa pasa de `scripts/` a `src/devtools/curriculum/` (`regen.sh`).
+- Se añade la evaluación inicial de diagnóstico (20 min) a las evaluaciones acumulativas: total ≈ 119,2 h.
+
 ## [0.1.0] — 2026-12-21
 ### Añadido
 - Programa formativo completo en `GEO_CURRICULUM.md`: 5 bloques, 20 módulos, 158 lecciones, ≈ 119 h (teoría ≈ 53 h, práctica ≈ 52 h, evaluación ≈ 13 h).
 - Planificación de lecciones y estados en `CONTENT_STATUS.md`.
-- Fuente estructurada `data/curriculum.json` y generador en `scripts/`.
+- Fuente estructurada `data/curriculum.json` y generador del programa.
 - `SOURCES.md` con 9 fuentes verificadas y 24 pendientes de verificación.
 - Análisis crítico transversal de 15 afirmaciones con valoración inicial y diseño experimental.
 - `CLAUDE.md`, `PROJECT_STATUS.md`, `README.md`, `TESTING.md` iniciales.

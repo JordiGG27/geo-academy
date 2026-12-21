@@ -2,7 +2,7 @@
 
 > Planificación de módulos y lecciones de GEO Academy y seguimiento de su desarrollo.
 > **Última actualización:** 2026-12-21
-> **Resumen:** 20 módulos y 158 lecciones planificadas. **0 lecciones redactadas.** Ningún módulo está publicado.
+> **Resumen:** 20 módulos y 158 lecciones planificadas. **1 lección completa (3.2, piloto).** Ningún módulo está completo.
 
 ## Leyenda de estados
 
@@ -82,7 +82,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M02-EV | Evaluación del módulo 2 | 36 min | Sí | Planificada | No | — | — |
 | **M03** | **Recuperación de información y RAG** | | | | | | |
 | 3.1 | Fundamentos de Information Retrieval: rastreo, indexación y recuperación | 45 min | Sí | Planificada | No | 0/26 | — |
-| 3.2 | Búsqueda léxica: TF-IDF y BM25 | 1 h 00 min | Sí | Planificada | No | 0/26 | — |
+| 3.2 | Búsqueda léxica: TF-IDF y BM25 | 1 h 00 min | Sí | Completa (piloto, pendiente de revisión de Jordi) | Sí | 26/26 | 2026-12-21 |
 | 3.3 | Búsqueda semántica: dense retrieval, similitud coseno y vector databases | 55 min | Sí | Planificada | No | 0/26 | — |
 | 3.4 | Sparse, dense y hybrid search | 45 min | Sí | Planificada | No | 0/26 | — |
 | 3.5 | Chunking y passage retrieval | 45 min | Sí | Planificada | No | 0/26 | — |

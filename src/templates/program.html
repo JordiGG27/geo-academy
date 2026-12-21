@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-wrap">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li aria-current="page">Programa formativo</li></ol></nav>
+  <h1>Programa formativo</h1>
+  <p class="lead">Cinco bloques y veinte módulos que van de los fundamentos técnicos de los motores generativos a la auditoría y comercialización de servicios GEO. Duración estimada: <strong>{{ hours(S.total_minutes) }} horas</strong>.</p>
+  <h2>Distribución de horas</h2>
+  <div class="table-wrap" tabindex="0">
+  <table class="hours-table">
+    <caption class="visually-hidden">Horas por módulo</caption>
+    <thead><tr><th scope="col">Módulo</th><th scope="col" class="num">Lecciones</th><th scope="col" class="num">Teoría (h)</th><th scope="col" class="num">Práctica (h)</th><th scope="col" class="num">Evaluación (h)</th><th scope="col" class="num">Total (h)</th></tr></thead>
+    {% for b in S.blocks %}
+    <tbody>
+      <tr class="row-group"><th scope="rowgroup" colspan="6"><a href="{{ root }}{{ b.url }}">Bloque {{ b.num }}. {{ b.title }}</a> · {{ hours(b.minutes) }} h</th></tr>
+      {% for m in b.modules %}
+      <tr><th scope="row"><a href="{{ root }}{{ m.url }}">M{{ '%02d' % m.id }}. {{ m.title }}</a></th><td class="num">{{ m.lessons|length }}</td><td class="num">{{ hours(m.theory) }}</td><td class="num">{{ hours(m.practice) }}</td><td class="num">{{ hours(m.evalMinutes) }}</td><td class="num"><strong>{{ hours(m.minutes) }}</strong></td></tr>
+      {% endfor %}
+    </tbody>
+    {% endfor %}
+    <tbody><tr><th scope="row">Evaluación inicial, evaluaciones acumulativas y examen final</th><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">{{ hours(S.cur.cumulative|sum(attribute='minutes')) }}</td><td class="num"><strong>{{ hours(S.cur.cumulative|sum(attribute='minutes')) }}</strong></td></tr></tbody>
+    <tfoot><tr><th scope="row">Total</th><td class="num">{{ S.lessons|length }}</td><td class="num" colspan="3"></td><td class="num"><strong>{{ hours(S.total_minutes) }}</strong></td></tr></tfoot>
+  </table>
+  </div>
+  <p class="muted small">Las horas son estimaciones para un perfil con experiencia SEO y se revisan al completar cada lección.</p>
+
+  <h2>Temario completo</h2>
+  {% for b in S.blocks %}
+  <section class="program-block">
+    <h3>Bloque {{ b.num }}. {{ b.title }}</h3>
+    {% for m in b.modules %}
+    <details class="program-module">
+      <summary><span class="lesson-code">M{{ '%02d' % m.id }}</span> {{ m.title }} <span class="muted">· {{ hours(m.minutes) }} h · {{ m.available_count }}/{{ m.lessons|length }} disponibles</span></summary>
+      <p>{{ m.goal }}</p>
+      <ol class="program-lessons">
+        {% for l in m.lessons %}<li>{% if l.available %}<a href="{{ root }}{{ l.url }}">{{ l.code }} {{ l.title }}</a>{% else %}{{ l.code }} {{ l.title }} <span class="tag tag-muted">en preparación</span>{% endif %} <span class="muted">· {{ fmt_minutes(l.minutes) }} · {{ l.level }}</span></li>{% endfor %}
+      </ol>
+      <p><a href="{{ root }}{{ m.url }}">Ir al módulo {{ m.id }} {{ icon('arrow-right', 'icon icon-xs')|safe }}</a></p>
+    </details>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

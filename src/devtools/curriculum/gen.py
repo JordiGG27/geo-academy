@@ -1,6 +1,6 @@
 import json, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
-from curriculum_data import BLOCKS, CUMULATIVE, LEVELS
+from curriculum_data import BLOCKS, CUMULATIVE, LEVELS, STATUS
 OUT = sys.argv[1]
 SCALE = 0.8
 def mins(h): return int(round(h*60*SCALE/5.0))*5
@@ -16,12 +16,12 @@ for b in BLOCKS:
             t,p=mins(l[1]),mins(l[2])
             jm["lessons"].append({"code":f"{m['id']}.{i}","title":l[0],"theoryMinutes":t,"practiceMinutes":p,
                 "level":LEVELS[l[3]],"topics":[x.strip() for x in l[4].split(';') if x.strip()],
-                "interactive":l[5] or None,"status":"planificada"})
+                "interactive":l[5] or None,"status":("completa" if l[0] and STATUS.get(f"{m['id']}.{i}") else "planificada")})
         jm["theory"]=sum(x["theoryMinutes"] for x in jm["lessons"])
         jm["practice"]=sum(x["practiceMinutes"] for x in jm["lessons"])
         jb["modules"].append(jm)
     data["blocks"].append(jb)
-data["cumulative"]=[{"title":t,"minutes":int(h*60)} for t,h in CUMULATIVE]
+data["cumulative"]=[{"title":t,"minutes":int(round(h*60))} for t,h in CUMULATIVE]
 os.makedirs(f"{OUT}/data",exist_ok=True)
 json.dump(data,open(f"{OUT}/data/curriculum.json","w"),ensure_ascii=False,indent=1)
 
@@ -64,7 +64,8 @@ for b in data["blocks"]:
     for m in b["modules"]:
         st.append(f"| **M{m['id']:02d}** | **{m['title']}** | | | | | | |")
         for l in m["lessons"]:
-            st.append(f"| {l['code']} | {l['title']} | {fmt(l['theoryMinutes']+l['practiceMinutes'])} | {'Sí' if l['interactive'] else '—'} | Planificada | No | 0/26 | — |")
+            stt = STATUS.get(l['code'], ("Planificada", "No", "0/26", "—"))
+            st.append(f"| {l['code']} | {l['title']} | {fmt(l['theoryMinutes']+l['practiceMinutes'])} | {'Sí' if l['interactive'] else '—'} | {stt[0]} | {stt[1]} | {stt[2]} | {stt[3]} |")
         if m["evalMinutes"]:
             st.append(f"| M{m['id']:02d}-EV | Evaluación del módulo {m['id']} | {m['evalMinutes']} min | Sí | Planificada | No | — | — |")
 open(f"{OUT}/_gen_status.md","w").write("\n".join(st)+"\n")

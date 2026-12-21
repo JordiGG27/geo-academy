@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-wrap">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li aria-current="page">Simuladores</li></ol></nav>
+  <h1>Simuladores educativos</h1>
+  <p class="lead">Herramientas interactivas que funcionan íntegramente en tu navegador, sin conexión a servicios externos y sin guardar datos.</p>
+  <aside class="callout callout-simulacion"><p class="callout-label">{{ icon('flask-conical')|safe }}<span>Simulaciones educativas</span></p><p>Cada simulador indica qué parte reproduce un mecanismo documentado (por ejemplo, la fórmula BM25) y qué parte es una simplificación pedagógica. Ninguno reproduce el funcionamiento exacto de un motor comercial, cuyos sistemas no son públicos.</p></aside>
+  <div class="card-grid">
+    {% for sim in sims %}
+    {% if sim.available %}
+    <a class="card card-link" href="{{ root }}simuladores/{{ sim.id }}/">{{ icon('flask-conical', 'icon card-icon')|safe }}<span class="card-title">{{ sim.title }}</span><span class="card-text">{{ sim.summary }}</span><span class="card-meta">Lecciones: {{ sim.lessons|join(', ') }}</span></a>
+    {% else %}
+    <div class="card is-pending"><span class="card-title">{{ sim.title }}</span><span class="card-text">{{ sim.summary }}</span><span class="card-meta"><span class="tag tag-muted">en preparación</span></span></div>
+    {% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

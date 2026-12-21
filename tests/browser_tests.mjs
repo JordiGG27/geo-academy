@@ -1,0 +1,194 @@
+// Pruebas en navegador (solo desarrollo). Requiere playwright-core y axe-core.
+// Uso: node tests/browser_tests.mjs <url_base> <ruta_node_modules> <dir_capturas>
+import { createRequire } from "module";
+const [,, BASE, NM, SHOTS] = process.argv;
+const require = createRequire(NM + "/");
+const { chromium } = require("playwright-core");
+const fs = require("fs");
+const axeSource = fs.readFileSync(NM + "/axe-core/axe.min.js", "utf8");
+
+const results = []; let failed = 0;
+function ok(name, cond, detail = "") { results.push(`${cond ? "PASA" : "FALLA"} · ${name}${detail ? " · " + detail : ""}`); if (!cond) failed++; }
+
+const LESSON = "modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/";
+const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
+
+const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const axeCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, bypassCSP: true });
+const axePage = await axeCtx.newPage();
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+// Instrumentación: registrar cualquier uso de almacenamiento o cookies
+await ctx.addInitScript(() => {
+  window.__storageWrites = [];
+  const orig = Storage.prototype.setItem;
+  Storage.prototype.setItem = function (k, v) { window.__storageWrites.push(k); return orig.call(this, k, v); };
+  const desc = Object.getOwnPropertyDescriptor(Document.prototype, "cookie");
+  Object.defineProperty(document, "cookie", { get() { return desc.get.call(document); }, set(v) { window.__storageWrites.push("cookie:" + v); return desc.set.call(document, v); } });
+});
+const external = []; const consoleErrors = [];
+ctx.on("request", r => { const u = new URL(r.url()); if (!["127.0.0.1", "localhost"].includes(u.hostname) && u.protocol !== "data:") external.push(r.url()); });
+
+const page = await ctx.newPage();
+page.on("console", m => { if (m.type() === "error" || m.type() === "warning") consoleErrors.push(page.url() + " · " + m.text()); });
+page.on("pageerror", e => consoleErrors.push(page.url() + " · " + e.message));
+
+// 1. Carga de páginas, noindex, encabezados, axe
+for (const p of PAGES) {
+  const resp = await page.goto(BASE + p, { waitUntil: "load" });
+  ok(`Carga ${p || "inicio"}`, resp && resp.status() === 200);
+  const robots = await page.$eval('meta[name="robots"]', e => e.content).catch(() => null);
+  ok(`noindex en ${p || "inicio"}`, robots === "noindex, nofollow");
+  const h1 = await page.$$eval("h1", hs => hs.length);
+  ok(`Un único h1 en ${p || "inicio"}`, h1 === 1, `h1=${h1}`);
+  const cur = await page.$$eval(".sidebar [aria-current='page']", e => e.length);
+  if (p !== "acerca/") ok(`Página actual marcada en el menú (${p || "inicio"})`, cur === 1, `marcas=${cur}`);
+  await axePage.goto(BASE + p, { waitUntil: "load" });
+  await axePage.addScriptTag({ content: axeSource });
+  for (const theme of ["light", "dark"]) {
+    await axePage.evaluate(t => document.documentElement.setAttribute("data-theme", t), theme);
+    const axe = await axePage.evaluate(async () => window.axe ? await window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21aa", "best-practice"] }) : null);
+    if (axe) {
+      const v = axe.violations.filter(x => ["serious", "critical", "moderate"].includes(x.impact));
+      ok(`Accesibilidad axe (${theme}) ${p || "inicio"}`, v.length === 0, v.map(x => `${x.id}(${x.nodes.length}): ${x.nodes.slice(0,2).map(n=>n.target.join(" ")).join(" | ")}`).join("; "));
+    } else ok(`axe cargado en ${p}`, false, "CSP bloqueó axe");
+  }
+}
+
+// 2. Tema claro/oscuro
+await page.goto(BASE, { waitUntil: "load" });
+ok("Tema claro por defecto", (await page.getAttribute("html", "data-theme")) === "light");
+await page.click(".theme-toggle");
+ok("Botón cambia a oscuro", (await page.getAttribute("html", "data-theme")) === "dark");
+await page.screenshot({ path: SHOTS + "/inicio-oscuro.png", fullPage: false });
+await page.reload();
+ok("La elección de tema no persiste al recargar", (await page.getAttribute("html", "data-theme")) === "light");
+await page.screenshot({ path: SHOTS + "/inicio-claro.png", fullPage: false });
+
+// 3. Buscador
+await page.keyboard.press("/");
+await page.waitForSelector("#search-dialog:not([hidden])");
+await page.keyboard.type("saturacion");
+await page.waitForTimeout(300);
+const nRes = await page.$$eval("#search-results a", a => a.length);
+ok("Buscador: resultados para «saturacion» (sin tilde)", nRes > 0, `resultados=${nRes}`);
+await page.keyboard.press("Escape");
+ok("Buscador: Escape cierra", await page.$eval("#search-dialog", d => d.hidden));
+await page.click(".search-trigger"); await page.fill("#search-input", "zzzxxyy");
+ok("Buscador: mensaje sin resultados", (await page.textContent("#search-results")).includes("Sin resultados"));
+await page.fill("#search-input", "bm25"); await page.waitForTimeout(200);
+await Promise.all([page.waitForURL(u => u.toString() !== BASE, { waitUntil: "load" }), page.keyboard.press("Enter")]);
+ok("Buscador: Intro abre el primer resultado", page.url() !== BASE, page.url());
+
+// 4. Lección: TOC, copiar, glosario, IA, simulador
+await page.goto(BASE + LESSON, { waitUntil: "load" });
+await page.screenshot({ path: SHOTS + "/leccion-arriba.png" });
+await page.screenshot({ path: SHOTS + "/leccion-completa.png", fullPage: true });
+ok("Lección: índice lateral con enlaces", (await page.$$eval(".toc a", a => a.length)) > 10);
+ok("Lección: bloques de código con botón copiar", (await page.$$eval(".code-block .copy-btn", a => a.length)) >= 3);
+await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(BASE).origin });
+await page.click(".code-block .copy-btn");
+await page.waitForTimeout(200);
+ok("Copiar código muestra confirmación", (await page.textContent(".code-block .copy-btn")).includes("Copiado"));
+await page.hover("a.term[data-term]");
+await page.waitForTimeout(150);
+ok("Glosario emergente al pasar el ratón", await page.$(".term-tip") !== null);
+const simTop = await page.$eval(".sim-results .bar-row", r => r.textContent);
+ok("Simulador BM25: primer resultado por defecto = Blog con 3,004", simTop.includes("Blog") && simTop.includes("3,004"), simTop);
+await page.$eval('input[type="range"][id$="-k1"]', e => { e.value = "0"; e.dispatchEvent(new Event("input", { bubbles: true })); });
+const tie = await page.$$eval(".sim-results .bar-val", v => v.slice(0, 2).map(x => x.textContent));
+ok("Simulador BM25: con k1 = 0 empatan blog y ficha (2,069)", tie[0] === "2,069" && tie[1] === "2,069", tie.join(" / "));
+await page.$eval('input[type="range"][id$="-k1"]', e => { e.value = "1.2"; e.dispatchEvent(new Event("input", { bubbles: true })); });
+await page.$eval('input[type="range"][id$="-b"]', e => { e.value = "0"; e.dispatchEvent(new Event("input", { bubbles: true })); });
+const cat = await page.$$eval(".sim-results .bar-row", rs => rs.map(r => r.textContent).find(t => t.includes("Catálogo")));
+ok("Simulador BM25: con b = 0 el catálogo obtiene 1,376", cat && cat.includes("1,376"), cat);
+await page.locator(".sim-mount").first().screenshot({ path: SHOTS + "/simulador-bm25.png" });
+await page.fill("#ia-question", "¿Por qué BM25 satura la frecuencia?");
+await page.click("#ia-generate");
+const prompt = await page.inputValue("#ia-output");
+ok("Profundizar con IA: el prompt incluye curso, módulo, lección, objetivos, conceptos y pregunta",
+  ["GEO Academy", "Módulo 3", "Lección 3.2", "Objetivos", "Conceptos estudiados", "¿Por qué BM25 satura", "fuentes"].every(s => prompt.includes(s)));
+
+// 5. Evaluación: todo correcto
+async function answerAll(correct) {
+  const data = await page.$eval("#quiz-data", e => JSON.parse(e.textContent));
+  const cards = await page.$$(".q-card");
+  for (const card of cards) {
+    const qi = +(await card.getAttribute("data-qi")); const q = data.questions[qi];
+    if (q.type === "single" || q.type === "truefalse" || q.type === "multiple") {
+      for (const o of q.options) {
+        const want = correct ? o.correct : (q.type === "multiple" ? !o.correct : (!o.correct && o === q.options.find(x => !x.correct)));
+        if (want) await card.$eval(`input[value="${o.id}"]`, i => i.click());
+      }
+    } else if (q.type === "match") {
+      const lis = await card.$$(".q-match li");
+      for (const li of lis) { const i = await li.getAttribute("data-i"); await (await li.$("select")).selectOption(correct ? i : String((+i + 1) % q.pairs.length)); }
+    } else if (q.type === "order" && correct) {
+      for (let target = 0; target < q.items.length; target++) {
+        for (let guard = 0; guard < 10; guard++) {
+          const order = await card.$$eval(".q-order li", ls => ls.map(l => +l.dataset.i));
+          const pos = order.indexOf(target); if (pos === target) break;
+          await card.$eval(`.q-order li:nth-child(${pos + 1}) button[aria-label="Subir"]`, b => b.click());
+        }
+      }
+    } else if (q.type === "open") { await card.$eval("textarea", t => t.value = "Respuesta de prueba"); }
+    await card.$eval(".q-actions button", b => b.click());
+  }
+  await page.click("text=Ver resultado de la evaluación");
+  return page.$eval(".q-summary", s => s.innerText);
+}
+let summary = await answerAll(true);
+ok("Evaluación: todo correcto da 10,0 y 100 %", summary.includes("10,0") && summary.includes("100 %"), summary.replace(/\s+/g, " ").slice(0, 160));
+const fb = await page.$$eval(".q-feedback", f => f.length);
+ok("Evaluación: cada pregunta muestra retroalimentación", fb === 11, `feedback=${fb}`);
+ok("Evaluación: la abierta muestra rúbrica", (await page.$$eval(".q-rubric input", i => i.length)) >= 5);
+ok("Evaluación: explicación de alternativas incorrectas visible", (await page.$$eval(".q-option-why", e => e.length)) > 10);
+await page.screenshot({ path: SHOTS + "/evaluacion-resultado.png" });
+await page.click(".repeat-btn");
+ok("Repetir reinicia la evaluación", (await page.$$eval(".q-feedback", f => f.length)) === 0);
+summary = await answerAll(false);
+ok("Evaluación: todo incorrecto da 0,0 y recomienda repasar", summary.includes("0,0") && summary.includes("repasar"), summary.replace(/\s+/g, " ").slice(0, 200));
+// sin responder
+await page.click(".repeat-btn");
+const firstAuto = await page.$(".q-card:has(.q-options)");
+await firstAuto.$eval(".q-actions button", b => b.click());
+ok("Comprobar sin responder pide respuesta", (await firstAuto.$eval(".q-feedback-mount", e => e.textContent)).includes("Responde antes"));
+
+// 6. Sin almacenamiento ni cookies
+const writes = await page.evaluate(() => window.__storageWrites);
+const ls = await page.evaluate(() => localStorage.length + sessionStorage.length);
+const cookies = await ctx.cookies();
+ok("Sin escrituras en localStorage/sessionStorage/cookies", writes.length === 0 && ls === 0 && cookies.length === 0, JSON.stringify(writes));
+
+// 7. Glosario y biblioteca: filtros
+await page.goto(BASE + "glosario/", { waitUntil: "load" });
+await page.fill("#gl-filter", "idf");
+const vis = await page.$$eval(".gl-entry", es => es.filter(e => !e.hidden).length);
+ok("Glosario: filtro reduce resultados", vis > 0 && vis < 18, `visibles=${vis}`);
+await page.goto(BASE + "biblioteca/", { waitUntil: "load" });
+await page.selectOption('select[data-facet="evidence"]', "A");
+const visA = await page.$$eval(".lib-item", es => es.filter(e => !e.hidden).map(e => e.dataset.evidence));
+ok("Biblioteca: filtro por evidencia A", visA.length > 0 && visA.every(x => x === "A"), `n=${visA.length}`);
+
+// 8. Móvil
+const m = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+const mp = await m.newPage();
+await mp.goto(BASE + LESSON, { waitUntil: "load" });
+const sw = await mp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+ok("Móvil: sin desbordamiento horizontal en la lección", sw);
+await mp.screenshot({ path: SHOTS + "/movil-leccion.png" });
+await mp.click(".nav-toggle");
+await mp.waitForTimeout(300);
+ok("Móvil: el botón abre el menú", await mp.evaluate(() => document.body.classList.contains("nav-open")));
+await mp.screenshot({ path: SHOTS + "/movil-menu.png" });
+await mp.goto(BASE, { waitUntil: "load" });
+ok("Móvil: inicio sin desbordamiento", await mp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+await mp.screenshot({ path: SHOTS + "/movil-inicio.png", fullPage: true });
+await m.close();
+
+ok("Sin peticiones a dominios externos", external.length === 0, external.slice(0, 5).join(", "));
+ok("Sin errores ni avisos de consola (incluye CSP)", consoleErrors.length === 0, consoleErrors.slice(0, 5).join(" || "));
+
+await browser.close();
+console.log(results.join("\n"));
+console.log(`\n${results.length - failed} de ${results.length} comprobaciones superadas.`);
+process.exit(failed ? 1 : 0);

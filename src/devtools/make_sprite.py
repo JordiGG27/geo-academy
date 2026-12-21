@@ -2,7 +2,7 @@
 import re, sys, pathlib
 src = pathlib.Path(sys.argv[1]); out = pathlib.Path(sys.argv[2])
 names = sys.argv[3:]
-parts = ['<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><!-- Iconos Lucide (ISC License), ver LICENSE-lucide.txt -->']
+parts = ['<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><!-- Iconos Lucide (ISC License), ver LICENSE-lucide.txt -->']
 for n in names:
     s = (src / f"{n}.svg").read_text()
     inner = re.search(r"<svg[^>]*>(.*)</svg>", s, re.S).group(1).strip()

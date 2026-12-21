@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-wrap">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li aria-current="page">Glosario</li></ol></nav>
+  <h1>Glosario técnico</h1>
+  <p class="lead">Términos de GEO, SEO, recuperación de información e inteligencia artificial. Cada entrada incluye una definición sencilla, una explicación técnica, un ejemplo, su aplicación profesional y las lecciones donde se trabaja.</p>
+  <p class="muted small">El glosario crece con cada lección publicada. Actualmente contiene {{ terms|length }} términos.</p>
+  <div class="filter-bar" role="search">
+    <label for="gl-filter" class="visually-hidden">Filtrar términos</label>
+    <input type="search" id="gl-filter" class="input" placeholder="Filtrar términos…" autocomplete="off" data-filter-target="#gl-list" data-filter-items=".gl-entry">
+    <p class="filter-count" aria-live="polite"></p>
+  </div>
+  <nav class="alpha-nav" aria-label="Índice alfabético">
+    {% set letters = terms|map(attribute='letter')|unique|list %}
+    {% for L in 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ' %}{% if L in letters %}<a href="#letra-{{ L }}">{{ L }}</a>{% else %}<span aria-hidden="true">{{ L }}</span>{% endif %}{% endfor %}
+  </nav>
+  <div id="gl-list">
+  {% for g in terms %}
+    {% if loop.first or g.letter != loop.previtem.letter %}<h2 class="gl-letter" id="letra-{{ g.letter }}">{{ g.letter }}</h2>{% endif %}
+    <article class="gl-entry" id="{{ g.id }}" data-search="{{ g.term }} {{ g.aliases|join(' ') if g.aliases }} {{ g.simple }}">
+      <h3>{{ g.term }}{% if g.en %} <span class="gl-en" lang="en">({{ g.en }})</span>{% endif %}</h3>
+      <dl class="gl-fields">
+        <dt>Definición sencilla</dt><dd>{{ g.simple_h|safe }}</dd>
+        <dt>Explicación técnica</dt><dd>{{ g.technical_h|safe }}</dd>
+        <dt>Ejemplo</dt><dd>{{ g.example_h|safe }}</dd>
+        <dt>Aplicación profesional</dt><dd>{{ g.application_h|safe }}</dd>
+        {% if g.related_l %}<dt>Conceptos relacionados</dt><dd>{% for r in g.related_l %}<a href="#{{ r.id }}">{{ r.term }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</dd>{% endif %}
+        {% if g.lessons_l %}<dt>Lecciones</dt><dd>{% for l in g.lessons_l %}{% if l.available %}<a href="{{ root }}{{ l.url }}">{{ l.code }} {{ l.title }}</a>{% else %}{{ l.code }} {{ l.title }} <span class="tag tag-muted">en preparación</span>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</dd>{% endif %}
+        {% if g.sources_l %}<dt>Fuentes</dt><dd>{% for x in g.sources_l %}<a href="{{ root }}biblioteca/#{{ x.id }}">{{ x.short or x.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</dd>{% endif %}
+      </dl>
+    </article>
+  {% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}assets/js/filter.js" defer></script>{% endblock %}

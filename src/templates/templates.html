@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-wrap">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li aria-current="page">Plantillas</li></ol></nav>
+  <h1>Plantillas descargables</h1>
+  <p class="lead">Plantillas reutilizables en formatos abiertos (CSV, Markdown, JSON y HTML imprimible) para aplicar la metodología en proyectos reales.</p>
+  <div class="table-wrap" tabindex="0"><table>
+    <thead><tr><th scope="col">Plantilla</th><th scope="col">Formato</th><th scope="col">Módulo</th><th scope="col">Estado</th></tr></thead>
+    <tbody>
+    {% for name, fmt, mod in [('Auditoría GEO','Markdown + CSV','M18'),('Auditoría técnica','CSV','M05'),('Auditoría de entidades','CSV + JSON','M06'),('Auditoría de datos estructurados','CSV','M07'),('Auditoría de contenidos','CSV','M09'),('Análisis competitivo','CSV','M14'),('Prompt research','CSV','M08'),('Medición GEO','CSV','M15'),('Reporting','Markdown','M15'),('Roadmap','CSV + Markdown','M18'),('Diseño experimental','Markdown','M17'),('Propuestas comerciales','Markdown + HTML imprimible','M19')] %}
+      <tr><td>{{ name }}</td><td>{{ fmt }}</td><td>{{ mod }}</td><td><span class="tag tag-muted">en preparación</span></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <p class="muted small">Cada plantilla se publica junto con el módulo que la explica, para que llegue con sus instrucciones de uso.</p>
+</div>
+{% endblock %}

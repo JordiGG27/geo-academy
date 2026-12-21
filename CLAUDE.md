@@ -1,30 +1,69 @@
-# CLAUDE.md — Instrucciones permanentes de GEO Academy
+# CLAUDE.md: instrucciones permanentes de GEO Academy
 
 Lee este archivo al empezar cada sesión. Después lee `PROJECT_STATUS.md` y `CONTENT_STATUS.md`.
 
 ## Proyecto
-Plataforma educativa estática **GEO Academy** (https://geo.jordigomez.es): formación profesional avanzada en Generative Engine Optimization, 80–120 h (diseño actual ≈ 119 h), en castellano, para un profesional SEO de agencia.
+Plataforma educativa estática **GEO Academy** (https://geo.jordigomez.es): formación profesional avanzada en Generative Engine Optimization, 80–120 h (diseño actual ≈ 119 h), en castellano, para un profesional SEO de agencia. Repositorio: https://github.com/JordiGG27/geo-academy (rama `main`).
 
 ## Restricciones técnicas (obligatorias)
-- Solo HTML5, CSS, JavaScript, SVG y JSON locales. Librerías libres incluidas en el proyecto (Mermaid, Chart.js si procede). Nada de CDN en producción.
+- La salida publicada (`dist/`) es solo HTML5, CSS, JavaScript, SVG y JSON locales. Librerías libres incluidas en el proyecto con su licencia. Nada de CDN.
 - Prohibido: backend, PHP, bases de datos, autenticación, registro, paneles, APIs externas (incluidas las de IA), SaaS de pago, seguimiento, cookies de seguimiento, analítica externa.
-- Prohibido usar localStorage, sessionStorage o cookies para progreso, respuestas o resultados.
-- Debe funcionar copiando los archivos al directorio público del subdominio, sin compilar en el servidor.
+- Prohibido usar localStorage, sessionStorage o cookies. El tema claro/oscuro tampoco se guarda.
+- Debe funcionar copiando `dist/` al directorio público del subdominio, sin compilar en el servidor.
+- CSP en `<meta>`: `script-src 'self'`, `style-src 'self'`, `connect-src 'none'`. No uses `style="…"` ni scripts en línea: los estilos dinámicos se aplican con CSSOM (`el.style.width = …`) o clases utilitarias de `main.css`.
+- `noindex` en todo el HTML mientras `data/site.json` tenga `"noindex": true`. `robots.txt` permite el rastreo (si se bloquea, Google no puede leer el noindex).
 
-## Contenido
-- Fuente única del programa: `data/curriculum.json` (generado por `scripts/gen.py` desde `scripts/curriculum_data.py`). `GEO_CURRICULUM.md` y la planificación de `CONTENT_STATUS.md` se derivan de ahí.
+## Arquitectura
+- `src/build.py`: generador (Python, solo desarrollo). Lee `data/*.json`, `src/content/**`, `src/quizzes/*.json`, plantillas Jinja2 de `src/templates/` y copia `static/`. Escribe `dist/`.
+- URLs por carpeta (`modulos/m03-…/3-2-…/index.html`) con rutas relativas calculadas por página. Funciona en subcarpeta y en `file://` (excepto las fuentes web, que el navegador bloquea en `file://`).
+- Datos incrustados en cada página como `<script type="application/json">` (términos del glosario, contexto de «Profundizar con IA», preguntas). El índice de búsqueda es `assets/js/search-index.js` (se carga al abrir el buscador).
+- JS en `static/assets/js/`: `core.js` (tema, menú, copiar, índice lateral, buscador), `glossary-tips.js`, `filter.js`, `ai-prompt.js`, `quiz.js`, `sim/<id>.js` (un archivo por simulador).
+- Iconos: sprite Lucide en `static/assets/icons/sprite.svg`, incrustado en cada página. Para añadir iconos: `python3 src/devtools/make_sprite.py <carpeta lucide-static/icons> static/assets/icons/sprite.svg <nombres…>` (lista completa de nombres, sustituye el sprite).
+- Fuentes Inter y JetBrains Mono (OFL) y Chart.js 4.6.3 (MIT) en `static/assets/`.
+
+## Comandos
+```bash
+pip install -r requirements-dev.txt          # una vez
+python3 src/build.py                          # genera dist/ (--strict: los avisos son error)
+sh src/devtools/curriculum/regen.sh           # regenera data/curriculum.json, GEO_CURRICULUM.md y la tabla de CONTENT_STATUS.md
+python3 tests/check_links.py                  # enlaces y anclas internas, recursos externos
+(cd dist && python3 -m http.server 8765 &)    # servidor local
+node tests/browser_tests.mjs http://127.0.0.1:8765/ <node_modules> <carpeta capturas>
+```
+Las pruebas de navegador necesitan `playwright-core` y `axe-core` en una carpeta `node_modules` (se instalan fuera del repo, p. ej. `/tmp/pw`) y Chrome en `/usr/bin/google-chrome`.
+
+## Cómo añadir una lección
+1. Crea `src/content/lessons/mXX/<código>.md` (ej. `m03/3.3.md`). Si el archivo existe, la lección pasa a estar disponible en el menú, el programa y la navegación anterior/siguiente.
+2. Front matter YAML (ver `m03/3.2.md` como modelo): `code`, `revision`, `caducidad`, `entradilla`, `objetivos`, `previos_texto`, `previos`, `relacionadas`, `conceptos`, `quiz`, `fuentes` (ids de `data/sources.json`), `evidencia` (tabla afirmación/nivel/fuente).
+3. El cuerpo debe tener estos `h2` con id (el build avisa si falta alguno): `introduccion`, `desarrollo-teorico`, `explicacion-tecnica-avanzada`, `diagramas-visualizaciones`, `ejemplos`, `aplicaciones-profesionales`, `ejemplos-implementacion`, `fragmentos-codigo`, `comparativas`, `errores-habituales`, `mitos-afirmaciones-demostradas`, `ejercicio-practico`, `resumen`. Las otras secciones de las 26 salen del front matter y de la plantilla.
+4. Preguntas en `src/quizzes/<id>.json` (tipos: single, multiple, truefalse, match, order, open con rúbrica; `kind` data/error/case para el rótulo).
+5. Términos nuevos en `data/glossary.json`; fuentes nuevas en `data/sources.json` **y** en `SOURCES.md`.
+6. Marca la lección en `STATUS` de `src/devtools/curriculum/curriculum_data.py`, ejecuta `regen.sh`, el build y las pruebas.
+
+## Sintaxis de contenido (Markdown ampliado)
+- Bloques: `:::tipo Título` … `:::`. Tipos de recuadro: concepto, ejemplo, advertencia, `evidencia A|B|C|D`, error, hipotesis, aplicacion, ejercicio, mito, sencillo, tecnico, analogia, simulacion, info. Desplegables: solucion, pista, alternativa, faq. Anidar con más dos puntos (`::::pista`).
+- `:::pregunta` … `?>>` … `:::`: pregunta intercalada con respuesta razonada desplegable.
+- `[[id-termino|texto]]`: enlace al glosario con definición emergente.
+- Incrustaciones: `{{sim:id}}`, `{{svg:nombre}}` (de `src/content/diagrams/`), `{{ia}}`, `{{quiz}}`.
+
+## Contenido y rigor
+- Fuente única del programa: `data/curriculum.json` (generado desde `src/devtools/curriculum/curriculum_data.py`).
 - Cada lección tiene las 26 secciones de `GEO_CURRICULUM.md` §5.
 - Niveles de evidencia A/B/C/D y clasificación SEO consolidado / GEO con investigación / hipótesis / especulación en toda afirmación relevante.
-- No inventar fuentes, cifras, factores ni resultados. Solo se citan fuentes de la sección «Verificadas» de `SOURCES.md`.
+- No inventar fuentes, cifras, factores ni resultados. Solo se citan fuentes verificadas de `SOURCES.md`.
+- Comprueba los cálculos de los ejemplos y ejercicios (fórmulas y fragmentos de código ejecutados) antes de publicarlos.
 - No afirmar que una técnica garantiza aparecer en ningún motor generativo.
 - Casos: etiquetar real / hipotético / simulación educativa. Presupuestos: «Ejemplo orientativo».
 - Información sobre plataformas: siempre con fecha de consulta.
+- Simuladores: siempre rotulados como simplificación educativa.
 
 ## Gestión
 - No declarar terminado nada no implementado y probado (registrar en `TESTING.md`).
-- No publicar módulos vacíos como completos; no crear botones sin función.
+- No publicar módulos vacíos como completos; no crear botones sin función. Lo pendiente se muestra como «en preparación» sin enlace.
 - Actualizar `CHANGELOG.md`, `PROJECT_STATUS.md` y `CONTENT_STATUS.md` en cada sesión con cambios.
+- Commits con las líneas de atribución que indique la sesión.
 
-## Estado de las especificaciones
-- Programa formativo: recibido y registrado (2026-12-21).
-- Especificaciones visuales y funcionales: **pendientes**. No empezar a programar la plataforma hasta recibirlas.
+## Estado de las decisiones
+- Programa formativo y especificaciones visuales/funcionales: recibidos (2026-12-21).
+- Tema claro por defecto, conmutador a oscuro sin persistencia (decisión de Jordi).
+- Lección piloto 3.2 (BM25) entregada: **esperar la revisión de Jordi antes de producir lecciones en serie.**

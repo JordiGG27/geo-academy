@@ -287,9 +287,9 @@ def main() -> int:
     env.filters["md"] = lambda t: t
     sprite = (STATIC / "assets" / "icons" / "sprite.svg").read_text(encoding="utf-8")
 
-    # CSS de resaltado de código (claro + oscuro)
-    light = HtmlFormatter(style="default").get_style_defs(":root .hl")
-    dark = HtmlFormatter(style="monokai").get_style_defs('[data-theme="dark"] .hl')
+    # CSS de resaltado de código (claro + oscuro). Estilos elegidos por contraste ≥ 4,5:1 sobre el fondo de código
+    light = HtmlFormatter(style="xcode").get_style_defs(":root .hl")
+    dark = HtmlFormatter(style="lightbulb").get_style_defs('[data-theme="dark"] .hl')
     (DIST / "assets" / "css" / "highlight.css").write_text("/* Generado con Pygments (BSD) */\n" + light + "\n" + dark, encoding="utf-8")
 
     def render(url: str, template: str, title: str, section: str, search: dict | None = None, **ctx) -> None:

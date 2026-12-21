@@ -1,0 +1,420 @@
+[
+ {
+  "id": "recuperacion-informacion",
+  "term": "Recuperación de información",
+  "en": "Information Retrieval, IR",
+  "aliases": [
+   "IR"
+  ],
+  "simple": "Disciplina que estudia cómo encontrar, en una colección grande, los documentos que responden a una necesidad de información.",
+  "technical": "Abarca la representación de documentos y consultas, la indexación, los modelos de relevancia (booleano, vectorial, probabilístico, neuronal) y la evaluación con métricas como precisión, exhaustividad (recall), MRR o nDCG.",
+  "example": "Un buscador web, el buscador interno de una tienda online y el paso de recuperación de un sistema RAG son sistemas de IR.",
+  "application": "Entender IR permite razonar sobre por qué una página puede no ser recuperada aunque esté indexada, y por qué el GEO depende de la recuperación antes que de la generación.",
+  "related": [
+   "indice-invertido",
+   "bm25",
+   "busqueda-semantica",
+   "rag"
+  ],
+  "lessons": [
+   "3.1",
+   "3.2"
+  ],
+  "sources": [
+   "S010"
+  ]
+ },
+ {
+  "id": "indice-invertido",
+  "term": "Índice invertido",
+  "en": "inverted index",
+  "aliases": [],
+  "simple": "Estructura que, para cada palabra, guarda la lista de documentos donde aparece. Es como el índice alfabético al final de un libro.",
+  "technical": "Mapea cada término a una *posting list* con identificadores de documento y, opcionalmente, frecuencias y posiciones. Permite calcular puntuaciones como BM25 recorriendo solo los documentos que contienen los términos de la consulta.",
+  "example": "El término «válvula» apunta a los documentos 3, 8 y 15, con frecuencias 4, 1 y 2.",
+  "application": "Explica por qué la búsqueda léxica es rápida a gran escala y por qué un término que no aparece en tu página no puede activar una coincidencia léxica.",
+  "related": [
+   "recuperacion-informacion",
+   "bm25",
+   "token"
+  ],
+  "lessons": [
+   "3.1",
+   "3.2"
+  ],
+  "sources": [
+   "S010"
+  ]
+ },
+ {
+  "id": "busqueda-lexica",
+  "term": "Búsqueda léxica",
+  "en": "lexical search, keyword search",
+  "aliases": [
+   "sparse retrieval"
+  ],
+  "simple": "Búsqueda que compara las palabras exactas (o normalizadas) de la consulta con las de los documentos.",
+  "technical": "Representa textos como vectores dispersos de términos y puntúa con funciones como TF-IDF o BM25. No captura sinónimos ni paráfrasis salvo mediante expansión de consulta o análisis lingüístico (stemming, sinónimos).",
+  "example": "La consulta «caldera condensación» encuentra documentos que contienen esas palabras, pero no uno que solo diga «generador de calor de alto rendimiento».",
+  "application": "Usar la terminología real de los usuarios sigue siendo relevante allí donde los sistemas combinan señales léxicas con semánticas.",
+  "related": [
+   "bm25",
+   "tf-idf",
+   "busqueda-semantica",
+   "busqueda-hibrida"
+  ],
+  "lessons": [
+   "3.2",
+   "3.4"
+  ],
+  "sources": [
+   "S010",
+   "S014"
+  ]
+ },
+ {
+  "id": "tf",
+  "term": "Frecuencia de término",
+  "en": "term frequency, TF",
+  "aliases": [
+   "TF"
+  ],
+  "simple": "Número de veces que una palabra aparece en un documento.",
+  "technical": "En BM25 no se usa de forma lineal: se transforma con una función de saturación controlada por *k1*, de modo que las repeticiones adicionales aportan cada vez menos.",
+  "example": "Si «BM25» aparece 6 veces en un documento, su TF es 6; en BM25 con k1 = 1,2, pasar de 6 a 12 apariciones apenas cambia la puntuación.",
+  "application": "Explica, desde la recuperación léxica, por qué repetir una palabra clave tiene rendimientos decrecientes.",
+  "related": [
+   "idf",
+   "bm25",
+   "saturacion-tf"
+  ],
+  "lessons": [
+   "3.2"
+  ],
+  "sources": [
+   "S010",
+   "S013"
+  ]
+ },
+ {
+  "id": "idf",
+  "term": "Frecuencia inversa de documento",
+  "en": "inverse document frequency, IDF",
+  "aliases": [
+   "IDF"
+  ],
+  "simple": "Medida de lo rara que es una palabra en la colección. Cuanto menos documentos la contienen, más peso tiene.",
+  "technical": "Propuesta por Spärck Jones (1972). En Lucene/BM25 se calcula como log(1 + (N − n + 0,5) / (n + 0,5)), donde N es el número de documentos y n los que contienen el término.",
+  "example": "En una colección de 1.000 fichas técnicas, «acero» puede estar en 600 (IDF baja) y «EN 1090» en 12 (IDF alta).",
+  "application": "Los términos específicos (normas, modelos, especificaciones) discriminan más que los genéricos; útil al redactar contenido técnico B2B.",
+  "related": [
+   "tf",
+   "tf-idf",
+   "bm25"
+  ],
+  "lessons": [
+   "3.2"
+  ],
+  "sources": [
+   "S011",
+   "S012"
+  ]
+ },
+ {
+  "id": "tf-idf",
+  "term": "TF-IDF",
+  "en": "term frequency–inverse document frequency",
+  "aliases": [],
+  "simple": "Forma clásica de puntuar palabras: frecuente en el documento y rara en la colección = importante.",
+  "technical": "Peso = tf × idf, con múltiples variantes (logarítmica, normalizada). No satura la frecuencia ni normaliza bien por longitud, limitaciones que BM25 corrige.",
+  "example": "Un término que aparece 5 veces en un documento y en muy pocos documentos de la colección recibe un peso alto.",
+  "application": "Base conceptual de muchas herramientas de «análisis TF-IDF»; conviene saber que no reproducen cómo puntúa un buscador real.",
+  "related": [
+   "tf",
+   "idf",
+   "bm25"
+  ],
+  "lessons": [
+   "3.2"
+  ],
+  "sources": [
+   "S011"
+  ]
+ },
+ {
+  "id": "bm25",
+  "term": "BM25",
+  "en": "Okapi BM25, Best Matching 25",
+  "aliases": [
+   "Okapi BM25"
+  ],
+  "simple": "Fórmula de relevancia léxica que puntúa un documento según cuántas veces contiene las palabras de la consulta, lo raras que son esas palabras y lo largo que es el documento.",
+  "technical": "Deriva del marco probabilístico de relevancia (Robertson y Zaragoza, 2009). Para cada término de la consulta suma IDF × [tf·(k1+1)] / [tf + k1·(1 − b + b·dl/avgdl)]. *k1* controla la saturación y *b* la normalización por longitud. Es la similitud por defecto de Elasticsearch y Lucene (k1 = 1,2; b = 0,75).",
+  "example": "Con la consulta «normativa EN 1090 estructuras», una ficha breve centrada en EN 1090 puede superar a un catálogo largo que la menciona una vez.",
+  "application": "Componente habitual de sistemas de búsqueda híbrida y RAG. No hay documentación pública que confirme qué funciones léxicas usan los motores generativos comerciales.",
+  "related": [
+   "tf",
+   "idf",
+   "normalizacion-longitud",
+   "saturacion-tf",
+   "busqueda-hibrida"
+  ],
+  "lessons": [
+   "3.2",
+   "3.4"
+  ],
+  "sources": [
+   "S010",
+   "S012",
+   "S013",
+   "S014"
+  ]
+ },
+ {
+  "id": "saturacion-tf",
+  "term": "Saturación de la frecuencia de término",
+  "en": "term frequency saturation",
+  "aliases": [
+   "k1"
+  ],
+  "simple": "Idea de que repetir una palabra aporta cada vez menos relevancia.",
+  "technical": "En BM25 la contribución de tf tiende a un máximo de (k1 + 1) × IDF cuando tf crece. Con k1 = 0 la frecuencia deja de importar; con k1 alto se comporta de forma casi lineal.",
+  "example": "Con k1 = 1,2 y longitud media, tf = 1 aporta el 45 % del máximo; tf = 3 el 71 %; tf = 10 el 89 %.",
+  "application": "Argumento técnico contra el keyword stuffing en sistemas léxicos.",
+  "related": [
+   "bm25",
+   "tf"
+  ],
+  "lessons": [
+   "3.2"
+  ],
+  "sources": [
+   "S010",
+   "S013"
+  ]
+ },
+ {
+  "id": "normalizacion-longitud",
+  "term": "Normalización por longitud",
+  "en": "document length normalization",
+  "aliases": [
+   "b"
+  ],
+  "simple": "Ajuste que evita que los documentos largos ganen solo por contener más palabras.",
+  "technical": "En BM25 el parámetro b ∈ [0, 1] escala el efecto de dl/avgdl (longitud del documento frente a la media). b = 0 lo desactiva; b = 1 aplica la normalización completa.",
+  "example": "Un PDF de catálogo de 40 páginas que menciona «EN 1090» tres veces puntúa menos que una ficha de 300 palabras que la menciona dos veces.",
+  "application": "Ayuda a entender por qué los documentos centrados en un tema pueden competir con documentos largos en la recuperación léxica, y por qué en RAG se trabaja con fragmentos (chunks).",
+  "related": [
+   "bm25",
+   "chunking"
+  ],
+  "lessons": [
+   "3.2",
+   "3.5"
+  ],
+  "sources": [
+   "S010",
+   "S013"
+  ]
+ },
+ {
+  "id": "token",
+  "term": "Token",
+  "en": "token",
+  "aliases": [
+   "tokenización"
+  ],
+  "simple": "Unidad mínima en que se divide un texto para procesarlo: una palabra, parte de una palabra o un signo.",
+  "technical": "En IR clásica suele ser una palabra normalizada (minúsculas, sin acentos, con stemming opcional). En los LLM son subpalabras producidas por algoritmos como BPE. Ambos conceptos comparten nombre pero no son lo mismo.",
+  "example": "El analizador de un buscador puede convertir «Válvulas» en «valvul»; un LLM puede dividirla en «Vál», «v», «ulas».",
+  "application": "Al leer documentación conviene distinguir de qué tipo de token se habla.",
+  "related": [
+   "indice-invertido",
+   "stemming"
+  ],
+  "lessons": [
+   "2.2",
+   "3.1",
+   "3.2"
+  ],
+  "sources": []
+ },
+ {
+  "id": "stemming",
+  "term": "Stemming",
+  "en": "stemming",
+  "aliases": [
+   "lematización"
+  ],
+  "simple": "Reducir las palabras a una raíz común para que «válvula» y «válvulas» coincidan.",
+  "technical": "Algoritmos heurísticos (p. ej. Snowball para español) que recortan sufijos. La lematización usa análisis morfológico para obtener la forma canónica. Ambos aumentan la exhaustividad a costa de cierta precisión.",
+  "example": "«instalaciones», «instalación» e «instalar» pueden reducirse a «instal».",
+  "application": "Explica por qué la búsqueda léxica no exige la forma exacta de la palabra, aunque sí su raíz.",
+  "related": [
+   "token",
+   "stopwords",
+   "busqueda-lexica"
+  ],
+  "lessons": [
+   "3.1",
+   "3.2"
+  ],
+  "sources": []
+ },
+ {
+  "id": "stopwords",
+  "term": "Palabras vacías",
+  "en": "stopwords",
+  "aliases": [
+   "stopwords"
+  ],
+  "simple": "Palabras muy frecuentes y poco informativas («de», «la», «que») que a veces se eliminan antes de indexar.",
+  "technical": "Su IDF es muy bajo, por lo que BM25 ya reduce su peso. Muchos sistemas modernos no las eliminan para conservar frases y matices.",
+  "example": "En «precio de la instalación», «de» y «la» apenas aportan a la puntuación.",
+  "application": "No conviene optimizar contenidos pensando en eliminar o añadir palabras vacías.",
+  "related": [
+   "idf",
+   "stemming"
+  ],
+  "lessons": [
+   "3.2"
+  ],
+  "sources": []
+ },
+ {
+  "id": "busqueda-semantica",
+  "term": "Búsqueda semántica",
+  "en": "semantic search, dense retrieval",
+  "aliases": [
+   "dense retrieval"
+  ],
+  "simple": "Búsqueda que compara significados en lugar de palabras exactas.",
+  "technical": "Codifica consultas y documentos como vectores densos (embeddings) y ordena por similitud, normalmente coseno o producto escalar, usando índices de vecinos aproximados.",
+  "example": "«Cómo reducir la factura de calefacción» puede recuperar un texto sobre «eficiencia de calderas» sin compartir palabras.",
+  "application": "Complementa a la búsqueda léxica; ninguna de las dos domina en todos los casos (ver BEIR).",
+  "related": [
+   "busqueda-lexica",
+   "busqueda-hibrida"
+  ],
+  "lessons": [
+   "3.3",
+   "3.4"
+  ],
+  "sources": [
+   "S014"
+  ]
+ },
+ {
+  "id": "busqueda-hibrida",
+  "term": "Búsqueda híbrida",
+  "en": "hybrid search",
+  "aliases": [],
+  "simple": "Combinación de búsqueda léxica y semántica para aprovechar lo mejor de ambas.",
+  "technical": "Se ejecutan ambos recuperadores y se fusionan sus rankings (p. ej. Reciprocal Rank Fusion) o se combinan sus puntuaciones normalizadas.",
+  "example": "BM25 encuentra «EN 1090» exacto; la búsqueda semántica encuentra «certificación de estructuras metálicas»; la fusión ordena ambos.",
+  "application": "Patrón habitual en sistemas RAG empresariales; útil para razonar sobre por qué conviene cubrir tanto la terminología exacta como el significado.",
+  "related": [
+   "bm25",
+   "busqueda-semantica",
+   "rag"
+  ],
+  "lessons": [
+   "3.4"
+  ],
+  "sources": [
+   "S014"
+  ]
+ },
+ {
+  "id": "rag",
+  "term": "RAG",
+  "en": "Retrieval-Augmented Generation",
+  "aliases": [
+   "generación aumentada por recuperación"
+  ],
+  "simple": "Técnica en la que un modelo de lenguaje busca primero información relevante y después genera la respuesta basándose en ella.",
+  "technical": "Un recuperador selecciona documentos o fragmentos; se insertan en el contexto del modelo junto con la pregunta; el modelo genera una respuesta condicionada (grounded) y, opcionalmente, cita las fuentes.",
+  "example": "Un asistente que busca en la web, lee cinco páginas y redacta una respuesta citándolas sigue un esquema RAG.",
+  "application": "Es el mecanismo que conecta el GEO con el SEO: si una página no es recuperada, no puede ser usada ni citada.",
+  "related": [
+   "recuperacion-informacion",
+   "busqueda-hibrida",
+   "reranking",
+   "query-fan-out"
+  ],
+  "lessons": [
+   "3.8"
+  ],
+  "sources": [
+   "S004"
+  ]
+ },
+ {
+  "id": "reranking",
+  "term": "Reranking",
+  "en": "reranking",
+  "aliases": [
+   "reordenación"
+  ],
+  "simple": "Segunda fase que reordena los mejores resultados de una primera búsqueda con un modelo más preciso y costoso.",
+  "technical": "Típicamente un cross-encoder evalúa cada par consulta-documento. Se aplica solo a los primeros k candidatos por coste computacional.",
+  "example": "BM25 recupera 100 candidatos; un reranker reordena los 20 primeros.",
+  "application": "Explica por qué ser recuperado no garantiza llegar al contexto final de la respuesta.",
+  "related": [
+   "bm25",
+   "rag"
+  ],
+  "lessons": [
+   "3.7"
+  ],
+  "sources": [
+   "S014"
+  ]
+ },
+ {
+  "id": "query-fan-out",
+  "term": "Query fan-out",
+  "en": "query fan-out",
+  "aliases": [
+   "fan-out"
+  ],
+  "simple": "Técnica por la que el sistema lanza varias búsquedas relacionadas a partir de una sola pregunta del usuario.",
+  "technical": "Google la documenta para AI Overviews y AI Mode como la generación de consultas concurrentes relacionadas para obtener más resultados. Google advierte que crear páginas para cada variación con el fin de manipular las respuestas infringe su política de scaled content abuse.",
+  "example": "«Mejor ERP para una empresa industrial de 50 empleados» puede generar subconsultas sobre precios, integraciones y casos sectoriales.",
+  "application": "Justifica trabajar la cobertura temática real de un tema, no páginas por cada variante.",
+  "related": [
+   "rag",
+   "recuperacion-informacion"
+  ],
+  "lessons": [
+   "3.6",
+   "4.3"
+  ],
+  "sources": [
+   "S004"
+  ]
+ },
+ {
+  "id": "chunking",
+  "term": "Chunking",
+  "en": "chunking",
+  "aliases": [
+   "fragmentación"
+  ],
+  "simple": "División de un documento en fragmentos más pequeños para indexarlos y recuperarlos por separado.",
+  "technical": "Se define por tamaño (tokens o caracteres), solapamiento y criterio de corte (fijo, por párrafos, por encabezados). Cada fragmento se puntúa de forma independiente.",
+  "example": "Una guía de 5.000 palabras se divide en 20 fragmentos; solo dos llegan al contexto de la respuesta.",
+  "application": "Base técnica de la recomendación de secciones autocontenidas (hipótesis C en motores comerciales). Google indica que no es necesario fragmentar contenidos expresamente para sus funciones de IA.",
+  "related": [
+   "normalizacion-longitud",
+   "rag"
+  ],
+  "lessons": [
+   "3.5",
+   "9.1"
+  ],
+  "sources": [
+   "S004"
+  ]
+ }
+]

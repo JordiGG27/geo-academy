@@ -2,17 +2,45 @@
 
 Plataforma educativa estática sobre Generative Engine Optimization. Destino: https://geo.jordigomez.es
 
-## Estado
-En diseño. La plataforma todavía no está desarrollada; este directorio contiene la documentación del proyecto y el programa formativo.
+Estado: versión 0.2.0. La estructura de la plataforma está completa y hay una lección piloto (3.2, TF-IDF y BM25) con su simulador y su evaluación. El resto de lecciones aparece como «en preparación». Detalle en `PROJECT_STATUS.md` y `CONTENT_STATUS.md`.
 
-## Publicación (previsto)
-La versión final será un conjunto de archivos estáticos que se copian al directorio público del subdominio. No requerirá instalar dependencias ni ejecutar comandos en el servidor. Las instrucciones detalladas se añadirán cuando exista la primera versión funcional.
+## Ver la plataforma en local
+La carpeta `dist/` ya está generada en el repositorio.
 
-## Regenerar la documentación del programa
-Requiere Python 3 solo en el entorno de desarrollo:
+- **Opción recomendada:** desde la carpeta `dist/`, ejecuta `python3 -m http.server 8000` y abre http://localhost:8000/.
+- **Sin servidor:** abre `dist/index.html` con doble clic. Todo funciona (menú, buscador, simulador, evaluaciones), pero el navegador bloquea las fuentes web en `file://` y verás la tipografía del sistema.
+
+## Publicar en el subdominio
+1. Copia **todo el contenido** de `dist/` (incluido el archivo oculto `.htaccess`) al directorio público de `geo.jordigomez.es`, por FTP, SFTP o el gestor de archivos del hosting.
+2. No hay que instalar nada ni ejecutar comandos en el servidor. No usa PHP, bases de datos ni reglas de reescritura.
+3. Cada lección tiene su propia URL (por ejemplo `/modulos/m03-recuperacion-informacion-rag/3-2-…/`). Las rutas son relativas, así que también funciona dentro de una subcarpeta.
+4. Para actualizar, vuelve a copiar `dist/` completa (sobrescribiendo). Si se ha eliminado alguna página, borra antes el contenido anterior.
+
+## Indexación (noindex)
+Mientras `data/site.json` tenga `"noindex": true`:
+- Todas las páginas HTML llevan `<meta name="robots" content="noindex, nofollow">`.
+- `.htaccess` añade la cabecera `X-Robots-Tag: noindex, nofollow` a todos los archivos (CSV, JSON, Markdown descargables), si el servidor es Apache con `mod_headers`. En otros servidores se ignora sin causar errores.
+- `robots.txt` **permite** el rastreo. Es intencionado: si se bloqueara, los buscadores no podrían leer la etiqueta noindex y podrían indexar la URL sin contenido.
+
+**noindex no es privacidad.** Cualquiera con el enlace puede abrir la plataforma, y los buscadores pueden conocer las URL aunque no las muestren. Para restringir el acceso haría falta protección en el servidor (por ejemplo, contraseña HTTP), que queda fuera del alcance de este proyecto.
+
+**Para permitir la indexación:** cambia `"noindex": true` por `"noindex": false` en `data/site.json`, ejecuta `python3 src/build.py` y vuelve a publicar `dist/`. El build quita la meta etiqueta y elimina `.htaccess` de `dist/`. Borra también el `.htaccess` que hubiera en el servidor.
+
+## Privacidad
+Sin cuentas, sin cookies, sin localStorage ni sessionStorage, sin analítica y sin llamadas a servicios externos (la política de seguridad de contenido de cada página lo impide: `connect-src 'none'`). Los resultados de las evaluaciones y simuladores solo existen en la pestaña abierta y se pierden al recargar.
+
+## Desarrollo
+Requisitos solo en el equipo de desarrollo: Python 3.10+ y `pip install -r requirements-dev.txt`.
 
 ```bash
-python3 scripts/gen.py .   # genera data/curriculum.json y tablas auxiliares _gen_*.md
+python3 src/build.py                  # genera dist/
+sh src/devtools/curriculum/regen.sh   # regenera el programa y las tablas de estado
+python3 tests/check_links.py          # comprueba enlaces internos
 ```
 
-Después se ensamblan `GEO_CURRICULUM.md` (cabecera + tablas + detalle + cola) y la tabla de `CONTENT_STATUS.md`. Edita `scripts/curriculum_data.py` para cambiar lecciones u horas.
+Añadir contenido no obliga a rehacer la plataforma: una lección nueva es un archivo Markdown en `src/content/lessons/`, sus preguntas un JSON en `src/quizzes/` y, después, se vuelve a ejecutar el build. Instrucciones completas en `CLAUDE.md`. Pruebas en `TESTING.md`.
+
+## Licencias de terceros
+- Inter y JetBrains Mono: SIL Open Font License 1.1 (`assets/fonts/`).
+- Lucide (iconos): ISC (`assets/icons/`).
+- Chart.js 4.6.3: MIT (`assets/vendor/`).

@@ -1,6 +1,7 @@
 # SOURCES.md — Fuentes utilizadas
 
 > Registro de fuentes de GEO Academy. Cada fuente indica título, autor, organización, fecha, URL, afirmación que respalda, limitaciones y fecha de consulta.
+> Los datos estructurados de las fuentes que usa la plataforma están en `data/sources.json` (la biblioteca se genera desde ahí).
 > **Regla:** una fuente solo se usa en una lección publicada si aparece en la sección «Verificadas».
 
 ## Verificadas
@@ -82,6 +83,54 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** Workshop; modelos y fechas concretos; sectores limitados.
 - **Nivel:** B. **Consulta:** 2026-12-21 (copia del 2026-10-08; fecha de publicación en arXiv a confirmar).
 
+
+### Añadidas para la lección piloto 3.2 (BM25)
+
+### S010 — The Probabilistic Relevance Framework: BM25 and Beyond
+- **Autores:** Stephen Robertson, Hugo Zaragoza
+- **Organización:** Foundations and Trends in Information Retrieval 3(4), 333-389 · DOI 10.1561/1500000019
+- **Fecha:** 2009-12-17
+- **URL:** https://nowpublishers.com/article/Details/INR-019
+- **Respalda:** Fundamentos teóricos de BM25: saturación de la frecuencia de término, normalización por longitud y ponderación IDF; extensión BM25F para documentos con campos.
+- **Limitaciones:** Texto teórico; no describe implementaciones comerciales actuales.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S011 — A Statistical Interpretation of Term Specificity and Its Application in Retrieval
+- **Autores:** Karen Spärck Jones
+- **Organización:** Journal of Documentation 28(1), 11-21 · DOI 10.1108/eb026526
+- **Fecha:** 1972-01
+- **URL:** https://www.doi.org/10.1108/EB026526
+- **Respalda:** Los términos que aparecen en menos documentos de la colección son más discriminantes y deben pesar más en la recuperación.
+- **Limitaciones:** Experimentos con colecciones de prueba de la época; texto completo de pago.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S012 — Class BM25Similarity (Apache Lucene 10.4.0)
+- **Autores:** Apache Software Foundation
+- **Organización:** Apache Lucene
+- **Fecha:** Versión 10.4.0
+- **URL:** https://lucene.apache.org/core/10_4_0/core/org/apache/lucene/search/similarities/BM25Similarity.html
+- **Respalda:** IDF implementado como log(1 + (N − n + 0,5) / (n + 0,5)); valores por defecto k1 = 1,2 y b = 0,75.
+- **Limitaciones:** Documenta una implementación concreta; otras variantes de BM25 usan fórmulas de IDF distintas.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S013 — Similarity settings (Elasticsearch Reference)
+- **Autores:** Elastic
+- **Organización:** Elastic
+- **Fecha:** Documentación vigente
+- **URL:** https://elastic.co/guide/en/elasticsearch/reference/current/index-modules-similarity.html
+- **Respalda:** BM25 es la similitud por defecto; k1 controla la saturación no lineal de la frecuencia de término (1,2 por defecto) y b el grado de normalización por longitud (0,75 por defecto).
+- **Limitaciones:** Documenta un producto concreto.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S014 — BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models
+- **Autores:** Nandan Thakur, Nils Reimers, Andreas Rücklé, Abhishek Srivastava, Iryna Gurevych
+- **Organización:** NeurIPS 2021 (Datasets and Benchmarks) · arXiv
+- **Fecha:** 2021-04-17 (v1) · 2021-10-21 (v4)
+- **URL:** https://arxiv.org/abs/2104.08663
+- **Respalda:** BM25 es una línea base robusta; los modelos densos y dispersos aprendidos a menudo no la superan fuera de su dominio; reranking y late interaction obtienen mejores resultados a mayor coste.
+- **Limitaciones:** Resultados de 2021; los modelos de embeddings han mejorado desde entonces.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.
@@ -90,7 +139,7 @@ Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL,
 |---|---|---|
 | P01 | Vaswani et al., «Attention Is All You Need» (NeurIPS 2017, arXiv:1706.03762) | M02 Transformer |
 | P02 | Lewis et al., «Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks» (NeurIPS 2020, arXiv:2005.11401) | M03 RAG |
-| P03 | Robertson y Zaragoza, «The Probabilistic Relevance Framework: BM25 and Beyond» (2009) | M03 BM25 |
+| P03 | ~~Robertson y Zaragoza (2009)~~ → verificada como S010 | M03 BM25 |
 | P04 | Karpukhin et al., «Dense Passage Retrieval for Open-Domain Question Answering» (EMNLP 2020) | M03 dense retrieval |
 | P05 | Cormack et al., «Reciprocal Rank Fusion…» (SIGIR 2009) | M03 hybrid search |
 | P06 | Sennrich et al., BPE para traducción neuronal (ACL 2016) | M02 tokenización |

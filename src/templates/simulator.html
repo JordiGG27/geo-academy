@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-wrap wide">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li><a href="{{ root }}simuladores/">Simuladores</a></li><li aria-current="page">{{ sim.title }}</li></ol></nav>
+  <h1>{{ sim.title }}</h1>
+  <div class="prose">{{ intro|safe }}</div>
+  <div class="sim-mount" data-sim="{{ sim.id }}"><p class="noscript-note">Este simulador necesita JavaScript.</p></div>
+  {% if lessons_l %}<p>Lecciones relacionadas: {% for l in lessons_l %}{% if l.available %}<a href="{{ root }}{{ l.url }}">{{ l.code }} {{ l.title }}</a>{% else %}{{ l.code }} {{ l.title }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}assets/js/sim/{{ sim.id }}.js" defer></script>{% endblock %}

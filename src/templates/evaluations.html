@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-wrap">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li aria-current="page">Evaluaciones</li></ol></nav>
+  <h1>Evaluaciones</h1>
+  <p class="lead">Las evaluaciones comprueban comprensión, no memoria: la mayoría de preguntas plantean situaciones profesionales, datos que interpretar o errores que detectar.</p>
+  <aside class="callout callout-info"><p class="callout-label">{{ icon('info')|safe }}<span>Sin registro</span></p><p>Tus respuestas y tu nota existen solo mientras la página está abierta. No se guardan en el navegador ni se envían a ningún sitio. Puedes repetir cualquier evaluación sin límite; el orden de preguntas y opciones cambia en cada intento.</p></aside>
+  <h2>Tipos de evaluación</h2>
+  <div class="table-wrap" tabindex="0"><table>
+    <thead><tr><th scope="col">Evaluación</th><th scope="col">Duración</th><th scope="col">Estado</th></tr></thead>
+    <tbody>
+      <tr><td>Evaluación inicial (diagnóstico de punto de partida)</td><td>20 min</td><td><span class="tag tag-muted">en preparación</span></td></tr>
+      <tr><td>Preguntas intercaladas dentro de cada lección</td><td>—</td><td>Disponibles en las lecciones publicadas</td></tr>
+      <tr><td>Preguntas de evaluación al final de cada lección</td><td>—</td><td>Disponibles en las lecciones publicadas</td></tr>
+      {% for m in S.modules if m.evalMinutes %}<tr><td><a href="{{ root }}{{ m.url }}">Examen del Módulo {{ m.id }}. {{ m.title }}</a></td><td>{{ m.evalMinutes }} min</td><td><span class="tag tag-muted">en preparación</span></td></tr>{% endfor %}
+      {% for b in S.blocks if b.num < 5 %}<tr><td>Evaluación acumulativa del Bloque {{ b.num }}</td><td>30 min</td><td><span class="tag tag-muted">en preparación</span></td></tr>{% endfor %}
+      <tr><td>Examen final</td><td>2 h</td><td><span class="tag tag-muted">en preparación</span></td></tr>
+    </tbody>
+  </table></div>
+  <h2>Evaluaciones disponibles ahora</h2>
+  <ul class="plain-list">
+    {% for l in S.lessons if l.available %}<li><a href="{{ root }}{{ l.url }}#evaluacion">Lección {{ l.code }}. {{ l.title }}</a></li>{% endfor %}
+  </ul>
+  <h2>Cómo se corrige</h2>
+  <ul class="plain-list">
+    <li>Respuesta única, múltiple, verdadero/falso, asociación, ordenación, interpretación de datos, identificación de errores y casos prácticos se corrigen automáticamente.</li>
+    <li>En las respuestas múltiples solo cuenta como correcta la selección exacta.</li>
+    <li>Las preguntas abiertas no se puntúan: se muestra una solución orientativa y una rúbrica para autoevaluarte.</li>
+    <li>La nota sobre 10 es la proporción de aciertos en las preguntas autocorregibles.</li>
+  </ul>
+</div>
+{% endblock %}
