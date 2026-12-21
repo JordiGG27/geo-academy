@@ -43,7 +43,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M06. Entidades y SEO semántico | 8 | 8 | Publicada | Completo |
 | M07. Datos estructurados | 9 | 9 | Publicada | Completo |
 | M08. Investigación de prompts | 7 | 7 | Publicada | Completo |
-| M09. Estrategia de contenidos GEO | 10 | 0 | Planificada | Planificado |
+| M09. Estrategia de contenidos GEO | 10 | 10 | Publicada | Completo |
 | M10. Autoridad y reputación digital | 8 | 0 | Planificada | Planificado |
 | M11. GEO local | 6 | 0 | Planificada | Planificado |
 | M12. GEO para comercio electrónico | 7 | 0 | Planificada | Planificado |
@@ -149,17 +149,17 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 8.7 | Universos de ejemplo por sector | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | M08-EV | Evaluación del módulo 8 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M09** | **Estrategia de contenidos GEO** | | | | | | |
-| 9.1 | Cómo se recuperan fragmentos: answer-first y contenidos autocontenidos | 40 min | — | Planificada | No | 0/26 | — |
-| 9.2 | Claridad, precisión, jerarquía semántica y formatos | 35 min | — | Planificada | No | 0/26 | — |
-| 9.3 | Datos cuantitativos, estadísticas, citas y fuentes primarias | 40 min | — | Planificada | No | 0/26 | — |
-| 9.4 | Information gain, experiencia de primera mano y estudios propios | 35 min | — | Planificada | No | 0/26 | — |
-| 9.5 | Cobertura temática, content gaps y actualización | 35 min | — | Planificada | No | 0/26 | — |
-| 9.6 | Autoría, transparencia y contenidos generados con IA | 30 min | — | Planificada | No | 0/26 | — |
-| 9.7 | Tipologías: servicios, fichas de producto, categorías, comparativas, guías de compra y casos de éxito | 45 min | — | Planificada | No | 0/26 | — |
-| 9.8 | Contenidos multilingües | 25 min | — | Planificada | No | 0/26 | — |
-| 9.9 | Optimización de contenidos existentes: antes y después | 40 min | Sí | Planificada | No | 0/26 | — |
-| 9.10 | Sobreoptimización y nivel de evidencia de cada mejora | 30 min | — | Planificada | No | 0/26 | — |
-| M09-EV | Evaluación del módulo 9 | 30 min | Sí | Planificada | No | — | — |
+| 9.1 | Cómo se recuperan fragmentos: answer-first y contenidos autocontenidos | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 9.2 | Claridad, precisión, jerarquía semántica y formatos | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 9.3 | Datos cuantitativos, estadísticas, citas y fuentes primarias | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 9.4 | Information gain, experiencia de primera mano y estudios propios | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 9.5 | Cobertura temática, content gaps y actualización | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 9.6 | Autoría, transparencia y contenidos generados con IA | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 9.7 | Tipologías: servicios, fichas de producto, categorías, comparativas, guías de compra y casos de éxito | 45 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 9.8 | Contenidos multilingües | 25 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 9.9 | Optimización de contenidos existentes: antes y después | 40 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 9.10 | Sobreoptimización y nivel de evidencia de cada mejora | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| M09-EV | Evaluación del módulo 9 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M10** | **Autoridad y reputación digital** | | | | | | |
 | 10.1 | E-E-A-T: qué es y qué no es | 35 min | — | Planificada | No | 0/26 | — |
 | 10.2 | Autoridad temática, autoridad de marca y métricas de terceros | 30 min | — | Planificada | No | 0/26 | — |
@@ -264,7 +264,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 |---|---|---|---|
 | EI | Evaluación inicial (diagnóstico) | 20 min | Completa (12 preguntas; `evaluaciones/inicial/`) |
 | EA-B1 | Evaluación acumulativa Bloque 1 | 30 min | Completa (16 preguntas; `evaluaciones/bloque-01/`) |
-| EA-B2 | Evaluación acumulativa Bloque 2 | 30 min | Planificada |
+| EA-B2 | Evaluación acumulativa Bloque 2 | 30 min | Completa (16 preguntas; `evaluaciones/bloque-02/`) |
 | EA-B3 | Evaluación acumulativa Bloque 3 | 30 min | Planificada |
 | EA-B4 | Evaluación acumulativa Bloque 4 | 30 min | Planificada |
 | EF | Examen final | 2 h | Planificado |
@@ -273,8 +273,8 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 
 | Recurso | Estado |
 |---|---|
-| Glosario técnico | Publicado y en crecimiento (112 términos, M01–M08) |
-| Biblioteca de fuentes | Publicada y en crecimiento (160 fuentes verificadas; `SOURCES.md`) |
+| Glosario técnico | Publicado y en crecimiento (122 términos, M01–M09) |
+| Biblioteca de fuentes | Publicada y en crecimiento (171 fuentes verificadas; `SOURCES.md`) |
 | Checklists descargables | Checklist técnico GEO interactivo con exportación a Markdown (lección 5.13); resto planificado |
 | Plantillas de auditoría | Planificadas |
 | Plantillas de prompt research | Constructor de universos con 6 plantillas sectoriales y exportación CSV (lecciones 8.4 y 8.7); matriz de priorización (8.5) |

@@ -2642,5 +2642,241 @@
   "sources": [
    "S155"
   ]
+ },
+ {
+  "id": "ranking-pasajes",
+  "term": "Ranking de pasajes",
+  "en": "Passage ranking",
+  "aliases": [
+   "passage ranking",
+   "passage indexing"
+  ],
+  "simple": "Capacidad de un buscador de valorar la relevancia de un fragmento concreto de una página y no solo de la página entera.",
+  "technical": "Google lo anunció en 2020 para su búsqueda clásica (S168). Los sistemas RAG recuperan por fragmentos (chunks) o proposiciones (S058), de modo que el fragmento compite con fragmentos de otras páginas.",
+  "example": "Una frase sobre la compatibilidad de un asiento de PTFE a 180 °C, perdida en una página larga de catálogo, puede ser el fragmento que responde a la consulta.",
+  "application": "Escribe cada sección para que pueda entenderse y citarse sin el resto de la página.",
+  "related": [
+   "chunking",
+   "answer-first",
+   "pasaje-autocontenido"
+  ],
+  "lessons": [
+   "9.1"
+  ],
+  "sources": [
+   "S168",
+   "S058"
+  ]
+ },
+ {
+  "id": "answer-first",
+  "term": "Respuesta al principio",
+  "en": "Answer-first",
+  "aliases": [
+   "answer first",
+   "BLUF",
+   "bottom line up front"
+  ],
+  "simple": "Estructura de redacción que da la respuesta directa en la primera frase de la sección y después la matiza y justifica.",
+  "technical": "Buena práctica editorial y de featured snippets; en recuperación por fragmentos acerca los términos de la consulta y la respuesta dentro del mismo pasaje. No hay estudios que midan su efecto aislado en motores generativos (nivel C).",
+  "example": "«Un implante unitario con corona cuesta entre 1.100 y 1.600 euros según el caso» en lugar de «El precio depende de muchos factores…».",
+  "application": "Úsala en secciones que responden preguntas concretas; no la fuerces en textos narrativos o de opinión.",
+  "related": [
+   "pasaje-autocontenido",
+   "featured-snippet"
+  ],
+  "lessons": [
+   "9.1",
+   "9.2"
+  ],
+  "sources": [
+   "S026"
+  ]
+ },
+ {
+  "id": "pasaje-autocontenido",
+  "term": "Pasaje autocontenido",
+  "en": "Self-contained passage",
+  "aliases": [
+   "sección autocontenida",
+   "self-contained section"
+  ],
+  "simple": "Fragmento que se entiende sin leer lo anterior: nombra su tema y no depende de pronombres o referencias a otras partes.",
+  "technical": "Cuando un sistema recupera un chunk aislado, las referencias como «este producto» o «como hemos visto» pierden su antecedente. La recuperación contextual de Anthropic (S057) añade contexto al chunk precisamente por eso; escribir secciones autocontenidas reduce esa dependencia.",
+  "example": "«Este modelo admite 220 °C» frente a «La serie VX-300 de Válvulas Ejemplo admite 220 °C».",
+  "application": "Repite la entidad principal en el primer párrafo de cada sección importante, sin llegar al relleno.",
+  "related": [
+   "ranking-pasajes",
+   "chunking"
+  ],
+  "lessons": [
+   "9.1",
+   "9.9"
+  ],
+  "sources": [
+   "S057",
+   "S058"
+  ]
+ },
+ {
+  "id": "fuente-primaria",
+  "term": "Fuente primaria",
+  "en": "Primary source",
+  "aliases": [
+   "primary source",
+   "fuente original"
+  ],
+  "simple": "Origen directo de un dato: el estudio, la norma, la base de datos o la medición original, no un artículo que lo resume.",
+  "technical": "Citar la fuente primaria permite verificar el dato y su contexto (fecha, muestra, método). El estudio GEO midió que añadir citas y estadísticas mejoraba la visibilidad en su motor experimental (S001), pero no distinguió entre fuentes primarias y secundarias.",
+  "example": "Citar la Directiva 2014/68/UE en lugar de un blog que la resume.",
+  "application": "Enlaza a la fuente primaria y menciona fecha y alcance del dato.",
+  "related": [
+   "information-gain"
+  ],
+  "lessons": [
+   "9.3"
+  ],
+  "sources": [
+   "S001"
+  ]
+ },
+ {
+  "id": "information-gain",
+  "term": "Ganancia de información",
+  "en": "Information gain",
+  "aliases": [
+   "information gain",
+   "aportación original"
+  ],
+  "simple": "Información nueva que un contenido aporta respecto a lo que ya existe sobre el tema.",
+  "technical": "En SEO se asocia a la patente US12013887B2 de Google (S167), que describe una puntuación de información nueva respecto a lo ya visto por el usuario; una patente no prueba su uso. Como principio editorial coincide con la recomendación de Google de aportar análisis e información originales (S123).",
+  "example": "Publicar los resultados de 112 incidencias técnicas propias en lugar de reescribir lo que dicen los competidores.",
+  "application": "Busca qué puedes decir que nadie más puede: datos propios, experiencia, casos, mediciones.",
+  "related": [
+   "fuente-primaria",
+   "eeat"
+  ],
+  "lessons": [
+   "9.4"
+  ],
+  "sources": [
+   "S167",
+   "S123"
+  ]
+ },
+ {
+  "id": "content-gap",
+  "term": "Hueco de contenido",
+  "en": "Content gap",
+  "aliases": [
+   "content gap",
+   "gap de contenido"
+  ],
+  "simple": "Tema, pregunta o intención relevante para el público que la web no cubre o cubre mal.",
+  "technical": "Se detecta comparando el universo de prompts y consultas con el inventario de contenidos (y con lo que cubren los competidores). Un hueco no es una oportunidad hasta que se prioriza por valor, posibilidad de aportar y esfuerzo.",
+  "example": "La web de una clínica no tiene ninguna página sobre qué incluye el precio de un implante.",
+  "application": "Cruza el universo de prompts del M08 con un inventario de URL y marca cobertura completa, parcial o nula.",
+  "related": [
+   "universo-prompts",
+   "topic-cluster"
+  ],
+  "lessons": [
+   "9.5"
+  ],
+  "sources": []
+ },
+ {
+  "id": "abuso-contenido-escala",
+  "term": "Abuso de contenido a escala",
+  "en": "Scaled content abuse",
+  "aliases": [
+   "scaled content abuse",
+   "contenido a escala"
+  ],
+  "simple": "Generar muchas páginas con el fin principal de manipular el ranking y sin aportar valor a los usuarios.",
+  "technical": "Política de spam de Google (S162). Incluye, entre otros, generar páginas con IA sin valor añadido, hacer scraping, combinar contenidos ajenos o repartir el contenido entre varios sitios. Lo que se sanciona es la finalidad y el valor, no la herramienta.",
+  "example": "Crear 3.000 páginas «abogado de herencias en [municipio]» con el mismo texto y el nombre del municipio cambiado.",
+  "application": "Antes de producir en serie, demuestra qué aporta cada página que no aporte otra.",
+  "related": [
+   "sobreoptimizacion",
+   "keyword-stuffing"
+  ],
+  "lessons": [
+   "9.6",
+   "9.10"
+  ],
+  "sources": [
+   "S162",
+   "S161"
+  ]
+ },
+ {
+  "id": "keyword-stuffing",
+  "term": "Relleno de palabras clave",
+  "en": "Keyword stuffing",
+  "aliases": [
+   "keyword stuffing"
+  ],
+  "simple": "Llenar una página de palabras clave o cifras de forma poco natural para intentar mejorar su posición.",
+  "technical": "Infringe las políticas de spam de Google (S162). En el estudio GEO fue el único método que empeoró la visibilidad en la métrica de palabras (S001).",
+  "example": "Repetir «válvulas para vapor industriales baratas» en cada párrafo.",
+  "application": "Repite la entidad cuando el lector la necesita para entender la sección, no para sumar apariciones.",
+  "related": [
+   "sobreoptimizacion"
+  ],
+  "lessons": [
+   "9.10"
+  ],
+  "sources": [
+   "S162",
+   "S001"
+  ]
+ },
+ {
+  "id": "sobreoptimizacion",
+  "term": "Sobreoptimización",
+  "en": "Over-optimization",
+  "aliases": [
+   "over-optimization",
+   "overoptimization"
+  ],
+  "simple": "Aplicar tantas técnicas de optimización que el contenido pierde naturalidad, utilidad o credibilidad.",
+  "technical": "En GEO aparece cuando se multiplican estadísticas, citas o frases para máquinas sin necesidad. C-SEO Bench (S165) encontró que la mayoría de los métodos de «SEO conversacional» no mejoran o empeoran la posición del documento y que sus ganancias se reducen cuando los adopta más gente.",
+  "example": "Añadir una estadística irrelevante a cada párrafo porque «las estadísticas suben la visibilidad un 40 %».",
+  "application": "Cada cambio debe poder justificarse por el lector y con un nivel de evidencia explícito.",
+  "related": [
+   "keyword-stuffing",
+   "abuso-contenido-escala"
+  ],
+  "lessons": [
+   "9.10"
+  ],
+  "sources": [
+   "S165"
+  ]
+ },
+ {
+  "id": "localizacion",
+  "term": "Localización",
+  "en": "Localization",
+  "aliases": [
+   "l10n",
+   "localización de contenidos"
+  ],
+  "simple": "Adaptar un contenido a otro mercado (idioma, moneda, normativa, ejemplos, entidades locales), no solo traducirlo.",
+  "technical": "Google recomienda URL por idioma enlazadas con hreflang y un solo idioma por página (S169). En GEO importa además que la marca, productos y datos sean coherentes entre idiomas para que las entidades se reconozcan como las mismas.",
+  "example": "La versión francesa de una ficha técnica cita la norma francesa equivalente y un distribuidor en Francia.",
+  "application": "Mantén nombres de marca y producto iguales en todas las versiones y localiza el resto.",
+  "related": [
+   "hreflang",
+   "entidad"
+  ],
+  "lessons": [
+   "9.8"
+  ],
+  "sources": [
+   "S169",
+   "S101"
+  ]
  }
 ]

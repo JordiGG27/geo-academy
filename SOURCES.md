@@ -1121,7 +1121,7 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Organización:** Google for Developers
 - **Fecha:** 2026-10-05 (última actualización)
 - **URL:** https://developers.google.com/search/docs/fundamentals/creating-helpful-content
-- **Respalda:** E-E-A-T no es un factor de clasificación específico, aunque Google usa una mezcla de factores para identificar contenido con buen E-E-A-T; la confianza es el aspecto más importante; recomienda indicar con precisión la autoría (firmas) donde el lector la espere, enlazar a información sobre los autores y evitar información de autoría engañosa; propone las preguntas Quién, Cómo y Por qué.
+- **Respalda:** E-E-A-T no es un factor de clasificación específico, aunque Google usa una mezcla de factores para identificar contenido con buen E-E-A-T; la confianza es el aspecto más importante; recomienda indicar con precisión la autoría (firmas) donde el lector la espere, enlazar a información sobre los autores y evitar información de autoría engañosa; propone las preguntas Quién, Cómo y Por qué. Entre sus preguntas de autoevaluación: si el contenido aporta información, reportajes, investigación o análisis originales; si aporta valor sustancial frente a otras páginas de los resultados; si demuestra experiencia de primera mano; si se produce mucho contenido sobre muchos temas o con mucha automatización; si se cambian fechas para parecer reciente sin cambios sustanciales; y si se escribe para un número de palabras (Google no tiene uno preferido). Pregunta también si la información se presenta de forma que inspire confianza (fuentes claras, pruebas de la pericia, información sobre el autor o el sitio) y, en el apartado «Cómo», si el uso de automatización o IA queda claro para los visitantes mediante avisos y explicaciones de cómo y por qué se usó.
 - **Limitaciones:** Orientación general de Google Search; no cuantifica efectos.
 - **Nivel:** A. **Consulta:** 2026-12-21.
 
@@ -1461,6 +1461,107 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Respalda:** Define población («el conjunto completo de observaciones potenciales sobre cuyas propiedades queremos aprender»), muestra («el conjunto de unidades observadas») y estratos («los subgrupos que definen la población de interés», con planes de muestreo que a menudo se adaptan por estrato).
 - **Limitaciones:** Glosario general; no trata el muestreo de prompts.
 - **Nivel:** A. **Consulta:** 2026-12-21.
+
+### Añadidas para el módulo 9
+
+### S161 — Google Search's guidance on using generative AI content on your website
+- **Autores:** Google Search Central
+- **Organización:** Google for Developers
+- **Fecha:** 2026-10-01 (última actualización)
+- **URL:** https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
+- **Respalda:** Recomienda verificar a mano y revisar todo el contenido generado con IA antes de publicarlo, aplicar la misma revisión a títulos, metadescripciones, datos estructurados y textos alternativos, y valorar explicar a los lectores cómo se ha creado; generar muchas páginas sin aportar valor puede infringir la política de abuso de contenido a escala; Merchant Center exige marcar los datos de producto generados con IA; las imágenes generadas con IA deben llevar metadatos IPTC DigitalSourceType (TrainedAlgorithmicMedia).
+- **Limitaciones:** Orientación de Google Search; no cuantifica efectos ni se aplica a otros motores.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S162 — Spam policies for Google web search
+- **Autores:** Google Search Central
+- **Organización:** Google for Developers
+- **Fecha:** 2026-11-23 (última actualización)
+- **URL:** https://developers.google.com/search/docs/essentials/spam-policies
+- **Respalda:** Define el abuso de contenido a escala (muchas páginas generadas con el fin principal de manipular el ranking y sin ayudar a los usuarios, sea con IA, scraping, combinación de contenidos o varios sitios), la política de reputación del sitio (contenido de terceros alojado para aprovechar las señales del sitio anfitrión), el abuso de dominios caducados y el relleno de palabras clave.
+- **Limitaciones:** Políticas de Google Search; otros motores tienen directrices propias.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S163 — Google Search's guidance about AI-generated content
+- **Autores:** Danny Sullivan y Chris Nelson
+- **Organización:** Google Search Central Blog
+- **Fecha:** 2023-02-08
+- **URL:** https://developers.google.com/search/blog/2023/02/google-search-and-ai-content
+- **Respalda:** Google se centra en la calidad del contenido y no en cómo se produce; usar automatización o IA con el fin principal de manipular el ranking infringe sus políticas de spam; propone evaluar el contenido con las preguntas Quién, Cómo y Por qué; firmar como autor a la IA «probablemente no es la mejor forma» de explicar su papel.
+- **Limitaciones:** El texto del artículo no se pudo extraer con la herramienta de consulta; los puntos se verificaron con la cobertura de Search Engine Land (2023-02-08) y con la guía vigente S161. Anterior a la versión vigente de las políticas de spam (S162).
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S164 — What Evidence Do Language Models Find Convincing?
+- **Autores:** Alexander Wan, Eric Wallace, Dan Klein
+- **Organización:** UC Berkeley · ACL 2024 (2024.acl-long.403) · arXiv:2402.11782
+- **Fecha:** 2024-02-19 (v1) · 2024-08-09 (v2)
+- **URL:** https://arxiv.org/abs/2402.11782
+- **Respalda:** Con el conjunto ConflictingQA (preguntas controvertidas con documentos reales a favor y en contra), los modelos se apoyan sobre todo en la relevancia del sitio para la consulta e ignoran en gran medida rasgos de estilo que las personas valoran, como incluir referencias científicas o un tono neutral.
+- **Limitaciones:** Preguntas controvertidas de sí o no; modelos de 2023-2024 en un entorno controlado, no motores comerciales.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S165 — C-SEO Bench: Does Conversational SEO Work?
+- **Autores:** Haritz Puerto, Martin Gubri, Tommaso Green, Seong Joon Oh, Sangdoo Yun
+- **Organización:** NeurIPS 2025 (Datasets and Benchmarks) · arXiv:2506.11097
+- **Fecha:** 2025-06-06 (v1) · 2025-10-20 (v3)
+- **URL:** https://arxiv.org/abs/2506.11097
+- **Respalda:** Banco de pruebas de métodos de «SEO conversacional» en varias tareas y dominios: la mayoría de los métodos actuales son en gran medida ineficaces y a menudo empeoran la posición del documento, mientras que mejorar el ranking de la fuente en el contexto (SEO tradicional) es bastante más eficaz; cuantos más actores aplican estas técnicas, menores son las ganancias (problema congestionado y de suma cero).
+- **Limitaciones:** Entorno de laboratorio con modelos y recuperación controlados; no mide motores comerciales en producción.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S166 — Influence your byline dates in Google Search
+- **Autores:** Google Search Central
+- **Organización:** Google for Developers
+- **Fecha:** 2025-12-10 (última actualización)
+- **URL:** https://developers.google.com/search/docs/appearance/publication-dates
+- **Respalda:** Recomienda mostrar una fecha visible y etiquetada, hacer coincidir la fecha visible con la de los datos estructurados (datePublished, dateModified), indicar zona horaria si se da la hora, no usar fechas futuras ni fechas de los hechos descritos y, si Google elige mal, reducir otras fechas visibles en la página.
+- **Limitaciones:** Trata cómo Google muestra la fecha; no afirma que actualizar la fecha mejore la posición.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S167 — Google's Information Gain Patent
+- **Autores:** Roger Montti
+- **Organización:** Search Engine Journal
+- **Fecha:** 2024-08-15 (actualizado 2026-11-30)
+- **URL:** https://www.searchenginejournal.com/googles-information-gain-patent-for-ranking-web-pages/524464/
+- **Respalda:** Describe la patente US12013887B2 «Contextual estimation of link information gain» (presentada en 2018, concedida en junio de 2024): una puntuación de la información nueva que aporta un documento respecto a lo que el usuario ya ha visto, planteada en el contexto de asistentes automatizados.
+- **Limitaciones:** Fuente secundaria; la patente no se consultó directamente. Una patente no demuestra que Google use el método ni cómo.
+- **Nivel:** C. **Consulta:** 2026-12-21.
+
+### S168 — How AI is powering a more helpful Google
+- **Autores:** Prabhakar Raghavan
+- **Organización:** Google (The Keyword)
+- **Fecha:** 2020-10-15
+- **URL:** https://blog.google/products/search/search-on/
+- **Respalda:** Google anunció que puede valorar la relevancia de pasajes concretos y no solo de páginas enteras, de modo que una frase de respuesta enterrada en una página larga puede salir a la luz; estimó que mejoraría el 7 % de las consultas en todos los idiomas al desplegarse.
+- **Limitaciones:** Anuncio de 2020 sobre la búsqueda clásica; no describe la selección de fuentes de AI Overviews ni de otros motores.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S169 — Managing multi-regional and multilingual sites
+- **Autores:** Google Search Central
+- **Organización:** Google for Developers
+- **Fecha:** 2025-12-10 (última actualización)
+- **URL:** https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+- **Respalda:** Recomienda URL distintas por idioma enlazadas con hreflang, no redirigir automáticamente por idioma supuesto sino ofrecer enlaces visibles, usar un solo idioma para contenido y navegación en cada página y evitar traducir solo la plantilla; enumera señales de segmentación por país (ccTLD, hreflang, direcciones y teléfonos locales, moneda, enlaces locales, perfil de empresa) e indica que Google ignora las metaetiquetas geo.
+- **Limitaciones:** Documentación de Google Search; no trata la traducción automática ni los motores generativos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S170 — Write high quality reviews
+- **Autores:** Google Search Central
+- **Organización:** Google for Developers
+- **Fecha:** 2025-12-10 (última actualización)
+- **URL:** https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews
+- **Respalda:** Recomienda que las reseñas muestren pericia, aporten evidencias propias (fotos, audio, enlaces), incluyan mediciones cuantitativas, expliquen qué diferencia al producto, comparen con alternativas indicando para quién es mejor cada una, recojan ventajas e inconvenientes según investigación propia, justifiquen con evidencia de primera mano cualquier «mejor» y que las listas ordenadas se sostengan por sí mismas.
+- **Limitaciones:** Orientación para Google Search; no cuantifica efectos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S171 — Manipulating Large Language Models to Increase Product Visibility
+- **Autores:** Aounon Kumar, Himabindu Lakkaraju
+- **Organización:** Harvard University · arXiv:2404.07981
+- **Fecha:** 2024-04-11 (v1) · 2024-09-02 (v2)
+- **URL:** https://arxiv.org/abs/2404.07981
+- **Respalda:** Añadir una secuencia de texto optimizada (strategic text sequence) a la página de información de un producto puede aumentar mucho la probabilidad de que un modelo de lenguaje lo recomiende en primer lugar, en un catálogo ficticio de cafeteras.
+- **Limitaciones:** Entorno experimental con catálogo ficticio; técnica adversaria que los proveedores tratan como manipulación y que puede dejar de funcionar; no se recomienda como estrategia.
+- **Nivel:** B. **Consulta:** 2026-12-21.
 
 ## Pendientes de verificación (no usar hasta verificar)
 

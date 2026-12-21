@@ -1,5 +1,14 @@
 # CHANGELOG.md
 
+## [0.11.0] — 2026-12-21
+### Añadido
+- Módulo 9 completo: lecciones 9.1–9.10 (fragmentos y respuesta al principio, claridad y formatos, datos y fuentes primarias, información original y estudios propios, cobertura y actualización, IA y contenido a escala, tipologías de página, contenidos multilingües, revisión antes y después, sobreoptimización y niveles de evidencia) con las 26 secciones, fragmentos de código ejecutados y 10 bancos de preguntas; examen del módulo 9 (16 preguntas, 30 min).
+- Evaluación acumulativa del Bloque 2 (M05–M09, 16 preguntas, 30 min).
+- Simulador «Analizador de fragmentos: antes y después» (heurísticas de redacción transparentes y BM25 por sección con el núcleo `ir-core`), con tres ejemplos sectoriales. Componente interactivo «¿Qué formato pide este contenido?».
+- Tres diagramas SVG (`src/devtools/diagrams_m09.py`).
+- Fuentes S161–S171 (contenido con IA y políticas de spam de Google, guía de 2023 sobre IA, Wan et al. 2024, C-SEO Bench, fechas de publicación, patente de information gain vía SEJ, ranking de pasajes 2020, sitios multilingües, reseñas de calidad, Kumar y Lakkaraju 2024) y 10 términos de glosario nuevos (122). Ampliada la ficha de S123 con las preguntas de autoevaluación usadas en el módulo.
+- Pruebas de navegador funcionales del simulador nuevo.
+
 ## [0.10.0] — 2026-12-21
 ### Añadido
 - Módulo 8 completo: lecciones 8.1–8.7 (de keywords a prompts, intención conversacional, journeys y JTBD, construcción de universos de prompts, priorización, muestreo y baterías, taller por sector) con las 26 secciones, fragmentos de código ejecutados y 7 bancos de preguntas; examen del módulo 8 (16 preguntas, 30 min).

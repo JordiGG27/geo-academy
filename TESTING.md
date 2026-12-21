@@ -1,5 +1,15 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-21: versión 0.11.0 (módulo 9 y Bloque 2)
+
+- `python3 src/build.py --strict`: 0 avisos; 82 lecciones disponibles, 443 entradas de búsqueda.
+- `python3 tests/check_links.py`: 152 páginas, 24.433 enlaces internos y anclas correctos; ningún recurso externo.
+- `node tests/browser_tests.mjs … dist`: **947 de 947 comprobaciones superadas** con las 10 lecciones, el simulador y el examen del módulo; repetidas tras añadir la evaluación del Bloque 2 y ajustar los estilos de la tabla del simulador: **954 de 954 superadas** (axe claro/oscuro, claves de respuesta de todos los bancos, almacenamiento, peticiones externas y consola).
+- Prueba funcional nueva: analizador de fragmentos (ejemplo industrial: mejor BM25 0,74 → 1,98, respuesta al principio 0 → 4, expresiones promocionales 7 → 0, 3 secciones con fuente o fecha, «Nuestra gama» detectada por empezar con «esta»; SaaS: mejor BM25 3,91; división por párrafos sin encabezados; dos tablas en el DOM). Valores calculados antes en node con las mismas funciones.
+- Fragmentos de código de 9.1–9.10 ejecutados (Python 3.13) e insertados automáticamente con su salida real; intervalo de Wilson del ejercicio 9.4 (42/150 → 21,4–35,7 %) y mejoras relativas del estudio GEO (+40,9 %, +30,6 %, −8,3 %, +28,0 %) comprobados.
+- Errores detectados y corregidos: la regla de atribución del simulador contaba «según el caso» como fuente (se exige fuente, documento, norma o fecha explícitos); la primera frase del ejemplo industrial superaba el umbral de 35 palabras; referencia a la lección del estudio GEO (1.4 → 1.2); fechas de políticas de spam sin fuente verificada retiradas del glosario y de SOURCES.md; afirmación sobre investigación de manipulación sustituida por la fuente verificada S171; palabras cortadas en el diagrama de tipologías.
+- Revisión visual de los 3 diagramas del M09 y del simulador.
+
 ## 2026-12-21: versión 0.10.0 (módulo 8)
 
 - `python3 src/build.py --strict`: 0 avisos; 72 lecciones disponibles, 409 entradas de búsqueda.
