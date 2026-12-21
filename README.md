@@ -2,7 +2,7 @@
 
 Plataforma educativa estática sobre Generative Engine Optimization. Destino: https://geo.jordigomez.es
 
-Estado: versión 0.9.0. La plataforma está completa y hay 65 de 158 lecciones publicadas (módulos 1 a 7), cada módulo con su examen, más la evaluación inicial y la del Bloque 1 y 21 simuladores. Las lecciones pendientes aparecen como «en preparación». Detalle en `PROJECT_STATUS.md` y `CONTENT_STATUS.md`.
+Estado: versión 0.10.0. La plataforma está completa y hay 72 de 158 lecciones publicadas (módulos 1 a 8), cada módulo con su examen, más la evaluación inicial y la del Bloque 1 y 23 simuladores. Las lecciones pendientes aparecen como «en preparación». Detalle en `PROJECT_STATUS.md` y `CONTENT_STATUS.md`.
 
 ## Ver la plataforma en local
 La carpeta `dist/` ya está generada en el repositorio.

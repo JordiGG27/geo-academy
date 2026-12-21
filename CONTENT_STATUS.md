@@ -42,7 +42,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M05. SEO técnico aplicado al GEO | 13 | 13 | Publicada | Completo |
 | M06. Entidades y SEO semántico | 8 | 8 | Publicada | Completo |
 | M07. Datos estructurados | 9 | 9 | Publicada | Completo |
-| M08. Investigación de prompts | 7 | 0 | Planificada | Planificado |
+| M08. Investigación de prompts | 7 | 7 | Publicada | Completo |
 | M09. Estrategia de contenidos GEO | 10 | 0 | Planificada | Planificado |
 | M10. Autoridad y reputación digital | 8 | 0 | Planificada | Planificado |
 | M11. GEO local | 6 | 0 | Planificada | Planificado |
@@ -140,14 +140,14 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 7.9 | Laboratorio: generador de JSON-LD | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | M07-EV | Evaluación del módulo 7 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M08** | **Investigación de prompts** | | | | | | |
-| 8.1 | Keyword research frente a prompt research | 30 min | — | Planificada | No | 0/26 | — |
-| 8.2 | Tipología de intenciones conversacionales | 40 min | Sí | Planificada | No | 0/26 | — |
-| 8.3 | Jobs to Be Done y customer journey como generadores de prompts | 35 min | — | Planificada | No | 0/26 | — |
-| 8.4 | Universos de prompts: construcción y agrupación temática | 45 min | Sí | Planificada | No | 0/26 | — |
-| 8.5 | Priorización comercial y limitaciones de los datos de volumen | 40 min | Sí | Planificada | No | 0/26 | — |
-| 8.6 | Muestreo representativo y diseño de baterías de prompts | 45 min | — | Planificada | No | 0/26 | — |
-| 8.7 | Universos de ejemplo por sector | 35 min | Sí | Planificada | No | 0/26 | — |
-| M08-EV | Evaluación del módulo 8 | 30 min | Sí | Planificada | No | — | — |
+| 8.1 | Keyword research frente a prompt research | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 8.2 | Tipología de intenciones conversacionales | 40 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 8.3 | Jobs to Be Done y customer journey como generadores de prompts | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 8.4 | Universos de prompts: construcción y agrupación temática | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 8.5 | Priorización comercial y limitaciones de los datos de volumen | 40 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 8.6 | Muestreo representativo y diseño de baterías de prompts | 45 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 8.7 | Universos de ejemplo por sector | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| M08-EV | Evaluación del módulo 8 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M09** | **Estrategia de contenidos GEO** | | | | | | |
 | 9.1 | Cómo se recuperan fragmentos: answer-first y contenidos autocontenidos | 40 min | — | Planificada | No | 0/26 | — |
 | 9.2 | Claridad, precisión, jerarquía semántica y formatos | 35 min | — | Planificada | No | 0/26 | — |
@@ -273,11 +273,11 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 
 | Recurso | Estado |
 |---|---|
-| Glosario técnico | Publicado y en crecimiento (105 términos, M01–M07) |
-| Biblioteca de fuentes | Publicada y en crecimiento (153 fuentes verificadas; `SOURCES.md`) |
+| Glosario técnico | Publicado y en crecimiento (112 términos, M01–M08) |
+| Biblioteca de fuentes | Publicada y en crecimiento (160 fuentes verificadas; `SOURCES.md`) |
 | Checklists descargables | Checklist técnico GEO interactivo con exportación a Markdown (lección 5.13); resto planificado |
 | Plantillas de auditoría | Planificadas |
-| Plantillas de prompt research | Planificadas |
+| Plantillas de prompt research | Constructor de universos con 6 plantillas sectoriales y exportación CSV (lecciones 8.4 y 8.7); matriz de priorización (8.5) |
 | Plantillas de análisis competitivo | Planificadas |
 | Plantillas de reporting | Planificadas |
 | Ejemplos de robots.txt | Generador y analizador interactivos con plantillas por política (lecciones 5.2 y 5.9) |

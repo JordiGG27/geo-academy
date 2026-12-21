@@ -12,7 +12,7 @@ const results = []; let failed = 0;
 function ok(name, cond, detail = "") { results.push(`${cond ? "PASA" : "FALLA"} · ${name}${detail ? " · " + detail : ""}`); if (!cond) failed++; }
 
 const LESSON = "modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/";
-const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "simuladores/jsonld/", "simuladores/jsonld-grafo/", "simuladores/jsonld-validador/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
+const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "simuladores/jsonld/", "simuladores/jsonld-grafo/", "simuladores/jsonld-validador/", "simuladores/universo/", "simuladores/priorizacion/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
 // Descubrir lecciones y exámenes publicados
 const QUIZ_PAGES = [];
 if (DIST) {
@@ -340,6 +340,15 @@ r7 = await m3("jsonld", () => { const J = window.GeoJSONLD, G = window.GeoJSONLD
   const sinDir = J.check(G.build("local", Object.assign(G.defaults("local"), { street: "", postalCode: "", city: "" }))).items.map(i => i.level);
   const pre = document.querySelector(".sim pre.mono"); return [all, sinDir, !!pre && pre.textContent.includes("@graph")]; });
 ok("Generador JSON-LD: 5 plantillas sin avisos, negocio local sin dirección con aviso de Google y bloque generado al cargar", JSON.stringify(r7) === '[[0,0,0,0,0],["google"],true]', JSON.stringify(r7));
+
+// 5i. Simuladores del módulo 8 (valores comprobados en node con las mismas funciones)
+let r8 = await m3("universo", () => { const U = window.GeoPromptUniverse, r = U.expand(U.PRESETS.industrial);
+  const t = U.expand({ topics: "A | a\nB | b", templates: "descubrimiento | conocimiento | qué es {tema}\ndescubrimiento | conocimiento | Qué es {tema}?\nlocal | decisión | {tema} en {lugar}\nmal", places: "", roles: "", competitors: "", brand: "" });
+  return [r.prompts.length, r.prompts.filter(x => x.branded).length, Object.keys(U.pivot(r.prompts).rows).length, t.prompts.length, t.duplicates, t.errors.length, U.toCSV(r.prompts).split("\n")[0], document.querySelectorAll(".sim .stat-row li").length]; });
+ok("Universo de prompts: 65 prompts (15 con marca) en 5 temas, duplicados normalizados, plantilla inválida y CSV", JSON.stringify(r8) === '[65,15,5,2,2,1,"tema;intencion;etapa;con_marca;prompt",4]', JSON.stringify(r8));
+r8 = await m3("priorizacion", () => { const P = window.GeoPriority, a = P.rank("prompts", P.MODES.prompts.example), b = P.rank("acciones", P.MODES.acciones.example);
+  return [a.rows.map(x => x.score).join(), a.rows[0].tier, b.rows[0].name, b.rows[b.rows.length - 1].score, P.rank("prompts", "a | 6 | 1 | 1").errors.length, !!document.querySelector(".sim .prio-svg")]; });
+ok("Priorización: puntuaciones y niveles de prompts y acciones, validación de rangos y gráfico", JSON.stringify(r8) === '["8,7.5,5.33,5,3,1.5","Alta","Desbloquear OAI-SearchBot en el WAF",0.2,1,true]', JSON.stringify(r8));
 
 // 6. Sin almacenamiento ni cookies
 const writes = await page.evaluate(() => window.__storageWrites);

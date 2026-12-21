@@ -1397,6 +1397,71 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** Vocabulario; la página se leyó en parte.
 - **Nivel:** A. **Consulta:** 2026-12-21.
 
+### Añadidas para el módulo 8
+
+### S154 — How AI Mode is changing the way people search in the U.S.
+- **Autores:** Shivani Mohan
+- **Organización:** Google (The Keyword)
+- **Fecha:** 2026-05-19
+- **URL:** https://blog.google/products-and-platforms/products/search/ai-mode-us-insights/
+- **Respalda:** AI Mode supera los mil millones de usuarios activos mensuales; la búsqueda media en AI Mode triplica la longitud de una consulta tradicional; más de una de cada seis búsquedas en EE. UU. usa voz o imagen; las consultas de planificación crecieron un 80 % más rápido que el total de AI Mode en seis meses y las de lluvia de ideas un 30 % más rápido desde el lanzamiento.
+- **Limitaciones:** Datos agregados de Google sobre EE. UU., sin metodología detallada; no publica volúmenes por consulta.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S155 — AI adjusted volume: How Ahrefs approaches the challenge of estimating AI Search demand
+- **Autores:** Constance Tan
+- **Organización:** Ahrefs
+- **Fecha:** 2026-08-17
+- **URL:** https://ahrefs.com/blog/how-ahrefs-estimates-ai-search-demand/
+- **Respalda:** Ahrefs estima la demanda de un prompt tomando el volumen de Google de la palabra clave principal con más volumen y aplicando una ratio por plataforma derivada de su tráfico de referencia agregado; reconoce que ninguna gran plataforma de IA salvo Microsoft Copilot comparte datos de consultas, que nadie tiene datos precisos de volumen de prompts, que los prompts reales son largos, personalizados y conversacionales, y que algunos «volúmenes de prompts» de herramientas están muy sobreestimados.
+- **Limitaciones:** Documentación de un proveedor sobre su propia métrica; la ratio es un proxy direccional, no una medición de consultas reales.
+- **Nivel:** A (fuente comercial). **Consulta:** 2026-12-21.
+
+### S156 — Google Ads data shows query length shift post-AI Mode
+- **Autores:** Jason Tabeling
+- **Organización:** Search Engine Land
+- **Fecha:** 2026-09-11
+- **URL:** https://searchengineland.com/google-ads-data-shows-query-length-shift-post-ai-mode-458162
+- **Respalda:** En datos de términos de búsqueda de Google Ads de una agencia, la cuota de impresiones de consultas de 1–2 palabras bajó del 42 % al 24 % y la de 3–4 palabras subió del 33 % al 48 % entre enero de 2025 y agosto de 2026.
+- **Limitaciones:** Datos de cuentas de una agencia sin tamaño de muestra ni método de recogida; algunas cifras de conversiones del artículo son incoherentes entre sí.
+- **Nivel:** C. **Consulta:** 2026-12-21.
+
+### S157 — The «Jobs to Be Done» Theory of Innovation
+- **Autores:** Theodore Kinni
+- **Organización:** strategy+business
+- **Fecha:** 2016-08-31
+- **URL:** https://strategy-business.com/article/The-Jobs-to-Be-Done-Theory-of-Innovation
+- **Respalda:** Resume la teoría de Christensen (Competing Against Luck, 2016): para diseñar un producto hay que entender para qué trabajo lo «contrata» el cliente («What job did you hire that product to do?»), traducirlo en una especificación y organizar la empresa para hacer bien ese trabajo; los ejemplos muestran que el trabajo depende de las circunstancias del cliente.
+- **Limitaciones:** Reseña secundaria de un libro de gestión; la teoría no está validada empíricamente para el GEO. El artículo de HBR «Know Your Customers’ Jobs to Be Done» (Christensen, Hall, Dillon y Duncan) no se pudo consultar completo.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S158 — Gartner Sales Survey Finds 61% of B2B Buyers Prefer a Rep-Free Buying Experience
+- **Autores:** Gartner
+- **Organización:** Gartner
+- **Fecha:** 2025-06-25
+- **URL:** https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-sales-survey-finds-61-percent-of-b2b-buyers-prefer-a-rep-free-buying-experience
+- **Respalda:** Encuesta a 632 compradores B2B (agosto–septiembre de 2024): el 61 % prefiere una experiencia de compra sin comercial; el 73 % evita a proveedores con comunicaciones irrelevantes; el 69 % encuentra incoherencias entre la web del proveedor y lo que dicen sus comerciales.
+- **Limitaciones:** Nota de prensa de una consultora; el informe completo es de pago; no trata el uso de asistentes de IA.
+- **Nivel:** B (fuente comercial). **Consulta:** 2026-12-21.
+
+### S159 — Clio: Privacy-Preserving Insights into Real-World AI Use
+- **Autores:** Alex Tamkin, Miles McCain, Kunal Handa, Esin Durmus, Liane Lovitt et al.
+- **Organización:** Anthropic (arXiv:2412.13678)
+- **Fecha:** 2024-12-18
+- **URL:** https://arxiv.org/abs/2412.13678
+- **Respalda:** Método para analizar de forma agregada y con protección de la privacidad un millón de conversaciones de Claude.ai; los usos más frecuentes fueron desarrollo de aplicaciones web y móviles (más del 10 %), educación (más del 7 %) y estrategia y operaciones empresariales (casi el 6 %); el uso varía por idioma.
+- **Limitaciones:** Solo Claude.ai (Free y Pro) en un periodo concreto; no ofrece volúmenes de consultas por tema ni datos públicos de prompts.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S160 — NIST/SEMATECH e-Handbook of Statistical Methods: Glossary
+- **Autores:** NIST
+- **Organización:** National Institute of Standards and Technology
+- **Fecha:** Sin fecha visible
+- **URL:** https://itl.nist.gov/div898/handbook/glossary.htm
+- **Respalda:** Define población («el conjunto completo de observaciones potenciales sobre cuyas propiedades queremos aprender»), muestra («el conjunto de unidades observadas») y estratos («los subgrupos que definen la población de interés», con planes de muestreo que a menudo se adaptan por estrato).
+- **Limitaciones:** Glosario general; no trata el muestreo de prompts.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.

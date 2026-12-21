@@ -1,5 +1,15 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-21: versión 0.10.0 (módulo 8)
+
+- `python3 src/build.py --strict`: 0 avisos; 72 lecciones disponibles, 409 entradas de búsqueda.
+- `python3 tests/check_links.py`: 139 páginas, 20.867 enlaces internos y anclas correctos; ningún recurso externo.
+- `node tests/browser_tests.mjs … dist`: **861 de 861 comprobaciones superadas** (axe claro/oscuro en las 7 lecciones, los 2 simuladores y el examen nuevos; claves de respuesta; almacenamiento; peticiones externas; consola).
+- Pruebas funcionales nuevas: universo de prompts (plantilla industrial: 65 prompts, 15 con marca o competidor, 5 temas; duplicados normalizados, plantilla inválida y cabecera CSV) y priorización (puntuaciones 8 / 7,5 / 5,33 / 5 / 3 / 1,5, nivel Alta, primera acción «Desbloquear OAI-SearchBot en el WAF», última 0,2, validación de rangos y gráfico). Recuentos de las 6 plantillas sectoriales y cifras del ejercicio SaaS de la 8.5 comprobados en node.
+- Fragmentos de código de 8.1–8.7 ejecutados (Python 3.13) e insertados automáticamente con su salida real.
+- Errores detectados y corregidos: plantillas sectoriales del universo que generaban frases agramaticales («qué es una mantenimiento»); afirmación sobre Search Console en 8.1 atribuida a una fuente que no la respalda (el informe de IA generativa no muestra consultas: fuente S068); tabla de huecos de 8.7 alineada con la salida calculada; columna de nombres de la tabla de priorización demasiado estrecha y cortes a mitad de palabra en la lista del universo (clases `prio-table` y `uv-table`; revisado con captura).
+- Revisión visual de los 3 diagramas del M08 y de los 2 simuladores.
+
 ## 2026-12-21: versión 0.9.0 (módulo 7)
 
 - `python3 src/build.py --strict`: 0 avisos; 65 lecciones disponibles, 385 entradas de búsqueda.

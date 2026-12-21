@@ -1,5 +1,13 @@
 # CHANGELOG.md
 
+## [0.10.0] — 2026-12-21
+### Añadido
+- Módulo 8 completo: lecciones 8.1–8.7 (de keywords a prompts, intención conversacional, journeys y JTBD, construcción de universos de prompts, priorización, muestreo y baterías, taller por sector) con las 26 secciones, fragmentos de código ejecutados y 7 bancos de preguntas; examen del módulo 8 (16 preguntas, 30 min).
+- Dos simuladores: constructor de universos de prompts (6 plantillas sectoriales, deduplicación normalizada, tabla tema × intención, huecos de cobertura y exportación CSV) y matriz de priorización (grupos de prompts o acciones ponderadas por nivel de evidencia, con gráfico de dispersión). Clasificador de intenciones como componente interactivo.
+- Tres diagramas SVG (`src/devtools/diagrams_m08.py`).
+- Fuentes S154–S160 (AI Mode de Google, metodología de volumen de prompts de Ahrefs, longitud de consultas en Google Ads, JTBD, encuesta B2B de Gartner, Clio de Anthropic, glosario estadístico del NIST) y 7 términos de glosario nuevos (112).
+- Pruebas de navegador funcionales de los dos simuladores nuevos.
+
 ## [0.9.0] — 2026-12-21
 ### Añadido
 - Módulo 7 completo: lecciones 7.1–7.9 (schema.org y formatos, grafos con @id, tipos corporativos, tipos de contenido, tipos comerciales, validación en cuatro niveles, implementación en WordPress y comercio electrónico, relación real entre datos estructurados y GEO, laboratorio) con las 26 secciones, fragmentos de código ejecutados y 9 bancos de preguntas; examen del módulo 7 (16 preguntas, 30 min).
