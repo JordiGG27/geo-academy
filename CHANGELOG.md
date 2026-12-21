@@ -1,5 +1,13 @@
 # CHANGELOG.md
 
+## [0.12.0] — 2026-12-21
+### Añadido
+- Módulo 10 completo: lecciones 10.1–10.8 (E-E-A-T según las directrices de evaluadores, métricas de autoridad de terceros y PageRank, enlaces y menciones, corroboración y earned media, reseñas y comunidades, Wikipedia y Wikidata en una estrategia de autoridad, consistencia y fuentes citadas de competidores, metodología off-page) con las 26 secciones, fragmentos de código ejecutados y 8 bancos de preguntas; examen del módulo 10 (16 preguntas, 30 min).
+- Simulador «Plan off-page GEO» (priorización de fuentes externas por relevancia, hueco y viabilidad, acción legítima por tipo de fuente y descarga del plan en Markdown). Componente interactivo con las correlaciones del estudio de Ahrefs sobre AI Overviews; el componente de barras admite ahora una escala máxima fija (`max`).
+- Tres diagramas SVG (`src/devtools/diagrams_m10.py`).
+- Fuentes S172–S185 (directrices de evaluadores, guía de sistemas de clasificación, estudio de Ahrefs sobre 75.000 marcas, Domain Rating, Authority Score, cualificación de enlaces, política de reseñas de Google Maps, norma de la FTC, Directiva Ómnibus, acuerdos de Reddit con OpenAI y Google, LinkedIn, notabilidad en Wikipedia, Brin y Page 1998) y 8 términos de glosario nuevos (130). Ampliadas las fichas de S008 (resumen completo de Chen et al.), S162 (spam de enlaces) y S172 (YMYL).
+- Pruebas de navegador funcionales del simulador nuevo.
+
 ## [0.11.0] — 2026-12-21
 ### Añadido
 - Módulo 9 completo: lecciones 9.1–9.10 (fragmentos y respuesta al principio, claridad y formatos, datos y fuentes primarias, información original y estudios propios, cobertura y actualización, IA y contenido a escala, tipologías de página, contenidos multilingües, revisión antes y después, sobreoptimización y niveles de evidencia) con las 26 secciones, fragmentos de código ejecutados y 10 bancos de preguntas; examen del módulo 9 (16 preguntas, 30 min).

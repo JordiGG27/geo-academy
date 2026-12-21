@@ -12,7 +12,7 @@ const results = []; let failed = 0;
 function ok(name, cond, detail = "") { results.push(`${cond ? "PASA" : "FALLA"} · ${name}${detail ? " · " + detail : ""}`); if (!cond) failed++; }
 
 const LESSON = "modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/";
-const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "simuladores/jsonld/", "simuladores/jsonld-grafo/", "simuladores/jsonld-validador/", "simuladores/universo/", "simuladores/priorizacion/", "simuladores/fragmentos/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
+const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "simuladores/jsonld/", "simuladores/jsonld-grafo/", "simuladores/jsonld-validador/", "simuladores/universo/", "simuladores/priorizacion/", "simuladores/fragmentos/", "simuladores/offpage/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
 // Descubrir lecciones y exámenes publicados
 const QUIZ_PAGES = [];
 if (DIST) {
@@ -355,6 +355,11 @@ let r9 = await m3("fragmentos", () => { const P = window.GeoPassages, e = P.EXAM
   const c = P.EXAMPLES.saas, s = P.compare(c.before, c.after, c.query);
   return [r.before.best.toFixed(2), r.after.best.toFixed(2), r.before.answerFirst, r.after.answerFirst, r.before.promo, r.after.promo, r.after.attributed, r.before.sections[1].dangling[0], s.after.best.toFixed(2), P.split("uno\n\ndos").length, document.querySelectorAll(".sim .fr-table").length]; });
 ok("Fragmentos: BM25, respuesta al principio, lenguaje promocional, dependencia del contexto y tablas", JSON.stringify(r9) === '["0.74","1.98",0,4,7,0,3,"esta","3.91",2,2]', JSON.stringify(r9));
+
+// 5k. Simulador del módulo 10 (valores comprobados en node con las mismas funciones)
+let r10 = await m3("offpage", () => { const O = window.GeoOffpage, r = O.plan(O.EXAMPLE);
+  return [r.rows.map(x => x.score).join(), r.rows[0].source, r.rows.filter(x => x.tier === "Alta").length, O.parse("x | rara | si | 1 | 1 | 3\ny | medio | quizas | 1 | 1 | 3\nz | medio | no | 1 | 1 | 9").errors.length, O.toMarkdown(r, "Cliente").split("\n")[0], document.querySelectorAll(".sim .op-table tbody tr").length]; });
+ok("Plan off-page: puntuaciones, orden, prioridades, validación, Markdown y tabla", JSON.stringify(r10) === '["40,30,24,24,16,12.5,10,6,4.5,2","directorio-industrial.example",4,3,"# Plan off-page GEO: Cliente",10]', JSON.stringify(r10));
 
 // 6. Sin almacenamiento ni cookies
 const writes = await page.evaluate(() => window.__storageWrites);

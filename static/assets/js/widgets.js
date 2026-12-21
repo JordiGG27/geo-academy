@@ -180,7 +180,7 @@
       desc.innerHTML = v.text ? "<p>" + v.text + "</p>" : "";
       var rows = v.rows.slice();
       if (v.sort !== false) rows.sort(function (a, b) { return b.value - a.value; });
-      var max = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.value); }).concat(v.baseline ? [Math.abs(v.baseline.value)] : []));
+      var max = v.max || Math.max.apply(null, rows.map(function (r) { return Math.abs(r.value); }).concat(v.baseline ? [Math.abs(v.baseline.value)] : []));
       var html = "";
       if (v.baseline) {
         html += '<div class="bar-row is-baseline"><span>' + esc(v.baseline.label) + '</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" data-w="' + (Math.abs(v.baseline.value) / max * 100).toFixed(1) + '"></span></span><span class="bar-val">' + num(v.baseline.value, v.decimals || 1) + (v.unit || "") + "</span></div>";

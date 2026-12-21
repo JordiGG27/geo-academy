@@ -44,7 +44,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M07. Datos estructurados | 9 | 9 | Publicada | Completo |
 | M08. Investigación de prompts | 7 | 7 | Publicada | Completo |
 | M09. Estrategia de contenidos GEO | 10 | 10 | Publicada | Completo |
-| M10. Autoridad y reputación digital | 8 | 0 | Planificada | Planificado |
+| M10. Autoridad y reputación digital | 8 | 8 | Publicada | Completo |
 | M11. GEO local | 6 | 0 | Planificada | Planificado |
 | M12. GEO para comercio electrónico | 7 | 0 | Planificada | Planificado |
 | M13. GEO para empresas B2B e industriales | 9 | 0 | Planificada | Planificado |
@@ -161,15 +161,15 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 9.10 | Sobreoptimización y nivel de evidencia de cada mejora | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
 | M09-EV | Evaluación del módulo 9 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M10** | **Autoridad y reputación digital** | | | | | | |
-| 10.1 | E-E-A-T: qué es y qué no es | 35 min | — | Planificada | No | 0/26 | — |
-| 10.2 | Autoridad temática, autoridad de marca y métricas de terceros | 30 min | — | Planificada | No | 0/26 | — |
-| 10.3 | Enlaces, brand mentions y menciones sin enlace | 35 min | — | Planificada | No | 0/26 | — |
-| 10.4 | Corroboración y fuentes externas: earned media, directorios, asociaciones y medios | 35 min | — | Planificada | No | 0/26 | — |
-| 10.5 | Reseñas, foros, comunidades, Reddit, YouTube y LinkedIn | 35 min | — | Planificada | No | 0/26 | — |
-| 10.6 | Wikipedia y Wikidata en una estrategia de autoridad | 25 min | — | Planificada | No | 0/26 | — |
-| 10.7 | Consistencia corporativa y análisis de fuentes externas de competidores | 35 min | — | Planificada | No | 0/26 | — |
-| 10.8 | Metodología GEO off-page completa | 40 min | Sí | Planificada | No | 0/26 | — |
-| M10-EV | Evaluación del módulo 10 | 30 min | Sí | Planificada | No | — | — |
+| 10.1 | E-E-A-T: qué es y qué no es | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 10.2 | Autoridad temática, autoridad de marca y métricas de terceros | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 10.3 | Enlaces, brand mentions y menciones sin enlace | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 10.4 | Corroboración y fuentes externas: earned media, directorios, asociaciones y medios | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 10.5 | Reseñas, foros, comunidades, Reddit, YouTube y LinkedIn | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 10.6 | Wikipedia y Wikidata en una estrategia de autoridad | 25 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 10.7 | Consistencia corporativa y análisis de fuentes externas de competidores | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 10.8 | Metodología GEO off-page completa | 40 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| M10-EV | Evaluación del módulo 10 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M11** | **GEO local** | | | | | | |
 | 11.1 | SEO local aplicado a motores generativos | 30 min | — | Planificada | No | 0/26 | — |
 | 11.2 | Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios | 40 min | — | Planificada | No | 0/26 | — |

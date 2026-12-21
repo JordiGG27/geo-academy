@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Wikipedia y Wikidata en una estrategia de autoridad · GEO Academy</title>
+<meta name="description" content="Lección 10.6. Wikipedia y Wikidata en una estrategia de autoridad — GEO Academy">
+<link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="stylesheet" href="../../../assets/css/highlight.css">
+</head>
+<body class="page-lesson" data-root="../../../">
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><!-- Iconos Lucide (ISC License), ver LICENSE-lucide.txt -->
+<symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol>
+<symbol id="i-clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol>
+<symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol>
+<symbol id="i-book-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /> <path d="m8 13 4-7 4 7" /> <path d="M9.1 11h5.7" /></symbol>
+<symbol id="i-file-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-message-square-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+</svg>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <button type="button" class="icon-btn nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg></button>
+  <a class="brand" href="../../../">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="bm-bg"/><path d="M9 16a7 7 0 1 0 7-7" class="bm-line"/><circle cx="16" cy="16" r="2.6" class="bm-dot"/><path d="M16 9v4M23 16h-4" class="bm-line"/></svg>
+    <span class="brand-name">GEO Academy</span>
+  </a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog" aria-controls="search-dialog">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg><span class="search-trigger-text">Buscar en la formación</span><kbd>/</kbd>
+  </button>
+  <button type="button" class="icon-btn theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro" title="Cambiar entre modo claro y oscuro">
+    <span class="theme-icon-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></span><span class="theme-icon-light"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span>
+  </button>
+</header>
+
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-house"></use></svg><span>Inicio</span></a></li>
+    <li><a class="nav-link" href="../../../programa/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>Programa formativo</span></a></li>
+  </ul>
+  <p class="nav-heading">Bloques</p>
+  <ul class="nav-list nav-tree">
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B1</span><span>Fundamentos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b1-fundamentos-geo/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M01</span><span>Introducción al Generative Engine Optimization</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m01-introduccion-generative-engine-optimization/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-1-geo-definicion-origen-terminologia/"><span class="nav-code">1.1</span><span>Qué es el GEO: definición, origen y terminología</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-2-investigacion-original-geo-aggarwal-et/"><span class="nav-code">1.2</span><span>La investigación original: GEO (Aggarwal et al., KDD 2024)</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-3-evolucion-motores-buscadores-motores-respuesta/"><span class="nav-code">1.3</span><span>Evolución de los motores: buscadores, motores de respuesta y búsqueda conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-4-busquedas-sin-clic-comportamiento-consumidor/"><span class="nav-code">1.4</span><span>Búsquedas sin clic, comportamiento del consumidor e impacto en el tráfico orgánico</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-5-descubrimiento-marcas-cambios-funnel-adquisicion/"><span class="nav-code">1.5</span><span>Descubrimiento de marcas y cambios en el funnel de adquisición</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-6-seo-geo-cambia-sigue-siendo/"><span class="nav-code">1.6</span><span>SEO y GEO: qué cambia y qué sigue siendo válido</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-7-mercado-oportunidades-limitaciones-falsas-promesas/"><span class="nav-code">1.7</span><span>Mercado, oportunidades, limitaciones y falsas promesas</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M02</span><span>Funcionamiento de los modelos de lenguaje</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"><span class="nav-code">2.1</span><span>IA generativa y modelos de lenguaje</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-2-tokens-tokenizacion/"><span class="nav-code">2.2</span><span>Tokens y tokenización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-3-embeddings-vectores-espacios-semanticos/"><span class="nav-code">2.3</span><span>Embeddings, vectores y espacios semánticos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-4-arquitectura-transformer-mecanismo-atencion/"><span class="nav-code">2.4</span><span>Arquitectura Transformer y mecanismo de atención</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-5-preentrenamiento-fine-tuning-postentrenamiento/"><span class="nav-code">2.5</span><span>Preentrenamiento, fine-tuning y postentrenamiento</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-6-inferencia-decodificacion-temperatura-variabilidad/"><span class="nav-code">2.6</span><span>Inferencia: decodificación, temperatura y variabilidad</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-7-ventana-contexto-memoria-contexto-conversacional/"><span class="nav-code">2.7</span><span>Ventana de contexto, memoria y contexto conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-8-conocimiento-parametrico-informacion-recuperada-alucinaciones/"><span class="nav-code">2.8</span><span>Conocimiento paramétrico, información recuperada y alucinaciones</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-9-entrenamiento-indexacion-implicaciones-geo/"><span class="nav-code">2.9</span><span>Entrenamiento frente a indexación: implicaciones para el GEO</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M03</span><span>Recuperación de información y RAG</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m03-recuperacion-informacion-rag/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-1-fundamentos-information-retrieval-rastreo-indexacion/"><span class="nav-code">3.1</span><span>Fundamentos de Information Retrieval: rastreo, indexación y recuperación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"><span class="nav-code">3.2</span><span>Búsqueda léxica: TF-IDF y BM25</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-3-busqueda-semantica-dense-retrieval-similitud/"><span class="nav-code">3.3</span><span>Búsqueda semántica: dense retrieval, similitud coseno y vector databases</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-4-sparse-dense-hybrid-search/"><span class="nav-code">3.4</span><span>Sparse, dense y hybrid search</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-5-chunking-passage-retrieval/"><span class="nav-code">3.5</span><span>Chunking y passage retrieval</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-6-transformacion-consultas-rewriting-decomposition-fan-out/"><span class="nav-code">3.6</span><span>Transformación de consultas: rewriting, decomposition, fan-out y multi-query</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-7-seleccion-documentos-reranking/"><span class="nav-code">3.7</span><span>Selección de documentos y reranking</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-8-rag-construccion-contexto-grounding-generacion/"><span class="nav-code">3.8</span><span>RAG: construcción del contexto, grounding y generación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-9-agentic-rag-busqueda-multi-paso/"><span class="nav-code">3.9</span><span>Agentic RAG y búsqueda multi-paso</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-10-citacion-atribucion-limites-sistemas-comerciales/"><span class="nav-code">3.10</span><span>Citación, atribución y límites de los sistemas comerciales</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M04</span><span>Ecosistema de motores generativos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m04-ecosistema-motores-generativos/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-1-marco-analisis-plataformas/"><span class="nav-code">4.1</span><span>Marco de análisis de plataformas</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-2-chatgpt/"><span class="nav-code">4.2</span><span>ChatGPT</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-3-google-ai-overviews-ai-mode/"><span class="nav-code">4.3</span><span>Google AI Overviews y AI Mode</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-4-gemini/"><span class="nav-code">4.4</span><span>Gemini</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-5-claude/"><span class="nav-code">4.5</span><span>Claude</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-6-perplexity/"><span class="nav-code">4.6</span><span>Perplexity</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-7-microsoft-copilot-bing/"><span class="nav-code">4.7</span><span>Microsoft Copilot y Bing</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-8-grok-otros-motores-relevantes/"><span class="nav-code">4.8</span><span>Grok y otros motores relevantes</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-9-matriz-comparativa-laboratorio-variabilidad/"><span class="nav-code">4.9</span><span>Matriz comparativa y laboratorio de variabilidad</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B2</span><span>Optimización técnica y semántica</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b2-optimizacion-tecnica-semantica/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M05</span><span>SEO técnico aplicado al GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m05-seo-tecnico-aplicado-geo/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-1-arquitectura-web-rastreo-profundidad-enlazado/"><span class="nav-code">5.1</span><span>Arquitectura web, rastreo, profundidad y enlazado interno</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-2-control-acceso-robots-txt-meta/"><span class="nav-code">5.2</span><span>Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"><span class="nav-code">5.3</span><span>Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-4-paginacion-navegacion-facetada-parametros-url/"><span class="nav-code">5.4</span><span>Paginación, navegación facetada y parámetros de URL</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/"><span class="nav-code">5.5</span><span>Renderizado JavaScript: SSR, CSR y qué ven los crawlers</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-6-html-semantico-accesibilidad-jerarquia-encabezados/"><span class="nav-code">5.6</span><span>HTML semántico, accesibilidad y jerarquía de encabezados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-7-seo-internacional-hreflang-webs-multilingues/"><span class="nav-code">5.7</span><span>SEO internacional: hreflang y webs multilingües</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-8-infraestructura-cdn-cache-firewalls-waf/"><span class="nav-code">5.8</span><span>Infraestructura: CDN, caché, firewalls, WAF y Cloudflare</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-9-crawlers-ia-entrenamiento-busqueda-recuperacion/"><span class="nav-code">5.9</span><span>Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-10-analisis-logs/"><span class="nav-code">5.10</span><span>Análisis de logs</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-11-llms-txt-llms-full-txt-especificacion/"><span class="nav-code">5.11</span><span>llms.txt y llms-full.txt: especificación y estado real de adopción</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-12-mcp-apis-publicas-feeds-rendimiento/"><span class="nav-code">5.12</span><span>MCP, APIs públicas, feeds y rendimiento web</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-13-checklist-tecnico-geo-validacion/"><span class="nav-code">5.13</span><span>Checklist técnico GEO y validación</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M06</span><span>Entidades y SEO semántico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m06-entidades-seo-semantico/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-1-entidad-entidades-palabras-clave/"><span class="nav-code">6.1</span><span>Qué es una entidad: entidades frente a palabras clave</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/"><span class="nav-code">6.2</span><span>NER, entity linking y desambiguación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/"><span class="nav-code">6.3</span><span>Knowledge Graphs: tripletas, RDF y ontologías</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-4-wikidata-wikipedia/"><span class="nav-code">6.4</span><span>Wikidata y Wikipedia</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-5-identidad-digital-entity-home-consolidacion/"><span class="nav-code">6.5</span><span>Identidad digital: Entity Home, consolidación y desambiguación de marca</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-6-entidades-autor-organizacion/"><span class="nav-code">6.6</span><span>Entidades de autor y de organización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-7-topic-clusters-autoridad-tematica-coocurrencia/"><span class="nav-code">6.7</span><span>Topic clusters, autoridad temática y coocurrencia</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-8-taller-mapa-entidades-empresa-traslado/"><span class="nav-code">6.8</span><span>Taller: mapa de entidades de una empresa y traslado a la arquitectura</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M07</span><span>Datos estructurados</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m07-datos-estructurados/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-1-schema-org-formatos-json-ld-microdata/"><span class="nav-code">7.1</span><span>Schema.org y formatos: JSON-LD, Microdata y RDFa</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-2-grafos-datos-estructurados-id-graph/"><span class="nav-code">7.2</span><span>Grafos de datos estructurados: @id, @graph, sameAs, mainEntity y mainEntityOfPage</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-3-tipos-corporativos-organization-localbusiness-professionalservice/"><span class="nav-code">7.3</span><span>Tipos corporativos: Organization, LocalBusiness, ProfessionalService, Person, WebSite y WebPage</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-4-tipos-contenido-article-blogposting-faqpage/"><span class="nav-code">7.4</span><span>Tipos de contenido: Article, BlogPosting, FAQPage, BreadcrumbList e ItemList</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-5-tipos-comerciales-product-offer-service/"><span class="nav-code">7.5</span><span>Tipos comerciales: Product, Offer, Service, Review, AggregateRating y SoftwareApplication</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-6-validacion-valido-elegible-beneficioso-son/"><span class="nav-code">7.6</span><span>Validación: válido, elegible y beneficioso no son lo mismo</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-7-implementacion-wordpress-comercio-electronico/"><span class="nav-code">7.7</span><span>Implementación en WordPress y comercio electrónico</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-8-relacion-real-entre-datos-estructurados/"><span class="nav-code">7.8</span><span>Relación real entre datos estructurados y GEO</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-9-laboratorio-generador-json-ld/"><span class="nav-code">7.9</span><span>Laboratorio: generador de JSON-LD</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M08</span><span>Investigación de prompts</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m08-investigacion-prompts/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-1-keyword-research-prompt-research/"><span class="nav-code">8.1</span><span>Keyword research frente a prompt research</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-2-tipologia-intenciones-conversacionales/"><span class="nav-code">8.2</span><span>Tipología de intenciones conversacionales</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-3-jobs-to-be-done-customer/"><span class="nav-code">8.3</span><span>Jobs to Be Done y customer journey como generadores de prompts</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-4-universos-prompts-construccion-agrupacion-tematica/"><span class="nav-code">8.4</span><span>Universos de prompts: construcción y agrupación temática</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-5-priorizacion-comercial-limitaciones-datos-volumen/"><span class="nav-code">8.5</span><span>Priorización comercial y limitaciones de los datos de volumen</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-6-muestreo-representativo-diseno-baterias-prompts/"><span class="nav-code">8.6</span><span>Muestreo representativo y diseño de baterías de prompts</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-7-universos-ejemplo-sector/"><span class="nav-code">8.7</span><span>Universos de ejemplo por sector</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M09</span><span>Estrategia de contenidos GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m09-estrategia-contenidos-geo/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-1-como-recuperan-fragmentos-answer-first-contenidos/"><span class="nav-code">9.1</span><span>Cómo se recuperan fragmentos: answer-first y contenidos autocontenidos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-2-claridad-precision-jerarquia-semantica-formatos/"><span class="nav-code">9.2</span><span>Claridad, precisión, jerarquía semántica y formatos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-3-datos-cuantitativos-estadisticas-citas-fuentes/"><span class="nav-code">9.3</span><span>Datos cuantitativos, estadísticas, citas y fuentes primarias</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-4-information-gain-experiencia-primera-mano/"><span class="nav-code">9.4</span><span>Information gain, experiencia de primera mano y estudios propios</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-5-cobertura-tematica-content-gaps-actualizacion/"><span class="nav-code">9.5</span><span>Cobertura temática, content gaps y actualización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-6-autoria-transparencia-contenidos-generados-ia/"><span class="nav-code">9.6</span><span>Autoría, transparencia y contenidos generados con IA</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-7-tipologias-servicios-fichas-producto-categorias/"><span class="nav-code">9.7</span><span>Tipologías: servicios, fichas de producto, categorías, comparativas, guías de compra y casos de éxito</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-8-contenidos-multilingues/"><span class="nav-code">9.8</span><span>Contenidos multilingües</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-9-optimizacion-contenidos-existentes-antes-despues/"><span class="nav-code">9.9</span><span>Optimización de contenidos existentes: antes y después</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-10-sobreoptimizacion-nivel-evidencia-cada-mejora/"><span class="nav-code">9.10</span><span>Sobreoptimización y nivel de evidencia de cada mejora</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block" open>
+        <summary><span class="nav-num">B3</span><span>Estrategia y aplicación sectorial</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b3-estrategia-aplicacion-sectorial/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module" open>
+              <summary><span class="nav-num">M10</span><span>Autoridad y reputación digital</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m10-autoridad-reputacion-digital/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-1-e-e-a-t/"><span class="nav-code">10.1</span><span>E-E-A-T: qué es y qué no es</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-2-autoridad-tematica-autoridad-marca-metricas/"><span class="nav-code">10.2</span><span>Autoridad temática, autoridad de marca y métricas de terceros</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-3-enlaces-brand-mentions-menciones-sin/"><span class="nav-code">10.3</span><span>Enlaces, brand mentions y menciones sin enlace</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-4-corroboracion-fuentes-externas-earned-media/"><span class="nav-code">10.4</span><span>Corroboración y fuentes externas: earned media, directorios, asociaciones y medios</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-5-resenas-foros-comunidades-reddit-youtube/"><span class="nav-code">10.5</span><span>Reseñas, foros, comunidades, Reddit, YouTube y LinkedIn</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson is-current" href="../../../modulos/m10-autoridad-reputacion-digital/10-6-wikipedia-wikidata-estrategia-autoridad/" aria-current="page"><span class="nav-code">10.6</span><span>Wikipedia y Wikidata en una estrategia de autoridad</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-7-consistencia-corporativa-analisis-fuentes-externas/"><span class="nav-code">10.7</span><span>Consistencia corporativa y análisis de fuentes externas de competidores</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-8-metodologia-geo-off-page-completa/"><span class="nav-code">10.8</span><span>Metodología GEO off-page completa</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M11</span><span>GEO local</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m11-geo-local/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.1</span><span>SEO local aplicado a motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.2</span><span>Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.3</span><span>NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.4</span><span>Reseñas, reputación y personalización geográfica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.5</span><span>Medición de visibilidad local en motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.6</span><span>Casos prácticos: clínica, despacho de abogados, restaurante y empresa de servicios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M12</span><span>GEO para comercio electrónico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m12-geo-comercio-electronico/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.1</span><span>Descubrimiento de productos y búsquedas transaccionales conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.2</span><span>Datos de producto: Product, Offer, GTIN, MPN, SKU, atributos y variantes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.3</span><span>Google Merchant Center, feeds, precios, disponibilidad y políticas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.4</span><span>Reseñas, reputación del vendedor, guías de compra y categorías<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.5</span><span>Agentic commerce: agentes de compra y protocolos emergentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.6</span><span>Implementación en WooCommerce, PrestaShop y Shopify<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.7</span><span>Medición de conversiones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M13</span><span>GEO para empresas B2B e industriales</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.1</span><span>Particularidades B2B: ciclos largos, comité de compra y búsquedas técnicas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.2</span><span>Consultas sobre fabricantes, proveedores y recomendaciones industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.3</span><span>Documentación técnica: fichas, especificaciones, certificaciones, normativas, capacidades y catálogos PDF<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.4</span><span>Contenidos para ingenieros y para responsables de compras; sectores de aplicación y comparativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.5</span><span>Casos de éxito y autoridad en nichos especializados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.6</span><span>Mercados internacionales y estrategias multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.7</span><span>Captación de leads y medición comercial<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.8</span><span>Estrategias para fabricantes, distribuidores y servicios industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.9</span><span>Casos: empresas industriales españolas con distinta madurez digital<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B4</span><span>Medición e investigación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b4-medicion-e-investigacion/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M14</span><span>Análisis de competencia GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m14-analisis-competencia-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.1</span><span>Competidores GEO frente a competidores SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.2</span><span>Análisis de menciones, citaciones y recomendaciones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.3</span><span>Dominios y URLs citados, fuentes externas, cobertura temática, entidades y reputación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.4</span><span>Matrices competitivas, oportunidades y priorización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M15</span><span>Medición y analítica GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m15-medicion-analitica-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.1</span><span>Marco de métricas: AI Visibility, Mention Rate, Citation Rate, Recommendation Rate y Share of Voice<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.2</span><span>Presencia por plataforma, intención y temática; orden, sentimiento y precisión<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.3</span><span>Variabilidad y muestreo: repeticiones, tamaño de muestra e intervalos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.4</span><span>Variables de contexto y sesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.5</span><span>Tráfico procedente de IA en GA4<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.6</span><span>Search Console y análisis de logs para medición<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.7</span><span>Herramientas de seguimiento: Ahrefs Brand Radar y alternativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.8</span><span>Dashboards en Looker Studio y reporting<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M16</span><span>Automatización, APIs y MCP</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m16-automatizacion-apis-mcp/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.1</span><span>Arquitecturas de automatización GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.2</span><span>APIs de modelos de lenguaje y de búsqueda<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.3</span><span>APIs de herramientas SEO y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.4</span><span>Model Context Protocol y agentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.5</span><span>Pipeline de monitorización: extracción de menciones y citaciones y clasificación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.6</span><span>Almacenamiento, comparación histórica e informes; n8n y Make<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.7</span><span>Seguridad, protección de datos y prompt injection<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M17</span><span>Investigación científica y experimentación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m17-investigacion-cientifica-experimentacion/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.1</span><span>Lectura crítica de la investigación sobre GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.2</span><span>Diseño experimental: hipótesis, variables y grupos de control<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.3</span><span>Estadística aplicada: tamaño de muestra, significación y repetibilidad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.4</span><span>Sesgos, factores de confusión, correlación y causalidad; límites de los benchmarks<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.5</span><span>Catálogo de experimentos GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.6</span><span>Laboratorio: diseñador de experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B5</span><span>Aplicación profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b5-aplicacion-profesional/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M18</span><span>Auditoría GEO profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m18-auditoria-geo-profesional/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.1</span><span>Metodología y fases; análisis del negocio, objetivos y público<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.2</span><span>Universo de prompts, visibilidad inicial y análisis de plataformas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.3</span><span>SEO técnico y accesibilidad para crawlers<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.4</span><span>Contenidos, semántica, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.5</span><span>Autoridad externa, reputación, presencia local y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.6</span><span>Registro de hallazgos: confirmados, oportunidades e hipótesis<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.7</span><span>Priorización, roadmap, KPIs y validación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.8</span><span>Auditoría de ejemplo completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M19</span><span>Comercialización de servicios GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m19-comercializacion-servicios-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.1</span><span>Definición del servicio, alcance e integración con SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.2</span><span>Tres modalidades: auditoría inicial, servicio recurrente y SEO+GEO avanzado<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.3</span><span>Estimación de horas, costes y presupuestos orientativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.4</span><span>Equipo, procesos internos, documentación y entregables<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.5</span><span>Propuesta comercial, argumentación, cliente adecuado y riesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.6</span><span>Reporting y retorno<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M20</span><span>Proyecto final</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m20-proyecto-final/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.1</span><span>Brief del proyecto, elección de empresa y reglas de trabajo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.2</span><span>Fase 1: diagnóstico, investigación de prompts y benchmark competitivo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.3</span><span>Fase 2: auditoría técnica, análisis semántico, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.4</span><span>Fase 3: optimización de contenidos y estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.5</span><span>Fase 4: medición, dashboard, automatización y experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.6</span><span>Fase 5: roadmap 30/60/90/180, recursos y presentación ejecutiva<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.7</span><span>Rúbrica de evaluación y solución orientativa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+  <p class="nav-heading">Recursos</p>
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../simuladores/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flask-conical"></use></svg><span>Simuladores</span></a></li>
+    <li><a class="nav-link" href="../../../evaluaciones/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard-check"></use></svg><span>Evaluaciones</span></a></li>
+    <li><a class="nav-link" href="../../../biblioteca/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-library"></use></svg><span>Biblioteca</span></a></li>
+    <li><a class="nav-link" href="../../../glosario/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-a"></use></svg><span>Glosario</span></a></li>
+    <li><a class="nav-link" href="../../../plantillas/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-down"></use></svg><span>Plantillas</span></a></li>
+    <li><a class="nav-link" href="../../../proyecto-final/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg><span>Proyecto final</span></a></li>
+  </ul>
+  <p class="nav-legend"><span class="pending-dot" aria-hidden="true"></span> Lección en preparación</p>
+</nav>  <div class="sidebar-backdrop" hidden></div>
+  <main id="contenido" class="main" tabindex="-1">
+<article class="lesson">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <ol>
+      <li><a href="../../../">Inicio</a></li>
+      <li><a href="../../../bloques/b3-estrategia-aplicacion-sectorial/">Bloque 3</a></li>
+      <li><a href="../../../modulos/m10-autoridad-reputacion-digital/">Módulo 10</a></li>
+      <li aria-current="page">Lección 10.6</li>
+    </ol>
+  </nav>
+  <header class="lesson-head">
+    <p class="eyebrow">Bloque 3 · Estrategia y aplicación sectorial &nbsp;/&nbsp; Módulo 10 · Autoridad y reputación digital</p>
+    <h1><span class="lesson-code">10.6</span> Wikipedia y Wikidata en una estrategia de autoridad</h1>
+    <ul class="meta-chips" aria-label="Datos de la lección">
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span><strong>25 min</strong> · teoría 15 min, práctica 10 min</span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg><span>Dificultad: <strong>Avanzado</strong></span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"></use></svg><span>Revisada el <time datetime="2026-12-21">2026-12-21</time></span></li>
+    </ul>
+<p class="lead">La lección 6.4 explicó cómo funcionan Wikidata y Wikipedia como bases de conocimiento. Esta lección las sitúa dentro de una estrategia de autoridad: cuándo tiene sentido trabajar en ellas, por qué la notabilidad depende del trabajo off-page previo, qué límites éticos y normativos impone el conflicto de interés y qué alternativas legítimas hay cuando la marca no es notable.</p>  </header>
+
+  <section class="lesson-frame" aria-labelledby="objetivos">
+    <div class="frame-col">
+      <h2 id="objetivos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg> Objetivos de aprendizaje</h2>
+      <ul class="check-list"><li>Explicar la relación entre notabilidad en Wikipedia y cobertura en fuentes independientes.</li><li>Aplicar las normas de conflicto de interés y de edición remunerada a casos de agencia.</li><li>Decidir si un cliente debe tener presencia en Wikidata, en Wikipedia o en ninguna de las dos.</li><li>Revisar las declaraciones de un elemento de Wikidata y sus referencias.</li></ul>
+    </div>
+    <div class="frame-col">
+      <h2 id="conocimientos-previos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"></use></svg> Conocimientos previos</h2>
+      <ul class="plain-list">
+<li>Lección 6.4 (Wikidata y Wikipedia) y 10.4 (corroboración).</li><li><a href="../../../modulos/m06-entidades-seo-semantico/6-4-wikidata-wikipedia/">6.4 Wikidata y Wikipedia</a></li><li><a href="../../../modulos/m10-autoridad-reputacion-digital/10-4-corroboracion-fuentes-externas-earned-media/">10.4 Corroboración y fuentes externas: earned media, directorios, asociaciones y medios</a></li>      </ul>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2 id="introduccion">Introducción</h2>
+<p>«Queremos salir en Wikipedia.» Pocas peticiones de cliente tienen tanto riesgo y tan poca comprensión del proceso. Wikipedia no es un directorio en el que darse de alta: es una enciclopedia que resume lo que fuentes independientes ya han publicado sobre un tema. Si esas fuentes no existen, no hay artículo posible; si existen, el artículo no lo debería escribir la empresa.</p>
+<p>Wikidata es más accesible, pero también tiene criterios y comunidad. Esta lección no repite el funcionamiento técnico de ambas (6.4): se centra en <strong>decidir</strong> y en <strong>hacerlo sin infringir normas</strong>.</p>
+<aside class="callout callout-sencillo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightbulb"></use></svg><span>Explicación sencilla</span></p>
+<p><p class="callout-title">En una frase</p></p>
+<p>Wikipedia es la consecuencia del trabajo off-page, no un atajo: primero cobertura independiente, después, quizá, un artículo escrito por otros; Wikidata puede trabajarse antes, con referencias serias y declarando la relación.</p>
+</aside>
+<h2 id="desarrollo-teorico">Desarrollo teórico</h2>
+<h3 id="notabilidad-puerta-entrada">Notabilidad: la puerta de entrada</h3>
+<p>En la Wikipedia en inglés, la notabilidad exige <strong>cobertura significativa en fuentes secundarias fiables e independientes</strong> del tema; las fuentes autopublicadas no cuentan y sintetizar material propio se considera investigación original (S183, fuente descriptiva de nivel C; la guía específica para empresas no se pudo consultar). Otras ediciones lingüísticas tienen normas propias.</p>
+<p>Consecuencia práctica: <strong>la notabilidad es un resultado del trabajo de las lecciones 10.3 y 10.4</strong>. Si una empresa no tiene artículos de prensa o publicaciones sectoriales que hablen de ella con profundidad, no es candidata a un artículo.</p>
+<h3 id="conflicto-interes-edicion-remunerada">Conflicto de interés y edición remunerada</h3>
+<p>La guía de conflicto de interés de la Wikipedia en inglés (S118):
+- Editar sobre uno mismo, la empresa propia, los clientes o el empleador es <strong>conflicto de interés</strong> y se desaconseja con fuerza.
+- A los editores <strong>remunerados</strong> se les desaconseja muy firmemente editar artículos directamente.
+- Los Términos de Uso de Wikimedia obligan a <strong>declarar</strong> empleador, cliente y afiliación en toda contribución remunerada.
+- La vía correcta es proponer cambios en la <strong>página de discusión</strong> del artículo con una solicitud de edición, aportando fuentes independientes.</p>
+<p>Una agencia que edita el artículo de su cliente es editora remunerada con conflicto de interés.</p>
+<h3 id="wikidata">Wikidata</h3>
+<p>Un elemento de <a class="term" href="../../../glosario/#wikidata" data-term="wikidata">Wikidata</a> es admisible si cumple al menos uno de tres criterios: enlace a una página de un proyecto Wikimedia, entidad claramente identificable que puede describirse con <strong>referencias serias y públicas</strong>, o necesidad estructural (S117). Muchas empresas sin artículo en Wikipedia cumplen el segundo. Wikidata es una base de conocimiento colaborativa que gestiona datos factuales (S128); sus declaraciones deberían llevar referencias, y las de fuentes independientes valen más que las de la web propia.</p>
+<aside class="callout callout-pregunta">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pregunta para reflexionar</span></p>
+<p class="callout-title">¿Por qué no basta con referenciar todo en Wikidata con la web de la empresa?</p>
+<details class="reveal reveal-respuesta">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Ver respuesta razonada</span></summary>
+<p>Porque la web propia es una fuente interesada. Para datos básicos y no controvertidos (sitio web oficial, a veces la sede) puede ser aceptable, pero las afirmaciones que dan autoridad (sector, cifras, premios) deberían apoyarse en registros, certificadores o prensa. Un elemento referenciado solo con fuentes propias es más frágil frente a la revisión de la comunidad y aporta poca corroboración.</p>
+</details>
+</aside>
+<h3 id="alternativas-cuando-hay-notabilidad">Alternativas cuando no hay notabilidad</h3>
+<ul>
+<li><strong>Entity Home sólido</strong> (6.5): página «Sobre nosotros» con datos verificables y <code>Organization</code> con <code>sameAs</code> a perfiles reales.</li>
+<li><strong>Wikidata con referencias serias</strong>, si la entidad es claramente identificable.</li>
+<li><strong>Registros y directorios de calidad</strong>: registro mercantil, colegios profesionales, certificadores, asociaciones (10.4).</li>
+<li><strong>Cobertura editorial</strong> en medios sectoriales, que es a la vez corroboración y futura base de notabilidad.</li>
+</ul>
+<h2 id="explicacion-tecnica-avanzada">Explicación técnica avanzada</h2>
+<h3 id="wikipedia-wikidata-importan-motores">Por qué Wikipedia y Wikidata importan a los motores</h3>
+<p>Wikipedia es una fuente muy presente en los corpus de entrenamiento y en los grafos de conocimiento, y Wikidata se usa para desambiguar entidades (6.2, 6.4). Ningún proveedor publica el peso que les da en la generación de respuestas. Lo razonable: ayudan a que el sistema <strong>identifique</strong> la entidad y sus atributos básicos; no determinan si la recomienda.</p>
+<h3 id="cuando-ya-existe-articulo-errores">Cuando ya existe un artículo con errores</h3>
+<p>Si el artículo sobre el cliente contiene datos incorrectos:
+1. Reunir fuentes independientes que demuestren el dato correcto.
+2. Abrir una solicitud de edición en la página de discusión, <strong>declarando la relación</strong> con la empresa (S118).
+3. Esperar a que un editor sin conflicto de interés lo valore. No editar directamente.</p>
+<p>Si el artículo contiene críticas bien referenciadas, no se pueden retirar porque al cliente no le gusten.</p>
+<h3 id="revisar-declaraciones-wikidata">Revisar declaraciones de Wikidata</h3>
+<p>El fragmento de código revisa las declaraciones de un elemento simplificado y marca las que no tienen referencia o solo tienen la web propia. En un proyecto real se consulta el elemento con la API pública de Wikidata desde un script de desarrollo; la plataforma GEO Academy no hace llamadas externas.</p>
+<h2 id="diagramas-visualizaciones">Diagramas y visualizaciones</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situación del cliente</th>
+<th>Wikidata</th>
+<th>Wikipedia</th>
+<th>Acción prioritaria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin cobertura independiente</td>
+<td>Solo si es identificable con referencias serias</td>
+<td>No</td>
+<td>Trabajo editorial (10.4)</td>
+</tr>
+<tr>
+<td>Cobertura sectorial moderada</td>
+<td>Sí, con referencias independientes</td>
+<td>Probablemente no</td>
+<td>Más cobertura en profundidad</td>
+</tr>
+<tr>
+<td>Cobertura amplia en prensa</td>
+<td>Sí</td>
+<td>Quizá; lo decide la comunidad</td>
+<td>Informar a la comunidad, no escribir el artículo</td>
+</tr>
+<tr>
+<td>Ya tiene artículo</td>
+<td>Mantener coherencia</td>
+<td>Solicitudes de edición declaradas</td>
+<td>Corregir errores con fuentes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ejemplos">Ejemplos</h2>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Fabricante industrial (simulación educativa)</p></p>
+<p>Válvulas Ejemplo es identificable (registro mercantil, certificador, asociación), pero solo tiene una mención breve en una revista. Decisión: elemento en Wikidata con declaraciones referenciadas por fuentes independientes, declarando la relación en la página de usuario de quien lo crea; Wikipedia no. El fragmento de código revisa sus declaraciones: la fecha de fundación necesita referencia (el registro mercantil la incluye) y el número de empleados solo se apoya en la web propia.</p>
+</aside>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Empresa tecnológica (simulación educativa)</p></p>
+<p>Una startup quiere un artículo en Wikipedia tras una ronda de financiación con dos noticias. Respuesta de la agencia: dos noticias sobre una ronda probablemente no sean cobertura significativa; el artículo lo debería crear un editor independiente si la comunidad lo considera notable; la agencia puede trabajar Wikidata y la cobertura editorial.</p>
+</aside>
+<h2 id="aplicaciones-profesionales">Aplicaciones profesionales</h2>
+<ul>
+<li><strong>Protocolo de agencia:</strong> nadie de la agencia edita Wikipedia sobre clientes; Wikidata solo con cuenta personal que declare la relación y con referencias independientes.</li>
+<li><strong>Gestión de expectativas:</strong> en la propuesta, Wikipedia aparece como posible consecuencia de la cobertura, nunca como entregable.</li>
+<li><strong>Auditoría:</strong> revisar si existen elementos o artículos sobre el cliente, sus directivos o sus productos y si los datos son coherentes con el Entity Home.</li>
+</ul>
+<aside class="callout callout-aplicacion">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg><span>Aplicación profesional</span></p>
+<p><p class="callout-title">Cómo medirlo</p></p>
+<p>Existencia y estado del elemento de Wikidata (declaraciones con referencia independiente), coherencia con la web y los perfiles, y número de fuentes independientes con cobertura significativa (base de una futura notabilidad).</p>
+</aside>
+<h2 id="ejemplos-implementacion">Ejemplos de implementación</h2>
+<ul>
+<li><strong>Página de usuario en Wikidata o Wikipedia:</strong> declaración de la relación con la empresa cuando se contribuye.</li>
+<li><strong>Datos estructurados:</strong> <code>sameAs</code> del <code>Organization</code> apuntando al elemento de Wikidata, si existe (6.5).</li>
+<li><strong>Seguimiento:</strong> lista de seguimiento del elemento o del artículo para ver cambios.</li>
+</ul>
+<h2 id="fragmentos-codigo">Fragmentos de código</h2>
+<p>Revisión de referencias de las declaraciones de un elemento con estructura simplificada inspirada en Wikidata (los identificadores de propiedad son reales: P31, P571, P159, P856, P452, P1128). Datos ficticios. Código ejecutado; la salida se muestra debajo.</p>
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code><span class="c1"># Revisar qué declaraciones de un elemento tipo Wikidata tienen referencias (estructura simplificada, datos FICTICIOS).</span>
+<span class="n">elemento</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"Válvulas Ejemplo"</span><span class="p">,</span>
+    <span class="s2">"claims"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"P31 instancia de"</span><span class="p">:</span>        <span class="p">[{</span><span class="s2">"valor"</span><span class="p">:</span> <span class="s2">"empresa"</span><span class="p">,</span> <span class="s2">"refs"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"registro-mercantil.example"</span><span class="p">]}],</span>
+        <span class="s2">"P571 fecha de fundación"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"valor"</span><span class="p">:</span> <span class="s2">"1985"</span><span class="p">,</span> <span class="s2">"refs"</span><span class="p">:</span> <span class="p">[]}],</span>
+        <span class="s2">"P159 sede"</span><span class="p">:</span>               <span class="p">[{</span><span class="s2">"valor"</span><span class="p">:</span> <span class="s2">"Sabadell"</span><span class="p">,</span> <span class="s2">"refs"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"registro-mercantil.example"</span><span class="p">]}],</span>
+        <span class="s2">"P856 sitio web oficial"</span><span class="p">:</span>  <span class="p">[{</span><span class="s2">"valor"</span><span class="p">:</span> <span class="s2">"https://valvulas.example/"</span><span class="p">,</span> <span class="s2">"refs"</span><span class="p">:</span> <span class="p">[]}],</span>
+        <span class="s2">"P452 sector"</span><span class="p">:</span>             <span class="p">[{</span><span class="s2">"valor"</span><span class="p">:</span> <span class="s2">"fabricación de válvulas"</span><span class="p">,</span> <span class="s2">"refs"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"asociacion-valvulas.example"</span><span class="p">]}],</span>
+        <span class="s2">"P1128 empleados"</span><span class="p">:</span>         <span class="p">[{</span><span class="s2">"valor"</span><span class="p">:</span> <span class="s2">"120"</span><span class="p">,</span> <span class="s2">"refs"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"valvulas.example/sobre-nosotros"</span><span class="p">]}],</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+<span class="n">PROPIAS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"valvulas.example"</span><span class="p">,)</span>
+<span class="k">for</span> <span class="n">prop</span><span class="p">,</span> <span class="n">decls</span> <span class="ow">in</span> <span class="n">elemento</span><span class="p">[</span><span class="s2">"claims"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">decls</span><span class="p">:</span>
+        <span class="n">indep</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">d</span><span class="p">[</span><span class="s2">"refs"</span><span class="p">]</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">r</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">PROPIAS</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="n">prop</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"P856"</span><span class="p">):</span>
+            <span class="n">estado</span> <span class="o">=</span> <span class="s2">"no necesita referencia externa"</span>
+        <span class="k">elif</span> <span class="n">indep</span><span class="p">:</span>
+            <span class="n">estado</span> <span class="o">=</span> <span class="s2">"referencia independiente"</span>
+        <span class="k">elif</span> <span class="n">d</span><span class="p">[</span><span class="s2">"refs"</span><span class="p">]:</span>
+            <span class="n">estado</span> <span class="o">=</span> <span class="s2">"solo fuente propia"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">estado</span> <span class="o">=</span> <span class="s2">"SIN REFERENCIA"</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prop</span><span class="si">:</span><span class="s2">26</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">d</span><span class="p">[</span><span class="s1">'valor'</span><span class="p">]</span><span class="si">:</span><span class="s2">26</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">estado</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></div>
+
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code>P31 instancia de           empresa                    referencia independiente
+P571 fecha de fundación    1985                       SIN REFERENCIA
+P159 sede                  Sabadell                   referencia independiente
+P856 sitio web oficial     https://valvulas.example/  no necesita referencia externa
+P452 sector                fabricación de válvulas    referencia independiente
+P1128 empleados            120                        solo fuente propia
+</code></pre></div></div>
+
+<p>La fecha de fundación no tiene referencia y el número de empleados solo se apoya en la web propia. Son las dos declaraciones que conviene reforzar con fuentes independientes antes de cualquier otra acción.</p>
+<h2 id="comparativas">Comparativas</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Wikidata</th>
+<th>Wikipedia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Criterio de entrada</td>
+<td>Identificable con referencias serias (S117)</td>
+<td>Notabilidad: cobertura significativa independiente (S183)</td>
+</tr>
+<tr>
+<td>Quién puede contribuir</td>
+<td>Cualquiera, declarando el conflicto de interés</td>
+<td>Editores sin conflicto; quien lo tenga, mediante solicitudes</td>
+</tr>
+<tr>
+<td>Qué aporta</td>
+<td>Identidad y atributos estructurados</td>
+<td>Resumen enciclopédico y prominencia</td>
+</tr>
+<tr>
+<td>Riesgo de la agencia</td>
+<td>Bajo si se declara y se referencia bien</td>
+<td>Alto si edita directamente</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="errores-habituales">Errores habituales</h2>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Prometer un artículo de Wikipedia</p></p>
+<p>Depende de la notabilidad y de la comunidad, no de la agencia.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Editar sin declarar la relación</p></p>
+<p>Infringe las normas de contribución remunerada (S118) y suele acabar en reversión y bloqueo.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Crear el elemento de Wikidata sin referencias</p></p>
+<p>Un elemento sin referencias serias puede eliminarse por no cumplir los criterios de admisión (S117).</p>
+</aside>
+<h2 id="mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</h2>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Con Wikipedia, ChatGPT te recomendará»</p></p>
+<p>Ayuda a la identificación de la entidad, pero no hay evidencia de que garantice recomendaciones (D).</p>
+</aside>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Si pagas a un editor experto, el artículo se queda»</p></p>
+<p>La edición remunerada directa se desaconseja con firmeza (S118) y la comunidad puede borrar el artículo si no hay notabilidad.</p>
+</aside>
+<h2 id="ejercicio-practico">Ejercicio práctico</h2>
+<aside class="callout callout-ejercicio">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pencil"></use></svg><span>Ejercicio</span></p>
+<p><p class="callout-title">Responde al cliente</p></p>
+<p>El director de un despacho de abogados con 15 profesionales y presencia en una guía jurídica anual pide «una página de Wikipedia como la de los grandes despachos». Redacta una respuesta de 120–180 palabras con recomendación y alternativa.</p>
+<details class="reveal reveal-solucion">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Solución razonada</span></summary>
+<p>Elementos esperados: Wikipedia exige cobertura significativa en fuentes independientes (S183) y la guía jurídica, por sí sola, probablemente no basta; si la agencia o el despacho escriben el artículo, hay conflicto de interés y edición remunerada, que la comunidad desaconseja con firmeza (S118), con riesgo de borrado y de mala imagen; alternativa: elemento en Wikidata con referencias del colegio de abogados y de la guía, declarando la relación; Entity Home sólido con <code>sameAs</code>; plan de cobertura editorial con artículos de los socios en prensa económica. Si dentro de un tiempo hay cobertura suficiente, un editor independiente podría crear el artículo. Sin prometer efectos en motores generativos.</p>
+</details>
+</aside>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>La notabilidad en Wikipedia depende de la cobertura independiente: es consecuencia del trabajo off-page.</li>
+<li>Editar sobre el cliente es conflicto de interés; la edición remunerada directa se desaconseja con firmeza y debe declararse (A).</li>
+<li>Wikidata admite entidades identificables con referencias serias (A); refuérzalas con fuentes independientes.</li>
+<li>Ante errores en un artículo: solicitud de edición en la discusión, declarando la relación.</li>
+<li>Ninguna de las dos garantiza citas ni recomendaciones.</li>
+</ul>
+
+    <h2 id="evaluacion">Preguntas de evaluación</h2>
+    <p>Responde y comprueba cada pregunta. Verás por qué la respuesta correcta lo es y por qué fallan las alternativas. Nada de lo que respondas se guarda: al recargar la página, la evaluación empieza de cero.</p>
+    <div class="quiz-mount" data-quiz="page"></div>
+
+    <h2 id="profundizar-ia">Profundizar con IA (opcional)</h2>
+    <div class="ia-mount"></div>
+
+    <h2 id="conceptos-fundamentales">Conceptos fundamentales</h2>
+    <dl class="concept-list">
+      <div><dt><a href="../../../glosario/#wikidata">Wikidata</a></dt><dd>Base de conocimiento libre y colaborativa de la Fundación Wikimedia con datos estructurados sobre millones de entidades.</dd></div>
+      <div><dt><a href="../../../glosario/#conflicto-interes">Conflicto de interés</a></dt><dd>Situación en que quien publica o valora algo tiene una relación con el objeto que puede sesgarlo.</dd></div>
+      <div><dt><a href="../../../glosario/#corroboracion">Corroboración</a></dt><dd>Que varias fuentes independientes digan lo mismo sobre una entidad o un hecho.</dd></div>
+    </dl>
+
+    <h2 id="nivel-evidencia">Nivel de evidencia de las afirmaciones principales</h2>
+    <div class="table-wrap" tabindex="0">
+      <table class="evidence-table">
+        <thead><tr><th scope="col">Afirmación</th><th scope="col">Nivel</th><th scope="col">Tipo</th><th scope="col">Fuentes</th></tr></thead>
+        <tbody>
+          <tr><td>La Wikipedia en inglés desaconseja con fuerza editar sobre la propia empresa o clientes; a los editores remunerados se les desaconseja muy firmemente editar artículos directamente y deben declarar empleador, cliente y afiliación.</td><td><span class="evidence-badge ev-A">A</span></td><td>Política de la comunidad</td><td><a href="#fuente-S118">Wikipedia, conflicto de interés</a></td></tr>
+          <tr><td>Un elemento de Wikidata es admisible si se refiere a una entidad claramente identificable que puede describirse con referencias serias y públicas, entre otros criterios.</td><td><span class="evidence-badge ev-A">A</span></td><td>Política de la comunidad</td><td><a href="#fuente-S117">Wikidata, política de notabilidad</a></td></tr>
+          <tr><td>La notabilidad en Wikipedia requiere cobertura significativa en fuentes secundarias fiables e independientes.</td><td><span class="evidence-badge ev-C">C</span></td><td>Fuente descriptiva (no la guía oficial)</td><td><a href="#fuente-S183">Wikipedia, notabilidad en la Wikipedia en inglés</a></td></tr>
+          <tr><td>Tener un artículo en Wikipedia garantiza que los motores generativos citen o recomienden a la marca.</td><td><span class="evidence-badge ev-D">D</span></td><td>Especulación sin evidencia</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend-evidence"><span class="evidence-badge ev-A">A</span> Confirmado oficialmente · <span class="evidence-badge ev-B">B</span> Respaldado por evidencia empírica · <span class="evidence-badge ev-C">C</span> Hipótesis razonable · <span class="evidence-badge ev-D">D</span> Especulación o evidencia insuficiente</p>
+
+    <h2 id="fuentes">Fuentes bibliográficas</h2>
+    <ol class="source-list">
+      <li id="fuente-S118">
+        <p class="src-title"><a href="https://en.wikipedia.org/wiki/Wikipedia:Conflict_of_interest" rel="noopener noreferrer" target="_blank">Wikipedia:Conflict of interest<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Comunidad de Wikipedia en inglés · Wikipedia (Wikimedia Foundation) · Sin fecha visible (guía viva) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Editar sobre uno mismo, la empresa, clientes o empleadores es conflicto de interés y se desaconseja con fuerza; a los editores remunerados se les desaconseja muy firmemente editar artículos directamente; los Términos de Uso de Wikimedia obligan a declarar empleador, cliente y afiliación en contribuciones remuneradas; la alternativa es proponer cambios en la página de discusión con la plantilla de solicitud de edición.</p>
+        <p><strong>Limitaciones:</strong> Guía de la Wikipedia en inglés; otras ediciones lingüísticas tienen sus propias normas. Sin fecha de última edición en la copia consultada.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S117">
+        <p class="src-title"><a href="https://www.wikidata.org/wiki/Wikidata:Notability" rel="noopener noreferrer" target="_blank">Wikidata:Notability<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Comunidad de Wikidata · Wikidata (Wikimedia Foundation) · Sin fecha visible (página de política viva) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Un elemento es aceptable si cumple al menos uno de tres criterios: tiene un enlace válido a una página de un proyecto Wikimedia (Wikipedia, Wikivoyage, Wikisource…); se refiere a una entidad claramente identificable que puede describirse con referencias serias y públicamente disponibles; o cubre una necesidad estructural.</p>
+        <p><strong>Limitaciones:</strong> Política comunitaria que puede cambiar; su aplicación depende de los editores. Consultada en copia almacenada.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S183">
+        <p class="src-title"><a href="https://en.wikipedia.org/wiki/Notability_in_the_English_Wikipedia" rel="noopener noreferrer" target="_blank">Notability in the English Wikipedia<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Editores de Wikipedia · Wikipedia · Página viva (consulta 2026-12-21) · <span class="evidence-badge ev-C">C</span></p>
+        <p><strong>Respalda:</strong> La notabilidad exige cobertura significativa en fuentes secundarias fiables e independientes del tema; las fuentes autopublicadas no cuentan; sintetizar material propio se considera investigación original, prohibida.</p>
+        <p><strong>Limitaciones:</strong> Artículo descriptivo, no la guía oficial; la guía específica para empresas (NCORP) no se pudo consultar.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S128">
+        <p class="src-title"><a href="https://research.google/pubs/wikidata-a-free-collaborative-knowledge-base/" rel="noopener noreferrer" target="_blank">Wikidata: A Free Collaborative Knowledgebase<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Denny Vrandečić, Markus Krötzsch · Communications of the ACM, 57, pp. 78–85 · 2014 · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> Presenta Wikidata como base de conocimiento colaborativa y multilingüe («una Wikipedia para datos») que gestiona la información factual de Wikipedia, y describe sus decisiones de diseño y su modelo de datos.</p>
+        <p><strong>Limitaciones:</strong> Descripción de 2014; el proyecto y sus políticas han evolucionado. Consultado el resumen.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S008">
+        <p class="src-title"><a href="https://arxiv.org/abs/2509.08919" rel="noopener noreferrer" target="_blank">Generative Engine Optimization: How to Dominate AI Search<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Mahe Chen, Xiaoxuan Wang, Kaiwen Chen, Nick Koudas · Universidad de Toronto · arXiv · 2025-09-10 · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> Compara la búsqueda con IA (motores como ChatGPT, Perplexity y Gemini) con la búsqueda web de Google: los motores con IA favorecen de forma sistemática fuentes earned media (terceros con autoridad) frente a contenidos propios de marca y sociales, mientras Google está más equilibrado; los motores difieren entre sí en diversidad de dominios, frescura, estabilidad entre idiomas y sensibilidad a la formulación. Recomiendan contenido fácil de procesar y que justifique sus afirmaciones, presencia en earned media, estrategias por motor e idioma, y señalan un sesgo hacia las grandes marcas que perjudica a los nichos.</p>
+        <p><strong>Limitaciones:</strong> Preprint; sectores y fechas de muestreo concretos.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+    </ol>
+
+    <h2 id="fecha-revision">Fecha de última revisión</h2>
+    <p>Contenido revisado el <time datetime="2026-12-21">2026-12-21</time>. Esta lección contiene información de <strong>caducidad media</strong>.</p>
+
+    <h2 id="relacionadas">Contenidos relacionados</h2>
+    <ul class="related-list">
+<li><a href="../../../modulos/m06-entidades-seo-semantico/6-5-identidad-digital-entity-home-consolidacion/">6.5 Identidad digital: Entity Home, consolidación y desambiguación de marca</a></li><li><a href="../../../modulos/m10-autoridad-reputacion-digital/10-7-consistencia-corporativa-analisis-fuentes-externas/">10.7 Consistencia corporativa y análisis de fuentes externas de competidores</a></li><li><a href="../../../modulos/m10-autoridad-reputacion-digital/10-8-metodologia-geo-off-page-completa/">10.8 Metodología GEO off-page completa</a></li>    </ul>
+  </div>
+
+  <nav class="pager" aria-label="Lecciones anterior y siguiente">
+<a class="pager-link prev" href="../../../modulos/m10-autoridad-reputacion-digital/10-5-resenas-foros-comunidades-reddit-youtube/" rel="prev"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg><span><small>Anterior</small>10.5 Reseñas, foros, comunidades, Reddit, YouTube y LinkedIn</span></a><a class="pager-link next" href="../../../modulos/m10-autoridad-reputacion-digital/10-7-consistencia-corporativa-analisis-fuentes-externas/" rel="next"><span><small>Siguiente</small>10.7 Consistencia corporativa y análisis de fuentes externas de competidores</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></a>  </nav>
+</article>
+<script type="application/json" id="page-terms">{"conflicto-interes": {"def": "Situaci\u00f3n en que quien publica o valora algo tiene una relaci\u00f3n con el objeto que puede sesgarlo.", "term": "Conflicto de inter\u00e9s"}, "corroboracion": {"def": "Que varias fuentes independientes digan lo mismo sobre una entidad o un hecho.", "term": "Corroboraci\u00f3n"}, "wikidata": {"def": "Base de conocimiento libre y colaborativa de la Fundaci\u00f3n Wikimedia con datos estructurados sobre millones de entidades.", "term": "Wikidata"}}</script>
+<script type="application/json" id="ia-context">{"block": "Estrategia y aplicaci\u00f3n sectorial", "concepts": ["Wikidata", "Conflicto de inter\u00e9s", "Corroboraci\u00f3n"], "course": "GEO Academy", "lesson": "Lecci\u00f3n 10.6. Wikipedia y Wikidata en una estrategia de autoridad", "module": "M\u00f3dulo 10. Autoridad y reputaci\u00f3n digital", "objectives": ["Explicar la relaci\u00f3n entre notabilidad en Wikipedia y cobertura en fuentes independientes.", "Aplicar las normas de conflicto de inter\u00e9s y de edici\u00f3n remunerada a casos de agencia.", "Decidir si un cliente debe tener presencia en Wikidata, en Wikipedia o en ninguna de las dos.", "Revisar las declaraciones de un elemento de Wikidata y sus referencias."]}</script>
+<script type="application/json" id="quiz-data">{"id": "l10-6", "questions": [{"concepts": ["corroboracion"], "explanation": "\u003cp\u003eS183.\u003c/p\u003e", "id": "q1", "label": "Concepto", "lessonLinks": [{"available": true, "title": "10.6 Wikipedia y Wikidata en una estrategia de autoridad", "url": "../../../modulos/m10-autoridad-reputacion-digital/10-6-wikipedia-wikidata-estrategia-autoridad/"}], "lessons": ["10.6"], "options": [{"correct": true, "id": "a", "text": "De cobertura significativa en fuentes secundarias fiables e independientes.", "why": "S183."}, {"correct": false, "id": "b", "text": "Del tama\u00f1o de la empresa.", "why": "No."}, {"correct": false, "id": "c", "text": "De tener web propia.", "why": "Autopublicada no cuenta."}, {"correct": false, "id": "d", "text": "De pagar a un editor.", "why": "No."}], "prompt": "\u003cp\u003e\u00bfDe qu\u00e9 depende la notabilidad en la Wikipedia en ingl\u00e9s?\u003c/p\u003e", "review": [{"term": "Corroboraci\u00f3n", "url": "../../../glosario/#corroboracion"}], "type": "single"}, {"concepts": ["conflicto-interes"], "explanation": "\u003cp\u003eS118.\u003c/p\u003e", "id": "q2", "label": "Concepto", "lessonLinks": [{"available": true, "title": "10.6 Wikipedia y Wikidata en una estrategia de autoridad", "url": "../../../modulos/m10-autoridad-reputacion-digital/10-6-wikipedia-wikidata-estrategia-autoridad/"}], "lessons": ["10.6"], "options": [{"correct": true, "id": "a", "text": "Es edici\u00f3n remunerada con conflicto de inter\u00e9s: se desaconseja muy firmemente editar directamente y hay que declarar la relaci\u00f3n.", "why": "S118."}, {"correct": false, "id": "b", "text": "Est\u00e1 permitido si el texto es neutral.", "why": "Se desaconseja muy firmemente."}, {"correct": false, "id": "c", "text": "Solo hay que avisar al cliente.", "why": "Hay que declarar en Wikipedia."}, {"correct": false, "id": "d", "text": "No hay normas.", "why": "S\u00ed."}], "prompt": "\u003cp\u003eUna agencia edita el art\u00edculo de Wikipedia de su cliente. \u00bfQu\u00e9 dice la gu\u00eda de conflicto de inter\u00e9s?\u003c/p\u003e", "review": [{"term": "Conflicto de inter\u00e9s", "url": "../../../glosario/#conflicto-interes"}], "type": "single"}, {"concepts": ["conflicto-interes"], "explanation": "\u003cp\u003eS118.\u003c/p\u003e", "id": "q3", "label": "Concepto", "lessonLinks": [{"available": true, "title": "10.6 Wikipedia y Wikidata en una estrategia de autoridad", "url": "../../../modulos/m10-autoridad-reputacion-digital/10-6-wikipedia-wikidata-estrategia-autoridad/"}], "lessons": ["10.6"], "options": [{"correct": true, "id": "a", "text": "Solicitud de edici\u00f3n en la p\u00e1gina de discusi\u00f3n, con fuentes independientes y declarando la relaci\u00f3n.", "why": "S118."}, {"correct": false, "id": "b", "text": "Editar con una cuenta an\u00f3nima.", "why": "Infringe las normas."}, {"correct": false, "id": "c", "text": "Borrar la secci\u00f3n.", "why": "No."}, {"correct": false, "id": "d", "text": "Escribir a Google.", "why": "No."}], "prompt": "\u003cp\u003e\u00bfCu\u00e1l es la v\u00eda correcta para corregir un error en el art\u00edculo sobre el cliente?\u003c/p\u003e", "review": [{"term": "Conflicto de inter\u00e9s", "url": "../../../glosario/#conflicto-interes"}], "type": "single"}, {"concepts": ["wikidata"], "explanation": "\u003cp\u003eS117.\u003c/p\u003e", "id": "q4", "label": "Verdadero o falso", "lessonLinks": [{"available": true, "title": "10.6 Wikipedia y Wikidata en una estrategia de autoridad", "url": "../../../modulos/m10-autoridad-reputacion-digital/10-6-wikipedia-wikidata-estrategia-autoridad/"}], "lessons": ["10.6"], "options": [{"correct": true, "id": "v", "text": "Verdadero", "why": "Correcto: basta con que sea claramente identificable y descriptible con referencias serias y p\u00fablicas (S117)."}, {"correct": false, "id": "f", "text": "Falso", "why": "No: hay otros criterios adem\u00e1s del enlace a Wikipedia."}], "prompt": "\u003cp\u003eUn elemento de Wikidata puede ser admisible aunque la entidad no tenga art\u00edculo en Wikipedia.\u003c/p\u003e", "review": [{"term": "Wikidata", "url": "../../../glosario/#wikidata"}], "type": "truefalse"}, {"concepts": ["wikidata"], "explanation": "\u003cp\u003eFragmento.\u003c/p\u003e", "id": "q5", "kind": "data", "label": "Interpretaci\u00f3n de datos", "lessonLinks": [{"available": true, "title": "10.6 Wikipedia y Wikidata en una estrategia de autoridad", "url": "../../../modulos/m10-autoridad-reputacion-digital/10-6-wikipedia-wikidata-estrategia-autoridad/"}], "lessons": ["10.6"], "options": [{"correct": true, "id": "a", "text": "La fecha de fundaci\u00f3n (sin referencia) y los empleados (solo fuente propia).", "why": "Salida del fragmento."}, {"correct": false, "id": "b", "text": "La sede y el sector.", "why": "Tienen referencia independiente."}, {"correct": false, "id": "c", "text": "El sitio web oficial.", "why": "No necesita referencia externa."}, {"correct": false, "id": "d", "text": "Ninguna.", "why": "Hay dos."}], "prompt": "\u003cp\u003eEn el fragmento, \u00bfqu\u00e9 declaraciones conviene reforzar?\u003c/p\u003e", "review": [{"term": "Wikidata", "url": "../../../glosario/#wikidata"}], "type": "single"}, {"concepts": ["wikidata"], "explanation": "\u003cp\u003eLecci\u00f3n.\u003c/p\u003e", "id": "q6", "label": "Asociaci\u00f3n de conceptos", "lessonLinks": [{"available": true, "title": "10.6 Wikipedia y Wikidata en una estrategia de autoridad", "url": "../../../modulos/m10-autoridad-reputacion-digital/10-6-wikipedia-wikidata-estrategia-autoridad/"}], "lessons": ["10.6"], "pairs": [{"left": "Sin cobertura independiente", "right": "Trabajo editorial antes que Wikipedia"}, {"left": "Cobertura sectorial moderada", "right": "Wikidata con referencias independientes"}, {"left": "Ya tiene art\u00edculo con errores", "right": "Solicitud de edici\u00f3n declarada"}, {"left": "Cobertura amplia en prensa", "right": "Wikipedia la decide la comunidad"}], "prompt": "\u003cp\u003eAsocia cada situaci\u00f3n con la decisi\u00f3n.\u003c/p\u003e", "review": [{"term": "Wikidata", "url": "../../../glosario/#wikidata"}], "type": "match"}, {"concepts": ["wikidata"], "explanation": "\u003cp\u003eEjercicio.\u003c/p\u003e", "id": "q7", "kind": "case", "label": "Caso pr\u00e1ctico", "lessonLinks": [{"available": true, "title": "10.6 Wikipedia y Wikidata en una estrategia de autoridad", "url": "../../../modulos/m10-autoridad-reputacion-digital/10-6-wikipedia-wikidata-estrategia-autoridad/"}], "lessons": ["10.6"], "options": [{"correct": true, "id": "a", "text": "Que depende de la notabilidad y de la comunidad; se propone Wikidata, Entity Home y cobertura editorial.", "why": "Lecci\u00f3n."}, {"correct": false, "id": "b", "text": "Que se entrega en un mes.", "why": "No se puede prometer."}, {"correct": false, "id": "c", "text": "Que se contrata un editor experto.", "why": "Edici\u00f3n remunerada."}, {"correct": false, "id": "d", "text": "Que es imposible siempre.", "why": "Puede llegar como consecuencia."}], "prompt": "\u003cp\u003eUn cliente pide \u00abuna p\u00e1gina de Wikipedia\u00bb como entregable. \u00bfQu\u00e9 respondes?\u003c/p\u003e", "review": [{"term": "Wikidata", "url": "../../../glosario/#wikidata"}], "type": "single"}, {"concepts": ["wikidata"], "explanation": "\u003cp\u003eLecci\u00f3n.\u003c/p\u003e", "id": "q8", "label": "Verdadero o falso", "lessonLinks": [{"available": true, "title": "10.6 Wikipedia y Wikidata en una estrategia de autoridad", "url": "../../../modulos/m10-autoridad-reputacion-digital/10-6-wikipedia-wikidata-estrategia-autoridad/"}], "lessons": ["10.6"], "options": [{"correct": false, "id": "v", "text": "Verdadero", "why": "No."}, {"correct": true, "id": "f", "text": "Falso", "why": "Correcto: ayuda a la identificaci\u00f3n de la entidad, pero no hay evidencia de que garantice recomendaciones (D)."}], "prompt": "\u003cp\u003eTener art\u00edculo en Wikipedia garantiza que los motores generativos recomienden a la marca.\u003c/p\u003e", "review": [{"term": "Wikidata", "url": "../../../glosario/#wikidata"}], "type": "truefalse"}, {"concepts": ["wikidata", "conflicto-interes"], "explanation": "\u003cp\u003eS117, S118.\u003c/p\u003e", "id": "q9", "label": "Pregunta abierta", "lessonLinks": [{"available": true, "title": "10.6 Wikipedia y Wikidata en una estrategia de autoridad", "url": "../../../modulos/m10-autoridad-reputacion-digital/10-6-wikipedia-wikidata-estrategia-autoridad/"}], "lessons": ["10.6"], "model": "\u003cp\u003eNadie de la agencia edita directamente art\u00edculos de Wikipedia sobre clientes. Las correcciones se proponen en la p\u00e1gina de discusi\u00f3n con fuentes independientes y declarando la relaci\u00f3n (S118). Wikidata solo con cuentas personales que declaren la relaci\u00f3n y con referencias serias, preferentemente independientes (S117). Wikipedia nunca es un entregable: es una posible consecuencia de la cobertura. Se revisa peri\u00f3dicamente la coherencia con el Entity Home y los perfiles.\u003c/p\u003e", "prompt": "\u003cp\u003eRedacta en 80\u2013120 palabras el protocolo de agencia sobre Wikipedia y Wikidata.\u003c/p\u003e", "review": [{"term": "Wikidata", "url": "../../../glosario/#wikidata"}, {"term": "Conflicto de inter\u00e9s", "url": "../../../glosario/#conflicto-interes"}], "rubric": ["Proh\u00edbe la edici\u00f3n directa", "Solicitudes declaradas", "Wikidata con referencias y declaraci\u00f3n", "Wikipedia no es entregable", "Revisi\u00f3n de coherencia"], "type": "open"}], "title": "Evaluaci\u00f3n de la lecci\u00f3n 10.6"}</script>    <footer class="site-footer">
+      <p><strong>GEO Academy</strong> · Formación profesional avanzada en Generative Engine Optimization.</p>
+      <p>Formación abierta y gratuita. Sin cuentas, sin cookies, sin seguimiento: no se guarda ningún progreso ni resultado. <a href="../../../acerca/">Metodología, evidencia y privacidad</a>.</p>
+      <p class="muted">Versión 0.12.0. Las afirmaciones sobre plataformas indican su fecha de consulta y pueden quedar desactualizadas.</p>
+    </footer>
+  </main>
+<aside class="toc" aria-labelledby="toc-title">
+  <p id="toc-title" class="toc-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg> En esta lección</p>
+  <ol>
+    <li><a href="#objetivos">Objetivos y conocimientos previos</a></li>
+<li><a href="#introduccion">Introducción</a>
+    </li><li><a href="#desarrollo-teorico">Desarrollo teórico</a>
+<ol><li><a href="#notabilidad-puerta-entrada">Notabilidad: la puerta de entrada</a></li><li><a href="#conflicto-interes-edicion-remunerada">Conflicto de interés y edición remunerada</a></li><li><a href="#wikidata">Wikidata</a></li><li><a href="#alternativas-cuando-hay-notabilidad">Alternativas cuando no hay notabilidad</a></li></ol>    </li><li><a href="#explicacion-tecnica-avanzada">Explicación técnica avanzada</a>
+<ol><li><a href="#wikipedia-wikidata-importan-motores">Por qué Wikipedia y Wikidata importan a los motores</a></li><li><a href="#cuando-ya-existe-articulo-errores">Cuando ya existe un artículo con errores</a></li><li><a href="#revisar-declaraciones-wikidata">Revisar declaraciones de Wikidata</a></li></ol>    </li><li><a href="#diagramas-visualizaciones">Diagramas y visualizaciones</a>
+    </li><li><a href="#ejemplos">Ejemplos</a>
+    </li><li><a href="#aplicaciones-profesionales">Aplicaciones profesionales</a>
+    </li><li><a href="#ejemplos-implementacion">Ejemplos de implementación</a>
+    </li><li><a href="#fragmentos-codigo">Fragmentos de código</a>
+    </li><li><a href="#comparativas">Comparativas</a>
+    </li><li><a href="#errores-habituales">Errores habituales</a>
+    </li><li><a href="#mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</a>
+    </li><li><a href="#ejercicio-practico">Ejercicio práctico</a>
+    </li><li><a href="#resumen">Resumen</a>
+    </li>    <li><a href="#evaluacion">Preguntas de evaluación</a></li>
+    <li><a href="#profundizar-ia">Profundizar con IA</a></li>
+    <li><a href="#conceptos-fundamentales">Conceptos fundamentales</a></li>
+    <li><a href="#nivel-evidencia">Nivel de evidencia</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+  </ol>
+</aside>
+</div>
+
+<div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 id="search-title" class="visually-hidden">Buscar</h2>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <input type="search" id="search-input" placeholder="Busca lecciones, conceptos, fuentes…" autocomplete="off" spellcheck="false" aria-describedby="search-help" aria-controls="search-results">
+      <button type="button" class="icon-btn search-close" aria-label="Cerrar búsqueda"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+    </div>
+    <p id="search-help" class="search-help">La búsqueda funciona en tu navegador. Usa ↑ ↓ para moverte y Intro para abrir.</p>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Resultados"></ul>
+  </div>
+</div>
+<script src="../../../assets/js/core.js" defer></script>
+<script src="../../../assets/js/glossary-tips.js" defer></script>
+<script src="../../../assets/js/quiz.js" defer></script><script src="../../../assets/js/ai-prompt.js" defer></script>
+</body>
+</html>

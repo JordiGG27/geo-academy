@@ -1,5 +1,15 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-21: versión 0.12.0 (módulo 10)
+
+- `python3 src/build.py --strict`: 0 avisos; 90 lecciones disponibles, 475 entradas de búsqueda.
+- `python3 tests/check_links.py`: 162 páginas, 27.446 enlaces internos y anclas correctos; ningún recurso externo.
+- `node tests/browser_tests.mjs … dist`: **1025 de 1025 comprobaciones superadas** con las 8 lecciones, el simulador y el examen nuevos (axe claro/oscuro, claves de respuesta de todos los bancos, almacenamiento, peticiones externas y consola).
+- Prueba funcional nueva: plan off-page (ejemplo: puntuaciones 40, 30, 24, 24, 16, 12,5, 10, 6, 4,5 y 2; primera fuente el directorio industrial; 4 en prioridad alta; 3 errores de validación en entradas inválidas; cabecera del Markdown; 10 filas en la tabla). Valores calculados antes en node con las mismas funciones; también las puntuaciones de los ejercicios de 10.7 (30/24/12/5) y 10.8 (30/24/16/12,5/5) y las de las preguntas de cálculo.
+- Fragmentos de código de 10.1–10.8 ejecutados (Python 3.13) e insertados automáticamente con su salida real (señales de confianza, PageRank de juguete, clasificación de menciones, matriz de corroboración, picos de reseñas, referencias de Wikidata, consistencia y fuentes citadas, intervalos de Wilson).
+- Errores detectados y corregidos: referencia de conflicto de interés del simulador (S117 → S118); referencias a lecciones (2.4 → 2.8, 6.3 → 6.7, 18.3 → 18.5, 7.4 retirada); recuento de nodos del grafo de PageRank (7 → 8); concordancia de número en la salida de la matriz; las barras de correlación se escalaban al valor máximo y aparentaban correlación 1 (escala fija de 0 a 1). La documentación de Moz Domain Authority no se pudo consultar: la lección no describe su cálculo.
+- Revisión visual de los 3 diagramas del M10, del simulador y del componente de barras.
+
 ## 2026-12-21: versión 0.11.0 (módulo 9 y Bloque 2)
 
 - `python3 src/build.py --strict`: 0 avisos; 82 lecciones disponibles, 443 entradas de búsqueda.

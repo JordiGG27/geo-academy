@@ -71,7 +71,7 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Autores:** Mahe Chen, Xiaoxuan Wang, Kaiwen Chen, Nick Koudas (Universidad de Toronto)
 - **Fecha:** 10-09-2025 (arXiv:2509.08919, cs.IR)
 - **URL:** https://arxiv.org/abs/2509.08919
-- **Respalda:** Los motores de búsqueda con IA analizados favorecen las fuentes earned media frente a contenidos propios de marca y sociales; Google muestra un reparto más equilibrado; diferencias entre motores en diversidad, frescura, estabilidad entre idiomas y sensibilidad a la formulación.
+- **Respalda:** Compara la búsqueda con IA (motores como ChatGPT, Perplexity y Gemini) con la búsqueda web de Google: los motores con IA favorecen de forma sistemática fuentes earned media (terceros con autoridad) frente a contenidos propios de marca y sociales, mientras Google está más equilibrado; los motores difieren entre sí en diversidad de dominios, frescura, estabilidad entre idiomas y sensibilidad a la formulación. Recomiendan contenido fácil de procesar y que justifique sus afirmaciones, presencia en earned media, estrategias por motor e idioma, y señalan un sesgo hacia las grandes marcas que perjudica a los nichos.
 - **Limitaciones:** Preprint (revisión por pares no verificada); sectores y fechas de muestreo concretos; pendiente lectura completa de metodología.
 - **Nivel:** B. **Consulta:** 2026-12-21 (copia del 2026-11-27).
 
@@ -1478,7 +1478,7 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Organización:** Google for Developers
 - **Fecha:** 2026-11-23 (última actualización)
 - **URL:** https://developers.google.com/search/docs/essentials/spam-policies
-- **Respalda:** Define el abuso de contenido a escala (muchas páginas generadas con el fin principal de manipular el ranking y sin ayudar a los usuarios, sea con IA, scraping, combinación de contenidos o varios sitios), la política de reputación del sitio (contenido de terceros alojado para aprovechar las señales del sitio anfitrión), el abuso de dominios caducados y el relleno de palabras clave.
+- **Respalda:** Define el abuso de contenido a escala (muchas páginas generadas con el fin principal de manipular el ranking y sin ayudar a los usuarios, sea con IA, scraping, combinación de contenidos o varios sitios), la política de reputación del sitio (contenido de terceros alojado para aprovechar las señales del sitio anfitrión), el abuso de dominios caducados y el relleno de palabras clave. Define el spam de enlaces (crear enlaces con el fin principal de manipular el ranking): compraventa de enlaces, intercambios excesivos, programas automáticos, publirreportajes, artículos de invitados o notas de prensa con anclas optimizadas, directorios de baja calidad y comentarios en foros con enlaces optimizados; los enlaces pagados con rel="nofollow" o "sponsored" no infringen la política.
 - **Limitaciones:** Políticas de Google Search; otros motores tienen directrices propias.
 - **Nivel:** A. **Consulta:** 2026-12-21.
 
@@ -1562,6 +1562,134 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Respalda:** Añadir una secuencia de texto optimizada (strategic text sequence) a la página de información de un producto puede aumentar mucho la probabilidad de que un modelo de lenguaje lo recomiende en primer lugar, en un catálogo ficticio de cafeteras.
 - **Limitaciones:** Entorno experimental con catálogo ficticio; técnica adversaria que los proveedores tratan como manipulación y que puede dejar de funcionar; no se recomienda como estrategia.
 - **Nivel:** B. **Consulta:** 2026-12-21.
+
+### Añadidas para el módulo 10
+
+### S172 — Search Quality Rater Guidelines
+- **Autores:** Google
+- **Organización:** Google Search
+- **Fecha:** Diciembre de 2026 (portada)
+- **URL:** https://services.google.com/fh/files/misc/hsw-sqrg.pdf
+- **Respalda:** Manual con el que evaluadores externos valoran resultados; ninguna valoración ni evaluador influye directamente en la posición de una página; define Experience, Expertise, Authoritativeness y Trust, con la confianza como exactitud, honestidad, seguridad y fiabilidad; pide investigar la reputación del sitio y del creador, basada en la experiencia de usuarios reales y la opinión de expertos; aplica exigencias de calidad más altas a los temas YMYL (Your Money or Your Life: salud, economía, seguridad o bienestar).
+- **Limitaciones:** Es un manual para evaluadores, no una descripción del algoritmo; no se aplica a motores de otras empresas.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S173 — A guide to Google Search ranking systems
+- **Autores:** Google Search Central
+- **Organización:** Google for Developers
+- **Fecha:** 2026-12-01 (última actualización)
+- **URL:** https://developers.google.com/search/docs/appearance/ranking-systems-guide
+- **Respalda:** Google tiene sistemas que analizan cómo se enlazan las páginas para entender de qué tratan y cuáles son más útiles; PageRank sigue formando parte de sus sistemas principales; los sistemas de información fiable elevan páginas con autoridad y degradan contenido de baja calidad; el sistema de reseñas premia análisis perspicaces e investigación original de expertos o entusiastas.
+- **Limitaciones:** Descripción general sin pesos ni detalles; solo Google Search.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S174 — An Analysis of AI Overview Brand Visibility Factors (75K Brands Studied)
+- **Autores:** Louise Linehan, Xibeijia Guan
+- **Organización:** Ahrefs
+- **Fecha:** 2025-05-26 (modificado 2026-04-27)
+- **URL:** https://ahrefs.com/blog/ai-overview-brand-correlation/
+- **Respalda:** Correlación de Spearman entre factores de 75.000 marcas y sus menciones en AI Overviews: menciones de marca en la web 0,664; anclas con marca 0,527; volumen de búsqueda de marca 0,392; Domain Rating 0,326; dominios de referencia 0,295; backlinks 0,218; número de páginas 0,17. El cuartil superior en menciones web promedió 169 menciones en AI Overviews frente a 14 del siguiente.
+- **Limitaciones:** Correlación, no causalidad (lo advierte la propia autora); solo AI Overviews; datos y métricas del propio proveedor; marcas con DR > 40 y palabra clave de al menos 800 búsquedas; un 26 % sin menciones excluido.
+- **Nivel:** C (fuente comercial). **Consulta:** 2026-12-21.
+
+### S175 — What is Ahrefs Domain Rating and how is it calculated?
+- **Autores:** Ahrefs
+- **Organización:** Ahrefs Help Center
+- **Fecha:** Sin fecha visible
+- **URL:** https://help.ahrefs.com/ahrefs-terminology/site-explorer/what-is-ahrefs-domain-rating-and-how-is-it-calculated
+- **Respalda:** DR es una puntuación de 0 a 100 de la fuerza del perfil de enlaces de un sitio en relación con los demás de la base de datos de Ahrefs, calculada de forma iterativa a partir de la cantidad y calidad de los dominios que enlazan y de cuántos sitios enlaza cada uno; es relativa, de modo que un valor concreto no tiene significado fijo.
+- **Limitaciones:** Documentación del proveedor sobre su métrica propietaria; no es una métrica de Google.
+- **Nivel:** A (fuente comercial). **Consulta:** 2026-12-21.
+
+### S176 — Qualify your outbound links to Google
+- **Autores:** Google Search Central
+- **Organización:** Google for Developers
+- **Fecha:** 2025-12-10 (última actualización)
+- **URL:** https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+- **Respalda:** Define rel="sponsored" para enlaces de anuncios o pagados, rel="ugc" para contenido generado por usuarios y rel="nofollow" para otros casos; los enlaces con estos atributos generalmente no se siguen.
+- **Limitaciones:** Solo Google Search.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S177 — Prohibited & restricted content (Maps user-contributed content policy)
+- **Autores:** Google
+- **Organización:** Ayuda de Google Maps
+- **Fecha:** Sin fecha visible
+- **URL:** https://support.google.com/contributionpolicy/answer/7400114
+- **Respalda:** Prohíbe reseñas pagadas o incentivadas (dinero, descuentos, productos) también para eliminar o cambiar reseñas negativas, desalentar reseñas negativas o pedir solo las positivas, exigir al personal un número de reseñas, el contenido basado en conflictos de interés (empleo, relación contractual o personal), las cuentas múltiples y los patrones anómalos de reseñas.
+- **Limitaciones:** Política de Google Maps; otras plataformas tienen las suyas.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S178 — Federal Trade Commission Announces Final Rule Banning Fake Reviews and Testimonials
+- **Autores:** Federal Trade Commission
+- **Organización:** FTC (Estados Unidos)
+- **Fecha:** 2024-08-14
+- **URL:** https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials
+- **Respalda:** Prohíbe reseñas y testimonios falsos (incluidos los generados con IA), comprar reseñas condicionadas a su sentido, reseñas de directivos o empleados sin revelar la relación, presentar como independientes webs de reseñas controladas por la empresa, suprimir reseñas negativas con amenazas y comprar o vender indicadores falsos de redes sociales; permite multas civiles a infractores conscientes. Entra en vigor 60 días después de su publicación en el Federal Register.
+- **Limitaciones:** Normativa de Estados Unidos; para la UE véase S179.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S179 — Directive (EU) 2019/2161, Article 3 (amendments to Directive 2005/29/EC)
+- **Autores:** Parlamento Europeo y Consejo de la UE
+- **Organización:** Unión Europea (texto consultado en la copia de legislation.gov.uk)
+- **Fecha:** 2019-11-27
+- **URL:** https://www.legislation.gov.uk/eudr/2019/2161/article/3
+- **Respalda:** Si un comerciante muestra reseñas, es información sustancial indicar si y cómo garantiza que proceden de consumidores que han usado o comprado el producto (art. 7.6); es práctica desleal afirmar que las reseñas son de usuarios reales sin tomar medidas razonables para comprobarlo (anexo I, punto 23 ter) y enviar o encargar reseñas falsas o tergiversar reseñas reales (punto 23 quater).
+- **Limitaciones:** Se consultó la copia del texto en legislation.gov.uk porque EUR-Lex no respondió; la transposición española no se ha revisado en esta formación.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S180 — OpenAI and Reddit Partnership
+- **Autores:** OpenAI
+- **Organización:** OpenAI
+- **Fecha:** 2024-05-16
+- **URL:** https://openai.com/index/openai-and-reddit-partnership/
+- **Respalda:** OpenAI accede a la Data API de Reddit (contenido estructurado en tiempo real) para mostrar contenido de Reddit en ChatGPT y nuevos productos; Reddit usará modelos de OpenAI y OpenAI pasa a ser anunciante.
+- **Limitaciones:** No detalla cómo pesa Reddit en las respuestas.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S181 — An expanded partnership with Reddit
+- **Autores:** Rajan Patel
+- **Organización:** Google (The Keyword)
+- **Fecha:** 2024-02-22
+- **URL:** https://blog.google/inside-google/company-announcements/expanded-reddit-partnership/
+- **Respalda:** Google accede a la Data API de Reddit para entender mejor su contenido y mostrarlo, entrenar con él y usarlo en sus productos, y prevé mostrar información de Reddit de forma más destacada; el acuerdo no cambia el uso de contenido público rastreable.
+- **Limitaciones:** No detalla efectos en AI Overviews ni pesos de clasificación.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S182 — What We’re Doing to Support Authentic Content and Conversations on LinkedIn
+- **Autores:** LinkedIn Corporate Communications
+- **Organización:** LinkedIn
+- **Fecha:** 2026-03-13
+- **URL:** https://news.linkedin.com/2026/authentic-content-and-conversations
+- **Respalda:** LinkedIn no permite los grupos de interacción coordinada (engagement pods) ni los comentarios publicados con extensiones, scripts o herramientas de terceros; puede reducir su visibilidad y restringir cuentas; más de 100 millones de miembros tienen alguna verificación.
+- **Limitaciones:** Comunicado de la plataforma; no publica métricas de aplicación.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S183 — Notability in the English Wikipedia
+- **Autores:** Editores de Wikipedia
+- **Organización:** Wikipedia
+- **Fecha:** Página viva (consulta 2026-12-21)
+- **URL:** https://en.wikipedia.org/wiki/Notability_in_the_English_Wikipedia
+- **Respalda:** La notabilidad exige cobertura significativa en fuentes secundarias fiables e independientes del tema; las fuentes autopublicadas no cuentan; sintetizar material propio se considera investigación original, prohibida.
+- **Limitaciones:** Artículo descriptivo, no la guía oficial; la guía específica para empresas (NCORP) no se pudo consultar.
+- **Nivel:** C. **Consulta:** 2026-12-21.
+
+### S184 — The Anatomy of a Large-Scale Hypertextual Web Search Engine
+- **Autores:** Sergey Brin, Lawrence Page
+- **Organización:** Stanford University · Computer Networks 30
+- **Fecha:** 1998
+- **URL:** https://research.google/pubs/the-anatomy-of-a-large-scale-hypertextual-web-search-engine/
+- **Respalda:** Presenta el prototipo de Google y PageRank: la importancia de una página se calcula a partir de las páginas que la enlazan, ponderadas por su propio PageRank y divididas por su número de enlaces salientes; modelo del «navegante aleatorio» con factor de amortiguación d (habitualmente 0,85).
+- **Limitaciones:** Describe el sistema de 1998; Google ha cambiado mucho desde entonces y no publica la versión actual (ver S173). Fórmula consultada en una copia PDF del artículo.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S185 — What is Authority Score?
+- **Autores:** Semrush
+- **Organización:** Semrush Knowledge Base
+- **Fecha:** Sin fecha visible (consulta 2026-12-21)
+- **URL:** https://www.semrush.com/kb/747-authority-score-backlink-scores
+- **Respalda:** Authority Score es una métrica compuesta de 1 a 100 pensada para comparar dominios; combina la fuerza de los enlaces (número y autoridad de dominios de referencia follow), el tráfico orgánico estimado por la propia herramienta e indicadores de perfil no natural (spam); se recalcula cada dos semanas.
+- **Limitaciones:** Documentación del proveedor sobre su métrica propietaria; no es una métrica de Google. La documentación equivalente de Moz (Domain Authority) no se pudo consultar (acceso bloqueado).
+- **Nivel:** A (fuente comercial). **Consulta:** 2026-12-21.
 
 ## Pendientes de verificación (no usar hasta verificar)
 
