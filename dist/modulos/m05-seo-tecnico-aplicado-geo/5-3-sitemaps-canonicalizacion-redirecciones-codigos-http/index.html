@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados · GEO Academy</title>
+<meta name="description" content="Lección 5.3. Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados — GEO Academy">
+<link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="stylesheet" href="../../../assets/css/highlight.css">
+</head>
+<body class="page-lesson" data-root="../../../">
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><!-- Iconos Lucide (ISC License), ver LICENSE-lucide.txt -->
+<symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol>
+<symbol id="i-clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol>
+<symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol>
+<symbol id="i-book-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /> <path d="m8 13 4-7 4 7" /> <path d="M9.1 11h5.7" /></symbol>
+<symbol id="i-file-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-message-square-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+</svg>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <button type="button" class="icon-btn nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg></button>
+  <a class="brand" href="../../../">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="bm-bg"/><path d="M9 16a7 7 0 1 0 7-7" class="bm-line"/><circle cx="16" cy="16" r="2.6" class="bm-dot"/><path d="M16 9v4M23 16h-4" class="bm-line"/></svg>
+    <span class="brand-name">GEO Academy</span>
+  </a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog" aria-controls="search-dialog">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg><span class="search-trigger-text">Buscar en la formación</span><kbd>/</kbd>
+  </button>
+  <button type="button" class="icon-btn theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro" title="Cambiar entre modo claro y oscuro">
+    <span class="theme-icon-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></span><span class="theme-icon-light"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span>
+  </button>
+</header>
+
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-house"></use></svg><span>Inicio</span></a></li>
+    <li><a class="nav-link" href="../../../programa/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>Programa formativo</span></a></li>
+  </ul>
+  <p class="nav-heading">Bloques</p>
+  <ul class="nav-list nav-tree">
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B1</span><span>Fundamentos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b1-fundamentos-geo/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M01</span><span>Introducción al Generative Engine Optimization</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m01-introduccion-generative-engine-optimization/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-1-geo-definicion-origen-terminologia/"><span class="nav-code">1.1</span><span>Qué es el GEO: definición, origen y terminología</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-2-investigacion-original-geo-aggarwal-et/"><span class="nav-code">1.2</span><span>La investigación original: GEO (Aggarwal et al., KDD 2024)</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-3-evolucion-motores-buscadores-motores-respuesta/"><span class="nav-code">1.3</span><span>Evolución de los motores: buscadores, motores de respuesta y búsqueda conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-4-busquedas-sin-clic-comportamiento-consumidor/"><span class="nav-code">1.4</span><span>Búsquedas sin clic, comportamiento del consumidor e impacto en el tráfico orgánico</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-5-descubrimiento-marcas-cambios-funnel-adquisicion/"><span class="nav-code">1.5</span><span>Descubrimiento de marcas y cambios en el funnel de adquisición</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-6-seo-geo-cambia-sigue-siendo/"><span class="nav-code">1.6</span><span>SEO y GEO: qué cambia y qué sigue siendo válido</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-7-mercado-oportunidades-limitaciones-falsas-promesas/"><span class="nav-code">1.7</span><span>Mercado, oportunidades, limitaciones y falsas promesas</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M02</span><span>Funcionamiento de los modelos de lenguaje</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"><span class="nav-code">2.1</span><span>IA generativa y modelos de lenguaje</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-2-tokens-tokenizacion/"><span class="nav-code">2.2</span><span>Tokens y tokenización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-3-embeddings-vectores-espacios-semanticos/"><span class="nav-code">2.3</span><span>Embeddings, vectores y espacios semánticos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-4-arquitectura-transformer-mecanismo-atencion/"><span class="nav-code">2.4</span><span>Arquitectura Transformer y mecanismo de atención</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-5-preentrenamiento-fine-tuning-postentrenamiento/"><span class="nav-code">2.5</span><span>Preentrenamiento, fine-tuning y postentrenamiento</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-6-inferencia-decodificacion-temperatura-variabilidad/"><span class="nav-code">2.6</span><span>Inferencia: decodificación, temperatura y variabilidad</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-7-ventana-contexto-memoria-contexto-conversacional/"><span class="nav-code">2.7</span><span>Ventana de contexto, memoria y contexto conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-8-conocimiento-parametrico-informacion-recuperada-alucinaciones/"><span class="nav-code">2.8</span><span>Conocimiento paramétrico, información recuperada y alucinaciones</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-9-entrenamiento-indexacion-implicaciones-geo/"><span class="nav-code">2.9</span><span>Entrenamiento frente a indexación: implicaciones para el GEO</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M03</span><span>Recuperación de información y RAG</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m03-recuperacion-informacion-rag/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-1-fundamentos-information-retrieval-rastreo-indexacion/"><span class="nav-code">3.1</span><span>Fundamentos de Information Retrieval: rastreo, indexación y recuperación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"><span class="nav-code">3.2</span><span>Búsqueda léxica: TF-IDF y BM25</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-3-busqueda-semantica-dense-retrieval-similitud/"><span class="nav-code">3.3</span><span>Búsqueda semántica: dense retrieval, similitud coseno y vector databases</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-4-sparse-dense-hybrid-search/"><span class="nav-code">3.4</span><span>Sparse, dense y hybrid search</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-5-chunking-passage-retrieval/"><span class="nav-code">3.5</span><span>Chunking y passage retrieval</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-6-transformacion-consultas-rewriting-decomposition-fan-out/"><span class="nav-code">3.6</span><span>Transformación de consultas: rewriting, decomposition, fan-out y multi-query</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-7-seleccion-documentos-reranking/"><span class="nav-code">3.7</span><span>Selección de documentos y reranking</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-8-rag-construccion-contexto-grounding-generacion/"><span class="nav-code">3.8</span><span>RAG: construcción del contexto, grounding y generación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-9-agentic-rag-busqueda-multi-paso/"><span class="nav-code">3.9</span><span>Agentic RAG y búsqueda multi-paso</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-10-citacion-atribucion-limites-sistemas-comerciales/"><span class="nav-code">3.10</span><span>Citación, atribución y límites de los sistemas comerciales</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M04</span><span>Ecosistema de motores generativos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m04-ecosistema-motores-generativos/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-1-marco-analisis-plataformas/"><span class="nav-code">4.1</span><span>Marco de análisis de plataformas</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-2-chatgpt/"><span class="nav-code">4.2</span><span>ChatGPT</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-3-google-ai-overviews-ai-mode/"><span class="nav-code">4.3</span><span>Google AI Overviews y AI Mode</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-4-gemini/"><span class="nav-code">4.4</span><span>Gemini</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-5-claude/"><span class="nav-code">4.5</span><span>Claude</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-6-perplexity/"><span class="nav-code">4.6</span><span>Perplexity</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-7-microsoft-copilot-bing/"><span class="nav-code">4.7</span><span>Microsoft Copilot y Bing</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-8-grok-otros-motores-relevantes/"><span class="nav-code">4.8</span><span>Grok y otros motores relevantes</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-9-matriz-comparativa-laboratorio-variabilidad/"><span class="nav-code">4.9</span><span>Matriz comparativa y laboratorio de variabilidad</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block" open>
+        <summary><span class="nav-num">B2</span><span>Optimización técnica y semántica</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b2-optimizacion-tecnica-semantica/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module" open>
+              <summary><span class="nav-num">M05</span><span>SEO técnico aplicado al GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m05-seo-tecnico-aplicado-geo/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-1-arquitectura-web-rastreo-profundidad-enlazado/"><span class="nav-code">5.1</span><span>Arquitectura web, rastreo, profundidad y enlazado interno</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-2-control-acceso-robots-txt-meta/"><span class="nav-code">5.2</span><span>Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson is-current" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/" aria-current="page"><span class="nav-code">5.3</span><span>Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-4-paginacion-navegacion-facetada-parametros-url/"><span class="nav-code">5.4</span><span>Paginación, navegación facetada y parámetros de URL</span></a>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.5</span><span>Renderizado JavaScript: SSR, CSR y qué ven los crawlers<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.6</span><span>HTML semántico, accesibilidad y jerarquía de encabezados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.7</span><span>SEO internacional: hreflang y webs multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.8</span><span>Infraestructura: CDN, caché, firewalls, WAF y Cloudflare<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.9</span><span>Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.10</span><span>Análisis de logs<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.11</span><span>llms.txt y llms-full.txt: especificación y estado real de adopción<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.12</span><span>MCP, APIs públicas, feeds y rendimiento web<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.13</span><span>Checklist técnico GEO y validación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M06</span><span>Entidades y SEO semántico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m06-entidades-seo-semantico/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.1</span><span>Qué es una entidad: entidades frente a palabras clave<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.2</span><span>NER, entity linking y desambiguación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.3</span><span>Knowledge Graphs: tripletas, RDF y ontologías<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.4</span><span>Wikidata y Wikipedia<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.5</span><span>Identidad digital: Entity Home, consolidación y desambiguación de marca<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.6</span><span>Entidades de autor y de organización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.7</span><span>Topic clusters, autoridad temática y coocurrencia<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.8</span><span>Taller: mapa de entidades de una empresa y traslado a la arquitectura<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M07</span><span>Datos estructurados</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m07-datos-estructurados/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.1</span><span>Schema.org y formatos: JSON-LD, Microdata y RDFa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.2</span><span>Grafos de datos estructurados: @id, @graph, sameAs, mainEntity y mainEntityOfPage<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.3</span><span>Tipos corporativos: Organization, LocalBusiness, ProfessionalService, Person, WebSite y WebPage<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.4</span><span>Tipos de contenido: Article, BlogPosting, FAQPage, BreadcrumbList e ItemList<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.5</span><span>Tipos comerciales: Product, Offer, Service, Review, AggregateRating y SoftwareApplication<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.6</span><span>Validación: válido, elegible y beneficioso no son lo mismo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.7</span><span>Implementación en WordPress y comercio electrónico<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.8</span><span>Relación real entre datos estructurados y GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.9</span><span>Laboratorio: generador de JSON-LD<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M08</span><span>Investigación de prompts</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m08-investigacion-prompts/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.1</span><span>Keyword research frente a prompt research<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.2</span><span>Tipología de intenciones conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.3</span><span>Jobs to Be Done y customer journey como generadores de prompts<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.4</span><span>Universos de prompts: construcción y agrupación temática<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.5</span><span>Priorización comercial y limitaciones de los datos de volumen<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.6</span><span>Muestreo representativo y diseño de baterías de prompts<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.7</span><span>Universos de ejemplo por sector<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M09</span><span>Estrategia de contenidos GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m09-estrategia-contenidos-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.1</span><span>Cómo se recuperan fragmentos: answer-first y contenidos autocontenidos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.2</span><span>Claridad, precisión, jerarquía semántica y formatos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.3</span><span>Datos cuantitativos, estadísticas, citas y fuentes primarias<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.4</span><span>Information gain, experiencia de primera mano y estudios propios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.5</span><span>Cobertura temática, content gaps y actualización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.6</span><span>Autoría, transparencia y contenidos generados con IA<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.7</span><span>Tipologías: servicios, fichas de producto, categorías, comparativas, guías de compra y casos de éxito<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.8</span><span>Contenidos multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.9</span><span>Optimización de contenidos existentes: antes y después<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.10</span><span>Sobreoptimización y nivel de evidencia de cada mejora<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B3</span><span>Estrategia y aplicación sectorial</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b3-estrategia-aplicacion-sectorial/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M10</span><span>Autoridad y reputación digital</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m10-autoridad-reputacion-digital/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.1</span><span>E-E-A-T: qué es y qué no es<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.2</span><span>Autoridad temática, autoridad de marca y métricas de terceros<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.3</span><span>Enlaces, brand mentions y menciones sin enlace<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.4</span><span>Corroboración y fuentes externas: earned media, directorios, asociaciones y medios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.5</span><span>Reseñas, foros, comunidades, Reddit, YouTube y LinkedIn<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.6</span><span>Wikipedia y Wikidata en una estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.7</span><span>Consistencia corporativa y análisis de fuentes externas de competidores<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.8</span><span>Metodología GEO off-page completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M11</span><span>GEO local</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m11-geo-local/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.1</span><span>SEO local aplicado a motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.2</span><span>Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.3</span><span>NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.4</span><span>Reseñas, reputación y personalización geográfica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.5</span><span>Medición de visibilidad local en motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.6</span><span>Casos prácticos: clínica, despacho de abogados, restaurante y empresa de servicios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M12</span><span>GEO para comercio electrónico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m12-geo-comercio-electronico/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.1</span><span>Descubrimiento de productos y búsquedas transaccionales conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.2</span><span>Datos de producto: Product, Offer, GTIN, MPN, SKU, atributos y variantes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.3</span><span>Google Merchant Center, feeds, precios, disponibilidad y políticas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.4</span><span>Reseñas, reputación del vendedor, guías de compra y categorías<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.5</span><span>Agentic commerce: agentes de compra y protocolos emergentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.6</span><span>Implementación en WooCommerce, PrestaShop y Shopify<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.7</span><span>Medición de conversiones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M13</span><span>GEO para empresas B2B e industriales</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.1</span><span>Particularidades B2B: ciclos largos, comité de compra y búsquedas técnicas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.2</span><span>Consultas sobre fabricantes, proveedores y recomendaciones industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.3</span><span>Documentación técnica: fichas, especificaciones, certificaciones, normativas, capacidades y catálogos PDF<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.4</span><span>Contenidos para ingenieros y para responsables de compras; sectores de aplicación y comparativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.5</span><span>Casos de éxito y autoridad en nichos especializados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.6</span><span>Mercados internacionales y estrategias multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.7</span><span>Captación de leads y medición comercial<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.8</span><span>Estrategias para fabricantes, distribuidores y servicios industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.9</span><span>Casos: empresas industriales españolas con distinta madurez digital<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B4</span><span>Medición e investigación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b4-medicion-e-investigacion/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M14</span><span>Análisis de competencia GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m14-analisis-competencia-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.1</span><span>Competidores GEO frente a competidores SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.2</span><span>Análisis de menciones, citaciones y recomendaciones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.3</span><span>Dominios y URLs citados, fuentes externas, cobertura temática, entidades y reputación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.4</span><span>Matrices competitivas, oportunidades y priorización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M15</span><span>Medición y analítica GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m15-medicion-analitica-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.1</span><span>Marco de métricas: AI Visibility, Mention Rate, Citation Rate, Recommendation Rate y Share of Voice<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.2</span><span>Presencia por plataforma, intención y temática; orden, sentimiento y precisión<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.3</span><span>Variabilidad y muestreo: repeticiones, tamaño de muestra e intervalos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.4</span><span>Variables de contexto y sesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.5</span><span>Tráfico procedente de IA en GA4<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.6</span><span>Search Console y análisis de logs para medición<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.7</span><span>Herramientas de seguimiento: Ahrefs Brand Radar y alternativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.8</span><span>Dashboards en Looker Studio y reporting<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M16</span><span>Automatización, APIs y MCP</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m16-automatizacion-apis-mcp/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.1</span><span>Arquitecturas de automatización GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.2</span><span>APIs de modelos de lenguaje y de búsqueda<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.3</span><span>APIs de herramientas SEO y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.4</span><span>Model Context Protocol y agentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.5</span><span>Pipeline de monitorización: extracción de menciones y citaciones y clasificación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.6</span><span>Almacenamiento, comparación histórica e informes; n8n y Make<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.7</span><span>Seguridad, protección de datos y prompt injection<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M17</span><span>Investigación científica y experimentación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m17-investigacion-cientifica-experimentacion/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.1</span><span>Lectura crítica de la investigación sobre GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.2</span><span>Diseño experimental: hipótesis, variables y grupos de control<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.3</span><span>Estadística aplicada: tamaño de muestra, significación y repetibilidad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.4</span><span>Sesgos, factores de confusión, correlación y causalidad; límites de los benchmarks<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.5</span><span>Catálogo de experimentos GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.6</span><span>Laboratorio: diseñador de experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B5</span><span>Aplicación profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b5-aplicacion-profesional/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M18</span><span>Auditoría GEO profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m18-auditoria-geo-profesional/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.1</span><span>Metodología y fases; análisis del negocio, objetivos y público<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.2</span><span>Universo de prompts, visibilidad inicial y análisis de plataformas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.3</span><span>SEO técnico y accesibilidad para crawlers<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.4</span><span>Contenidos, semántica, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.5</span><span>Autoridad externa, reputación, presencia local y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.6</span><span>Registro de hallazgos: confirmados, oportunidades e hipótesis<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.7</span><span>Priorización, roadmap, KPIs y validación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.8</span><span>Auditoría de ejemplo completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M19</span><span>Comercialización de servicios GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m19-comercializacion-servicios-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.1</span><span>Definición del servicio, alcance e integración con SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.2</span><span>Tres modalidades: auditoría inicial, servicio recurrente y SEO+GEO avanzado<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.3</span><span>Estimación de horas, costes y presupuestos orientativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.4</span><span>Equipo, procesos internos, documentación y entregables<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.5</span><span>Propuesta comercial, argumentación, cliente adecuado y riesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.6</span><span>Reporting y retorno<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M20</span><span>Proyecto final</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m20-proyecto-final/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.1</span><span>Brief del proyecto, elección de empresa y reglas de trabajo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.2</span><span>Fase 1: diagnóstico, investigación de prompts y benchmark competitivo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.3</span><span>Fase 2: auditoría técnica, análisis semántico, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.4</span><span>Fase 3: optimización de contenidos y estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.5</span><span>Fase 4: medición, dashboard, automatización y experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.6</span><span>Fase 5: roadmap 30/60/90/180, recursos y presentación ejecutiva<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.7</span><span>Rúbrica de evaluación y solución orientativa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+  <p class="nav-heading">Recursos</p>
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../simuladores/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flask-conical"></use></svg><span>Simuladores</span></a></li>
+    <li><a class="nav-link" href="../../../evaluaciones/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard-check"></use></svg><span>Evaluaciones</span></a></li>
+    <li><a class="nav-link" href="../../../biblioteca/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-library"></use></svg><span>Biblioteca</span></a></li>
+    <li><a class="nav-link" href="../../../glosario/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-a"></use></svg><span>Glosario</span></a></li>
+    <li><a class="nav-link" href="../../../plantillas/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-down"></use></svg><span>Plantillas</span></a></li>
+    <li><a class="nav-link" href="../../../proyecto-final/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg><span>Proyecto final</span></a></li>
+  </ul>
+  <p class="nav-legend"><span class="pending-dot" aria-hidden="true"></span> Lección en preparación</p>
+</nav>  <div class="sidebar-backdrop" hidden></div>
+  <main id="contenido" class="main" tabindex="-1">
+<article class="lesson">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <ol>
+      <li><a href="../../../">Inicio</a></li>
+      <li><a href="../../../bloques/b2-optimizacion-tecnica-semantica/">Bloque 2</a></li>
+      <li><a href="../../../modulos/m05-seo-tecnico-aplicado-geo/">Módulo 5</a></li>
+      <li aria-current="page">Lección 5.3</li>
+    </ol>
+  </nav>
+  <header class="lesson-head">
+    <p class="eyebrow">Bloque 2 · Optimización técnica y semántica &nbsp;/&nbsp; Módulo 5 · SEO técnico aplicado al GEO</p>
+    <h1><span class="lesson-code">5.3</span> Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados</h1>
+    <ul class="meta-chips" aria-label="Datos de la lección">
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span><strong>40 min</strong> · teoría 25 min, práctica 15 min</span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg><span>Dificultad: <strong>Avanzado</strong></span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"></use></svg><span>Revisada el <time datetime="2026-12-21">2026-12-21</time></span></li>
+    </ul>
+<p class="lead">Un motor generativo cita URL concretas. Si la misma información vive en cinco URL, si la que se quiere citar redirige dos veces o si la canónica apunta a otra lengua, la cita puede ir a la versión equivocada o a ninguna. Esta lección repasa sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados con la documentación vigente de Google y con lo que observamos en los rastreadores de IA.</p>  </header>
+
+  <section class="lesson-frame" aria-labelledby="objetivos">
+    <div class="frame-col">
+      <h2 id="objetivos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg> Objetivos de aprendizaje</h2>
+      <ul class="check-list"><li>Construir y validar sitemaps según los límites y criterios documentados por Google.</li><li>Elegir la señal de canonicalización adecuada y detectar señales contradictorias.</li><li>Interpretar los códigos HTTP (2xx, 3xx, 4xx, 5xx, soft 404) y su efecto en el rastreo y la indexación.</li><li>Priorizar la corrección de duplicados y redirecciones en función de las URL que se quiere que se citen.</li></ul>
+    </div>
+    <div class="frame-col">
+      <h2 id="conocimientos-previos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"></use></svg> Conocimientos previos</h2>
+      <ul class="plain-list">
+<li>Lecciones 5.1 y 5.2.</li><li><a href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-1-arquitectura-web-rastreo-profundidad-enlazado/">5.1 Arquitectura web, rastreo, profundidad y enlazado interno</a></li><li><a href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-2-control-acceso-robots-txt-meta/">5.2 Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet</a></li>      </ul>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2 id="introduccion">Introducción</h2>
+<p>En SEO clásico, los duplicados y las redirecciones mal hechas diluyen señales y desperdician rastreo. En GEO hay una consecuencia más visible: <strong>la cita</strong>. Un asistente que cita <code>valvulas.example/productos/dn50?utm_source=newsletter</code> o una tarifa de 2023 en lugar de la de 2026 no es un problema teórico. Esta lección ordena las herramientas que controlan qué URL representa cada contenido.</p>
+<aside class="callout callout-sencillo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightbulb"></use></svg><span>Explicación sencilla</span></p>
+<p><p class="callout-title">En una frase</p></p>
+<p>Cada contenido debe tener una sola URL que responda 200, que se declare canónica a sí misma, que esté en el sitemap y a la que apunten los enlaces internos; todo lo demás, redirigido o con 404.</p>
+</aside>
+<h2 id="desarrollo-teorico">Desarrollo teórico</h2>
+<h3 id="sitemaps-xml">Sitemaps XML</h3>
+<p>Un sitemap enumera las URL que se quieren rastrear e indexar. Lo documentado por Google (S095):</p>
+<ul>
+<li><strong>Límites</strong>: 50 MB sin comprimir o 50.000 URL por archivo; para más, un <strong>índice de sitemaps</strong>.</li>
+<li><strong>Contenido</strong>: URL absolutas, completas y <strong>canónicas</strong>; codificación UTF-8.</li>
+<li><strong>lastmod</strong>: se usa solo si es coherente y verificablemente preciso (formato W3C Datetime). Un lastmod que cambia cada día sin cambios reales enseña a ignorarlo.</li>
+<li><strong>priority y changefreq</strong>: Google los <strong>ignora</strong>.</li>
+<li><strong>Envío</strong>: informe de sitemaps de Search Console, API o línea <code>Sitemap:</code> en robots.txt. Enviar un sitemap es solo una indicación.</li>
+</ul>
+<h3 id="canonicalizacion">Canonicalización</h3>
+<p>Cuando varias URL muestran el mismo contenido (o casi), el buscador elige una como <strong>canónica</strong>. Las señales que acepta Google (S094):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Señal</th>
+<th>Fuerza</th>
+<th>Comentario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Redirección (301/308)</td>
+<td>Fuerte</td>
+<td>Para eliminar duplicados</td>
+</tr>
+<tr>
+<td><code>rel="canonical"</code></td>
+<td>Fuerte</td>
+<td>En HTML o cabecera, no en ambos</td>
+</tr>
+<tr>
+<td>Inclusión en el sitemap</td>
+<td>Débil</td>
+<td>Ayuda, no decide</td>
+</tr>
+<tr>
+<td>Enlaces internos</td>
+<td>Coherencia</td>
+<td>Enlazar a la canónica</td>
+</tr>
+</tbody>
+</table></div>
+<p>No usar para canonicalizar: <strong>robots.txt</strong> (la URL puede indexarse sin contenido) ni <strong>noindex</strong> (saca la página por completo). Usar URL absolutas en <code>rel="canonical"</code>. Con versiones en otros idiomas, la canónica debe estar en el mismo idioma (S094, S101).</p>
+<h3 id="redirecciones">Redirecciones</h3>
+<p>Google trata <strong>301 y 308</strong> como permanentes (señal fuerte de que el destino es canónico) y <strong>302 y 307</strong> como temporales (señal débil). Sigue hasta <strong>10 saltos</strong>; el contenido de la URL que redirige se ignora (S093). Para Google, el código adecuado importa sobre todo para la canonicalización; para otros clientes, también para la caché.</p>
+<h3 id="codigos-estado">Códigos de estado</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Efecto en Google (S093)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2xx</td>
+<td>Pasa a indexación, que <strong>no está garantizada</strong></td>
+</tr>
+<tr>
+<td>3xx</td>
+<td>Se sigue la redirección</td>
+</tr>
+<tr>
+<td>4xx (salvo 429)</td>
+<td>No se usa el contenido; las URL indexadas salen con el tiempo</td>
+</tr>
+<tr>
+<td>429 y 5xx</td>
+<td>Se reduce temporalmente el ritmo de rastreo; si persisten, las URL salen del índice</td>
+</tr>
+<tr>
+<td>Soft 404</td>
+<td>200 con contenido de error o vacío; Search Console lo señala</td>
+</tr>
+</tbody>
+</table></div>
+<p>401 y 403 no deben usarse para limitar el ritmo de rastreo (S093).</p>
+<aside class="callout callout-pregunta">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pregunta para reflexionar</span></p>
+<p class="callout-title">Una ficha de producto descatalogada devuelve 200 con el texto «Producto no disponible» y nada más. ¿Qué es y qué harías?</p>
+<details class="reveal reveal-respuesta">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Ver respuesta razonada</span></summary>
+<p>Es un soft 404 (S093). Si hay un sustituto equivalente, 301 al sustituto; si no, 404 o 410, o mantener la página con información útil (especificaciones históricas, alternativas). Lo que no conviene es un 200 vacío: consume rastreo y puede acabar como fuente de respuestas desactualizadas.</p>
+</details>
+</aside>
+<h2 id="explicacion-tecnica-avanzada">Explicación técnica avanzada</h2>
+<h3 id="importa-mas-motores-generativos">Por qué importa más con motores generativos</h3>
+<p>Tres mecanismos, de evidencia desigual:</p>
+<ol>
+<li><strong>Rastreadores menos eficientes</strong> (nivel B): en la red de Vercel, los rastreadores de ChatGPT y Claude tenían tasas de 404 cercanas al 35 % y ChatGPT dedicaba más del 14 % de sus peticiones a seguir redirecciones (S100). Cada salto y cada URL rota es una oportunidad perdida.</li>
+<li><strong>Elección entre duplicados</strong> (nivel C): ningún motor generativo documenta cómo elige qué URL citar entre duplicados. Es razonable pensar que la consolidación concentra las citas, pero no está demostrado.</li>
+<li><strong>Información desactualizada</strong> (nivel C): si una tarifa antigua sigue respondiendo 200 y enlazada, puede recuperarse y competir con la vigente (lecciones 3.7 y 3.8).</li>
+</ol>
+<h3 id="senales-contradictorias">Señales contradictorias</h3>
+<p>Google decide la canónica combinando señales. Las contradicciones más frecuentes:</p>
+<ul>
+<li><code>rel="canonical"</code> a A, pero los enlaces internos y el sitemap apuntan a B.</li>
+<li>Canonical a una URL que redirige o devuelve 404.</li>
+<li>Canonical a otra lengua en un clúster hreflang.</li>
+<li>Canonical relativa mal resuelta (<code>href="productos/dn50"</code> en una página de <code>/blog/</code>).</li>
+<li>Paginación con canonical de todas las páginas a la primera (Google lo desaconseja, S098; lección 5.4).</li>
+</ul>
+<p>El informe de indexación de Search Console muestra «canónica elegida por Google» frente a «canónica declarada por el usuario»: la discrepancia es el síntoma.</p>
+<h2 id="diagramas-visualizaciones">Diagramas y visualizaciones</h2>
+<figure class="diagram"><svg viewBox="0 0 780 162" role="img" aria-labelledby="m05d-t m05d-d" xmlns="http://www.w3.org/2000/svg">
+<title id="m05d-t">Señales de canonicalización según Google</title>
+<desc id="m05d-d">Tres columnas. Señales fuertes: redirecciones 301 o 308 y rel=canonical. Señales débiles: inclusión en el sitemap y redirecciones 302 o 307. A evitar para canonicalizar: robots.txt (puede indexarse la URL sin contenido) y noindex (saca la página por completo). Las señales deben ser coherentes con los enlaces internos.</desc>
+<defs><marker id="m05d-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-box-hl" x="10.0" y="10" width="240.0" height="142" rx="10"/>
+<text class="dg-title" x="130.0" y="38" text-anchor="middle">Fuertes</text>
+<text class="dg-small" x="24.0" y="64">• 301 / 308</text>
+<text class="dg-small" x="24.0" y="89">• rel=&quot;canonical&quot;</text>
+<text class="dg-small" x="24.0" y="114">• Enlaces internos coherentes</text>
+<rect class="dg-box" x="270.0" y="10" width="240.0" height="142" rx="10"/>
+<text class="dg-title" x="390.0" y="38" text-anchor="middle">Débiles</text>
+<text class="dg-small" x="284.0" y="64">• Inclusión en el sitemap</text>
+<text class="dg-small" x="284.0" y="89">• 302 / 307</text>
+<text class="dg-small" x="284.0" y="114">• Google decide la canónica</text>
+<rect class="dg-box" x="530.0" y="10" width="240.0" height="142" rx="10"/>
+<text class="dg-title" x="650.0" y="38" text-anchor="middle">No usar para canonicalizar</text>
+<text class="dg-small" x="544.0" y="64">• robots.txt</text>
+<text class="dg-small" x="544.0" y="89">• noindex</text>
+<text class="dg-small" x="544.0" y="114">• Canonical a otra lengua</text>
+</svg>
+</figure>
+
+<h2 id="ejemplos">Ejemplos</h2>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Fabricante con redirecciones encadenadas (simulación educativa)</p></p>
+<p>Tras dos migraciones, <code>http://valvulas.example/productos/dn40</code> → <code>https://valvulas.example/productos/dn40-old</code> (301) → <code>https://valvulas.example/productos/dn40</code> (302). El sitemap sigue listando la URL HTTP. Problemas: dos saltos, uno temporal, y un sitemap con URL no canónica. Solución: 301 directa de la URL HTTP al destino final, sitemap con la URL HTTPS definitiva y enlaces internos actualizados.</p>
+</aside>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Clínica con parámetros de campaña (simulación educativa)</p></p>
+<p>Las campañas de correo enlazan <code>/implantes?utm_source=newsletter</code>. La página declara canonical a <code>/implantes</code>, pero un CMS mal configurado genera enlaces internos con el parámetro. Resultado: señales mezcladas. Solución: enlaces internos sin parámetros y canonical coherente.</p>
+</aside>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Despacho con páginas de servicio casi idénticas por ciudad (simulación educativa)</p></p>
+<p>Un despacho publica 30 páginas «Abogado laboralista en [ciudad]» con el mismo texto. Google puede tratarlas como duplicadas. La solución no es técnica sino de contenido: unificar o diferenciar con información real por sede (lección 11.3).</p>
+</aside>
+<h2 id="aplicaciones-profesionales">Aplicaciones profesionales</h2>
+<aside class="callout callout-aplicacion">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg><span>Aplicación profesional</span></p>
+<p><p class="callout-title">Checklist de duplicados y códigos en la auditoría GEO</p></p>
+<ul>
+<li>Lista de <strong>URL objetivo</strong> (las que se quiere que se citen): todas con 200, canonical a sí mismas, en el sitemap y enlazadas.</li>
+<li><strong>Sitemap frente a rastreo</strong>: URL del sitemap con 3xx, 4xx, noindex o canonical a otra.</li>
+<li><strong>Cadenas de redirección</strong>: ninguna con más de un salto en enlaces internos.</li>
+<li><strong>Canónica elegida frente a declarada</strong> en Search Console.</li>
+<li><strong>Soft 404</strong> en buscadores internos, filtros vacíos y productos descatalogados.</li>
+<li><strong>Registros</strong>: proporción de 404 y 3xx por agente de IA (lección 5.10).</li>
+</ul>
+</aside>
+<h2 id="ejemplos-implementacion">Ejemplos de implementación</h2>
+<ol>
+<li><strong>WordPress (Yoast, Rank Math)</strong>: el sitemap se genera solo; excluir taxonomías y adjuntos sin valor; revisar que no incluya URL con noindex.</li>
+<li><strong>WooCommerce y PrestaShop</strong>: atributos y combinaciones pueden generar URL duplicadas; canonical a la ficha principal.</li>
+<li><strong>Shopify</strong>: las URL de producto dentro de colecciones (<code>/collections/x/products/y</code>) declaran canonical a <code>/products/y</code>; revisar que los enlaces internos de la plantilla usen la canónica.</li>
+<li><strong>Servidor</strong>: redirecciones 301 en una sola regla por patrón (HTTP→HTTPS, www→sin www) para evitar cadenas.</li>
+<li><strong>Productos descatalogados</strong>: política escrita (301 a sustituto, 410 o página informativa) aplicada por el equipo de catálogo.</li>
+</ol>
+<h2 id="fragmentos-codigo">Fragmentos de código</h2>
+<p>Cruce de sitemap y rastreo (datos ficticios exportados de un rastreador): códigos, cadenas, redirecciones temporales y canonicals a otra URL. Código ejecutado; la salida se muestra debajo.</p>
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code><span class="c1"># Auditoría mínima: cruza sitemap, rastreo y canonicals (datos ficticios exportados de un rastreador)</span>
+<span class="n">rastreo</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="c1"># url: (código, canonical declarada, destino si redirige)</span>
+    <span class="s2">"https://valvulas.example/productos/dn50"</span><span class="p">:</span>         <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="s2">"https://valvulas.example/productos/dn50"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+    <span class="s2">"https://valvulas.example/productos/dn50?utm=x"</span><span class="p">:</span>   <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="s2">"https://valvulas.example/productos/dn50"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+    <span class="s2">"http://valvulas.example/productos/dn40"</span><span class="p">:</span>          <span class="p">(</span><span class="mi">301</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"https://valvulas.example/productos/dn40-old"</span><span class="p">),</span>
+    <span class="s2">"https://valvulas.example/productos/dn40-old"</span><span class="p">:</span>     <span class="p">(</span><span class="mi">302</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"https://valvulas.example/productos/dn40"</span><span class="p">),</span>
+    <span class="s2">"https://valvulas.example/productos/dn40"</span><span class="p">:</span>         <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="s2">"https://valvulas.example/productos/dn40"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+    <span class="s2">"https://valvulas.example/blog/vapor"</span><span class="p">:</span>             <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="s2">"https://valvulas.example/en/blog/steam"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+    <span class="s2">"https://valvulas.example/buscar?q=zzz"</span><span class="p">:</span>           <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>   <span class="c1"># «No hay resultados»</span>
+    <span class="s2">"https://valvulas.example/catalogo-2019"</span><span class="p">:</span>          <span class="p">(</span><span class="mi">404</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="n">sitemap</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"https://valvulas.example/productos/dn50"</span><span class="p">,</span>
+           <span class="s2">"http://valvulas.example/productos/dn40"</span><span class="p">,</span>
+           <span class="s2">"https://valvulas.example/blog/vapor"</span><span class="p">,</span>
+           <span class="s2">"https://valvulas.example/catalogo-2019"</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cadena</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">maximo</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+    <span class="n">pasos</span> <span class="o">=</span> <span class="p">[</span><span class="n">url</span><span class="p">]</span>
+    <span class="k">while</span> <span class="n">rastreo</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="p">(</span><span class="kc">None</span><span class="p">,))[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">301</span><span class="p">,</span> <span class="mi">302</span><span class="p">,</span> <span class="mi">307</span><span class="p">,</span> <span class="mi">308</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">pasos</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">maximo</span><span class="p">:</span>
+        <span class="n">url</span> <span class="o">=</span> <span class="n">rastreo</span><span class="p">[</span><span class="n">url</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">pasos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pasos</span>
+
+<span class="k">for</span> <span class="n">url</span> <span class="ow">in</span> <span class="n">sitemap</span><span class="p">:</span>
+    <span class="n">codigo</span><span class="p">,</span> <span class="n">canon</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">rastreo</span><span class="p">[</span><span class="n">url</span><span class="p">]</span>
+    <span class="n">problemas</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">codigo</span> <span class="o">!=</span> <span class="mi">200</span><span class="p">:</span>
+        <span class="n">problemas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"código </span><span class="si">{</span><span class="n">codigo</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">codigo</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">301</span><span class="p">,</span> <span class="mi">302</span><span class="p">,</span> <span class="mi">307</span><span class="p">,</span> <span class="mi">308</span><span class="p">):</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">cadena</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+        <span class="n">problemas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> saltos hasta </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">rastreo</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">302</span><span class="p">,</span> <span class="mi">307</span><span class="p">)</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">c</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span>
+            <span class="n">problemas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"incluye redirección temporal"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">canon</span> <span class="ow">and</span> <span class="n">canon</span> <span class="o">!=</span> <span class="n">url</span><span class="p">:</span>
+        <span class="n">problemas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"canonical apunta a otra URL (</span><span class="si">{</span><span class="n">canon</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">problemas</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"correcta"</span><span class="p">)</span>
+</code></pre></div></div>
+
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code>https://valvulas.example/productos/dn50 -&gt; correcta
+http://valvulas.example/productos/dn40 -&gt; código 301; 2 saltos hasta https://valvulas.example/productos/dn40; incluye redirección temporal
+https://valvulas.example/blog/vapor -&gt; canonical apunta a otra URL (https://valvulas.example/en/blog/steam)
+https://valvulas.example/catalogo-2019 -&gt; código 404
+</code></pre></div></div>
+
+<p>El script no detecta el soft 404 de <code>/buscar?q=zzz</code> porque responde 200: hace falta analizar el contenido (palabras, plantilla «sin resultados») o el informe de Search Console.</p>
+<p>Ejemplo de sitemap mínimo válido:</p>
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="nt">&lt;urlset</span><span class="w"> </span><span class="na">xmlns=</span><span class="s">"http://www.sitemaps.org/schemas/sitemap/0.9"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;url&gt;</span>
+<span class="w">    </span><span class="nt">&lt;loc&gt;</span>https://valvulas.example/productos/dn50<span class="nt">&lt;/loc&gt;</span>
+<span class="w">    </span><span class="nt">&lt;lastmod&gt;</span>2026-11-30<span class="nt">&lt;/lastmod&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/url&gt;</span>
+<span class="nt">&lt;/urlset&gt;</span>
+</code></pre></div></div>
+
+<h2 id="comparativas">Comparativas</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Solución recomendada</th>
+<th>Evitar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duplicado que ya no se necesita</td>
+<td>301 al canónico</td>
+<td>Dejarlo con 200</td>
+</tr>
+<tr>
+<td>Variante necesaria (parámetros de campaña)</td>
+<td>rel=canonical a la limpia + enlaces internos limpios</td>
+<td>Bloquearla en robots.txt</td>
+</tr>
+<tr>
+<td>Contenido eliminado sin sustituto</td>
+<td>404 o 410</td>
+<td>301 a la portada sin relación con el contenido</td>
+</tr>
+<tr>
+<td>Migración HTTP→HTTPS</td>
+<td>301 de patrón, un salto</td>
+<td>Cadenas por reglas acumuladas</td>
+</tr>
+<tr>
+<td>Cambio temporal (mantenimiento de una sección)</td>
+<td>302/307 o 503</td>
+<td>301</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="errores-habituales">Errores habituales</h2>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Sitemaps con URL no canónicas</p></p>
+<p>Incluir URL que redirigen, con noindex o con canonical a otra contradice la señal (S095).</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Canonical a una URL que no responde 200</p></p>
+<p>Una canonical a una URL que redirige o da 404 es una señal rota.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">lastmod automático</p></p>
+<p>Actualizar lastmod en cada despliegue sin cambios reales hace que Google deje de usarlo (S095).</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Redirigir todo lo eliminado a la portada</p></p>
+<p>El usuario y el rastreador llegan a una página que no responde a lo que buscaban. En la práctica SEO es habitual que Google lo trate como soft 404; no lo hemos verificado en la documentación consultada, así que preséntalo como experiencia profesional, no como regla.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">noindex para «canonicalizar»</p></p>
+<p>Saca la página del índice por completo (S094).</p>
+</aside>
+<h2 id="mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</h2>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«priority 1.0 en el sitemap hace que las páginas importantes se rastreen antes»</p></p>
+<p>Google ignora priority y changefreq (S095).</p>
+</aside>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Los motores generativos siempre citan la URL canónica»</p></p>
+<p>No está documentado. Lo observable es qué URL citan en las pruebas y en los informes (Bing, S073). Nivel D si se afirma.</p>
+</aside>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Un 302 transmite menos autoridad que un 301»</p></p>
+<p>Para Google la diferencia documentada es de canonicalización (señal fuerte frente a débil, S093), no un porcentaje de autoridad.</p>
+</aside>
+<h2 id="ejercicio-practico">Ejercicio práctico</h2>
+<aside class="callout callout-ejercicio">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pencil"></use></svg><span>Ejercicio</span></p>
+<p><p class="callout-title">Plan de limpieza para un ecommerce (simulación educativa)</p></p>
+<p>Una tienda ficticia de material de laboratorio tiene: 1.200 fichas activas; 300 fichas descatalogadas que responden 200 con «sin stock»; un sitemap con 1.650 URL (incluye 150 de búsqueda interna); y canonicals de todas las páginas de categoría paginadas a la página 1.</p>
+<ol>
+<li>Clasifica cada problema según su efecto (rastreo, canonicalización, información desactualizada).</li>
+<li>Propón la acción concreta para cada uno.</li>
+<li>Define cómo validarás que se ha corregido.</li>
+</ol>
+<details class="reveal reveal-solucion">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Solución razonada</span></summary>
+<ol>
+<li>Descatalogadas con 200: soft 404 probable y riesgo de información desactualizada. Sitemap con búsquedas internas: inventario y señal débil contradictoria. Canonical de la paginación a la página 1: canonicalización incorrecta (S098) y productos de páginas profundas menos descubribles.</li>
+<li>Descatalogadas: 301 a sustituto equivalente cuando exista; si no, 410 o página informativa con alternativas. Sitemap: solo las 1.200 fichas activas y las categorías canónicas, sin búsqueda interna. Paginación: canonical de cada página a sí misma y enlaces <code>&lt;a href&gt;</code> secuenciales.</li>
+<li>Validación: rastreo sin errores en el sitemap; informe de páginas de Search Console (soft 404 a la baja, canónica elegida = declarada); registros con menos 404 y 3xx de los rastreadores (lección 5.10). Sin prometer efectos en citas: es una hipótesis (nivel C) que habrá que observar.</li>
+</ol>
+</details>
+</aside>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Sitemaps: máximo 50 MB o 50.000 URL, URL canónicas absolutas, lastmod fiable; priority y changefreq se ignoran (S095).</li>
+<li>Canonicalización: redirecciones y rel=canonical son señales fuertes; el sitemap, débil; robots.txt y noindex no sirven (S094).</li>
+<li>301/308 permanentes, 302/307 temporales; Google sigue hasta 10 saltos; los soft 404 se detectan y consumen rastreo (S093).</li>
+<li>Los rastreadores de IA observados en 2024 desperdiciaban más peticiones en 404 y redirecciones (S100, nivel B).</li>
+<li>Que la consolidación concentre las citas en la URL canónica es una hipótesis razonable (nivel C), no un hecho documentado.</li>
+</ul>
+
+    <h2 id="evaluacion">Preguntas de evaluación</h2>
+    <p>Responde y comprueba cada pregunta. Verás por qué la respuesta correcta lo es y por qué fallan las alternativas. Nada de lo que respondas se guarda: al recargar la página, la evaluación empieza de cero.</p>
+    <div class="quiz-mount" data-quiz="page"></div>
+
+    <h2 id="profundizar-ia">Profundizar con IA (opcional)</h2>
+    <div class="ia-mount"></div>
+
+    <h2 id="conceptos-fundamentales">Conceptos fundamentales</h2>
+    <dl class="concept-list">
+      <div><dt><a href="../../../glosario/#canonical">URL canónica</a></dt><dd>La URL que un buscador elige como representante de un grupo de páginas duplicadas o casi iguales.</dd></div>
+      <div><dt><a href="../../../glosario/#soft-404">Soft 404</a></dt><dd>Página que devuelve 200 (correcto) pero cuyo contenido dice que no existe o está vacía.</dd></div>
+      <div><dt><a href="../../../glosario/#presupuesto-rastreo">Presupuesto de rastreo</a></dt><dd>Cantidad de URL que un buscador puede y quiere rastrear en un sitio en un periodo.</dd></div>
+      <div><dt><a href="../../../glosario/#citacion">Citación (en motores generativos)</a></dt><dd>Referencia explícita a una fuente dentro de una respuesta generada, normalmente con enlace.</dd></div>
+    </dl>
+
+    <h2 id="nivel-evidencia">Nivel de evidencia de las afirmaciones principales</h2>
+    <div class="table-wrap" tabindex="0">
+      <table class="evidence-table">
+        <thead><tr><th scope="col">Afirmación</th><th scope="col">Nivel</th><th scope="col">Tipo</th><th scope="col">Fuentes</th></tr></thead>
+        <tbody>
+          <tr><td>Cada sitemap admite como máximo 50 MB sin comprimir o 50.000 URL; Google usa lastmod solo si es coherente y verificablemente preciso e ignora priority y changefreq.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial (Google)</td><td><a href="#fuente-S095">Google, 2026 (crear y enviar sitemaps)</a></td></tr>
+          <tr><td>Las redirecciones y rel=canonical son señales fuertes de canonicalización y la inclusión en el sitemap es una señal débil; no se recomienda usar robots.txt ni noindex para canonicalizar.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial (Google)</td><td><a href="#fuente-S094">Google, 2026 (canonicalización)</a></td></tr>
+          <tr><td>Google trata 301 y 308 como señal fuerte y 302 y 307 como señal débil de que el destino debe ser canónico, y sigue hasta 10 saltos de redirección.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial (Google)</td><td><a href="#fuente-S093">Google, 2026 (códigos de estado HTTP)</a></td></tr>
+          <tr><td>Los rastreadores de IA observados en la red de Vercel (2024) dedicaban más peticiones a 404 y redirecciones que Googlebot.</td><td><span class="evidence-badge ev-B">B</span></td><td>Estudio de un proveedor (muestra propia, 2024)</td><td><a href="#fuente-S100">Vercel y MERJ, 2024 (rastreadores de IA y JavaScript)</a></td></tr>
+          <tr><td>Consolidar duplicados concentra las citas de los motores generativos en la URL canónica.</td><td><span class="evidence-badge ev-C">C</span></td><td>Hipótesis razonable: ningún motor generativo documenta cómo elige entre duplicados</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend-evidence"><span class="evidence-badge ev-A">A</span> Confirmado oficialmente · <span class="evidence-badge ev-B">B</span> Respaldado por evidencia empírica · <span class="evidence-badge ev-C">C</span> Hipótesis razonable · <span class="evidence-badge ev-D">D</span> Especulación o evidencia insuficiente</p>
+
+    <h2 id="fuentes">Fuentes bibliográficas</h2>
+    <ol class="source-list">
+      <li id="fuente-S095">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" rel="noopener noreferrer" target="_blank">Build and submit a sitemap<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google Search Central · 2026-12-07 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Límite de 50 MB sin comprimir o 50.000 URL por sitemap; índice de sitemaps; URL absolutas y canónicas; UTF-8; Google usa lastmod solo si es coherente y verificablemente preciso e ignora priority y changefreq; envío por Search Console, API o línea Sitemap en robots.txt; enviar un sitemap es solo una indicación.</p>
+        <p><strong>Limitaciones:</strong> Específico de Google.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S094">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" rel="noopener noreferrer" target="_blank">How to specify a canonical URL with rel=&#34;canonical&#34; and other methods<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google Search Central · 2026-07-10 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Redirecciones y rel=canonical son señales fuertes y la inclusión en el sitemap es débil; no usar robots.txt ni noindex para canonicalizar; enlazar internamente a la URL canónica; usar URL absolutas; con hreflang, la canónica debe estar en el mismo idioma.</p>
+        <p><strong>Limitaciones:</strong> Google decide la canónica final; las señales son indicaciones, no órdenes.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S093">
+        <p class="src-title"><a href="https://developers.google.com/crawling/docs/troubleshooting/http-status-codes" rel="noopener noreferrer" target="_blank">How HTTP status codes affect Google&#39;s crawlers<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google for Developers (Crawling infrastructure) · 2026-02-04 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Un 2xx no garantiza la indexación; 301/308 son señal fuerte y 302/307 débil de que el destino debe ser canónico; se siguen hasta 10 saltos de redirección; las URL con 4xx (salvo 429) se eliminan del índice con el tiempo; 5xx y 429 reducen temporalmente el rastreo; un soft 404 es un 2xx cuyo contenido indica error.</p>
+        <p><strong>Limitaciones:</strong> Comportamiento de Google; los rastreadores de IA pueden tratar los códigos de otra forma.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S096">
+        <p class="src-title"><a href="https://developers.google.com/crawling/docs/crawl-budget" rel="noopener noreferrer" target="_blank">Optimize your crawl budget<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google for Developers (Crawling infrastructure) · 2026-07-22 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> La guía es para sitios grandes (aprox. 1 millón de páginas que cambian semanalmente o 10.000 que cambian a diario, o muchas URL «Descubierta: actualmente sin indexar»); define límite de capacidad de rastreo y demanda de rastreo; recomienda consolidar duplicados, bloquear URL sin importancia, devolver 404/410, eliminar soft 404, mantener sitemaps con lastmod, evitar cadenas de redirecciones y admitir 304.</p>
+        <p><strong>Limitaciones:</strong> Las cifras son estimaciones orientativas de Google, no umbrales.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S100">
+        <p class="src-title"><a href="https://vercel.com/blog/the-rise-of-the-ai-crawler" rel="noopener noreferrer" target="_blank">The rise of the AI crawler<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Giacomo Zecchini, Alice Alexandra Moore, Malte Ubl, Ryan Siddle · Vercel (con datos de MERJ) · 2024-12-17 · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> En la red de Vercel, ninguno de los grandes rastreadores de IA analizados (OpenAI, ClaudeBot, Meta-ExternalAgent, Bytespider, PerplexityBot) renderizaba JavaScript; Gemini (infraestructura de Googlebot) y AppleBot sí; ChatGPT y Claude descargaban archivos JS (11,50 % y 23,84 % de peticiones) sin ejecutarlos; tasas de 404 del 34,82 % (ChatGPT) y 34,16 % (Claude) frente al 8,22 % de Googlebot.</p>
+        <p><strong>Limitaciones:</strong> Datos de un proveedor de alojamiento con interés comercial, de unos meses de 2024 y de su red; el comportamiento de los rastreadores puede haber cambiado.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S004">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener noreferrer" target="_blank">Optimizing your website for generative AI features on Google Search<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google Search Central · Google · 2026-12-02 (actualización) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Para ser elegible basta con estar indexado y apto para mostrarse con snippet; llms.txt y marcado especial no son necesarios; define el query fan-out; advierte contra crear páginas para variaciones de fan-out.</p>
+        <p><strong>Limitaciones:</strong> Solo aplica a Google Search.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S101">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/specialty/international/localized-versions" rel="noopener noreferrer" target="_blank">Tell Google about localized versions of your page<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google Search Central · 2026-09-21 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Tres métodos equivalentes (enlaces HTML, cabecera HTTP Link y sitemap); cada versión debe enumerarse a sí misma y a todas las demás o las anotaciones se ignoran; códigos ISO 639-1 e ISO 3166-1 alfa-2; x-default para la página de reserva; Google no usa hreflang ni el atributo lang para detectar el idioma.</p>
+        <p><strong>Limitaciones:</strong> Documenta Google; no hay documentación equivalente de los motores generativos sobre hreflang.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S098">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading" rel="noopener noreferrer" target="_blank">Pagination, incremental page loading, and their impact on Google Search<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google Search Central · 2025-12-10 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Google rastrea enlaces &lt;a href&gt; y no hace clic en botones; recomienda enlazar las páginas de forma secuencial, una URL única por página, no usar la primera página como canónica de toda la serie ni fragmentos para el número de página; ya no usa rel=next/prev; las variantes de orden o filtro pueden excluirse con noindex o robots.txt.</p>
+        <p><strong>Limitaciones:</strong> Específico de Google.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S073">
+        <p class="src-title"><a href="https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview" rel="noopener noreferrer" target="_blank">Introducing AI Performance in Bing Webmaster Tools Public Preview<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Krishna Madhavan, Meenaz Merchant, Fabrice Canel, Saral Nigam · Microsoft Bing (Bing Webmaster Blog) · 2026-02-10 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> El informe muestra citas en Microsoft Copilot, resúmenes generados por IA en Bing e integraciones de socios seleccionados: total de citas, media de páginas citadas por día, consultas de grounding (muestra), actividad por URL y tendencias; no indica posición ni papel de la página en la respuesta.</p>
+        <p><strong>Limitaciones:</strong> Vista previa pública; los datos de consultas de grounding son una muestra; métricas en evolución (se añadieron intenciones, temas y cuota de citas en junio de 2026).</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+    </ol>
+
+    <h2 id="fecha-revision">Fecha de última revisión</h2>
+    <p>Contenido revisado el <time datetime="2026-12-21">2026-12-21</time>. Esta lección contiene información de <strong>caducidad baja</strong>.</p>
+
+    <h2 id="relacionadas">Contenidos relacionados</h2>
+    <ul class="related-list">
+<li><a href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-4-paginacion-navegacion-facetada-parametros-url/">5.4 Paginación, navegación facetada y parámetros de URL</a></li><li>5.7 SEO internacional: hreflang y webs multilingües <span class="tag tag-muted">en preparación</span></li><li>5.10 Análisis de logs <span class="tag tag-muted">en preparación</span></li><li>5.13 Checklist técnico GEO y validación <span class="tag tag-muted">en preparación</span></li>    </ul>
+  </div>
+
+  <nav class="pager" aria-label="Lecciones anterior y siguiente">
+<a class="pager-link prev" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-2-control-acceso-robots-txt-meta/" rel="prev"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg><span><small>Anterior</small>5.2 Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet</span></a><a class="pager-link next" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-4-paginacion-navegacion-facetada-parametros-url/" rel="next"><span><small>Siguiente</small>5.4 Paginación, navegación facetada y parámetros de URL</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></a>  </nav>
+</article>
+<script type="application/json" id="page-terms">{"canonical": {"def": "La URL que un buscador elige como representante de un grupo de p\u00e1ginas duplicadas o casi iguales.", "term": "URL can\u00f3nica"}, "citacion": {"def": "Referencia expl\u00edcita a una fuente dentro de una respuesta generada, normalmente con enlace.", "term": "Citaci\u00f3n (en motores generativos)"}, "presupuesto-rastreo": {"def": "Cantidad de URL que un buscador puede y quiere rastrear en un sitio en un periodo.", "term": "Presupuesto de rastreo"}, "soft-404": {"def": "P\u00e1gina que devuelve 200 (correcto) pero cuyo contenido dice que no existe o est\u00e1 vac\u00eda.", "term": "Soft 404"}}</script>
+<script type="application/json" id="ia-context">{"block": "Optimizaci\u00f3n t\u00e9cnica y sem\u00e1ntica", "concepts": ["URL can\u00f3nica", "Soft 404", "Presupuesto de rastreo", "Citaci\u00f3n (en motores generativos)"], "course": "GEO Academy", "lesson": "Lecci\u00f3n 5.3. Sitemaps, canonicalizaci\u00f3n, redirecciones, c\u00f3digos HTTP y duplicados", "module": "M\u00f3dulo 5. SEO t\u00e9cnico aplicado al GEO", "objectives": ["Construir y validar sitemaps seg\u00fan los l\u00edmites y criterios documentados por Google.", "Elegir la se\u00f1al de canonicalizaci\u00f3n adecuada y detectar se\u00f1ales contradictorias.", "Interpretar los c\u00f3digos HTTP (2xx, 3xx, 4xx, 5xx, soft 404) y su efecto en el rastreo y la indexaci\u00f3n.", "Priorizar la correcci\u00f3n de duplicados y redirecciones en funci\u00f3n de las URL que se quiere que se citen."]}</script>
+<script type="application/json" id="quiz-data">{"id": "l5-3", "questions": [{"concepts": ["canonical"], "explanation": "\u003cp\u003elastmod solo si es fiable.\u003c/p\u003e", "id": "q1", "label": "Concepto", "lessonLinks": [{"available": true, "title": "5.3 Sitemaps, canonicalizaci\u00f3n, redirecciones, c\u00f3digos HTTP y duplicados", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"}], "lessons": ["5.3"], "options": [{"correct": true, "id": "a", "text": "priority y changefreq", "why": "S095."}, {"correct": false, "id": "b", "text": "loc", "why": "Es obligatorio."}, {"correct": false, "id": "c", "text": "lastmod", "why": "Lo usa si es preciso."}, {"correct": false, "id": "d", "text": "Ninguno", "why": "No."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 campos del sitemap ignora Google?\u003c/p\u003e", "review": [{"term": "URL can\u00f3nica", "url": "../../../glosario/#canonical"}], "type": "single"}, {"concepts": ["canonical"], "explanation": "\u003cp\u003eL\u00edmites: 50 MB sin comprimir o 50.000 URL.\u003c/p\u003e", "id": "q2", "kind": "case", "label": "Caso pr\u00e1ctico", "lessonLinks": [{"available": true, "title": "5.3 Sitemaps, canonicalizaci\u00f3n, redirecciones, c\u00f3digos HTTP y duplicados", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"}], "lessons": ["5.3"], "options": [{"correct": true, "id": "a", "text": "Dividirlo en varios sitemaps de hasta 50.000 URL y enviarlos con un \u00edndice de sitemaps.", "why": "S095."}, {"correct": false, "id": "b", "text": "Comprimirlo con gzip: as\u00ed cabe.", "why": "El l\u00edmite de 50.000 URL se aplica igual."}, {"correct": false, "id": "c", "text": "Nada: no hay l\u00edmite.", "why": "S\u00ed lo hay."}, {"correct": false, "id": "d", "text": "Eliminar 22.000 URL al azar.", "why": "No."}], "prompt": "\u003cp\u003eUn sitemap tiene 72.000 URL en un solo archivo. \u00bfQu\u00e9 haces?\u003c/p\u003e", "review": [{"term": "URL can\u00f3nica", "url": "../../../glosario/#canonical"}], "type": "single"}, {"concepts": ["canonical"], "explanation": "\u003cp\u003eS093 y S094.\u003c/p\u003e", "id": "q3", "label": "Asociaci\u00f3n de conceptos", "lessonLinks": [{"available": true, "title": "5.3 Sitemaps, canonicalizaci\u00f3n, redirecciones, c\u00f3digos HTTP y duplicados", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"}], "lessons": ["5.3"], "pairs": [{"left": "Redirecci\u00f3n 301", "right": "Se\u00f1al fuerte"}, {"left": "rel=canonical", "right": "Se\u00f1al fuerte"}, {"left": "Inclusi\u00f3n en el sitemap", "right": "Se\u00f1al d\u00e9bil"}, {"left": "Redirecci\u00f3n 302", "right": "Se\u00f1al d\u00e9bil"}], "prompt": "\u003cp\u003eRelaciona cada se\u00f1al con su fuerza seg\u00fan Google.\u003c/p\u003e", "review": [{"term": "URL can\u00f3nica", "url": "../../../glosario/#canonical"}], "type": "match"}, {"concepts": ["canonical", "robots-txt"], "explanation": "\u003cp\u003eUsa redirecci\u00f3n o canonical.\u003c/p\u003e", "id": "q4", "label": "Verdadero o falso", "lessonLinks": [{"available": true, "title": "5.3 Sitemaps, canonicalizaci\u00f3n, redirecciones, c\u00f3digos HTTP y duplicados", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"}], "lessons": ["5.3"], "options": [{"correct": false, "id": "v", "text": "Verdadero", "why": "No: puede indexarse sin contenido."}, {"correct": true, "id": "f", "text": "Falso", "why": "Correcto (S094)."}], "prompt": "\u003cp\u003eBloquear en robots.txt una URL duplicada es una forma recomendada de canonicalizar.\u003c/p\u003e", "review": [{"term": "URL can\u00f3nica", "url": "../../../glosario/#canonical"}, {"term": "robots.txt", "url": "../../../glosario/#robots-txt"}], "type": "truefalse"}, {"concepts": ["soft-404"], "explanation": "\u003cp\u003e2xx con contenido de error.\u003c/p\u003e", "id": "q5", "kind": "error", "label": "Identificaci\u00f3n de errores", "lessonLinks": [{"available": true, "title": "5.3 Sitemaps, canonicalizaci\u00f3n, redirecciones, c\u00f3digos HTTP y duplicados", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"}], "lessons": ["5.3"], "options": [{"correct": true, "id": "a", "text": "Soft 404", "why": "S093."}, {"correct": false, "id": "b", "text": "Redirecci\u00f3n temporal", "why": "No redirige."}, {"correct": false, "id": "c", "text": "Canonical rota", "why": "No."}, {"correct": false, "id": "d", "text": "Error 5xx", "why": "Responde 200."}], "prompt": "\u003cp\u003eUna p\u00e1gina de producto descatalogado responde 200 con \u00abNo disponible\u00bb y nada m\u00e1s. \u00bfC\u00f3mo se llama esto?\u003c/p\u003e", "review": [{"term": "Soft 404", "url": "../../../glosario/#soft-404"}], "type": "single"}, {"concepts": ["canonical"], "explanation": "\u003cp\u003eAun as\u00ed, un salto es lo ideal.\u003c/p\u003e", "id": "q6", "label": "Concepto", "lessonLinks": [{"available": true, "title": "5.3 Sitemaps, canonicalizaci\u00f3n, redirecciones, c\u00f3digos HTTP y duplicados", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"}], "lessons": ["5.3"], "options": [{"correct": true, "id": "a", "text": "Hasta 10", "why": "S093."}, {"correct": false, "id": "b", "text": "Hasta 5", "why": "Es el l\u00edmite para robots.txt (S092)."}, {"correct": false, "id": "c", "text": "1", "why": "No."}, {"correct": false, "id": "d", "text": "Ilimitados", "why": "No."}], "prompt": "\u003cp\u003e\u00bfCu\u00e1ntos saltos de redirecci\u00f3n sigue Google por defecto?\u003c/p\u003e", "review": [{"term": "URL can\u00f3nica", "url": "../../../glosario/#canonical"}], "type": "single"}, {"concepts": ["rastreador-ia"], "explanation": "\u003cp\u003eNivel B: una red, un periodo.\u003c/p\u003e", "id": "q7", "kind": "data", "label": "Interpretaci\u00f3n de datos", "lessonLinks": [{"available": true, "title": "5.3 Sitemaps, canonicalizaci\u00f3n, redirecciones, c\u00f3digos HTTP y duplicados", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"}], "lessons": ["5.3"], "options": [{"correct": true, "id": "a", "text": "14,36 %", "why": "S100."}, {"correct": false, "id": "b", "text": "1,49 %", "why": "Es Googlebot."}, {"correct": false, "id": "c", "text": "34,82 %", "why": "Son los 404."}, {"correct": false, "id": "d", "text": "57,70 %", "why": "Es la proporci\u00f3n de HTML."}], "prompt": "\u003cp\u003eEn el estudio de Vercel (2024), \u00bfqu\u00e9 porcentaje de peticiones de ChatGPT segu\u00eda redirecciones?\u003c/p\u003e", "review": [{"term": "Rastreador de IA", "url": "../../../glosario/#rastreador-ia"}], "type": "single"}, {"concepts": ["canonical"], "explanation": "\u003cp\u003eCan\u00f3nica elegida frente a declarada en Search Console.\u003c/p\u003e", "id": "q8", "label": "Respuesta m\u00faltiple", "lessonLinks": [{"available": true, "title": "5.3 Sitemaps, canonicalizaci\u00f3n, redirecciones, c\u00f3digos HTTP y duplicados", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"}], "lessons": ["5.3"], "options": [{"correct": true, "id": "a", "text": "Canonical a una URL que redirige.", "why": "Se\u00f1al rota."}, {"correct": true, "id": "b", "text": "Sitemap con URL que tienen noindex.", "why": "Contradicci\u00f3n."}, {"correct": true, "id": "c", "text": "Enlaces internos a la versi\u00f3n con par\u00e1metros.", "why": "Contradice la canonical."}, {"correct": false, "id": "d", "text": "Canonical a s\u00ed misma en una URL con 200.", "why": "Es lo correcto."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 se\u00f1ales contradictorias debes buscar? Marca todas las correctas.\u003c/p\u003e", "review": [{"term": "URL can\u00f3nica", "url": "../../../glosario/#canonical"}], "type": "multiple"}, {"concepts": ["canonical", "citacion"], "explanation": "\u003cp\u003eInformaci\u00f3n desactualizada (lecciones 3.7, 3.8).\u003c/p\u003e", "id": "q9", "label": "Pregunta abierta", "lessonLinks": [{"available": true, "title": "5.3 Sitemaps, canonicalizaci\u00f3n, redirecciones, c\u00f3digos HTTP y duplicados", "url": "../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"}], "lessons": ["5.3"], "model": "\u003cp\u003eRevisar\u00eda si la URL de 2023 responde 200, si est\u00e1 enlazada o en el sitemap, si hay duplicados sin canonical y si la vigente es indexable, est\u00e1 en el sitemap con lastmod real y enlazada. Acciones: 301 de la antigua a la vigente o 410, enlaces actualizados, fecha visible. No puedo asegurar cu\u00e1ndo dejar\u00e1 de citarse la antigua: el \u00edndice y la selecci\u00f3n de fuentes del motor no se controlan.\u003c/p\u003e", "prompt": "\u003cp\u003eUn asistente cita la tarifa de 2023 de un cliente en lugar de la de 2026. En 5 l\u00edneas, \u00bfqu\u00e9 revisar\u00edas desde el punto de vista t\u00e9cnico y qu\u00e9 no puedes asegurar?\u003c/p\u003e", "review": [{"term": "URL can\u00f3nica", "url": "../../../glosario/#canonical"}, {"term": "Citaci\u00f3n (en motores generativos)", "url": "../../../glosario/#citacion"}], "rubric": ["Revisa c\u00f3digo y enlaces de la URL antigua", "Revisa indexabilidad de la vigente", "Propone 301 o 410 y enlaces", "Reconoce que no controla el motor"], "type": "open"}], "title": "Evaluaci\u00f3n de la lecci\u00f3n 5.3"}</script>    <footer class="site-footer">
+      <p><strong>GEO Academy</strong> · Formación profesional avanzada en Generative Engine Optimization.</p>
+      <p>Formación abierta y gratuita. Sin cuentas, sin cookies, sin seguimiento: no se guarda ningún progreso ni resultado. <a href="../../../acerca/">Metodología, evidencia y privacidad</a>.</p>
+      <p class="muted">Versión 0.6.0. Las afirmaciones sobre plataformas indican su fecha de consulta y pueden quedar desactualizadas.</p>
+    </footer>
+  </main>
+<aside class="toc" aria-labelledby="toc-title">
+  <p id="toc-title" class="toc-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg> En esta lección</p>
+  <ol>
+    <li><a href="#objetivos">Objetivos y conocimientos previos</a></li>
+<li><a href="#introduccion">Introducción</a>
+    </li><li><a href="#desarrollo-teorico">Desarrollo teórico</a>
+<ol><li><a href="#sitemaps-xml">Sitemaps XML</a></li><li><a href="#canonicalizacion">Canonicalización</a></li><li><a href="#redirecciones">Redirecciones</a></li><li><a href="#codigos-estado">Códigos de estado</a></li></ol>    </li><li><a href="#explicacion-tecnica-avanzada">Explicación técnica avanzada</a>
+<ol><li><a href="#importa-mas-motores-generativos">Por qué importa más con motores generativos</a></li><li><a href="#senales-contradictorias">Señales contradictorias</a></li></ol>    </li><li><a href="#diagramas-visualizaciones">Diagramas y visualizaciones</a>
+    </li><li><a href="#ejemplos">Ejemplos</a>
+    </li><li><a href="#aplicaciones-profesionales">Aplicaciones profesionales</a>
+    </li><li><a href="#ejemplos-implementacion">Ejemplos de implementación</a>
+    </li><li><a href="#fragmentos-codigo">Fragmentos de código</a>
+    </li><li><a href="#comparativas">Comparativas</a>
+    </li><li><a href="#errores-habituales">Errores habituales</a>
+    </li><li><a href="#mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</a>
+    </li><li><a href="#ejercicio-practico">Ejercicio práctico</a>
+    </li><li><a href="#resumen">Resumen</a>
+    </li>    <li><a href="#evaluacion">Preguntas de evaluación</a></li>
+    <li><a href="#profundizar-ia">Profundizar con IA</a></li>
+    <li><a href="#conceptos-fundamentales">Conceptos fundamentales</a></li>
+    <li><a href="#nivel-evidencia">Nivel de evidencia</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+  </ol>
+</aside>
+</div>
+
+<div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 id="search-title" class="visually-hidden">Buscar</h2>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <input type="search" id="search-input" placeholder="Busca lecciones, conceptos, fuentes…" autocomplete="off" spellcheck="false" aria-describedby="search-help" aria-controls="search-results">
+      <button type="button" class="icon-btn search-close" aria-label="Cerrar búsqueda"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+    </div>
+    <p id="search-help" class="search-help">La búsqueda funciona en tu navegador. Usa ↑ ↓ para moverte y Intro para abrir.</p>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Resultados"></ul>
+  </div>
+</div>
+<script src="../../../assets/js/core.js" defer></script>
+<script src="../../../assets/js/glossary-tips.js" defer></script>
+<script src="../../../assets/js/quiz.js" defer></script><script src="../../../assets/js/ai-prompt.js" defer></script>
+</body>
+</html>

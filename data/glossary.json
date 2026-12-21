@@ -1642,5 +1642,323 @@
   "sources": [
    "S080"
   ]
+ },
+ {
+  "id": "robots-txt",
+  "term": "robots.txt",
+  "en": "Robots Exclusion Protocol",
+  "aliases": [
+   "protocolo de exclusión de robots"
+  ],
+  "simple": "Archivo de texto en la raíz de un host que indica a los rastreadores qué rutas pueden pedir.",
+  "technical": "Estandarizado en RFC 9309 (2022): grupos por user-agent, reglas allow y disallow, gana la ruta más larga y en empate allow. Es voluntario y controla el rastreo, no la indexación.",
+  "example": "«User-agent: GPTBot / Disallow: /» pide al rastreador de entrenamiento de OpenAI que no rastree el sitio.",
+  "application": "Es el primer control de acceso que se revisa en una auditoría GEO, agente por agente.",
+  "related": [
+   "rastreador-ia",
+   "meta-robots"
+  ],
+  "lessons": [
+   "5.2",
+   "5.9"
+  ],
+  "sources": [
+   "S086",
+   "S092"
+  ]
+ },
+ {
+  "id": "meta-robots",
+  "term": "meta robots y X-Robots-Tag",
+  "en": "Robots meta tag, X-Robots-Tag",
+  "aliases": [
+   "noindex",
+   "nosnippet"
+  ],
+  "simple": "Instrucciones por página (en el HTML o en la cabecera HTTP) sobre indexación y presentación.",
+  "technical": "Directivas como noindex, nosnippet, max-snippet o unavailable_after. El rastreador debe poder pedir la URL para leerlas. En Google, nosnippet y max-snippet también limitan el uso del contenido como entrada directa de AI Overviews y AI Mode.",
+  "example": "Un PDF de tarifas antiguas se excluye con la cabecera «X-Robots-Tag: noindex».",
+  "application": "Permiten decisiones finas por página que robots.txt no puede expresar.",
+  "related": [
+   "robots-txt",
+   "ai-overviews"
+  ],
+  "lessons": [
+   "5.2"
+  ],
+  "sources": [
+   "S083"
+  ]
+ },
+ {
+  "id": "canonical",
+  "term": "URL canónica",
+  "en": "Canonical URL",
+  "aliases": [
+   "rel=canonical",
+   "canonicalización"
+  ],
+  "simple": "La URL que un buscador elige como representante de un grupo de páginas duplicadas o casi iguales.",
+  "technical": "Google combina señales: redirecciones 301/308 y rel=canonical (fuertes), inclusión en el sitemap (débil) y enlaces internos. La canónica final la decide el buscador.",
+  "example": "Las URL con ?utm_source y sin parámetros muestran la misma ficha: la canónica es la versión sin parámetros.",
+  "application": "Evita que la autoridad y las citas se repartan entre duplicados.",
+  "related": [
+   "soft-404"
+  ],
+  "lessons": [
+   "5.3"
+  ],
+  "sources": [
+   "S094"
+  ]
+ },
+ {
+  "id": "soft-404",
+  "term": "Soft 404",
+  "en": "Soft 404",
+  "aliases": [],
+  "simple": "Página que devuelve 200 (correcto) pero cuyo contenido dice que no existe o está vacía.",
+  "technical": "Google la detecta y la trata como error; consume presupuesto de rastreo. La solución es devolver 404 o 410, o dar contenido real.",
+  "example": "Una búsqueda interna sin resultados que responde 200 con «No hay productos».",
+  "application": "Limpia el inventario de URL que ven los rastreadores.",
+  "related": [
+   "canonical",
+   "presupuesto-rastreo"
+  ],
+  "lessons": [
+   "5.3"
+  ],
+  "sources": [
+   "S093",
+   "S096"
+  ]
+ },
+ {
+  "id": "presupuesto-rastreo",
+  "term": "Presupuesto de rastreo",
+  "en": "Crawl budget",
+  "aliases": [
+   "crawl budget"
+  ],
+  "simple": "Cantidad de URL que un buscador puede y quiere rastrear en un sitio en un periodo.",
+  "technical": "Google lo describe como la combinación del límite de capacidad (lo que el servidor soporta) y la demanda (lo que Google quiere rastrear según tamaño, actualización y calidad). Solo es crítico en sitios muy grandes o muy cambiantes.",
+  "example": "Un ecommerce con millones de combinaciones de filtros agota rastreo en URL sin valor.",
+  "application": "Justifica controlar facetas, duplicados y soft 404 en sitios grandes.",
+  "related": [
+   "navegacion-facetada",
+   "soft-404"
+  ],
+  "lessons": [
+   "5.1",
+   "5.4"
+  ],
+  "sources": [
+   "S096"
+  ]
+ },
+ {
+  "id": "navegacion-facetada",
+  "term": "Navegación facetada",
+  "en": "Faceted navigation",
+  "aliases": [
+   "filtros",
+   "facetas"
+  ],
+  "simple": "Filtros que combinan atributos (talla, color, precio) y generan URL distintas.",
+  "technical": "Puede crear combinaciones casi infinitas. Google recomienda bloquear el rastreo de las facetas sin valor de búsqueda (robots.txt o fragmentos) y, para las indexables, orden fijo, separador & y 404 en combinaciones vacías.",
+  "example": "/valvulas?material=inox&dn=50&orden=precio",
+  "application": "Decidir qué combinaciones merecen página propia es una decisión de negocio y de demanda.",
+  "related": [
+   "presupuesto-rastreo",
+   "canonical"
+  ],
+  "lessons": [
+   "5.4"
+  ],
+  "sources": [
+   "S097"
+  ]
+ },
+ {
+  "id": "renderizado-js",
+  "term": "Renderizado (SSR y CSR)",
+  "en": "Rendering: server-side and client-side",
+  "aliases": [
+   "SSR",
+   "CSR",
+   "hidratación"
+  ],
+  "simple": "Dónde se construye el HTML: en el servidor (SSR) o en el navegador con JavaScript (CSR).",
+  "technical": "Googlebot ejecuta JavaScript con un Chromium actualizado en una fase de renderizado posterior al rastreo. Un análisis de 2024 observó que varios rastreadores de IA no ejecutaban JavaScript, así que el HTML inicial es lo único que ven.",
+  "example": "Una SPA cuyo HTML inicial es <div id=\"app\"></div>.",
+  "application": "Comprobar el HTML inicial es una de las verificaciones más rentables de una auditoría GEO.",
+  "related": [
+   "rastreador-ia"
+  ],
+  "lessons": [
+   "5.5"
+  ],
+  "sources": [
+   "S099",
+   "S100"
+  ]
+ },
+ {
+  "id": "html-semantico",
+  "term": "HTML semántico",
+  "en": "Semantic HTML",
+  "aliases": [
+   "landmarks",
+   "regiones"
+  ],
+  "simple": "Usar cada elemento HTML para lo que significa: encabezados, listas, tablas, main, nav.",
+  "technical": "Facilita la navegación con tecnologías de apoyo (WAI) y hace explícita la estructura del documento; que ayude a extraer pasajes es una hipótesis razonable (nivel C), no un hecho documentado por los motores.",
+  "example": "Una ficha técnica en <table> con <th> en lugar de una imagen.",
+  "application": "Mejora accesibilidad y claridad sin coste de riesgo.",
+  "related": [
+   "chunking"
+  ],
+  "lessons": [
+   "5.6"
+  ],
+  "sources": [
+   "S111"
+  ]
+ },
+ {
+  "id": "hreflang",
+  "term": "hreflang",
+  "en": "hreflang",
+  "aliases": [
+   "versiones localizadas"
+  ],
+  "simple": "Anotación que relaciona las versiones de una página en distintos idiomas o regiones.",
+  "technical": "Se declara en HTML, cabecera HTTP o sitemap; cada versión debe enumerarse a sí misma y a las demás (retorno) con códigos ISO 639-1 e ISO 3166-1; x-default marca la versión de reserva. Google no lo usa para detectar el idioma.",
+  "example": "es-ES, en-GB y x-default para una web de un fabricante.",
+  "application": "Imprescindible en webs multilingües; los motores generativos no documentan cómo lo usan.",
+  "related": [
+   "canonical"
+  ],
+  "lessons": [
+   "5.7"
+  ],
+  "sources": [
+   "S101"
+  ]
+ },
+ {
+  "id": "waf",
+  "term": "WAF y gestión de bots",
+  "en": "Web Application Firewall, bot management",
+  "aliases": [
+   "cortafuegos de aplicación"
+  ],
+  "simple": "Filtro entre internet y el servidor que puede bloquear o desafiar peticiones, incluidas las de rastreadores.",
+  "technical": "Las CDN ofrecen reglas para bots de IA (bloquear, permitir, cobrar). Un bloqueo en el WAF actúa aunque robots.txt permita el acceso, y suele traducirse en 403 o desafíos en los registros.",
+  "example": "Una regla genérica «bloquear bots de IA» que también bloquea OAI-SearchBot.",
+  "application": "Revisarlo es obligatorio cuando un agente permitido no aparece en los registros con 200.",
+  "related": [
+   "rastreador-ia",
+   "dns-inverso"
+  ],
+  "lessons": [
+   "5.8"
+  ],
+  "sources": [
+   "S102",
+   "S103"
+  ]
+ },
+ {
+  "id": "dns-inverso",
+  "term": "Verificación por DNS inverso",
+  "en": "Reverse DNS verification",
+  "aliases": [
+   "rDNS"
+  ],
+  "simple": "Comprobar que una IP pertenece al proveedor que dice el user-agent.",
+  "technical": "Se resuelve el nombre de la IP (PTR), se comprueba el dominio (googlebot.com, search.msn.com, applebot.apple.com…) y se hace DNS directo de ese nombre para confirmar la misma IP. Alternativa: rangos JSON publicados.",
+  "example": "66.249.66.1 → crawl-66-249-66-1.googlebot.com → 66.249.66.1.",
+  "application": "Evita contar como Googlebot o GPTBot visitas falsificadas.",
+  "related": [
+   "waf",
+   "rastreador-ia"
+  ],
+  "lessons": [
+   "5.8",
+   "5.10"
+  ],
+  "sources": [
+   "S091",
+   "S106",
+   "S105"
+  ]
+ },
+ {
+  "id": "llms-txt",
+  "term": "llms.txt",
+  "en": "llms.txt",
+  "aliases": [
+   "llms-full.txt"
+  ],
+  "simple": "Propuesta de archivo Markdown que resume un sitio y enlaza sus documentos para agentes de IA.",
+  "technical": "Propuesto en 2024 (llmstxt.org, v2.1 vigente): H1 obligatorio, resumen y listas de enlaces a Markdown. No es un estándar; Google indica que no lo necesita y un estudio de 2026 observó que el 97 % de los archivos no recibió ninguna petición en un mes.",
+  "example": "/docs/llms.txt con enlaces a la referencia de una API.",
+  "application": "Útil como documentación para desarrolladores y agentes de código; sin efecto demostrado en visibilidad.",
+  "related": [
+   "robots-txt"
+  ],
+  "lessons": [
+   "5.11"
+  ],
+  "sources": [
+   "S107",
+   "S004",
+   "S007"
+  ]
+ },
+ {
+  "id": "mcp",
+  "term": "Model Context Protocol (MCP)",
+  "en": "Model Context Protocol",
+  "aliases": [
+   "MCP"
+  ],
+  "simple": "Protocolo abierto para conectar aplicaciones de IA con herramientas y fuentes de datos.",
+  "technical": "Basado en JSON-RPC 2.0 entre hosts, clientes y servidores; los servidores exponen recursos, prompts y herramientas; exige consentimiento del usuario. Es un canal de integración, no un factor de visibilidad en buscadores.",
+  "example": "Un servidor MCP que permite a un asistente consultar el stock de un distribuidor con permiso del usuario.",
+  "application": "Relevante en proyectos de agentes y automatización (M16), no como táctica de posicionamiento.",
+  "related": [
+   "agentic-rag"
+  ],
+  "lessons": [
+   "5.12",
+   "16.4"
+  ],
+  "sources": [
+   "S108"
+  ]
+ },
+ {
+  "id": "core-web-vitals",
+  "term": "Core Web Vitals",
+  "en": "Core Web Vitals",
+  "aliases": [
+   "LCP",
+   "INP",
+   "CLS"
+  ],
+  "simple": "Tres métricas de experiencia de carga, interactividad y estabilidad visual.",
+  "technical": "Umbrales buenos en el percentil 75: LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1. Google indica que sus sistemas de clasificación las usan, sin garantizar posiciones; no hay documentación de su uso por motores generativos.",
+  "example": "Una ficha con LCP de 4 s por una imagen sin optimizar.",
+  "application": "Buena práctica de experiencia; no una palanca GEO demostrada.",
+  "related": [],
+  "lessons": [
+   "5.12"
+  ],
+  "sources": [
+   "S109",
+   "S110"
+  ]
  }
 ]

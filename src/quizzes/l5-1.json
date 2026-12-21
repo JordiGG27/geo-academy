@@ -1,0 +1,324 @@
+{
+ "id": "l5-1",
+ "title": "Evaluación de la lección 5.1",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué elementos usa Google para descubrir enlaces según su documentación?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Elementos <a> con atributo href.",
+     "correct": true,
+     "why": "S098 y S099."
+    },
+    {
+     "id": "b",
+     "text": "Cualquier elemento con onclick.",
+     "correct": false,
+     "why": "Google no hace clic en botones ni ejecuta acciones de usuario."
+    },
+    {
+     "id": "c",
+     "text": "Botones «Cargar más».",
+     "correct": false,
+     "why": "No generan URL rastreables por sí mismos."
+    },
+    {
+     "id": "d",
+     "text": "Campos de formulario.",
+     "correct": false,
+     "why": "Los rastreadores no rellenan formularios."
+    }
+   ],
+   "explanation": "Un enlace rastreable es un <a href>.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "5.1"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Un sitio corporativo de 600 URL tiene páginas sin indexar. El cliente culpa al presupuesto de rastreo. ¿Qué es más correcto?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Es poco probable: la guía de Google apunta a sitios mucho mayores; hay que revisar enlaces, códigos, bloqueos y canonicals.",
+     "correct": true,
+     "why": "S096: estimaciones de ~1 M o ~10 k páginas cambiantes."
+    },
+    {
+     "id": "b",
+     "text": "Tiene razón: todos los sitios tienen problemas de presupuesto.",
+     "correct": false,
+     "why": "Google dice que la guía es para casos avanzados."
+    },
+    {
+     "id": "c",
+     "text": "Hay que pedir más presupuesto en Search Console.",
+     "correct": false,
+     "why": "No existe tal opción."
+    },
+    {
+     "id": "d",
+     "text": "Hay que borrar la mitad de las páginas.",
+     "correct": false,
+     "why": "Sin diagnóstico no tiene sentido."
+    }
+   ],
+   "explanation": "Diagnóstico antes que etiqueta.",
+   "concepts": [
+    "presupuesto-rastreo"
+   ],
+   "lessons": [
+    "5.1"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q3",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Relaciona cada concepto con su definición.",
+   "pairs": [
+    {
+     "left": "Profundidad de clics",
+     "right": "Distancia mínima en enlaces desde la portada"
+    },
+    {
+     "left": "Página huérfana",
+     "right": "No se alcanza desde la portada siguiendo enlaces"
+    },
+    {
+     "left": "Inventario percibido",
+     "right": "Todas las URL que el buscador conoce, incluidos duplicados"
+    },
+    {
+     "left": "Límite de capacidad de rastreo",
+     "right": "Cuánto puede pedir el buscador sin sobrecargar el servidor"
+    }
+   ],
+   "explanation": "S096 y lección 5.1.",
+   "concepts": [
+    "presupuesto-rastreo"
+   ],
+   "lessons": [
+    "5.1"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "En el análisis de Vercel (2024), ¿qué tasa de 404 tenía el rastreador de ChatGPT frente a Googlebot?",
+   "options": [
+    {
+     "id": "a",
+     "text": "34,82 % frente a 8,22 %",
+     "correct": true,
+     "why": "S100."
+    },
+    {
+     "id": "b",
+     "text": "8,22 % frente a 34,82 %",
+     "correct": false,
+     "why": "Al revés."
+    },
+    {
+     "id": "c",
+     "text": "14,36 % frente a 1,49 %",
+     "correct": false,
+     "why": "Son las redirecciones."
+    },
+    {
+     "id": "d",
+     "text": "Igual en ambos",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "Dato de una red concreta en 2024 (nivel B).",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "5.1"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q5",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Que una página esté en el sitemap garantiza que Google la rastree.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No: Google trata el sitemap como una indicación."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto (S095)."
+    }
+   ],
+   "explanation": "Los enlaces internos siguen siendo necesarios.",
+   "concepts": [
+    "presupuesto-rastreo"
+   ],
+   "lessons": [
+    "5.1"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "Un grafo: / → A, / → B, A → C, C → D, B → D. ¿Qué profundidad tiene D?",
+   "options": [
+    {
+     "id": "a",
+     "text": "2",
+     "correct": true,
+     "why": "/ → B → D."
+    },
+    {
+     "id": "b",
+     "text": "3",
+     "correct": false,
+     "why": "Ese es el camino por A y C, no el mínimo."
+    },
+    {
+     "id": "c",
+     "text": "1",
+     "correct": false,
+     "why": "No hay enlace directo."
+    },
+    {
+     "id": "d",
+     "text": "4",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "La profundidad es la distancia mínima (BFS).",
+   "concepts": [
+    "presupuesto-rastreo"
+   ],
+   "lessons": [
+    "5.1"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Identificación de errores",
+   "prompt": "Un menú de categorías se genera con <span onclick=\"ir('/x')\">. ¿Cuál es el principal riesgo?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Que ni Google ni los rastreadores sin JavaScript descubran esas URL por ese menú.",
+     "correct": true,
+     "why": "S099."
+    },
+    {
+     "id": "b",
+     "text": "Que la página cargue más lento.",
+     "correct": false,
+     "why": "No es el principal riesgo."
+    },
+    {
+     "id": "c",
+     "text": "Ninguno: los buscadores entienden onclick.",
+     "correct": false,
+     "why": "Google solo sigue <a href>."
+    },
+    {
+     "id": "d",
+     "text": "Que se dupliquen las URL.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "Usa enlaces reales.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "5.1"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q8",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué acciones reducen el inventario percibido según Google? Marca todas las correctas.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Consolidar duplicados.",
+     "correct": true,
+     "why": "S096."
+    },
+    {
+     "id": "b",
+     "text": "Devolver 404 o 410 a lo eliminado.",
+     "correct": true,
+     "why": "S096."
+    },
+    {
+     "id": "c",
+     "text": "Eliminar soft 404.",
+     "correct": true,
+     "why": "S096."
+    },
+    {
+     "id": "d",
+     "text": "Añadir más parámetros de seguimiento a los enlaces internos.",
+     "correct": false,
+     "why": "Aumenta el inventario."
+    }
+   ],
+   "explanation": "Menos URL basura, más rastreo útil.",
+   "concepts": [
+    "soft-404",
+    "presupuesto-rastreo"
+   ],
+   "lessons": [
+    "5.1"
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Un fabricante quiere que se citen sus 20 fichas técnicas, hoy a 5 clics y solo enlazadas desde un buscador interno. Propón en 5 líneas un plan de enlazado y cómo lo validarías.",
+   "model": "Crear hubs por familia enlazados desde el menú principal con <a href>, que enlacen a cada ficha con texto descriptivo; enlaces contextuales desde guías y casos; migas de pan; actualizar enlaces a destinos finales. Validar con un rastreo sin JavaScript (profundidad ≤ 3 en las 20 fichas, cero huérfanas), registros con visitas de rastreadores a esas URL e inspección en Search Console. Sin prometer citas.",
+   "rubric": [
+    "Hubs y enlaces <a href> en el HTML",
+    "Enlaces contextuales y migas",
+    "Validación con rastreo sin JS",
+    "Validación con registros o Search Console",
+    "No promete citas"
+   ],
+   "explanation": "Arquitectura = requisito previo.",
+   "concepts": [
+    "presupuesto-rastreo"
+   ],
+   "lessons": [
+    "5.1"
+   ]
+  }
+ ]
+}

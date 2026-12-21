@@ -1,0 +1,331 @@
+{
+ "id": "l5-4",
+ "title": "Evaluación de la lección 5.4",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué recomienda Google cuando las URL de facetas no deben aparecer en la Búsqueda?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Bloquear su rastreo en robots.txt o usar fragmentos (#).",
+     "correct": true,
+     "why": "S097."
+    },
+    {
+     "id": "b",
+     "text": "Poner canonical a la categoría en todas.",
+     "correct": false,
+     "why": "Google lo considera menos eficaz para el rastreo."
+    },
+    {
+     "id": "c",
+     "text": "Añadir rel=next/prev.",
+     "correct": false,
+     "why": "Ya no se usa."
+    },
+    {
+     "id": "d",
+     "text": "Redirigirlas todas a la portada.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "Bloquear rastreo es lo más eficaz.",
+   "concepts": [
+    "navegacion-facetada"
+   ],
+   "lessons": [
+    "5.4"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "Cuatro facetas con 3, 5, 2 y 9 valores, cada una sin filtrar o con un valor. ¿Cuántas combinaciones?",
+   "options": [
+    {
+     "id": "a",
+     "text": "4 × 6 × 3 × 10 = 720",
+     "correct": true,
+     "why": "Producto de (valores + 1)."
+    },
+    {
+     "id": "b",
+     "text": "3 × 5 × 2 × 9 = 270",
+     "correct": false,
+     "why": "Olvida la opción sin filtro."
+    },
+    {
+     "id": "c",
+     "text": "19",
+     "correct": false,
+     "why": "Suma, no producto."
+    },
+    {
+     "id": "d",
+     "text": "2^19",
+     "correct": false,
+     "why": "Eso sería con varios valores a la vez."
+    }
+   ],
+   "explanation": "La explosión es multiplicativa.",
+   "concepts": [
+    "navegacion-facetada"
+   ],
+   "lessons": [
+    "5.4"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q3",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Google sigue usando rel=\"next\" y rel=\"prev\" para entender la paginación.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No: ya no los usa."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto (S098)."
+    }
+   ],
+   "explanation": "Enlaces <a href> secuenciales.",
+   "concepts": [
+    "navegacion-facetada"
+   ],
+   "lessons": [
+    "5.4"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "single",
+   "label": "Identificación de errores",
+   "prompt": "Una categoría paginada declara en todas sus páginas canonical a la página 1. ¿Qué problema causa?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Contradice la recomendación de Google y puede ocultar productos de páginas profundas.",
+     "correct": true,
+     "why": "S098."
+    },
+    {
+     "id": "b",
+     "text": "Ninguno: es la práctica recomendada.",
+     "correct": false,
+     "why": "Google la desaconseja."
+    },
+    {
+     "id": "c",
+     "text": "Provoca un 5xx.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "Duplica el sitemap.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "Cada página, su URL canónica.",
+   "concepts": [
+    "canonical"
+   ],
+   "lessons": [
+    "5.4"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q5",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué debe devolver una combinación de filtros sin resultados según Google?",
+   "options": [
+    {
+     "id": "a",
+     "text": "404",
+     "correct": true,
+     "why": "S097."
+    },
+    {
+     "id": "b",
+     "text": "200 con «sin resultados»",
+     "correct": false,
+     "why": "Soft 404."
+    },
+    {
+     "id": "c",
+     "text": "301 a la categoría",
+     "correct": false,
+     "why": "Google pide 404."
+    },
+    {
+     "id": "d",
+     "text": "503",
+     "correct": false,
+     "why": "No es un error temporal."
+    }
+   ],
+   "explanation": "No redirigir a una página de error genérica.",
+   "concepts": [
+    "soft-404"
+   ],
+   "lessons": [
+    "5.4"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "¿Bloquea «Disallow: /*?*orden=» la URL /x/?reorden=1?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sí, porque contiene «orden=» después de «?».",
+     "correct": true,
+     "why": "Cuidado con nombres solapados."
+    },
+    {
+     "id": "b",
+     "text": "No, porque el patrón exige empezar por orden.",
+     "correct": false,
+     "why": "* admite cualquier secuencia."
+    },
+    {
+     "id": "c",
+     "text": "Solo en Google.",
+     "correct": false,
+     "why": "Es la sintaxis estándar."
+    },
+    {
+     "id": "d",
+     "text": "No, los parámetros no se pueden bloquear.",
+     "correct": false,
+     "why": "Sí se puede."
+    }
+   ],
+   "explanation": "Prueba las reglas antes de publicarlas.",
+   "concepts": [
+    "robots-txt"
+   ],
+   "lessons": [
+    "5.4"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q7",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué criterios usarías para decidir si una faceta merece página indexable? Marca todas las correctas.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Demanda de búsqueda y preguntas conversacionales.",
+     "correct": true,
+     "why": "Lección 5.4."
+    },
+    {
+     "id": "b",
+     "text": "Productos suficientes.",
+     "correct": true,
+     "why": "Sin oferta, página vacía."
+    },
+    {
+     "id": "c",
+     "text": "Posibilidad de contenido propio útil.",
+     "correct": true,
+     "why": "Valor añadido."
+    },
+    {
+     "id": "d",
+     "text": "Que el CMS la genere automáticamente.",
+     "correct": false,
+     "why": "No es un criterio de valor."
+    }
+   ],
+   "explanation": "Demanda, oferta, contenido, estabilidad.",
+   "concepts": [
+    "navegacion-facetada"
+   ],
+   "lessons": [
+    "5.4"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Una tienda usa scroll infinito sin URL por página. ¿Qué ve Google?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Probablemente solo los productos cargados inicialmente, porque no desencadena el scroll.",
+     "correct": true,
+     "why": "S098: Google no hace acciones de usuario."
+    },
+    {
+     "id": "b",
+     "text": "Todos los productos.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "c",
+     "text": "Ninguno.",
+     "correct": false,
+     "why": "Ve la carga inicial."
+    },
+    {
+     "id": "d",
+     "text": "Depende de la velocidad.",
+     "correct": false,
+     "why": "No es la causa."
+    }
+   ],
+   "explanation": "Paginación rastreable por detrás.",
+   "concepts": [
+    "navegacion-facetada"
+   ],
+   "lessons": [
+    "5.4"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Un ecommerce B2B pregunta si debe indexar sus 50.000 combinaciones de filtros «para salir en ChatGPT». Responde en 5 líneas.",
+   "model": "No. Las combinaciones sin demanda generan rastreo inútil (S097) y probablemente empeoran la eficiencia de rastreadores con menos recursos. Propondría identificar con datos de búsqueda y de preguntas las pocas combinaciones con demanda, convertirlas en páginas estables con contenido propio y bloquear el resto. Que esas páginas se citen más es una hipótesis que mediríamos; no hay garantía.",
+   "rubric": [
+    "Rechaza indexar todo",
+    "Cita el problema de rastreo",
+    "Propone seleccionar por demanda",
+    "Habla de contenido propio",
+    "No promete citas"
+   ],
+   "explanation": "Lección 5.4.",
+   "concepts": [
+    "navegacion-facetada"
+   ],
+   "lessons": [
+    "5.4"
+   ]
+  }
+ ]
+}
