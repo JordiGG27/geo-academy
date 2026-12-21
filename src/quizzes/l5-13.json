@@ -1,0 +1,306 @@
+{
+ "id": "l5-13",
+ "title": "Evaluación de la lección 5.13",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena los pasos del método que se aplica a cada punto del checklist.",
+   "items": [
+    "Análisis",
+    "Detección",
+    "Solución",
+    "Validación"
+   ],
+   "explanation": "Sin validación el hallazgo no se cierra.",
+   "concepts": [
+    "robots-txt"
+   ],
+   "lessons": [
+    "5.13"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "¿Cuál de estas frases es una validación aceptable para el punto A4 (la CDN no bloquea a agentes permitidos)?",
+   "options": [
+    {
+     "id": "a",
+     "text": "En los registros de los 14 días siguientes hay peticiones verificadas de OAI-SearchBot con 200 en fichas.",
+     "correct": true,
+     "why": "Prueba objetiva y medible."
+    },
+    {
+     "id": "b",
+     "text": "El proveedor de la CDN ha confirmado el cambio.",
+     "correct": false,
+     "why": "Es una declaración, no una prueba."
+    },
+    {
+     "id": "c",
+     "text": "Se ha desactivado la regla.",
+     "correct": false,
+     "why": "Describe la solución, no la valida."
+    },
+    {
+     "id": "d",
+     "text": "ChatGPT ya nos cita.",
+     "correct": false,
+     "why": "No es una medida técnica del acceso, y no se puede atribuir."
+    }
+   ],
+   "explanation": "Valida con datos.",
+   "concepts": [
+    "registro-acceso",
+    "waf"
+   ],
+   "lessons": [
+    "5.13"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q3",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué hallazgos deben ir al principio del plan aunque cuesten más? Marca todos los correctos.",
+   "options": [
+    {
+     "id": "a",
+     "text": "La CDN devuelve 403 a Claude-SearchBot y el cliente quiere aparecer en Claude.",
+     "correct": true,
+     "why": "Bloqueo de acceso."
+    },
+    {
+     "id": "b",
+     "text": "Las fichas cargan el contenido solo con JavaScript.",
+     "correct": true,
+     "why": "Bloqueo para rastreadores sin renderizado (S100)."
+    },
+    {
+     "id": "c",
+     "text": "Las páginas clave tienen noindex por error.",
+     "correct": true,
+     "why": "Bloqueo de indexación."
+    },
+    {
+     "id": "d",
+     "text": "No existe llms.txt.",
+     "correct": false,
+     "why": "Prioridad baja, sin efecto demostrado."
+    }
+   ],
+   "explanation": "Bloqueos primero.",
+   "concepts": [
+    "renderizado-js",
+    "waf"
+   ],
+   "lessons": [
+    "5.13"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Superar todos los puntos del checklist técnico garantiza aparecer en AI Overviews.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "Elimina barreras; Google solo documenta requisitos de elegibilidad (S004), no inclusión."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto."
+    }
+   ],
+   "explanation": "Condición necesaria, no suficiente.",
+   "concepts": [
+    "robots-txt"
+   ],
+   "lessons": [
+    "5.13"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "single",
+   "label": "Identificación de errores",
+   "prompt": "Un informe presenta «Salud GEO: 72/100» sumando puntos de evidencia A y D. ¿Cuál es el problema?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Mezcla afirmaciones con evidencias muy distintas en un número que aparenta una precisión que no tiene.",
+     "correct": true,
+     "why": "Falsa precisión."
+    },
+    {
+     "id": "b",
+     "text": "72 es una nota baja.",
+     "correct": false,
+     "why": "El problema es el método."
+    },
+    {
+     "id": "c",
+     "text": "Debería ser sobre 10.",
+     "correct": false,
+     "why": "Irrelevante."
+    },
+    {
+     "id": "d",
+     "text": "Ninguno.",
+     "correct": false,
+     "why": "Hay un problema de método."
+    }
+   ],
+   "explanation": "Declara niveles por punto.",
+   "concepts": [
+    "robots-txt"
+   ],
+   "lessons": [
+    "5.13"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "En un comercio de 200.000 URL, ¿cómo aplicas el checklist?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Por plantillas, con una muestra de cada una más las URL de mayor valor; los puntos de registros sobre el periodo completo.",
+     "correct": true,
+     "why": "Los fallos suelen ser de plantilla."
+    },
+    {
+     "id": "b",
+     "text": "URL a URL.",
+     "correct": false,
+     "why": "Inviable y poco útil."
+    },
+    {
+     "id": "c",
+     "text": "Solo la portada.",
+     "correct": false,
+     "why": "Insuficiente."
+    },
+    {
+     "id": "d",
+     "text": "Solo con Search Console.",
+     "correct": false,
+     "why": "No ve a los demás agentes."
+    }
+   ],
+   "explanation": "Muestreo por plantillas.",
+   "concepts": [
+    "registro-acceso"
+   ],
+   "lessons": [
+    "5.13"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada punto con su tipo de evidencia según el checklist.",
+   "pairs": [
+    {
+     "left": "Redirecciones 301 sin cadenas",
+     "right": "SEO consolidado (A)"
+    },
+    {
+     "left": "Contenido en el HTML inicial para rastreadores de IA",
+     "right": "GEO con evidencia empírica (B)"
+    },
+    {
+     "left": "Jerarquía de encabezados para extraer pasajes",
+     "right": "Hipótesis razonable (C)"
+    },
+    {
+     "left": "llms.txt como factor de visibilidad",
+     "right": "Sin evidencia (D)"
+    }
+   ],
+   "explanation": "Cada punto declara su nivel.",
+   "concepts": [
+    "canonical",
+    "renderizado-js"
+   ],
+   "lessons": [
+    "5.13"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "Un hallazgo de rendimiento (P1) afecta al 100 % de las páginas y la fórmula lo sitúa por encima de un problema de soft 404 que afecta al 15 %. ¿Qué haces?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Usar la fórmula como ayuda y discutir el orden con el cliente, manteniendo los bloqueos al principio.",
+     "correct": true,
+     "why": "La fórmula es C: ayuda, no verdad."
+    },
+    {
+     "id": "b",
+     "text": "Seguir la fórmula sin más.",
+     "correct": false,
+     "why": "Pierdes el criterio."
+    },
+    {
+     "id": "c",
+     "text": "Eliminar P1 del informe.",
+     "correct": false,
+     "why": "Es un hallazgo real."
+    },
+    {
+     "id": "d",
+     "text": "Poner P1 primero porque afecta a todo.",
+     "correct": false,
+     "why": "No bloquea el acceso ni la indexación."
+    }
+   ],
+   "explanation": "Criterio profesional.",
+   "concepts": [
+    "core-web-vitals"
+   ],
+   "lessons": [
+    "5.13"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Redacta el resumen ejecutivo (5 líneas) de una auditoría técnica GEO con estos hallazgos: CDN bloquea rastreadores de búsqueda de IA; fichas con especificaciones solo en JavaScript; 14 guías huérfanas; LCP p75 3,1 s.",
+   "model": "Dos bloqueos críticos: la CDN impide el acceso de los rastreadores de búsqueda de IA y las especificaciones de las fichas no están en el HTML inicial, que es lo que reciben la mayoría de rastreadores de IA (B). Después, enlazar 14 guías huérfanas (SEO consolidado; efecto en GEO, C) y mejorar el LCP móvil (A para Google; sin evidencia en IA). Cada cambio tiene una validación con línea base y fecha. Estas acciones eliminan barreras; no garantizan citaciones.",
+   "rubric": [
+    "Bloqueos primero",
+    "Niveles de evidencia",
+    "Validación",
+    "Lenguaje para dirección",
+    "No promete"
+   ],
+   "explanation": "Lección 5.13.",
+   "concepts": [
+    "renderizado-js",
+    "waf"
+   ],
+   "lessons": [
+    "5.13"
+   ]
+  }
+ ]
+}
