@@ -6,6 +6,7 @@
   <ul class="meta-chips">
     <li>{{ icon('clock')|safe }}<span>{{ exam.minutes }} min orientativos</span></li>
     <li>{{ icon('list')|safe }}<span>{{ exam.n }} preguntas</span></li>
+    {% if exam_block %}<li>{{ icon('layers')|safe }}<span><a href="{{ root }}{{ exam_block.url }}">Bloque {{ exam_block.num }}. {{ exam_block.title }}</a></span></li>{% endif %}
     {% if module %}<li>{{ icon('book-open')|safe }}<span><a href="{{ root }}{{ module.url }}">Módulo {{ module.id }}. {{ module.title }}</a></span></li>{% endif %}
   </ul>
   <div class="prose">{{ intro|safe }}</div>

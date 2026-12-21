@@ -300,8 +300,15 @@ class Site:
             ex["url"] = f"evaluaciones/{ex['id']}/"
             ex["n"] = len(ex["questions"])
             self.exams[ex["id"]] = ex
+        # Orden de presentación: inicial, módulos, bloques, final
+        rank = {"initial": 0, "module": 1, "block": 2, "final": 3}
+        self.exams = dict(sorted(self.exams.items(), key=lambda kv: (rank.get(kv[1].get("kind"), 1), kv[0])))
         for m in self.modules:
             m["exam"] = self.exams.get(f"modulo-{m['id']:02d}")
+        for b in self.blocks:
+            b["exam"] = self.exams.get(f"bloque-{b['num']:02d}")
+        self.initial_exam = self.exams.get("inicial")
+        self.final_exam = self.exams.get("final")
 
 
 # ----------------------------------------------------------------- render
@@ -440,7 +447,8 @@ def main() -> int:
         rx = Renderer(s.glossary, rel_root(ex["url"]))
         quiz = load_quiz_data(json.loads(json.dumps(ex)), rx, s)
         mod = next((m for m in s.modules if m.get("exam") is ex), None)
-        render(ex["url"], "exam.html", ex["title"], "evaluations", exam=ex, quiz=quiz, module=mod,
+        blk = next((b for b in s.blocks if b.get("exam") is ex), None)
+        render(ex["url"], "exam.html", ex["title"], "evaluations", exam=ex, quiz=quiz, module=mod, exam_block=blk,
                intro=rx.md(ex.get("intro", ""))[0],
                search={"t": ex["title"], "k": "Evaluación", "x": ex.get("intro", "")})
     render("evaluaciones/", "evaluations.html", "Evaluaciones", "evaluations",

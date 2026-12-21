@@ -16,6 +16,6 @@
     {% endfor %}
   </div>
   <h2>Evaluación acumulativa</h2>
-  {% if block.num < 5 %}<p>Al terminar el bloque, una evaluación de 30 minutos integra los módulos con casos profesionales. <span class="tag tag-muted">en preparación</span></p>{% else %}<p>Este bloque culmina con el examen final y el proyecto final.</p>{% endif %}
+  {% if block.num < 5 %}<p>Al terminar el bloque, una evaluación de 30 minutos integra los módulos con casos profesionales. {% if block.exam %}<a href="{{ root }}{{ block.exam.url }}">Hacer la evaluación acumulativa del Bloque {{ block.num }}</a> ({{ block.exam.n }} preguntas).{% else %}<span class="tag tag-muted">en preparación</span>{% endif %}</p>{% else %}<p>Este bloque culmina con el examen final y el proyecto final.</p>{% endif %}
 </div>
 {% endblock %}

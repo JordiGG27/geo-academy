@@ -1,6 +1,6 @@
 {% set cur_lesson = lesson.code if lesson is defined else None %}
-{% set cur_module = (lesson.module.id if lesson is defined else (module.id if module is defined else None)) %}
-{% set cur_block = (lesson.block.id if lesson is defined else (module.block.id if module is defined else (block.id if block is defined else None))) %}
+{% set cur_module = (lesson.module.id if lesson is defined else (module.id if module is defined and module else None)) %}
+{% set cur_block = (lesson.block.id if lesson is defined else (module.block.id if module is defined and module else (block.id if block is defined and block else None))) %}
 <nav class="sidebar" id="sidebar" aria-label="Navegación principal">
   <ul class="nav-list">
     <li><a class="nav-link{% if section == 'home' %} is-current{% endif %}" href="{{ root }}"{% if section == 'home' %} aria-current="page"{% endif %}>{{ icon('house')|safe }}<span>Inicio</span></a></li>
