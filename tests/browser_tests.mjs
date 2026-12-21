@@ -12,7 +12,7 @@ const results = []; let failed = 0;
 function ok(name, cond, detail = "") { results.push(`${cond ? "PASA" : "FALLA"} · ${name}${detail ? " · " + detail : ""}`); if (!cond) failed++; }
 
 const LESSON = "modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/";
-const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
+const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
 // Descubrir lecciones y exámenes publicados
 const QUIZ_PAGES = [];
 if (DIST) {
@@ -223,6 +223,37 @@ for (const qp of QUIZ_PAGES) {
     }
   }
 }
+
+
+// 5d. Simuladores del módulo 2 (valores calculados de forma independiente en Python)
+await page.goto(BASE + "simuladores/tokenizacion/", { waitUntil: "load" });
+const nTok = async () => page.$$eval(".sim-tokens .tok", l => l.length);
+ok("Tokenización: 10 tokens con corpus en castellano y 60 fusiones", (await nTok()) === 10, String(await nTok()));
+await page.check('input[value="en"]');
+ok("Tokenización: 34 tokens con corpus en inglés", (await nTok()) === 34, String(await nTok()));
+await page.locator(".sim-mount").first().screenshot({ path: SHOTS + "/simulador-tokenizacion.png" });
+await page.goto(BASE + "simuladores/similitud/", { waitUntil: "load" });
+const top = await page.$eval(".sim-results .bar-row", e => e.innerText);
+ok("Similitud: primer resultado = Software de gestión para clínicas (0,994)", top.includes("Software de gestión") && top.includes("0,994"), top.replace(/\s+/g, " "));
+ok("Similitud: la proyección conserva el 87,2 % de la varianza", (await page.$eval(".emb-cap", e => e.textContent)).includes("87,2"));
+ok("Similitud: el gráfico tiene 8 puntos y la consulta", (await page.$$eval(".emb-dot", l => l.length)) === 8 && !!(await page.$(".emb-q")));
+await page.locator(".sim-mount").first().screenshot({ path: SHOTS + "/simulador-similitud.png" });
+await page.goto(BASE + "simuladores/atencion/", { waitUntil: "load" });
+const attRow = async () => page.$$eval(".sim-results .bar-row", l => l[4].innerText);
+ok("Atención: «estaba» da 81,5 % a «catálogo»", (await attRow()).includes("81,5"), await attRow());
+await page.uncheck('input[id$="-scale"]');
+ok("Atención: sin √d sube a 98,0 %", (await attRow()).includes("98,0"), await attRow());
+await page.locator(".sim-mount").first().screenshot({ path: SHOTS + "/simulador-atencion.png" });
+await page.goto(BASE + "simuladores/muestreo/", { waitUntil: "load" });
+const mRows = async () => page.$$eval(".sim-results .bar-row .bar-val", l => l.map(x => x.textContent));
+ok("Muestreo: Marca D = 6,9 % con T = 1", (await mRows())[4] === "6,9 %", (await mRows()).join(" "));
+await page.$eval('input[id$="-T"]', e => { e.value = "0"; e.dispatchEvent(new Event("input")); });
+ok("Muestreo: T = 0 da 100 % a la Marca A", (await mRows())[0] === "100,0 %", (await mRows()).join(" "));
+await page.$eval('input[id$="-T"]', e => { e.value = "1"; e.dispatchEvent(new Event("input")); });
+await page.click('button[id$="-100"]');
+const total100 = await page.$$eval(".sim-explain td.num:nth-child(2)", l => l.reduce((s, x) => s + Number(x.textContent), 0));
+ok("Muestreo: 100 respuestas simuladas suman 100", total100 === 100, String(total100));
+await page.locator(".sim-mount").first().screenshot({ path: SHOTS + "/simulador-muestreo.png" });
 
 // 6. Sin almacenamiento ni cookies
 const writes = await page.evaluate(() => window.__storageWrites);

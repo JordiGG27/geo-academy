@@ -45,7 +45,7 @@ Las pruebas de navegador necesitan `playwright-core` y `axe-core` en una carpeta
 - `:::pregunta` … `?>>` … `:::`: pregunta intercalada con respuesta razonada desplegable.
 - `[[id-termino|texto]]`: enlace al glosario con definición emergente.
 - Incrustaciones: `{{sim:id}}`, `{{svg:nombre}}` (de `src/content/diagrams/`), `{{ia}}`, `{{quiz}}`, `{{widget:id}}` (componente interactivo ligero definido en `src/content/widgets/<id>.json`; tipos `timeline`, `classifier`, `bars`, `compare`, `estimator`; lógica en `static/assets/js/widgets.js`).
-- Diagramas SVG: se generan con `src/devtools/svgkit.py` (funciones `flow`, `stack`, `columns`) desde scripts por módulo (`src/devtools/diagrams_m01.py`; ejecútalo desde `src/devtools`).
+- Diagramas SVG: se generan con `src/devtools/svgkit.py` (funciones `flow`, `stack`, `columns`) desde scripts por módulo (`src/devtools/diagrams_mXX.py`; ejecútalos desde `src/devtools`).
 - Exámenes de módulo: `src/quizzes/exams/modulo-XX.json` (mismo formato que las preguntas de lección más `minutes` e `intro`); se publican en `evaluaciones/modulo-XX/` y se enlazan desde el módulo.
 
 ## Contenido y rigor

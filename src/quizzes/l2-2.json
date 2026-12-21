@@ -1,0 +1,46 @@
+{"id": "l2-2", "title": "Evaluación de la lección 2.2", "questions": [
+{"id": "q1", "type": "single", "label": "Concepto", "prompt": "¿Por qué los LLM usan tokenización por subpalabras en lugar de palabras completas?", "options": [
+ {"id": "a", "text": "Porque así cualquier palabra, aunque sea rara o nueva, se puede representar con unidades conocidas sin un vocabulario gigantesco.", "correct": true, "why": "Es la motivación de Sennrich et al. para usar BPE."},
+ {"id": "b", "text": "Porque las subpalabras tienen significado propio y las palabras no.", "correct": false, "why": "Muchos trozos no tienen significado; la ventaja es de cobertura y tamaño."},
+ {"id": "c", "text": "Porque así el modelo puede contar letras con exactitud.", "correct": false, "why": "Al contrario: contar letras es difícil precisamente por la tokenización."},
+ {"id": "d", "text": "Porque es obligatorio por la especificación de Unicode.", "correct": false, "why": "No existe tal obligación."}],
+ "explanation": "Subpalabras: palabras frecuentes enteras, raras en trozos.", "concepts": ["tokenizacion", "bpe"], "lessons": ["2.2"]},
+{"id": "q2", "type": "order", "label": "Ordenación de procesos", "prompt": "Ordena los pasos del entrenamiento de un tokenizador BPE.", "items": ["Dividir cada palabra del corpus en caracteres", "Contar los pares de símbolos adyacentes ponderados por frecuencia", "Fusionar el par más frecuente en un símbolo nuevo", "Repetir hasta alcanzar el número de fusiones deseado"],
+ "explanation": "Para tokenizar texto nuevo se aplican después las mismas fusiones en el mismo orden.", "concepts": ["bpe"], "lessons": ["2.2"]},
+{"id": "q3", "type": "single", "label": "Interpretación de datos", "kind": "data", "prompt": "En el simulador, con 60 fusiones, una frase ocupa 10 tokens si el tokenizador se entrena con castellano y 34 si se entrena con inglés. ¿Qué conclusión es correcta?", "options": [
+ {"id": "a", "text": "El castellano es un idioma menos eficiente que el inglés.", "correct": false, "why": "La diferencia depende del corpus de entrenamiento del tokenizador; al revés ocurre lo mismo con el inglés."},
+ {"id": "b", "text": "Un tokenizador favorece el idioma con el que se entrenó: el mismo texto puede ocupar unas 3,4 veces más tokens con un tokenizador de otro idioma.", "correct": true, "why": "34 / 10 = 3,4, y el efecto es simétrico."},
+ {"id": "c", "text": "La frase en castellano tiene más palabras.", "correct": false, "why": "Es la misma frase en los dos casos."},
+ {"id": "d", "text": "Los motores generativos citan menos las páginas en castellano.", "correct": false, "why": "El dato no dice nada sobre citas."}],
+ "explanation": "Petrov et al. (2023) documentan diferencias de hasta 15 veces entre idiomas en 17 tokenizadores.", "concepts": ["tokenizacion"], "lessons": ["2.2"]},
+{"id": "q4", "type": "truefalse", "label": "Verdadero o falso", "prompt": "«La regla de 1 token ≈ 4 caracteres sirve para estimar con precisión cualquier idioma y cualquier modelo.»", "options": [
+ {"id": "v", "text": "Verdadero", "correct": false, "why": "OpenAI la da como aproximación para inglés en sus tokenizadores."},
+ {"id": "f", "text": "Falso", "correct": true, "why": "Varía por idioma y tokenizador; hay que medir con la herramienta oficial."}],
+ "explanation": "La propia ayuda de OpenAI pone el ejemplo de «Cómo estás»: 5 tokens para 10 caracteres.", "concepts": ["token"], "lessons": ["2.2"]},
+{"id": "q5", "type": "multiple", "label": "Respuesta múltiple", "prompt": "¿Qué consecuencias prácticas tiene que un texto ocupe más tokens? Marca todas las correctas.", "options": [
+ {"id": "a", "text": "Mayor coste en las API que cobran por token.", "correct": true, "why": "Documentado por los proveedores."},
+ {"id": "b", "text": "Ocupa más espacio en la ventana de contexto.", "correct": true, "why": "La ventana se mide en tokens."},
+ {"id": "c", "text": "Más tiempo de generación si se trata de la salida.", "correct": true, "why": "Se genera token a token."},
+ {"id": "d", "text": "Menor probabilidad demostrada de ser citado por un motor generativo.", "correct": false, "why": "No hay evidencia de ese efecto (nivel D)."}],
+ "explanation": "Propiedad técnica real no es lo mismo que factor de visibilidad.", "concepts": ["token", "ventana-contexto"], "lessons": ["2.2"]},
+{"id": "q6", "type": "single", "label": "Identificación de errores", "kind": "error", "prompt": "Una agencia recomienda renombrar un producto de «Zentrolift» a «Lift» porque «ocupa menos tokens y así ChatGPT lo recomendará más». ¿Qué falla?", "options": [
+ {"id": "a", "text": "Convierte una propiedad técnica en un factor de posicionamiento sin evidencia y además destruye una marca distintiva.", "correct": true, "why": "Nivel D, y con coste real para el cliente."},
+ {"id": "b", "text": "Nada: los nombres cortos siempre se recomiendan más.", "correct": false, "why": "No hay evidencia publicada de ello."},
+ {"id": "c", "text": "Debería haber propuesto un nombre aún más largo.", "correct": false, "why": "El problema no es la longitud elegida, sino la premisa."},
+ {"id": "d", "text": "Solo falla porque «Lift» es una palabra inglesa.", "correct": false, "why": "El idioma no es el error principal."}],
+ "explanation": "Antes de recomendar cambios, clasifica la evidencia.", "concepts": ["tokenizacion"], "lessons": ["2.2"]},
+{"id": "q7", "type": "match", "label": "Asociación de conceptos", "prompt": "Asocia cada término con su descripción.", "pairs": [
+ {"left": "BPE", "right": "Fusiona repetidamente el par de símbolos más frecuente"},
+ {"left": "BPE a nivel de byte", "right": "Parte de los 256 valores de byte de UTF-8 para que todo texto sea representable"},
+ {"left": "SentencePiece", "right": "Biblioteca que trata el espacio como un símbolo más"},
+ {"left": "Tokens especiales", "right": "Marcan turnos, inicio y fin de mensaje o herramientas"}],
+ "explanation": "Son las variantes más habituales en los LLM actuales.", "concepts": ["bpe", "tokenizacion"], "lessons": ["2.2"]},
+{"id": "q8", "type": "single", "label": "Caso práctico", "kind": "case", "prompt": "Vas a analizar 2.000 páginas en castellano con una API. ¿Cuál es el mejor primer paso para presupuestar?", "options": [
+ {"id": "a", "text": "Aplicar ¾ de palabra por token a todo el volumen.", "correct": false, "why": "Es una regla para inglés; puede infraestimar."},
+ {"id": "b", "text": "Medir tokens reales con el tokenizador oficial en una muestra representativa y extrapolar con margen.", "correct": true, "why": "Es el protocolo de la lección."},
+ {"id": "c", "text": "Contar caracteres y dividir entre 2.", "correct": false, "why": "Es otra regla inventada."},
+ {"id": "d", "text": "No hace falta estimar: el coste es fijo por página.", "correct": false, "why": "Las API cobran por tokens."}],
+ "explanation": "Mide, no supongas: el tokenizador cambia entre familias de modelos.", "concepts": ["token"], "lessons": ["2.2"]},
+{"id": "q9", "type": "open", "label": "Pregunta abierta", "prompt": "Explica en 5 a 8 líneas a un compañero de SEO por qué un modelo puede fallar al contar las letras de una palabra y por qué eso no dice nada sobre su capacidad de resumir una página.", "model": "Respuesta orientativa: «El modelo no ve letras sino tokens: “estructuras” puede ser un único identificador numérico, así que contar sus letras exige información que el modelo no recibe directamente. Resumir una página trabaja a nivel de tokens y significado, donde el modelo sí es competente. Un error a nivel de carácter es un efecto de la tokenización, no una prueba de que no entienda el contenido.»", "rubric": ["Explica que el modelo recibe tokens, no caracteres.", "Pone un ejemplo de palabra como un solo token.", "Distingue tareas a nivel de carácter y a nivel de significado.", "Evita conclusiones exageradas en cualquier sentido."],
+ "explanation": "Conocer la tokenización ayuda a interpretar errores sin sobreinterpretarlos.", "concepts": ["tokenizacion"], "lessons": ["2.2"]}
+]}

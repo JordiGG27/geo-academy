@@ -2,7 +2,7 @@
 
 > Planificación de módulos y lecciones de GEO Academy y seguimiento de su desarrollo.
 > **Última actualización:** 2026-12-21
-> **Resumen:** 20 módulos y 158 lecciones planificadas. **8 lecciones completas: módulo 1 entero (1.1–1.7, con examen de módulo de 15 preguntas) y la 3.2 (piloto).** Módulos completos: M01. El resto, en desarrollo progresivo (fase 7).
+> **Resumen:** 20 módulos y 158 lecciones planificadas. **17 lecciones completas: módulos 1 (1.1–1.7) y 2 (2.1–2.9) enteros, cada uno con examen de módulo, y la 3.2 (piloto).** Módulos completos: M01, M02. El resto, en desarrollo progresivo (fase 7).
 
 ## Leyenda de estados
 
@@ -70,15 +70,15 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 1.7 | Mercado, oportunidades, limitaciones y falsas promesas | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | M01-EV | Evaluación del módulo 1 | 30 min | Sí | Planificada | No | — | — |
 | **M02** | **Funcionamiento de los modelos de lenguaje** | | | | | | |
-| 2.1 | IA generativa y modelos de lenguaje | 35 min | — | Planificada | No | 0/26 | — |
-| 2.2 | Tokens y tokenización | 45 min | Sí | Planificada | No | 0/26 | — |
-| 2.3 | Embeddings, vectores y espacios semánticos | 50 min | Sí | Planificada | No | 0/26 | — |
-| 2.4 | Arquitectura Transformer y mecanismo de atención | 50 min | Sí | Planificada | No | 0/26 | — |
-| 2.5 | Preentrenamiento, fine-tuning y postentrenamiento | 40 min | Sí | Planificada | No | 0/26 | — |
-| 2.6 | Inferencia: decodificación, temperatura y variabilidad | 45 min | Sí | Planificada | No | 0/26 | — |
-| 2.7 | Ventana de contexto, memoria y contexto conversacional | 30 min | — | Planificada | No | 0/26 | — |
-| 2.8 | Conocimiento paramétrico, información recuperada y alucinaciones | 40 min | Sí | Planificada | No | 0/26 | — |
-| 2.9 | Entrenamiento frente a indexación: implicaciones para el GEO | 45 min | Sí | Planificada | No | 0/26 | — |
+| 2.1 | IA generativa y modelos de lenguaje | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 2.2 | Tokens y tokenización | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 2.3 | Embeddings, vectores y espacios semánticos | 50 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 2.4 | Arquitectura Transformer y mecanismo de atención | 50 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 2.5 | Preentrenamiento, fine-tuning y postentrenamiento | 40 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 2.6 | Inferencia: decodificación, temperatura y variabilidad | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 2.7 | Ventana de contexto, memoria y contexto conversacional | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 2.8 | Conocimiento paramétrico, información recuperada y alucinaciones | 40 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 2.9 | Entrenamiento frente a indexación: implicaciones para el GEO | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | M02-EV | Evaluación del módulo 2 | 36 min | Sí | Planificada | No | — | — |
 | **M03** | **Recuperación de información y RAG** | | | | | | |
 | 3.1 | Fundamentos de Information Retrieval: rastreo, indexación y recuperación | 45 min | Sí | Planificada | No | 0/26 | — |

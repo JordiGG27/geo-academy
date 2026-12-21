@@ -1,0 +1,50 @@
+{"id": "l2-7", "title": "Evaluación de la lección 2.7", "questions": [
+{"id": "q1", "type": "match", "label": "Asociación de conceptos", "prompt": "Asocia cada concepto con su descripción.", "pairs": [
+ {"left": "Conocimiento paramétrico", "right": "Lo aprendido en el entrenamiento; cambia con una nueva versión"},
+ {"left": "Ventana de contexto", "right": "Lo que el modelo tiene delante en una petición"},
+ {"left": "Memoria de producto", "right": "Información guardada entre conversaciones y reinsertada en el contexto"},
+ {"left": "Fragmentos recuperados", "right": "Pasajes de páginas que el sistema añade al contexto"}],
+ "explanation": "Tres «memorias» distintas con efectos distintos.", "concepts": ["ventana-contexto", "conocimiento-parametrico"], "lessons": ["2.7"]},
+{"id": "q2", "type": "truefalse", "label": "Verdadero o falso", "prompt": "«Según la documentación de Anthropic, la precisión y la recuperación de información empeoran a medida que crece el número de tokens del contexto.»", "options": [
+ {"id": "v", "text": "Verdadero", "correct": true, "why": "Lo llama context rot."},
+ {"id": "f", "text": "Falso", "correct": false, "why": "Está documentado (consulta 21-12-2026)."}],
+ "explanation": "Que quepa no significa que se use bien.", "concepts": ["ventana-contexto"], "lessons": ["2.7"]},
+{"id": "q3", "type": "single", "label": "Interpretación de datos", "kind": "data", "prompt": "¿Qué encontraron Liu et al. (2024)?", "options": [
+ {"id": "a", "text": "El rendimiento suele ser mejor cuando la información relevante está al principio o al final del contexto y peor en medio.", "correct": true, "why": "Es el hallazgo principal."},
+ {"id": "b", "text": "Los modelos ignoran todo lo que no está en las primeras 100 palabras de una página.", "correct": false, "why": "El estudio no trata de páginas web ni de 100 palabras."},
+ {"id": "c", "text": "Los modelos de contexto largo no muestran efectos de posición.", "correct": false, "why": "También los mostraban."},
+ {"id": "d", "text": "La posición no afecta al rendimiento.", "correct": false, "why": "Sí lo afectaba."}],
+ "explanation": "Hallazgo con modelos de 2023, en el contexto del modelo, no en la página.", "concepts": ["ventana-contexto"], "lessons": ["2.7"]},
+{"id": "q4", "type": "single", "label": "Cálculo", "kind": "data", "prompt": "Límite de contexto 32.000 tokens; instrucciones 2.000; pregunta 200; reserva para la respuesta 3.000; pasajes de 500 tokens. ¿Cuántos pasajes caben?", "options": [
+ {"id": "a", "text": "64", "correct": false, "why": "No descuenta instrucciones, pregunta ni reserva."},
+ {"id": "b", "text": "53", "correct": true, "why": "26.800 / 500 = 53,6 → 53."},
+ {"id": "c", "text": "54", "correct": false, "why": "No caben pasajes parciales."},
+ {"id": "d", "text": "26", "correct": false, "why": "Error de cálculo."}],
+ "explanation": "Los pasajes compiten por el espacio disponible.", "concepts": ["ventana-contexto", "token"], "lessons": ["2.7"]},
+{"id": "q5", "type": "multiple", "label": "Respuesta múltiple", "prompt": "¿Qué medidas evitan que la memoria o el contexto contaminen una medición? Marca todas las correctas.", "options": [
+ {"id": "a", "text": "Usar una conversación nueva por prompt.", "correct": true, "why": "Evita arrastrar contexto."},
+ {"id": "b", "text": "Desactivar la memoria o usar modo incógnito.", "correct": true, "why": "Evita reinsertar información del usuario."},
+ {"id": "c", "text": "Preguntar primero por la marca del cliente para «calentar» al asistente.", "correct": false, "why": "Es precisamente contaminar el contexto."},
+ {"id": "d", "text": "Documentar cuenta, idioma, ubicación y modo.", "correct": true, "why": "Hace la medición reproducible."}],
+ "explanation": "Lista de control de la lección.", "concepts": ["ventana-contexto"], "lessons": ["2.7"]},
+{"id": "q6", "type": "single", "label": "Identificación de errores", "kind": "error", "prompt": "Un artículo afirma: «Como los modelos tienen contexto de 1 millón de tokens, leen tu web completa antes de responder». ¿Qué falla?", "options": [
+ {"id": "a", "text": "El tamaño de la ventana limita lo que podría caber, pero el sistema decide qué fragmentos recupera; no lee webs completas por defecto.", "correct": true, "why": "Ventana ≠ recuperación."},
+ {"id": "b", "text": "Ningún modelo tiene 1 millón de tokens.", "correct": false, "why": "Anthropic documenta modelos con 1M."},
+ {"id": "c", "text": "Debería decir 2 millones.", "correct": false, "why": "No es el problema."},
+ {"id": "d", "text": "Nada.", "correct": false, "why": "Confunde capacidad con selección."}],
+ "explanation": "El GEO actúa sobre qué se recupera.", "concepts": ["ventana-contexto", "rag"], "lessons": ["2.7"]},
+{"id": "q7", "type": "single", "label": "Evidencia", "prompt": "¿Qué nivel corresponde a «colocar la información clave al principio de una página aumenta su probabilidad de ser usada por un motor generativo»?", "options": [
+ {"id": "a", "text": "A", "correct": false, "why": "Ningún proveedor lo documenta."},
+ {"id": "b", "text": "B", "correct": false, "why": "No hay estudios que lo midan en motores generativos."},
+ {"id": "c", "text": "C", "correct": true, "why": "Hipótesis por analogía, con una analogía débil."},
+ {"id": "d", "text": "Es falso con certeza", "correct": false, "why": "No se ha demostrado lo contrario."}],
+ "explanation": "Buena práctica editorial con hipótesis GEO.", "concepts": ["ventana-contexto"], "lessons": ["2.7"]},
+{"id": "q8", "type": "single", "label": "Caso práctico", "kind": "case", "prompt": "Dos directivos del cliente ven respuestas distintas a la misma pregunta. ¿Cuál es una explicación plausible además del muestreo?", "options": [
+ {"id": "a", "text": "La memoria y el historial de cada uno se incluyen en el contexto y personalizan la respuesta.", "correct": true, "why": "La memoria es por usuario."},
+ {"id": "b", "text": "El modelo se reentrenó entre las dos consultas.", "correct": false, "why": "Muy improbable y no observable así."},
+ {"id": "c", "text": "La web del cliente cambió de posición en Google.", "correct": false, "why": "Podría influir en la recuperación, pero no explica por sí solo diferencias entre dos personas al mismo tiempo."},
+ {"id": "d", "text": "Uno de los dos lo ha hecho mal.", "correct": false, "why": "Las diferencias son normales."}],
+ "explanation": "Personalización + variabilidad.", "concepts": ["ventana-contexto"], "lessons": ["2.7"]},
+{"id": "q9", "type": "open", "label": "Pregunta abierta", "prompt": "Explica a un cliente en 5 a 8 líneas la diferencia entre lo que un asistente «sabe», lo que «lee» al responder y lo que «recuerda» de un usuario.", "model": "Respuesta orientativa: «Lo que sabe es lo que aprendió en su entrenamiento, hasta una fecha. Lo que lee al responder es el contexto: su pregunta, la conversación y, si busca, fragmentos de páginas. Lo que recuerda es información que el producto guarda de cada usuario, si la memoria está activada, y que vuelve a poner en el contexto. Nuestro trabajo influye sobre todo en lo que el asistente puede leer cuando busca.»", "rubric": ["Define correctamente las tres nociones.", "Indica que la memoria es por usuario.", "Relaciona el GEO con lo que se recupera.", "Lenguaje claro sin tecnicismos innecesarios."],
+ "explanation": "Distinción central para diagnosticar y medir.", "concepts": ["ventana-contexto", "conocimiento-parametrico"], "lessons": ["2.7"]}
+]}

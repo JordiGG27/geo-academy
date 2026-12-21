@@ -1,0 +1,26 @@
+{
+ "type": "compare",
+ "title": "Respuesta paramétrica frente a respuesta fundamentada",
+ "badge": "Comparador",
+ "columns": ["Sin búsqueda (paramétrica)", "Con búsqueda (fundamentada)"],
+ "showLevel": true,
+ "intro": "Compara cómo se comporta un asistente según de dónde saque la información. Filtra por tipo de dimensión. La columna de nivel indica la evidencia de la afirmación sobre la respuesta fundamentada.",
+ "filters": [
+  {"id": "origen", "label": "Origen y actualidad"},
+  {"id": "calidad", "label": "Calidad y errores"},
+  {"id": "geo", "label": "Implicaciones GEO"}
+ ],
+ "rows": [
+  {"dim": "Origen de la información", "cat": "origen", "a": "Parámetros aprendidos en el entrenamiento.", "b": "Fragmentos de páginas recuperados en el momento, más lo que el modelo ya sabe.", "level": "A"},
+  {"dim": "Actualidad", "cat": "origen", "a": "Limitada por la fecha de corte del modelo.", "b": "Puede incluir información publicada hace días u horas, si está indexada.", "level": "A"},
+  {"dim": "Entidades poco conocidas", "cat": "calidad", "a": "Conocimiento débil o ausente; más riesgo de inventar.", "b": "La recuperación ayuda sobre todo en entidades poco populares (Mallen et al., 2023).", "level": "B"},
+  {"dim": "Entidades muy conocidas", "cat": "calidad", "a": "Suele ser competitiva sin ayuda.", "b": "Aporta actualidad y procedencia, no siempre más exactitud.", "level": "B"},
+  {"dim": "Alucinaciones", "cat": "calidad", "a": "El modelo puede adivinar cuando no sabe (Kalai et al., 2025).", "b": "Se reducen, pero puede malinterpretar la fuente, mezclarla con su memoria o citar una página que no dice lo afirmado.", "level": "B"},
+  {"dim": "Verificabilidad", "cat": "calidad", "a": "Sin enlaces verificables.", "b": "Puede citar fuentes que el usuario comprueba.", "level": "A"},
+  {"dim": "Variabilidad", "cat": "calidad", "a": "Muestreo del modelo.", "b": "Muestreo más variación en las páginas recuperadas.", "level": "C"},
+  {"dim": "Dónde puede influir el GEO", "cat": "geo", "a": "Solo a largo plazo y sin garantía (datos de futuros entrenamientos).", "b": "Accesibilidad, indexación, claridad y autoridad de las páginas que pueden recuperarse.", "level": "B"},
+  {"dim": "Cómo se diagnostica", "cat": "geo", "a": "Probando en modo sin búsqueda o con la API sin herramientas.", "b": "Revisando las fuentes citadas y probando en modo con búsqueda.", "level": "C"},
+  {"dim": "Acción típica ante un error sobre la marca", "cat": "geo", "a": "Documentar bien la información en fuentes propias y de terceros pensando en el medio plazo.", "b": "Corregir o publicar la página que debería recuperarse y revisar las fuentes de terceros citadas.", "level": "C"}
+ ],
+ "caveat": "Los productos combinan ambos tipos de conocimiento y no publican cómo los ponderan. La tabla describe tendencias, no reglas."
+}

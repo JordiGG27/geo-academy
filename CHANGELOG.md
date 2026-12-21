@@ -1,5 +1,18 @@
 # CHANGELOG.md
 
+## [0.4.0] — 2026-12-21
+### Añadido
+- Módulo 2 completo: lecciones 2.1–2.9 (modelos de lenguaje, tokenización, embeddings, Transformer y atención, ciclo de vida, decodificación, contexto, conocimiento paramétrico frente a recuperado, entrenamiento frente a indexación) con las 26 secciones, fragmentos de código ejecutados y 9 bancos de preguntas.
+- Examen del módulo 2 (15 preguntas, 36 min).
+- Cuatro simuladores nuevos: tokenización BPE (algoritmo real sobre corpus editable), similitud semántica con proyección PCA, visualizador de atención (softmax(q·k/√d) con máscara causal) y muestreo con temperatura, top-k y top-p.
+- Dos componentes interactivos: comparador de respuesta paramétrica frente a fundamentada y ejercicio de diagnóstico «¿paramétrico o recuperado?».
+- Cuatro diagramas SVG (`src/devtools/diagrams_m02.py`).
+- Fuentes S031–S050 (Vaswani, Sennrich, Petrov, Mikolov, Reimers, Bengio, Brown, Ouyang, Rafailov, Holtzman, Liu, Lewis, Mallen, Kandpal, Kalai y documentación de OpenAI, Google y Anthropic) y glosario ampliado a 50 términos.
+- Pruebas de navegador de los cuatro simuladores con valores calculados de forma independiente.
+
+### Cambiado
+- `svgkit.columns` ajusta mejor el ancho de línea y no parte palabras por guiones.
+
 ## [0.3.0] — 2026-12-21
 ### Añadido
 - Módulo 1 completo: lecciones 1.1–1.7 con las 26 secciones, 6 diagramas SVG nuevos, fragmentos de código ejecutados y 7 bancos de preguntas.

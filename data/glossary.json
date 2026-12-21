@@ -343,6 +343,7 @@
    "query-fan-out"
   ],
   "lessons": [
+   "2.8",
    "3.8"
   ],
   "sources": [
@@ -777,10 +778,12 @@
   ],
   "lessons": [
    "1.3",
-   "1.7"
+   "1.7",
+   "2.8"
   ],
   "sources": [
-   "S023"
+   "S023",
+   "S049"
   ]
  },
  {
@@ -803,6 +806,384 @@
   ],
   "sources": [
    "S008"
+  ]
+ },
+ {
+  "id": "llm",
+  "term": "Modelo de lenguaje grande",
+  "en": "Large Language Model (LLM)",
+  "aliases": [
+   "LLM",
+   "modelo de lenguaje"
+  ],
+  "simple": "Red neuronal entrenada con enormes cantidades de texto para predecir el siguiente token de una secuencia; sobre esa capacidad se construyen los asistentes conversacionales.",
+  "technical": "Modelo autorregresivo, normalmente un Transformer decoder-only, que estima P(token | tokens anteriores). Tras el preentrenamiento se ajusta con instrucciones y preferencias para comportarse como asistente.",
+  "example": "GPT, Claude, Gemini o Llama son familias de LLM.",
+  "application": "Entender qué hace (y qué no hace) un LLM evita prometer resultados GEO imposibles.",
+  "related": [
+   "token",
+   "transformer",
+   "preentrenamiento"
+  ],
+  "lessons": [
+   "2.1"
+  ],
+  "sources": [
+   "S038",
+   "S031"
+  ]
+ },
+ {
+  "id": "tokenizacion",
+  "term": "Tokenización",
+  "en": "Tokenization",
+  "aliases": [
+   "tokenizador",
+   "tokenizer"
+  ],
+  "simple": "Proceso que divide el texto en tokens (palabras, fragmentos de palabra o caracteres) y los convierte en números que el modelo puede procesar.",
+  "technical": "Los LLM actuales usan tokenización por subpalabras (BPE, WordPiece, Unigram/SentencePiece), aprendida de un corpus. El vocabulario resultante determina cuántos tokens ocupa un texto en cada idioma.",
+  "example": "«certificación» puede ser 1 token en un tokenizador entrenado con mucho castellano y 3 o 4 en otro.",
+  "application": "Explica diferencias de coste y de longitud de contexto entre idiomas.",
+  "related": [
+   "token",
+   "bpe"
+  ],
+  "lessons": [
+   "2.2"
+  ],
+  "sources": [
+   "S032",
+   "S033",
+   "S034"
+  ]
+ },
+ {
+  "id": "bpe",
+  "term": "Byte Pair Encoding",
+  "en": "Byte Pair Encoding (BPE)",
+  "aliases": [
+   "BPE"
+  ],
+  "simple": "Algoritmo que construye un vocabulario de subpalabras fusionando una y otra vez el par de símbolos adyacentes más frecuente en un corpus.",
+  "technical": "Adaptado a la traducción neuronal por Sennrich et al. (2016). Muchos LLM usan una variante a nivel de byte que garantiza que cualquier texto se puede representar.",
+  "example": "Si «es» y «tr» aparecen juntos muy a menudo, se fusionan en un símbolo nuevo.",
+  "application": "Base del simulador de tokenización de la lección 2.2.",
+  "related": [
+   "tokenizacion",
+   "token"
+  ],
+  "lessons": [
+   "2.2"
+  ],
+  "sources": [
+   "S032"
+  ]
+ },
+ {
+  "id": "embedding",
+  "term": "Embedding",
+  "en": "Embedding",
+  "aliases": [
+   "vector semántico",
+   "representación vectorial",
+   "incrustación"
+  ],
+  "simple": "Lista de números (vector) que representa un texto, una palabra o una entidad de forma que los significados parecidos quedan cerca.",
+  "technical": "Representación densa aprendida, de cientos o miles de dimensiones. En los LLM, cada token se convierte en un embedding al entrar; los modelos de embeddings producen además vectores de frases o documentos para búsqueda semántica.",
+  "example": "Los vectores de «dentista» y «clínica dental» tienen una similitud coseno alta.",
+  "application": "Fundamento de la recuperación semántica que usan muchos sistemas RAG (módulo 3).",
+  "related": [
+   "similitud-coseno",
+   "busqueda-semantica"
+  ],
+  "lessons": [
+   "2.3"
+  ],
+  "sources": [
+   "S035",
+   "S036",
+   "S037"
+  ]
+ },
+ {
+  "id": "similitud-coseno",
+  "term": "Similitud coseno",
+  "en": "Cosine similarity",
+  "aliases": [
+   "coseno"
+  ],
+  "simple": "Medida de parecido entre dos vectores según el ángulo que forman: 1 si apuntan en la misma dirección, 0 si son perpendiculares.",
+  "technical": "cos(a, b) = a·b / (‖a‖‖b‖). No depende de la longitud de los vectores, solo de su dirección; es la medida más habitual para comparar embeddings.",
+  "example": "Consulta y documento con coseno 0,99 se consideran casi equivalentes en significado para ese modelo.",
+  "application": "Permite razonar sobre por qué un pasaje es recuperado aunque no comparta palabras con la consulta.",
+  "related": [
+   "embedding"
+  ],
+  "lessons": [
+   "2.3"
+  ],
+  "sources": [
+   "S036"
+  ]
+ },
+ {
+  "id": "transformer",
+  "term": "Transformer",
+  "en": "Transformer",
+  "aliases": [
+   "arquitectura Transformer"
+  ],
+  "simple": "Arquitectura de red neuronal en la que cada token construye su representación «mirando» a los demás mediante atención. Es la base de los LLM actuales.",
+  "technical": "Propuesta por Vaswani et al. (2017): capas de atención multi-cabeza y redes feed-forward con conexiones residuales y normalización. Los LLM generativos usan la variante decoder-only con máscara causal.",
+  "example": "GPT significa Generative Pre-trained Transformer.",
+  "application": "Explica por qué el contexto completo (y su orden) influye en la respuesta.",
+  "related": [
+   "atencion",
+   "llm"
+  ],
+  "lessons": [
+   "2.4"
+  ],
+  "sources": [
+   "S031"
+  ]
+ },
+ {
+  "id": "atencion",
+  "term": "Mecanismo de atención",
+  "en": "Attention",
+  "aliases": [
+   "self-attention",
+   "autoatención"
+  ],
+  "simple": "Cálculo que decide cuánto peso da cada token a los demás al construir su significado en contexto.",
+  "technical": "Atención por producto escalar escalado: softmax(QKᵀ/√d)·V. Cada token aporta una consulta (q), una clave (k) y un valor (v); varias cabezas en paralelo capturan relaciones distintas.",
+  "example": "En «el catálogo estaba incompleto», «estaba» atiende sobre todo a «catálogo».",
+  "application": "Ayuda a entender por qué la claridad referencial de un texto facilita su interpretación (hipótesis, no un factor documentado).",
+  "related": [
+   "transformer"
+  ],
+  "lessons": [
+   "2.4"
+  ],
+  "sources": [
+   "S031"
+  ]
+ },
+ {
+  "id": "preentrenamiento",
+  "term": "Preentrenamiento",
+  "en": "Pre-training",
+  "aliases": [
+   "pretraining"
+  ],
+  "simple": "Primera fase del entrenamiento de un LLM: aprender a predecir el siguiente token con una cantidad enorme de texto general.",
+  "technical": "Aprendizaje autosupervisado sobre corpus de billones de tokens (web, libros, código, datos licenciados y sintéticos). Produce un modelo base con conocimiento paramétrico hasta su fecha de corte.",
+  "example": "Un modelo base completa texto, pero no sigue instrucciones de forma fiable.",
+  "application": "Determina lo que el modelo «sabe» de una marca sin consultar la web.",
+  "related": [
+   "fecha-corte",
+   "conocimiento-parametrico",
+   "postentrenamiento"
+  ],
+  "lessons": [
+   "2.5"
+  ],
+  "sources": [
+   "S038",
+   "S045"
+  ]
+ },
+ {
+  "id": "postentrenamiento",
+  "term": "Postentrenamiento",
+  "en": "Post-training",
+  "aliases": [
+   "fine-tuning",
+   "ajuste fino",
+   "instruction tuning"
+  ],
+  "simple": "Fases posteriores al preentrenamiento que convierten un modelo base en un asistente: ajuste con instrucciones y con preferencias humanas.",
+  "technical": "Incluye ajuste fino supervisado (SFT) con demostraciones y optimización de preferencias (RLHF con PPO, DPO y variantes), además de entrenamiento de seguridad y de uso de herramientas.",
+  "example": "InstructGPT de 1.300 millones de parámetros fue preferido por evaluadores frente a GPT-3 de 175.000 millones.",
+  "application": "Explica el estilo, la prudencia y el comportamiento de búsqueda de los asistentes.",
+  "related": [
+   "rlhf",
+   "preentrenamiento"
+  ],
+  "lessons": [
+   "2.5"
+  ],
+  "sources": [
+   "S039",
+   "S040"
+  ]
+ },
+ {
+  "id": "rlhf",
+  "term": "RLHF",
+  "en": "Reinforcement Learning from Human Feedback",
+  "aliases": [
+   "aprendizaje por refuerzo con retroalimentación humana"
+  ],
+  "simple": "Técnica de postentrenamiento que ajusta el modelo para producir respuestas que las personas prefieren.",
+  "technical": "Se entrena un modelo de recompensa con comparaciones humanas entre respuestas y se optimiza el LLM contra él (p. ej., con PPO). DPO consigue un efecto similar sin modelo de recompensa explícito.",
+  "example": "Evaluadores ordenan dos respuestas; el modelo aprende a parecerse a la preferida.",
+  "application": "Las preferencias aprendidas influyen en cómo el asistente presenta marcas y recomendaciones, de forma no documentada.",
+  "related": [
+   "postentrenamiento"
+  ],
+  "lessons": [
+   "2.5"
+  ],
+  "sources": [
+   "S039",
+   "S040"
+  ]
+ },
+ {
+  "id": "temperatura",
+  "term": "Temperatura",
+  "en": "Temperature",
+  "aliases": [
+   "temperature"
+  ],
+  "simple": "Parámetro que controla cuánta aleatoriedad hay al elegir cada token: baja, respuestas más previsibles; alta, más variadas.",
+  "technical": "Divide los logits entre T antes del softmax. T→0 equivale a elegir siempre el token más probable (greedy); T>1 aplana la distribución. Se combina con top-k y top-p.",
+  "example": "Con la misma pregunta y temperatura 1, un asistente puede recomendar marcas distintas en dos consultas.",
+  "application": "Motivo por el que la medición GEO necesita repeticiones y estadística (módulo 15).",
+  "related": [
+   "top-p",
+   "llm"
+  ],
+  "lessons": [
+   "2.6"
+  ],
+  "sources": [
+   "S042",
+   "S041"
+  ]
+ },
+ {
+  "id": "top-p",
+  "term": "Top-p (muestreo de núcleo)",
+  "en": "Top-p / nucleus sampling",
+  "aliases": [
+   "nucleus sampling",
+   "top-k"
+  ],
+  "simple": "Filtro que solo deja elegir entre los tokens más probables hasta sumar una probabilidad p; top-k deja los k más probables.",
+  "technical": "Holtzman et al. (2020) propusieron el muestreo de núcleo para evitar tanto la repetición de la decodificación greedy como las incoherencias de muestrear toda la cola.",
+  "example": "Con top-p = 0,9 se descartan los candidatos de la cola que juntos suman menos del 10 %.",
+  "application": "Una marca con probabilidad baja puede no aparecer nunca si cae fuera del núcleo.",
+  "related": [
+   "temperatura"
+  ],
+  "lessons": [
+   "2.6"
+  ],
+  "sources": [
+   "S041",
+   "S042"
+  ]
+ },
+ {
+  "id": "ventana-contexto",
+  "term": "Ventana de contexto",
+  "en": "Context window",
+  "aliases": [
+   "contexto",
+   "context length"
+  ],
+  "simple": "Cantidad máxima de texto (en tokens) que el modelo puede tener en cuenta a la vez: instrucciones, conversación, documentos recuperados y la propia respuesta.",
+  "technical": "Es la memoria de trabajo del modelo, distinta de lo aprendido en el entrenamiento. Su tamaño varía por modelo (de miles a millones de tokens); el rendimiento puede degradarse con contextos largos y según la posición de la información.",
+  "example": "Una conversación larga acaba desplazando o resumiendo los primeros mensajes.",
+  "application": "Los pasajes recuperados compiten por espacio y posición dentro del contexto.",
+  "related": [
+   "token",
+   "rag"
+  ],
+  "lessons": [
+   "2.7"
+  ],
+  "sources": [
+   "S044",
+   "S043"
+  ]
+ },
+ {
+  "id": "fecha-corte",
+  "term": "Fecha de corte de conocimiento",
+  "en": "Knowledge cutoff",
+  "aliases": [
+   "training cutoff",
+   "fecha de corte"
+  ],
+  "simple": "Fecha hasta la que llegan los datos con los que se entrenó un modelo; lo posterior no lo conoce salvo que lo recupere de fuentes externas.",
+  "technical": "Los proveedores publican una fecha de corte por modelo; el conocimiento cerca de esa fecha suele ser menos completo. Hechos posteriores solo pueden entrar por búsqueda o por el contexto.",
+  "example": "Un producto lanzado después de la fecha de corte no aparecerá en respuestas sin búsqueda.",
+  "application": "Separa lo que se puede influir a corto plazo (recuperación) de lo que no (conocimiento paramétrico).",
+  "related": [
+   "conocimiento-parametrico",
+   "preentrenamiento"
+  ],
+  "lessons": [
+   "2.5",
+   "2.8"
+  ],
+  "sources": [
+   "S045"
+  ]
+ },
+ {
+  "id": "conocimiento-parametrico",
+  "term": "Conocimiento paramétrico",
+  "en": "Parametric knowledge",
+  "aliases": [
+   "memoria paramétrica"
+  ],
+  "simple": "Lo que un modelo «sabe» porque quedó codificado en sus parámetros durante el entrenamiento, sin consultar ninguna fuente en el momento de responder.",
+  "technical": "Se opone al conocimiento no paramétrico o recuperado (RAG, búsqueda). Es más fiable para entidades frecuentes en los datos de entrenamiento y menos para la cola larga.",
+  "example": "Un modelo sin búsqueda puede describir una marca muy conocida, pero inventar datos de una pyme.",
+  "application": "Diagnóstico clave del módulo: ¿la respuesta sobre el cliente sale de la memoria o de la web?",
+  "related": [
+   "fecha-corte",
+   "grounding",
+   "rag"
+  ],
+  "lessons": [
+   "2.8",
+   "2.9"
+  ],
+  "sources": [
+   "S046",
+   "S047",
+   "S048"
+  ]
+ },
+ {
+  "id": "grounding",
+  "term": "Grounding (fundamentación)",
+  "en": "Grounding",
+  "aliases": [
+   "fundamentación",
+   "respuesta fundamentada"
+  ],
+  "simple": "Hacer que la respuesta se apoye en fuentes concretas recuperadas en el momento, en lugar de solo en la memoria del modelo.",
+  "technical": "Se implementa con recuperación (búsqueda web, RAG) y, a menudo, con citas. Reduce, pero no elimina, las alucinaciones: el modelo puede interpretar mal la fuente o mezclarla con su memoria.",
+  "example": "Una respuesta con enlaces a las páginas que la respaldan.",
+  "application": "Las páginas del cliente solo influyen en respuestas fundamentadas si son recuperables y útiles.",
+  "related": [
+   "conocimiento-parametrico",
+   "rag",
+   "citacion"
+  ],
+  "lessons": [
+   "2.8"
+  ],
+  "sources": [
+   "S046"
   ]
  }
 ]

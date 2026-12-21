@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>IA generativa y modelos de lenguaje · GEO Academy</title>
+<meta name="description" content="Lección 2.1. IA generativa y modelos de lenguaje — GEO Academy">
+<link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="stylesheet" href="../../../assets/css/highlight.css">
+</head>
+<body class="page-lesson" data-root="../../../">
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><!-- Iconos Lucide (ISC License), ver LICENSE-lucide.txt -->
+<symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol>
+<symbol id="i-clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol>
+<symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol>
+<symbol id="i-book-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /> <path d="m8 13 4-7 4 7" /> <path d="M9.1 11h5.7" /></symbol>
+<symbol id="i-file-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-message-square-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+</svg>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <button type="button" class="icon-btn nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg></button>
+  <a class="brand" href="../../../">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="bm-bg"/><path d="M9 16a7 7 0 1 0 7-7" class="bm-line"/><circle cx="16" cy="16" r="2.6" class="bm-dot"/><path d="M16 9v4M23 16h-4" class="bm-line"/></svg>
+    <span class="brand-name">GEO Academy</span>
+  </a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog" aria-controls="search-dialog">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg><span class="search-trigger-text">Buscar en la formación</span><kbd>/</kbd>
+  </button>
+  <button type="button" class="icon-btn theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro" title="Cambiar entre modo claro y oscuro">
+    <span class="theme-icon-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></span><span class="theme-icon-light"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span>
+  </button>
+</header>
+
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-house"></use></svg><span>Inicio</span></a></li>
+    <li><a class="nav-link" href="../../../programa/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>Programa formativo</span></a></li>
+  </ul>
+  <p class="nav-heading">Bloques</p>
+  <ul class="nav-list nav-tree">
+    <li>
+      <details class="nav-block" open>
+        <summary><span class="nav-num">B1</span><span>Fundamentos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b1-fundamentos-geo/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M01</span><span>Introducción al Generative Engine Optimization</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m01-introduccion-generative-engine-optimization/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-1-geo-definicion-origen-terminologia/"><span class="nav-code">1.1</span><span>Qué es el GEO: definición, origen y terminología</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-2-investigacion-original-geo-aggarwal-et/"><span class="nav-code">1.2</span><span>La investigación original: GEO (Aggarwal et al., KDD 2024)</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-3-evolucion-motores-buscadores-motores-respuesta/"><span class="nav-code">1.3</span><span>Evolución de los motores: buscadores, motores de respuesta y búsqueda conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-4-busquedas-sin-clic-comportamiento-consumidor/"><span class="nav-code">1.4</span><span>Búsquedas sin clic, comportamiento del consumidor e impacto en el tráfico orgánico</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-5-descubrimiento-marcas-cambios-funnel-adquisicion/"><span class="nav-code">1.5</span><span>Descubrimiento de marcas y cambios en el funnel de adquisición</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-6-seo-geo-cambia-sigue-siendo/"><span class="nav-code">1.6</span><span>SEO y GEO: qué cambia y qué sigue siendo válido</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-7-mercado-oportunidades-limitaciones-falsas-promesas/"><span class="nav-code">1.7</span><span>Mercado, oportunidades, limitaciones y falsas promesas</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module" open>
+              <summary><span class="nav-num">M02</span><span>Funcionamiento de los modelos de lenguaje</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson is-current" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/" aria-current="page"><span class="nav-code">2.1</span><span>IA generativa y modelos de lenguaje</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-2-tokens-tokenizacion/"><span class="nav-code">2.2</span><span>Tokens y tokenización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-3-embeddings-vectores-espacios-semanticos/"><span class="nav-code">2.3</span><span>Embeddings, vectores y espacios semánticos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-4-arquitectura-transformer-mecanismo-atencion/"><span class="nav-code">2.4</span><span>Arquitectura Transformer y mecanismo de atención</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-5-preentrenamiento-fine-tuning-postentrenamiento/"><span class="nav-code">2.5</span><span>Preentrenamiento, fine-tuning y postentrenamiento</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-6-inferencia-decodificacion-temperatura-variabilidad/"><span class="nav-code">2.6</span><span>Inferencia: decodificación, temperatura y variabilidad</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-7-ventana-contexto-memoria-contexto-conversacional/"><span class="nav-code">2.7</span><span>Ventana de contexto, memoria y contexto conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-8-conocimiento-parametrico-informacion-recuperada-alucinaciones/"><span class="nav-code">2.8</span><span>Conocimiento paramétrico, información recuperada y alucinaciones</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-9-entrenamiento-indexacion-implicaciones-geo/"><span class="nav-code">2.9</span><span>Entrenamiento frente a indexación: implicaciones para el GEO</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M03</span><span>Recuperación de información y RAG</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m03-recuperacion-informacion-rag/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.1</span><span>Fundamentos de Information Retrieval: rastreo, indexación y recuperación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"><span class="nav-code">3.2</span><span>Búsqueda léxica: TF-IDF y BM25</span></a>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.3</span><span>Búsqueda semántica: dense retrieval, similitud coseno y vector databases<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.4</span><span>Sparse, dense y hybrid search<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.5</span><span>Chunking y passage retrieval<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.6</span><span>Transformación de consultas: rewriting, decomposition, fan-out y multi-query<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.7</span><span>Selección de documentos y reranking<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.8</span><span>RAG: construcción del contexto, grounding y generación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.9</span><span>Agentic RAG y búsqueda multi-paso<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">3.10</span><span>Citación, atribución y límites de los sistemas comerciales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M04</span><span>Ecosistema de motores generativos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m04-ecosistema-motores-generativos/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.1</span><span>Marco de análisis de plataformas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.2</span><span>ChatGPT<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.3</span><span>Google AI Overviews y AI Mode<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.4</span><span>Gemini<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.5</span><span>Claude<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.6</span><span>Perplexity<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.7</span><span>Microsoft Copilot y Bing<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.8</span><span>Grok y otros motores relevantes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">4.9</span><span>Matriz comparativa y laboratorio de variabilidad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B2</span><span>Optimización técnica y semántica</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b2-optimizacion-tecnica-semantica/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M05</span><span>SEO técnico aplicado al GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m05-seo-tecnico-aplicado-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.1</span><span>Arquitectura web, rastreo, profundidad y enlazado interno<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.2</span><span>Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.3</span><span>Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.4</span><span>Paginación, navegación facetada y parámetros de URL<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.5</span><span>Renderizado JavaScript: SSR, CSR y qué ven los crawlers<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.6</span><span>HTML semántico, accesibilidad y jerarquía de encabezados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.7</span><span>SEO internacional: hreflang y webs multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.8</span><span>Infraestructura: CDN, caché, firewalls, WAF y Cloudflare<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.9</span><span>Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.10</span><span>Análisis de logs<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.11</span><span>llms.txt y llms-full.txt: especificación y estado real de adopción<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.12</span><span>MCP, APIs públicas, feeds y rendimiento web<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">5.13</span><span>Checklist técnico GEO y validación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M06</span><span>Entidades y SEO semántico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m06-entidades-seo-semantico/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.1</span><span>Qué es una entidad: entidades frente a palabras clave<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.2</span><span>NER, entity linking y desambiguación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.3</span><span>Knowledge Graphs: tripletas, RDF y ontologías<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.4</span><span>Wikidata y Wikipedia<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.5</span><span>Identidad digital: Entity Home, consolidación y desambiguación de marca<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.6</span><span>Entidades de autor y de organización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.7</span><span>Topic clusters, autoridad temática y coocurrencia<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">6.8</span><span>Taller: mapa de entidades de una empresa y traslado a la arquitectura<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M07</span><span>Datos estructurados</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m07-datos-estructurados/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.1</span><span>Schema.org y formatos: JSON-LD, Microdata y RDFa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.2</span><span>Grafos de datos estructurados: @id, @graph, sameAs, mainEntity y mainEntityOfPage<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.3</span><span>Tipos corporativos: Organization, LocalBusiness, ProfessionalService, Person, WebSite y WebPage<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.4</span><span>Tipos de contenido: Article, BlogPosting, FAQPage, BreadcrumbList e ItemList<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.5</span><span>Tipos comerciales: Product, Offer, Service, Review, AggregateRating y SoftwareApplication<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.6</span><span>Validación: válido, elegible y beneficioso no son lo mismo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.7</span><span>Implementación en WordPress y comercio electrónico<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.8</span><span>Relación real entre datos estructurados y GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">7.9</span><span>Laboratorio: generador de JSON-LD<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M08</span><span>Investigación de prompts</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m08-investigacion-prompts/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.1</span><span>Keyword research frente a prompt research<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.2</span><span>Tipología de intenciones conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.3</span><span>Jobs to Be Done y customer journey como generadores de prompts<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.4</span><span>Universos de prompts: construcción y agrupación temática<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.5</span><span>Priorización comercial y limitaciones de los datos de volumen<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.6</span><span>Muestreo representativo y diseño de baterías de prompts<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">8.7</span><span>Universos de ejemplo por sector<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M09</span><span>Estrategia de contenidos GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m09-estrategia-contenidos-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.1</span><span>Cómo se recuperan fragmentos: answer-first y contenidos autocontenidos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.2</span><span>Claridad, precisión, jerarquía semántica y formatos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.3</span><span>Datos cuantitativos, estadísticas, citas y fuentes primarias<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.4</span><span>Information gain, experiencia de primera mano y estudios propios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.5</span><span>Cobertura temática, content gaps y actualización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.6</span><span>Autoría, transparencia y contenidos generados con IA<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.7</span><span>Tipologías: servicios, fichas de producto, categorías, comparativas, guías de compra y casos de éxito<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.8</span><span>Contenidos multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.9</span><span>Optimización de contenidos existentes: antes y después<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">9.10</span><span>Sobreoptimización y nivel de evidencia de cada mejora<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B3</span><span>Estrategia y aplicación sectorial</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b3-estrategia-aplicacion-sectorial/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M10</span><span>Autoridad y reputación digital</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m10-autoridad-reputacion-digital/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.1</span><span>E-E-A-T: qué es y qué no es<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.2</span><span>Autoridad temática, autoridad de marca y métricas de terceros<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.3</span><span>Enlaces, brand mentions y menciones sin enlace<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.4</span><span>Corroboración y fuentes externas: earned media, directorios, asociaciones y medios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.5</span><span>Reseñas, foros, comunidades, Reddit, YouTube y LinkedIn<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.6</span><span>Wikipedia y Wikidata en una estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.7</span><span>Consistencia corporativa y análisis de fuentes externas de competidores<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">10.8</span><span>Metodología GEO off-page completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M11</span><span>GEO local</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m11-geo-local/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.1</span><span>SEO local aplicado a motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.2</span><span>Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.3</span><span>NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.4</span><span>Reseñas, reputación y personalización geográfica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.5</span><span>Medición de visibilidad local en motores generativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">11.6</span><span>Casos prácticos: clínica, despacho de abogados, restaurante y empresa de servicios<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M12</span><span>GEO para comercio electrónico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m12-geo-comercio-electronico/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.1</span><span>Descubrimiento de productos y búsquedas transaccionales conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.2</span><span>Datos de producto: Product, Offer, GTIN, MPN, SKU, atributos y variantes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.3</span><span>Google Merchant Center, feeds, precios, disponibilidad y políticas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.4</span><span>Reseñas, reputación del vendedor, guías de compra y categorías<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.5</span><span>Agentic commerce: agentes de compra y protocolos emergentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.6</span><span>Implementación en WooCommerce, PrestaShop y Shopify<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.7</span><span>Medición de conversiones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M13</span><span>GEO para empresas B2B e industriales</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.1</span><span>Particularidades B2B: ciclos largos, comité de compra y búsquedas técnicas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.2</span><span>Consultas sobre fabricantes, proveedores y recomendaciones industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.3</span><span>Documentación técnica: fichas, especificaciones, certificaciones, normativas, capacidades y catálogos PDF<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.4</span><span>Contenidos para ingenieros y para responsables de compras; sectores de aplicación y comparativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.5</span><span>Casos de éxito y autoridad en nichos especializados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.6</span><span>Mercados internacionales y estrategias multilingües<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.7</span><span>Captación de leads y medición comercial<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.8</span><span>Estrategias para fabricantes, distribuidores y servicios industriales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">13.9</span><span>Casos: empresas industriales españolas con distinta madurez digital<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B4</span><span>Medición e investigación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b4-medicion-e-investigacion/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M14</span><span>Análisis de competencia GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m14-analisis-competencia-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.1</span><span>Competidores GEO frente a competidores SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.2</span><span>Análisis de menciones, citaciones y recomendaciones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.3</span><span>Dominios y URLs citados, fuentes externas, cobertura temática, entidades y reputación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.4</span><span>Matrices competitivas, oportunidades y priorización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M15</span><span>Medición y analítica GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m15-medicion-analitica-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.1</span><span>Marco de métricas: AI Visibility, Mention Rate, Citation Rate, Recommendation Rate y Share of Voice<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.2</span><span>Presencia por plataforma, intención y temática; orden, sentimiento y precisión<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.3</span><span>Variabilidad y muestreo: repeticiones, tamaño de muestra e intervalos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.4</span><span>Variables de contexto y sesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.5</span><span>Tráfico procedente de IA en GA4<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.6</span><span>Search Console y análisis de logs para medición<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.7</span><span>Herramientas de seguimiento: Ahrefs Brand Radar y alternativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.8</span><span>Dashboards en Looker Studio y reporting<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M16</span><span>Automatización, APIs y MCP</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m16-automatizacion-apis-mcp/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.1</span><span>Arquitecturas de automatización GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.2</span><span>APIs de modelos de lenguaje y de búsqueda<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.3</span><span>APIs de herramientas SEO y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.4</span><span>Model Context Protocol y agentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.5</span><span>Pipeline de monitorización: extracción de menciones y citaciones y clasificación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.6</span><span>Almacenamiento, comparación histórica e informes; n8n y Make<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.7</span><span>Seguridad, protección de datos y prompt injection<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M17</span><span>Investigación científica y experimentación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m17-investigacion-cientifica-experimentacion/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.1</span><span>Lectura crítica de la investigación sobre GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.2</span><span>Diseño experimental: hipótesis, variables y grupos de control<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.3</span><span>Estadística aplicada: tamaño de muestra, significación y repetibilidad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.4</span><span>Sesgos, factores de confusión, correlación y causalidad; límites de los benchmarks<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.5</span><span>Catálogo de experimentos GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.6</span><span>Laboratorio: diseñador de experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B5</span><span>Aplicación profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b5-aplicacion-profesional/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M18</span><span>Auditoría GEO profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m18-auditoria-geo-profesional/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.1</span><span>Metodología y fases; análisis del negocio, objetivos y público<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.2</span><span>Universo de prompts, visibilidad inicial y análisis de plataformas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.3</span><span>SEO técnico y accesibilidad para crawlers<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.4</span><span>Contenidos, semántica, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.5</span><span>Autoridad externa, reputación, presencia local y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.6</span><span>Registro de hallazgos: confirmados, oportunidades e hipótesis<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.7</span><span>Priorización, roadmap, KPIs y validación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.8</span><span>Auditoría de ejemplo completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M19</span><span>Comercialización de servicios GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m19-comercializacion-servicios-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.1</span><span>Definición del servicio, alcance e integración con SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.2</span><span>Tres modalidades: auditoría inicial, servicio recurrente y SEO+GEO avanzado<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.3</span><span>Estimación de horas, costes y presupuestos orientativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.4</span><span>Equipo, procesos internos, documentación y entregables<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.5</span><span>Propuesta comercial, argumentación, cliente adecuado y riesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.6</span><span>Reporting y retorno<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M20</span><span>Proyecto final</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m20-proyecto-final/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.1</span><span>Brief del proyecto, elección de empresa y reglas de trabajo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.2</span><span>Fase 1: diagnóstico, investigación de prompts y benchmark competitivo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.3</span><span>Fase 2: auditoría técnica, análisis semántico, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.4</span><span>Fase 3: optimización de contenidos y estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.5</span><span>Fase 4: medición, dashboard, automatización y experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.6</span><span>Fase 5: roadmap 30/60/90/180, recursos y presentación ejecutiva<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.7</span><span>Rúbrica de evaluación y solución orientativa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+  <p class="nav-heading">Recursos</p>
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../simuladores/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flask-conical"></use></svg><span>Simuladores</span></a></li>
+    <li><a class="nav-link" href="../../../evaluaciones/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard-check"></use></svg><span>Evaluaciones</span></a></li>
+    <li><a class="nav-link" href="../../../biblioteca/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-library"></use></svg><span>Biblioteca</span></a></li>
+    <li><a class="nav-link" href="../../../glosario/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-a"></use></svg><span>Glosario</span></a></li>
+    <li><a class="nav-link" href="../../../plantillas/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-down"></use></svg><span>Plantillas</span></a></li>
+    <li><a class="nav-link" href="../../../proyecto-final/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg><span>Proyecto final</span></a></li>
+  </ul>
+  <p class="nav-legend"><span class="pending-dot" aria-hidden="true"></span> Lección en preparación</p>
+</nav>  <div class="sidebar-backdrop" hidden></div>
+  <main id="contenido" class="main" tabindex="-1">
+<article class="lesson">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <ol>
+      <li><a href="../../../">Inicio</a></li>
+      <li><a href="../../../bloques/b1-fundamentos-geo/">Bloque 1</a></li>
+      <li><a href="../../../modulos/m02-funcionamiento-modelos-lenguaje/">Módulo 2</a></li>
+      <li aria-current="page">Lección 2.1</li>
+    </ol>
+  </nav>
+  <header class="lesson-head">
+    <p class="eyebrow">Bloque 1 · Fundamentos del GEO &nbsp;/&nbsp; Módulo 2 · Funcionamiento de los modelos de lenguaje</p>
+    <h1><span class="lesson-code">2.1</span> IA generativa y modelos de lenguaje</h1>
+    <ul class="meta-chips" aria-label="Datos de la lección">
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span><strong>35 min</strong> · teoría 25 min, práctica 10 min</span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg><span>Dificultad: <strong>Intermedio</strong></span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"></use></svg><span>Revisada el <time datetime="2026-12-21">2026-12-21</time></span></li>
+    </ul>
+<p class="lead">Un modelo de lenguaje no consulta una base de datos ni «entiende» como una persona: estima qué token es probable que venga a continuación. Esta lección explica esa idea, cómo se pasó de contar palabras a redes neuronales y por qué un asistente no es lo mismo que un modelo base. Es la base de todo lo que veremos sobre GEO.</p>  </header>
+
+  <section class="lesson-frame" aria-labelledby="objetivos">
+    <div class="frame-col">
+      <h2 id="objetivos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg> Objetivos de aprendizaje</h2>
+      <ul class="check-list"><li>Definir qué es un modelo de lenguaje y qué significa predecir el siguiente token.</li><li>Explicar la evolución de los modelos de n-gramas a los modelos neuronales y su ventaja principal.</li><li>Distinguir un modelo base de un asistente postentrenado y de un producto con búsqueda.</li><li>Relacionar el funcionamiento probabilístico de los LLM con los límites de lo que el GEO puede prometer.</li></ul>
+    </div>
+    <div class="frame-col">
+      <h2 id="conocimientos-previos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"></use></svg> Conocimientos previos</h2>
+      <ul class="plain-list">
+<li>Lección 1.1 (qué es el GEO) y 1.2 (estudio original).</li><li>No hace falta saber programar; los fragmentos de código son opcionales.</li><li><a href="../../../modulos/m01-introduccion-generative-engine-optimization/1-1-geo-definicion-origen-terminologia/">1.1 Qué es el GEO: definición, origen y terminología</a></li><li><a href="../../../modulos/m01-introduccion-generative-engine-optimization/1-2-investigacion-original-geo-aggarwal-et/">1.2 La investigación original: GEO (Aggarwal et al., KDD 2024)</a></li>      </ul>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2 id="introduccion">Introducción</h2>
+<p>Cuando un cliente pregunta «¿por qué ChatGPT dice eso de mi empresa?», la respuesta empieza siempre por el mismo sitio: <strong>qué es y qué hace un modelo de lenguaje</strong>. Sin esa base, el GEO se convierte en una lista de trucos sin explicación.</p>
+<p>La idea central cabe en una frase: un modelo de lenguaje es un sistema que, dado un texto, <strong>estima la probabilidad de cada posible continuación</strong> y genera respuestas eligiendo continuaciones una tras otra. Todo lo demás (asistentes, búsqueda, citas) se construye encima.</p>
+<aside class="callout callout-sencillo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightbulb"></use></svg><span>Explicación sencilla</span></p>
+<p><p class="callout-title">La explicación en una línea</p></p>
+<p>Un modelo de lenguaje es un autocompletado extraordinariamente bueno: ha leído muchísimo texto y ha aprendido qué suele venir después de qué. Un asistente es ese autocompletado entrenado además para seguir instrucciones y conversar.</p>
+</aside>
+<p>Esta lección no requiere matemáticas. Las fórmulas aparecen en la explicación avanzada y son opcionales.</p>
+<h2 id="desarrollo-teorico">Desarrollo teórico</h2>
+<h3 id="modelo-lenguaje">Qué es un modelo de lenguaje</h3>
+<p>Un <strong>modelo de lenguaje</strong> asigna probabilidades a secuencias de texto. En la práctica, lo que hace es responder a esta pregunta una y otra vez: <em>dado todo lo anterior, ¿qué probabilidad tiene cada <a class="term" href="../../../glosario/#token" data-term="token">token</a> de ser el siguiente?</em></p>
+<p>Un token es la unidad con la que trabaja el modelo: a veces una palabra, a veces un fragmento de palabra o un signo (lo veremos en la lección 2.2). Para generar una respuesta, el modelo:</p>
+<ol>
+<li>Recibe el texto de entrada (la pregunta, instrucciones, documentos…).</li>
+<li>Calcula una distribución de probabilidad sobre todos los tokens de su vocabulario.</li>
+<li>Elige uno (no siempre el más probable; lección 2.6).</li>
+<li>Lo añade al texto y repite desde el paso 2.</li>
+</ol>
+<p>Esto se llama <strong>generación autorregresiva</strong>: cada token generado pasa a formar parte de la entrada para el siguiente.</p>
+<figure class="diagram"><svg viewBox="0 0 780 200" role="img" aria-labelledby="m02a-t m02a-d" xmlns="http://www.w3.org/2000/svg">
+<title id="m02a-t">Generación autorregresiva: un token cada vez</title>
+<desc id="m02a-d">Cinco pasos que se repiten: el texto de entrada se tokeniza, cada token se convierte en un vector, las capas Transformer calculan una distribución de probabilidad sobre el vocabulario, se elige un token mediante una estrategia de decodificación y ese token se añade a la entrada para calcular el siguiente.</desc>
+<defs><marker id="m02a-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrowhead"/></marker></defs>
+<rect class="dg-box" x="10.0" y="14" width="128.0" height="146" rx="10"/>
+<text class="dg-step" x="74.0" y="36" text-anchor="middle">1</text>
+<text class="dg-title" x="74.0" y="58" text-anchor="middle">Texto de</text>
+<text class="dg-title" x="74.0" y="76" text-anchor="middle">entrada</text>
+<text class="dg-small" x="74.0" y="96" text-anchor="middle">instrucciones,</text>
+<text class="dg-small" x="74.0" y="112" text-anchor="middle">conversación,</text>
+<text class="dg-small" x="74.0" y="128" text-anchor="middle">documentos</text>
+<line class="dg-arrow" x1="140.0" y1="87.0" x2="164.0" y2="87.0" marker-end="url(#m02a-arr)"/>
+<rect class="dg-box" x="168.0" y="14" width="128.0" height="146" rx="10"/>
+<text class="dg-step" x="232.0" y="36" text-anchor="middle">2</text>
+<text class="dg-title" x="232.0" y="58" text-anchor="middle">Tokens</text>
+<text class="dg-small" x="232.0" y="78" text-anchor="middle">el texto se</text>
+<text class="dg-small" x="232.0" y="94" text-anchor="middle">divide en</text>
+<text class="dg-small" x="232.0" y="110" text-anchor="middle">unidades del</text>
+<text class="dg-small" x="232.0" y="126" text-anchor="middle">vocabulario</text>
+<line class="dg-arrow" x1="298.0" y1="87.0" x2="322.0" y2="87.0" marker-end="url(#m02a-arr)"/>
+<rect class="dg-box" x="326.0" y="14" width="128.0" height="146" rx="10"/>
+<text class="dg-step" x="390.0" y="36" text-anchor="middle">3</text>
+<text class="dg-title" x="390.0" y="58" text-anchor="middle">Vectores y</text>
+<text class="dg-title" x="390.0" y="76" text-anchor="middle">capas</text>
+<text class="dg-small" x="390.0" y="96" text-anchor="middle">embeddings y</text>
+<text class="dg-small" x="390.0" y="112" text-anchor="middle">atención en</text>
+<text class="dg-small" x="390.0" y="128" text-anchor="middle">decenas de capas</text>
+<line class="dg-arrow" x1="456.0" y1="87.0" x2="480.0" y2="87.0" marker-end="url(#m02a-arr)"/>
+<rect class="dg-box-hl" x="484.0" y="14" width="128.0" height="146" rx="10"/>
+<text class="dg-step" x="548.0" y="36" text-anchor="middle">4</text>
+<text class="dg-title" x="548.0" y="58" text-anchor="middle">Probabilidades</text>
+<text class="dg-small" x="548.0" y="78" text-anchor="middle">una puntuación</text>
+<text class="dg-small" x="548.0" y="94" text-anchor="middle">para cada token</text>
+<text class="dg-small" x="548.0" y="110" text-anchor="middle">posible</text>
+<line class="dg-arrow" x1="614.0" y1="87.0" x2="638.0" y2="87.0" marker-end="url(#m02a-arr)"/>
+<rect class="dg-box-hl" x="642.0" y="14" width="128.0" height="146" rx="10"/>
+<text class="dg-step" x="706.0" y="36" text-anchor="middle">5</text>
+<text class="dg-title" x="706.0" y="58" text-anchor="middle">Elegir y</text>
+<text class="dg-title" x="706.0" y="76" text-anchor="middle">añadir</text>
+<text class="dg-small" x="706.0" y="96" text-anchor="middle">se elige un token</text>
+<text class="dg-small" x="706.0" y="112" text-anchor="middle">y vuelve a la</text>
+<text class="dg-small" x="706.0" y="128" text-anchor="middle">entrada</text>
+</svg>
+</figure>
+
+<aside class="callout callout-concepto">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightbulb"></use></svg><span>Concepto fundamental</span></p>
+<p><p class="callout-title">Modelo de lenguaje grande (LLM)</p></p>
+<p>Un <a class="term" href="../../../glosario/#llm" data-term="llm">LLM</a> es un modelo de lenguaje con miles de millones de parámetros, entrenado con cantidades enormes de texto. GPT-3, por ejemplo, tenía 175.000 millones de parámetros (Brown et al., 2020). Los parámetros son los números internos que el entrenamiento ajusta; no son «datos guardados», sino pesos que codifican regularidades del texto.</p>
+</aside>
+<h3 id="contar-palabras-redes-neuronales">De contar palabras a redes neuronales</h3>
+<p>Los primeros modelos de lenguaje estadísticos eran <strong>n-gramas</strong>: contaban con qué frecuencia aparece cada palabra después de las <em>n − 1</em> anteriores. Si en un corpus «naves» va seguida de «industriales» dos de cada tres veces, el modelo asigna 0,67 a esa continuación.</p>
+<p>El problema de los n-gramas es que <strong>no generalizan</strong>: si nunca vieron «para oficinas», le asignan probabilidad cero, aunque «oficinas» se parezca mucho a «naves» o «viviendas» en ese contexto. Bengio et al. (2003) lo llamaron la <em>maldición de la dimensionalidad</em>: casi cualquier frase nueva contiene combinaciones nunca vistas.</p>
+<p>Su propuesta fue un <strong>modelo neuronal</strong> que aprende a la vez:</p>
+<ul>
+<li>Una <strong>representación distribuida</strong> de cada palabra (un vector de números, lo que hoy llamamos <a class="term" href="../../../glosario/#embedding" data-term="embedding">embedding</a>).</li>
+<li>Una función que calcula la probabilidad de la siguiente palabra a partir de esos vectores.</li>
+</ul>
+<p>Como las palabras parecidas acaban con vectores parecidos, una frase nueva formada por palabras «similares» a otras conocidas recibe una probabilidad razonable. Esa es la idea que, con muchísima más escala y una arquitectura distinta (el <a class="term" href="../../../glosario/#transformer" data-term="transformer">Transformer</a>, lección 2.4), sustenta los LLM actuales.</p>
+<aside class="callout callout-pregunta">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pregunta para reflexionar</span></p>
+<p class="callout-title">Si un modelo de n-gramas nunca ha visto «estructuras de aluminio», ¿qué probabilidad le asigna? ¿Y un modelo neuronal?</p>
+<details class="reveal reveal-respuesta">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Ver respuesta razonada</span></summary>
+<p>El n-grama puro le asigna cero (o una probabilidad muy pequeña si usa técnicas de suavizado). El modelo neuronal puede asignarle una probabilidad razonable si «aluminio» tiene una representación parecida a «acero» o «madera», que sí ha visto en ese contexto. Es la diferencia entre memorizar combinaciones y generalizar a partir de similitudes.</p>
+</details>
+</aside>
+<h3 id="modelo-base-asistente-producto">Modelo base, asistente y producto</h3>
+<p>Esta distinción es esencial para el GEO y se confunde constantemente:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué es</th>
+<th>Qué hace</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modelo base</strong></td>
+<td>Resultado del <a class="term" href="../../../glosario/#preentrenamiento" data-term="preentrenamiento">preentrenamiento</a></td>
+<td>Continúa texto; no sigue instrucciones de forma fiable</td>
+<td>GPT-3 original</td>
+</tr>
+<tr>
+<td><strong>Asistente</strong></td>
+<td>Modelo base + <a class="term" href="../../../glosario/#postentrenamiento" data-term="postentrenamiento">postentrenamiento</a></td>
+<td>Sigue instrucciones, conversa, rechaza ciertas peticiones</td>
+<td>Modelos de chat de cualquier proveedor</td>
+</tr>
+<tr>
+<td><strong>Producto</strong></td>
+<td>Asistente + sistemas alrededor</td>
+<td>Busca en la web, cita fuentes, recuerda preferencias, usa herramientas</td>
+<td>ChatGPT con búsqueda, Perplexity, AI Overviews</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ouyang et al. (2022) mostraron el peso del postentrenamiento: en sus evaluaciones humanas, un modelo de 1.300 millones de parámetros ajustado con instrucciones y preferencias (InstructGPT) se prefirió al GPT-3 base de 175.000 millones.</p>
+<p>Para el GEO, la capa que más importa es la tercera: <strong>el producto</strong>. Es el producto el que decide si busca en la web, qué páginas recupera y cuáles cita. El modelo aporta la capacidad de leer y redactar; el sistema de búsqueda aporta las fuentes.</p>
+<aside class="callout callout-advertencia">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Advertencia</span></p>
+<p><p class="callout-title">No confundas el modelo con el producto</p></p>
+<p>«ChatGPT» no es un modelo: es un producto que usa varios modelos y, según la consulta, búsqueda web. Cuando un cliente dice «ChatGPT no nos menciona», la primera pregunta es: ¿en qué modo, con qué modelo y con búsqueda o sin ella? Lo veremos en detalle en las lecciones 2.8 y 2.9 y en el módulo 4.</p>
+</aside>
+<h2 id="explicacion-tecnica-avanzada">Explicación técnica avanzada</h2>
+<aside class="callout callout-tecnico">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg><span>Explicación técnica avanzada</span></p>
+<p><p class="callout-title">Formulación probabilística</p></p>
+<p>Un modelo de lenguaje autorregresivo factoriza la probabilidad de una secuencia de tokens <em>x₁ … xₙ</em> como producto de probabilidades condicionadas:</p>
+<p>P(x₁, …, xₙ) = ∏ P(xᵢ | x₁, …, xᵢ₋₁)</p>
+<p>El entrenamiento ajusta los parámetros θ para maximizar la verosimilitud del corpus, o lo que es lo mismo, minimizar la <strong>entropía cruzada</strong> media: −(1/N) Σ log P_θ(xᵢ | x&lt;ᵢ). Es aprendizaje <strong>autosupervisado</strong>: la «etiqueta» de cada posición es simplemente el token que viene después en el texto real, así que no hace falta anotar nada a mano.</p>
+<p>La salida de la red en cada posición es un vector de <strong>logits</strong> (una puntuación por cada token del vocabulario, típicamente decenas de miles a cientos de miles). La función softmax los convierte en probabilidades: P(token k) = e^{zₖ} / Σⱼ e^{zⱼ}.</p>
+</aside>
+<p>Tres consecuencias técnicas que conviene interiorizar:</p>
+<ol>
+<li><strong>El modelo no tiene una «tabla de hechos».</strong> Lo que sabe está distribuido en los parámetros. No se puede «actualizar un dato» de una empresa editando una fila. Por eso el conocimiento se modifica reentrenando o, mucho más a menudo, aportando información en el contexto (recuperación).</li>
+<li><strong>La salida es una distribución, no una respuesta única.</strong> Una misma pregunta tiene muchas continuaciones posibles con distinta probabilidad. La estrategia de decodificación decide cuál se produce (lección 2.6).</li>
+<li><strong>Aprendizaje en contexto.</strong> Brown et al. (2020) mostraron que un modelo base suficientemente grande puede resolver tareas nuevas con solo ver instrucciones y unos ejemplos en la entrada, sin actualizar parámetros. Esta capacidad es la que aprovechan los sistemas RAG: el modelo lee los documentos recuperados y los usa para responder.</li>
+</ol>
+<aside class="callout callout-evidencia">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-microscope"></use></svg><span>Evidencia</span><span class="evidence-badge ev-B" title="Nivel de evidencia B">Evidencia B</span></p>
+<p><p class="callout-title">Lo que sabemos y lo que no sobre los modelos comerciales</p></p>
+<p>La formulación autorregresiva y la arquitectura Transformer están publicadas y son comunes a los grandes modelos generativos conocidos. Lo que los proveedores <strong>no</strong> publican con detalle es el tamaño exacto, la composición de los datos y el proceso completo de postentrenamiento de sus modelos actuales. Anthropic, por ejemplo, describe sus datos de entrenamiento en términos generales (información pública de Internet, conjuntos de datos públicos y privados, datos sintéticos) en su Transparency Hub (consulta 21-12-2026).</p>
+</aside>
+<h2 id="diagramas-visualizaciones">Diagramas y visualizaciones</h2>
+<p>El diagrama de la sección anterior resume el bucle de generación. Fíjate en los pasos resaltados: <strong>las probabilidades</strong> y <strong>elegir y añadir</strong>. Es ahí donde aparecen la variabilidad (lección 2.6) y la posibilidad de errores que se arrastran: si un token inicial es incorrecto, los siguientes se calculan a partir de él.</p>
+<aside class="callout callout-analogia">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightbulb"></use></svg><span>Analogía</span></p>
+<p><p class="callout-title">El autocompletado del móvil, a escala</p></p>
+<p>El teclado del móvil sugiere la siguiente palabra a partir de las anteriores. Un LLM hace lo mismo, pero teniendo en cuenta miles o cientos de miles de tokens de contexto, con una representación mucho más rica del significado y tras haber «leído» una fracción enorme del texto disponible. La analogía falla en algo importante: el LLM, además, ha sido ajustado para comportarse como un asistente útil, algo que el teclado no hace.</p>
+</aside>
+<h2 id="ejemplos">Ejemplos</h2>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Un modelo de bigramas con fichas de producto (simulación educativa)</p></p>
+<p>Tomamos cuatro frases de un fabricante ficticio y contamos qué palabra sigue a cada una:</p>
+<ul>
+<li>«fabricamos estructuras metálicas para naves industriales»</li>
+<li>«fabricamos cubiertas metálicas para naves agrícolas»</li>
+<li>«montamos estructuras metálicas para naves industriales»</li>
+<li>«fabricamos estructuras de madera para viviendas»</li>
+</ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Palabra</th>
+<th>Continuaciones observadas</th>
+<th>Probabilidad estimada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fabricamos</td>
+<td>estructuras (2), cubiertas (1)</td>
+<td>0,67 / 0,33</td>
+</tr>
+<tr>
+<td>naves</td>
+<td>industriales (2), agrícolas (1)</td>
+<td>0,67 / 0,33</td>
+</tr>
+<tr>
+<td>para</td>
+<td>naves (3), viviendas (1)</td>
+<td>0,75 / 0,25</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si preguntamos por «para oficinas», el modelo no la ha visto nunca: probabilidad cero. Un modelo neuronal podría generalizar porque «oficinas» se parece a «viviendas» o «naves».</p>
+</aside>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Mismo modelo, distinto comportamiento (caso ilustrativo)</p></p>
+<p>Si escribes «La empresa Cortafuegos Delta fabrica» en un modelo base, lo más probable es que <strong>continúe la frase</strong> con algo verosímil (y quizá inventado). Si escribes «¿Qué fabrica Cortafuegos Delta?» en un asistente sin búsqueda, intentará <strong>responder</strong>, y si no tiene información puede reconocerlo o inventar (lección 2.8). En un producto con búsqueda, puede <strong>buscar</strong> y responder citando una página. Tres comportamientos, mismo principio de base.</p>
+</aside>
+<h2 id="aplicaciones-profesionales">Aplicaciones profesionales</h2>
+<ul>
+<li><strong>Explicar al cliente por qué no hay «posiciones» fijas.</strong> La respuesta de un asistente es una muestra de una distribución condicionada por el contexto. Eso justifica medir con muchas consultas y repeticiones (módulo 15).</li>
+<li><strong>Separar diagnósticos.</strong> Ante una respuesta errónea sobre una marca, la pregunta clave es si procede del conocimiento del modelo o de páginas recuperadas. Las acciones son distintas (lección 2.9).</li>
+<li><strong>Calibrar expectativas.</strong> El GEO no «programa» al modelo. Actúa sobre lo que el sistema puede encontrar y leer (y, a largo plazo y sin garantías, sobre lo que futuros modelos puedan aprender).</li>
+<li><strong>Evaluar herramientas.</strong> Una herramienta que promete «saber qué piensa el modelo de tu marca» con una sola consulta no mide una distribución. Pide su metodología.</li>
+</ul>
+<aside class="callout callout-aplicacion">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg><span>Aplicación profesional</span></p>
+<p><p class="callout-title">Guion de 60 segundos para un comité de dirección</p></p>
+<p>«Los asistentes de IA no buscan su empresa en una base de datos: generan texto palabra a palabra según lo que han aprendido y, cuando buscan en Internet, según las páginas que encuentran en ese momento. Nuestro trabajo consiste en que esas páginas existan, sean accesibles, digan claramente lo que hacen y estén respaldadas por terceros. No podemos garantizar qué dirá el asistente, pero sí medir cómo evoluciona con muchas consultas.»</p>
+</aside>
+<h2 id="ejemplos-implementacion">Ejemplos de implementación</h2>
+<p>En un proyecto real, esta lección se traduce en tres entregables sencillos:</p>
+<ol>
+<li><strong>Glosario para el cliente</strong>: una página con modelo base, asistente, producto, búsqueda, cita. Evita malentendidos en las reuniones.</li>
+<li><strong>Ficha de cada motor</strong>: para cada producto que importe al cliente, anota si busca en la web, cómo muestra las fuentes y en qué fecha lo comprobaste (módulo 4).</li>
+<li><strong>Protocolo de prueba</strong>: cada consulta se registra con producto, modo (con o sin búsqueda), fecha y número de repeticiones. Sin estos datos, una captura de pantalla no es una prueba.</li>
+</ol>
+<h2 id="fragmentos-codigo">Fragmentos de código</h2>
+<p>Este programa construye el modelo de bigramas del ejemplo. Puedes ejecutarlo con Python 3 sin instalar nada.</p>
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span><span class="p">,</span> <span class="n">defaultdict</span>
+
+<span class="n">corpus</span> <span class="o">=</span> <span class="s2">"""fabricamos estructuras metálicas para naves industriales .</span>
+<span class="s2">fabricamos cubiertas metálicas para naves agrícolas .</span>
+<span class="s2">montamos estructuras metálicas para naves industriales .</span>
+<span class="s2">fabricamos estructuras de madera para viviendas ."""</span>
+
+<span class="n">pares</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="n">Counter</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">frase</span> <span class="ow">in</span> <span class="n">corpus</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">):</span>
+    <span class="n">tokens</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"&lt;inicio&gt;"</span><span class="p">]</span> <span class="o">+</span> <span class="n">frase</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">tokens</span><span class="p">,</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
+        <span class="n">pares</span><span class="p">[</span><span class="n">a</span><span class="p">][</span><span class="n">b</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">siguiente</span><span class="p">(</span><span class="n">palabra</span><span class="p">):</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">pares</span><span class="p">[</span><span class="n">palabra</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">w</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">c</span> <span class="o">/</span> <span class="n">total</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">pares</span><span class="p">[</span><span class="n">palabra</span><span class="p">]</span><span class="o">.</span><span class="n">most_common</span><span class="p">()}</span>
+
+<span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"&lt;inicio&gt;"</span><span class="p">,</span> <span class="s2">"fabricamos"</span><span class="p">,</span> <span class="s2">"metálicas"</span><span class="p">,</span> <span class="s2">"naves"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="s2">"→"</span><span class="p">,</span> <span class="n">siguiente</span><span class="p">(</span><span class="n">w</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"¿Ha visto «para oficinas»?"</span><span class="p">,</span> <span class="s2">"oficinas"</span> <span class="ow">in</span> <span class="n">pares</span><span class="p">[</span><span class="s2">"para"</span><span class="p">])</span>
+</code></pre></div></div>
+
+<p>Salida:</p>
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code>&lt;inicio&gt; → {'fabricamos': 0.75, 'montamos': 0.25}
+fabricamos → {'estructuras': 0.67, 'cubiertas': 0.33}
+metálicas → {'para': 1.0}
+naves → {'industriales': 0.67, 'agrícolas': 0.33}
+¿Ha visto «para oficinas»? False
+</code></pre></div></div>
+
+<p>Fíjate en que «metálicas» va seguida de «para» con probabilidad 1: el modelo ha memorizado un patrón de su pequeño corpus. Los LLM también reflejan los patrones frecuentes de sus datos, a una escala incomparablemente mayor.</p>
+<h2 id="comparativas">Comparativas</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>n-gramas</th>
+<th>Modelo neuronal temprano (Bengio, 2003)</th>
+<th>LLM actual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contexto</td>
+<td><em>n − 1</em> palabras (2–5)</td>
+<td>Ventana fija pequeña</td>
+<td>Miles a millones de tokens</td>
+</tr>
+<tr>
+<td>Representación</td>
+<td>Palabras como símbolos</td>
+<td>Vectores aprendidos</td>
+<td>Vectores contextuales en muchas capas</td>
+</tr>
+<tr>
+<td>Secuencias no vistas</td>
+<td>Probabilidad cero o suavizada</td>
+<td>Generaliza por similitud</td>
+<td>Generaliza y sigue instrucciones</td>
+</tr>
+<tr>
+<td>Conocimiento del mundo</td>
+<td>Ninguno útil</td>
+<td>Muy limitado</td>
+<td>Amplio pero desigual y con fecha de corte</td>
+</tr>
+<tr>
+<td>Uso en GEO</td>
+<td>Ninguno</td>
+<td>Interés histórico</td>
+<td>Núcleo de los motores generativos</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Modelo base</th>
+<th>Asistente</th>
+<th>Producto con búsqueda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Sigue instrucciones?</td>
+<td>Poco fiable</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>¿Información posterior a la fecha de corte?</td>
+<td>No</td>
+<td>No</td>
+<td>Sí, si recupera páginas</td>
+</tr>
+<tr>
+<td>¿Cita fuentes?</td>
+<td>No</td>
+<td>No verificables</td>
+<td>Puede citar páginas</td>
+</tr>
+<tr>
+<td>¿Dónde actúa el GEO?</td>
+<td>—</td>
+<td>Solo a largo plazo (datos de entrenamiento)</td>
+<td>Recuperación y selección de fuentes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="errores-habituales">Errores habituales</h2>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">«El modelo busca mi empresa en su base de datos»</p></p>
+<p>No hay base de datos de empresas dentro del modelo. Hay parámetros que reflejan regularidades del texto de entrenamiento y, en los productos con búsqueda, un sistema de recuperación aparte.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Tratar una respuesta como si fuera la respuesta</p></p>
+<p>Una consulta es una muestra. Sacar conclusiones («ya no nos recomienda») de una sola respuesta es como medir el posicionamiento con una sola búsqueda desde un único dispositivo.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Mezclar modelo y producto en los informes</p></p>
+<p>«Gemini dice…» puede referirse a la aplicación Gemini, a AI Overviews, a AI Mode o a la API. Son sistemas distintos con fuentes distintas.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Pensar que más parámetros significa que «sabe» de todas las empresas</p></p>
+<p>El conocimiento de entidades poco frecuentes es irregular incluso en modelos grandes (lección 2.8).</p>
+</aside>
+<h2 id="mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</h2>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Los LLM entienden tu web como una persona»</p></p>
+<p><strong>Nivel D.</strong> «Entender» no tiene una definición operativa en esta afirmación. Lo comprobable es que los modelos procesan el texto que reciben y producen continuaciones útiles con frecuencia, y que se equivocan de formas que una persona no lo haría. Trabaja con lo comprobable: qué texto llega al modelo y qué produce.</p>
+</aside>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Si optimizas el texto para el modelo, el modelo te elegirá»</p></p>
+<p><strong>Nivel D</strong> como afirmación general. El estudio GEO (lección 1.2) midió mejoras de visibilidad en un motor experimental, no garantías. Además, en los productos reales la selección depende también de la recuperación, que actúa antes que el modelo.</p>
+</aside>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Los modelos son simples loros estadísticos, así que el contenido da igual»</p></p>
+<p><strong>Nivel D</strong> en su versión extrema. Que el mecanismo sea probabilístico no significa que el contenido de entrada no influya: los experimentos de RAG (Lewis et al., 2020) y del propio estudio GEO muestran que lo que el modelo lee cambia lo que responde.</p>
+</aside>
+<h2 id="ejercicio-practico">Ejercicio práctico</h2>
+<aside class="callout callout-ejercicio">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pencil"></use></svg><span>Ejercicio</span></p>
+<p><p class="callout-title">Clasifica estas situaciones</p></p>
+<p>Para cada caso, indica si el comportamiento se explica principalmente por el <strong>modelo base</strong>, por el <strong>postentrenamiento</strong> o por el <strong>producto</strong> (búsqueda y sistemas alrededor):</p>
+<ol>
+<li>Un asistente cita una página publicada hace dos días.</li>
+<li>Un asistente se niega a dar instrucciones peligrosas.</li>
+<li>Un modelo, sin búsqueda, describe correctamente a una multinacional conocida.</li>
+<li>Un asistente responde con una lista numerada aunque nadie la ha pedido.</li>
+<li>Al preguntar dos veces lo mismo, la segunda respuesta menciona una marca distinta.</li>
+</ol>
+<details class="reveal reveal-pista">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pista</span></summary>
+<p>Pregúntate: ¿necesita información posterior al entrenamiento? ¿Es un estilo o una norma de comportamiento? ¿Es una propiedad del muestreo?</p>
+</details>
+<details class="reveal reveal-solucion">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Solución razonada</span></summary>
+<ol>
+<li><strong>Producto</strong>: información posterior a la fecha de corte solo puede llegar por recuperación.</li>
+<li><strong>Postentrenamiento</strong>: las normas de comportamiento se aprenden en el ajuste con instrucciones y preferencias.</li>
+<li><strong>Modelo (preentrenamiento)</strong>: una entidad muy presente en los datos de entrenamiento suele quedar bien representada.</li>
+<li><strong>Postentrenamiento</strong> (estilo aprendido), aunque las instrucciones de sistema del producto también pueden influir.</li>
+<li><strong>Muestreo</strong> del modelo, y en productos con búsqueda, también posibles diferencias en las páginas recuperadas. Lo veremos en la lección 2.6.</li>
+</ol>
+</details>
+</aside>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Un modelo de lenguaje estima la probabilidad del siguiente token y genera texto <strong>token a token</strong> (generación autorregresiva).</li>
+<li>Los modelos neuronales superaron a los n-gramas porque <strong>generalizan por similitud</strong> gracias a representaciones distribuidas.</li>
+<li>Un <strong>modelo base</strong> continúa texto; un <strong>asistente</strong> sigue instrucciones gracias al postentrenamiento; un <strong>producto</strong> añade búsqueda, citas y herramientas.</li>
+<li>El GEO actúa sobre todo en el nivel de <strong>producto</strong>: lo que el sistema puede recuperar y leer.</li>
+<li>La salida es una <strong>distribución</strong>: una sola respuesta no es una medición.</li>
+</ul>
+
+    <h2 id="evaluacion">Preguntas de evaluación</h2>
+    <p>Responde y comprueba cada pregunta. Verás por qué la respuesta correcta lo es y por qué fallan las alternativas. Nada de lo que respondas se guarda: al recargar la página, la evaluación empieza de cero.</p>
+    <div class="quiz-mount" data-quiz="page"></div>
+
+    <h2 id="profundizar-ia">Profundizar con IA (opcional)</h2>
+    <div class="ia-mount"></div>
+
+    <h2 id="conceptos-fundamentales">Conceptos fundamentales</h2>
+    <dl class="concept-list">
+      <div><dt><a href="../../../glosario/#llm">Modelo de lenguaje grande</a></dt><dd>Red neuronal entrenada con enormes cantidades de texto para predecir el siguiente token de una secuencia; sobre esa capacidad se construyen los asistentes conversacionales.</dd></div>
+      <div><dt><a href="../../../glosario/#token">Token</a></dt><dd>Unidad mínima en que se divide un texto para procesarlo: una palabra, parte de una palabra o un signo.</dd></div>
+      <div><dt><a href="../../../glosario/#transformer">Transformer</a></dt><dd>Arquitectura de red neuronal en la que cada token construye su representación «mirando» a los demás mediante atención. Es la base de los LLM actuales.</dd></div>
+      <div><dt><a href="../../../glosario/#preentrenamiento">Preentrenamiento</a></dt><dd>Primera fase del entrenamiento de un LLM: aprender a predecir el siguiente token con una cantidad enorme de texto general.</dd></div>
+      <div><dt><a href="../../../glosario/#postentrenamiento">Postentrenamiento</a></dt><dd>Fases posteriores al preentrenamiento que convierten un modelo base en un asistente: ajuste con instrucciones y con preferencias humanas.</dd></div>
+      <div><dt><a href="../../../glosario/#motor-generativo">Motor generativo</a></dt><dd>Sistema que responde a una consulta redactando una respuesta propia con un modelo de lenguaje, normalmente a partir de documentos recuperados, en lugar de devolver solo una lista de enlaces.</dd></div>
+    </dl>
+
+    <h2 id="nivel-evidencia">Nivel de evidencia de las afirmaciones principales</h2>
+    <div class="table-wrap" tabindex="0">
+      <table class="evidence-table">
+        <thead><tr><th scope="col">Afirmación</th><th scope="col">Nivel</th><th scope="col">Tipo</th><th scope="col">Fuentes</th></tr></thead>
+        <tbody>
+          <tr><td>Los LLM generativos actuales se entrenan para predecir el siguiente token de una secuencia y generan texto token a token.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación técnica y artículos de los propios desarrolladores</td><td><a href="#fuente-S038">Brown et al., 2020</a>, <a href="#fuente-S031">Vaswani et al., 2017</a></td></tr>
+          <tr><td>Las representaciones distribuidas permiten a un modelo neuronal asignar probabilidad a secuencias que no ha visto, a diferencia de los n-gramas.</td><td><span class="evidence-badge ev-B">B</span></td><td>Artículo académico revisado (JMLR, 2003)</td><td><a href="#fuente-S037">Bengio et al., 2003</a></td></tr>
+          <tr><td>Un modelo base grande puede resolver tareas nuevas a partir de instrucciones y ejemplos en el texto, sin reentrenarse.</td><td><span class="evidence-badge ev-B">B</span></td><td>Artículo académico (NeurIPS 2020)</td><td><a href="#fuente-S038">Brown et al., 2020</a></td></tr>
+          <tr><td>El postentrenamiento con instrucciones y preferencias humanas hace que un modelo pequeño sea preferido a uno base mucho mayor.</td><td><span class="evidence-badge ev-B">B</span></td><td>Artículo académico de OpenAI (NeurIPS 2022), un caso concreto</td><td><a href="#fuente-S039">Ouyang et al., 2022</a></td></tr>
+          <tr><td>Un LLM «entiende» el contenido de una web igual que una persona.</td><td><span class="evidence-badge ev-D">D</span></td><td>Afirmación frecuente en divulgación comercial, sin definición operativa ni evidencia</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend-evidence"><span class="evidence-badge ev-A">A</span> Confirmado oficialmente · <span class="evidence-badge ev-B">B</span> Respaldado por evidencia empírica · <span class="evidence-badge ev-C">C</span> Hipótesis razonable · <span class="evidence-badge ev-D">D</span> Especulación o evidencia insuficiente</p>
+
+    <h2 id="fuentes">Fuentes bibliográficas</h2>
+    <ol class="source-list">
+      <li id="fuente-S037">
+        <p class="src-title"><a href="https://www.jmlr.org/papers/v3/bengio03a.html" rel="noopener noreferrer" target="_blank">A Neural Probabilistic Language Model<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Yoshua Bengio, Réjean Ducharme, Pascal Vincent, Christian Jauvin · Journal of Machine Learning Research, 3, 1137–1155 · 2003-02 · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> Las representaciones distribuidas permiten asignar probabilidad alta a secuencias no vistas formadas por palabras similares; supera a los n-gramas en dos corpus.</p>
+        <p><strong>Limitaciones:</strong> Modelo pequeño y de contexto fijo; interés histórico y conceptual.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S038">
+        <p class="src-title"><a href="https://arxiv.org/abs/2005.14165" rel="noopener noreferrer" target="_blank">Language Models are Few-Shot Learners<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Tom B. Brown, Benjamin Mann, Nick Ryder et al. (37 autores) · OpenAI (NeurIPS 2020) · 2020-05-28 (v1) · 2020-07-22 (v4) · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> Un modelo base grande puede realizar tareas nuevas a partir de instrucciones y ejemplos en el texto de entrada, sin actualizar sus parámetros.</p>
+        <p><strong>Limitaciones:</strong> Modelo base sin postentrenamiento para seguir instrucciones; los autores señalan problemas metodológicos por entrenar con corpus web.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S031">
+        <p class="src-title"><a href="https://arxiv.org/abs/1706.03762" rel="noopener noreferrer" target="_blank">Attention Is All You Need<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin · Google Brain / Google Research (NeurIPS 2017) · 2017-06-12 (v1) · 2023-08-02 (v7) · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> Atención por producto escalar escalado, atención multi-cabeza y codificación posicional; 28,4 BLEU en WMT 2014 inglés-alemán y 41,8 en inglés-francés tras 3,5 días de entrenamiento en 8 GPU.</p>
+        <p><strong>Limitaciones:</strong> Evaluado en traducción automática, no en modelos generativos de propósito general; la arquitectura original es codificador-decodificador.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S039">
+        <p class="src-title"><a href="https://arxiv.org/abs/2203.02155" rel="noopener noreferrer" target="_blank">Training language models to follow instructions with human feedback<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Long Ouyang, Jeff Wu, Xu Jiang, Diogo Almeida et al. (20 autores) · OpenAI (NeurIPS 2022) · 2022-03-04 · <span class="evidence-badge ev-B">B</span></p>
+        <p><strong>Respalda:</strong> En evaluaciones humanas, InstructGPT de 1.300 millones de parámetros se prefirió a GPT-3 de 175.000 millones; mejora la veracidad y reduce la toxicidad.</p>
+        <p><strong>Limitaciones:</strong> Proceso de 2022; los proveedores no publican con detalle sus procesos actuales.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S045">
+        <p class="src-title"><a href="https://www.anthropic.com/transparency" rel="noopener noreferrer" target="_blank">Anthropic Transparency Hub: Model Report<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Anthropic · Anthropic · Consulta 2026-12-21 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Cada modelo tiene una fecha de corte de conocimiento hasta la que su conocimiento es más amplio y fiable; los datos de entrenamiento combinan información pública de Internet, conjuntos de datos públicos y privados, y datos sintéticos.</p>
+        <p><strong>Limitaciones:</strong> Descripción general: no permite saber si una web concreta está en los datos de entrenamiento.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+    </ol>
+
+    <h2 id="fecha-revision">Fecha de última revisión</h2>
+    <p>Contenido revisado el <time datetime="2026-12-21">2026-12-21</time>. Esta lección contiene información de <strong>caducidad baja</strong>.</p>
+
+    <h2 id="relacionadas">Contenidos relacionados</h2>
+    <ul class="related-list">
+<li><a href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-2-tokens-tokenizacion/">2.2 Tokens y tokenización</a></li><li><a href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-4-arquitectura-transformer-mecanismo-atencion/">2.4 Arquitectura Transformer y mecanismo de atención</a></li><li><a href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-5-preentrenamiento-fine-tuning-postentrenamiento/">2.5 Preentrenamiento, fine-tuning y postentrenamiento</a></li><li><a href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-6-inferencia-decodificacion-temperatura-variabilidad/">2.6 Inferencia: decodificación, temperatura y variabilidad</a></li><li><a href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-8-conocimiento-parametrico-informacion-recuperada-alucinaciones/">2.8 Conocimiento paramétrico, información recuperada y alucinaciones</a></li>    </ul>
+  </div>
+
+  <nav class="pager" aria-label="Lecciones anterior y siguiente">
+<a class="pager-link prev" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-7-mercado-oportunidades-limitaciones-falsas-promesas/" rel="prev"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg><span><small>Anterior</small>1.7 Mercado, oportunidades, limitaciones y falsas promesas</span></a><a class="pager-link next" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-2-tokens-tokenizacion/" rel="next"><span><small>Siguiente</small>2.2 Tokens y tokenización</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></a>  </nav>
+</article>
+<script type="application/json" id="page-terms">{"embedding": {"def": "Lista de n\u00fameros (vector) que representa un texto, una palabra o una entidad de forma que los significados parecidos quedan cerca.", "term": "Embedding"}, "llm": {"def": "Red neuronal entrenada con enormes cantidades de texto para predecir el siguiente token de una secuencia; sobre esa capacidad se construyen los asistentes conversacionales.", "term": "Modelo de lenguaje grande"}, "motor-generativo": {"def": "Sistema que responde a una consulta redactando una respuesta propia con un modelo de lenguaje, normalmente a partir de documentos recuperados, en lugar de devolver solo una lista de enlaces.", "term": "Motor generativo"}, "postentrenamiento": {"def": "Fases posteriores al preentrenamiento que convierten un modelo base en un asistente: ajuste con instrucciones y con preferencias humanas.", "term": "Postentrenamiento"}, "preentrenamiento": {"def": "Primera fase del entrenamiento de un LLM: aprender a predecir el siguiente token con una cantidad enorme de texto general.", "term": "Preentrenamiento"}, "token": {"def": "Unidad m\u00ednima en que se divide un texto para procesarlo: una palabra, parte de una palabra o un signo.", "term": "Token"}, "transformer": {"def": "Arquitectura de red neuronal en la que cada token construye su representaci\u00f3n \u00abmirando\u00bb a los dem\u00e1s mediante atenci\u00f3n. Es la base de los LLM actuales.", "term": "Transformer"}}</script>
+<script type="application/json" id="ia-context">{"block": "Fundamentos del GEO", "concepts": ["Modelo de lenguaje grande", "Token", "Transformer", "Preentrenamiento", "Postentrenamiento", "Motor generativo"], "course": "GEO Academy", "lesson": "Lecci\u00f3n 2.1. IA generativa y modelos de lenguaje", "module": "M\u00f3dulo 2. Funcionamiento de los modelos de lenguaje", "objectives": ["Definir qu\u00e9 es un modelo de lenguaje y qu\u00e9 significa predecir el siguiente token.", "Explicar la evoluci\u00f3n de los modelos de n-gramas a los modelos neuronales y su ventaja principal.", "Distinguir un modelo base de un asistente postentrenado y de un producto con b\u00fasqueda.", "Relacionar el funcionamiento probabil\u00edstico de los LLM con los l\u00edmites de lo que el GEO puede prometer."]}</script>
+<script type="application/json" id="quiz-data">{"id": "l2-1", "questions": [{"concepts": ["llm", "token"], "explanation": "\u003cp\u003eLa b\u00fasqueda y las citas son capas del producto; el modelo predice tokens.\u003c/p\u003e", "id": "q1", "label": "Concepto", "lessonLinks": [{"available": true, "title": "2.1 IA generativa y modelos de lenguaje", "url": "../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"}], "lessons": ["2.1"], "options": [{"correct": false, "id": "a", "text": "Busca la respuesta en una base de datos interna de hechos.", "why": "No hay tabla de hechos: el conocimiento est\u00e1 distribuido en los par\u00e1metros."}, {"correct": true, "id": "b", "text": "Calcula una distribuci\u00f3n de probabilidad sobre el siguiente token, elige uno, lo a\u00f1ade a la entrada y repite.", "why": "Es la generaci\u00f3n autorregresiva, token a token."}, {"correct": false, "id": "c", "text": "Copia el p\u00e1rrafo m\u00e1s parecido de su corpus de entrenamiento.", "why": "Puede reproducir fragmentos memorizados, pero su funcionamiento general es generar token a token."}, {"correct": false, "id": "d", "text": "Ejecuta siempre una b\u00fasqueda web y resume el primer resultado.", "why": "Eso lo hace, a veces, el producto; el modelo en s\u00ed no busca."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 hace, en esencia, un modelo de lenguaje autorregresivo al generar una respuesta?\u003c/p\u003e", "review": [{"term": "Modelo de lenguaje grande", "url": "../../../glosario/#llm"}, {"term": "Token", "url": "../../../glosario/#token"}], "type": "single"}, {"concepts": ["embedding", "llm"], "explanation": "\u003cp\u003eGeneralizar por similitud es la idea que sustenta los LLM actuales.\u003c/p\u003e", "id": "q2", "label": "Concepto", "lessonLinks": [{"available": true, "title": "2.1 IA generativa y modelos de lenguaje", "url": "../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"}], "lessons": ["2.1"], "options": [{"correct": false, "id": "a", "text": "Son m\u00e1s r\u00e1pidos de entrenar.", "why": "No era la ventaja principal; de hecho eran m\u00e1s costosos."}, {"correct": true, "id": "b", "text": "Generalizan a secuencias no vistas porque las palabras parecidas tienen representaciones parecidas.", "why": "Las representaciones distribuidas combaten la maldici\u00f3n de la dimensionalidad."}, {"correct": false, "id": "c", "text": "No necesitan datos de entrenamiento.", "why": "Necesitan corpus de texto."}, {"correct": false, "id": "d", "text": "Tienen una ventana de contexto ilimitada.", "why": "El modelo de 2003 ten\u00eda un contexto fijo y peque\u00f1o."}], "prompt": "\u003cp\u003e\u00bfCu\u00e1l es la ventaja principal que Bengio et al. (2003) atribuyen a los modelos neuronales frente a los n-gramas?\u003c/p\u003e", "review": [{"term": "Embedding", "url": "../../../glosario/#embedding"}, {"term": "Modelo de lenguaje grande", "url": "../../../glosario/#llm"}], "type": "single"}, {"concepts": ["preentrenamiento", "postentrenamiento"], "explanation": "\u003cp\u003eEl GEO act\u00faa sobre todo en el nivel de producto, donde se recuperan y citan fuentes.\u003c/p\u003e", "id": "q3", "label": "Asociaci\u00f3n de conceptos", "lessonLinks": [{"available": true, "title": "2.1 IA generativa y modelos de lenguaje", "url": "../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"}], "lessons": ["2.1"], "pairs": [{"left": "Modelo base", "right": "Contin\u00faa el texto que recibe; no sigue instrucciones de forma fiable"}, {"left": "Asistente postentrenado", "right": "Sigue instrucciones y conversa"}, {"left": "Producto con b\u00fasqueda", "right": "Recupera p\u00e1ginas y puede citarlas"}, {"left": "Modelo de n-gramas", "right": "Asigna probabilidad cero a combinaciones no vistas"}], "prompt": "\u003cp\u003eAsocia cada nivel con su comportamiento caracter\u00edstico.\u003c/p\u003e", "review": [{"term": "Preentrenamiento", "url": "../../../glosario/#preentrenamiento"}, {"term": "Postentrenamiento", "url": "../../../glosario/#postentrenamiento"}], "type": "match"}, {"concepts": ["postentrenamiento", "rlhf"], "explanation": "\u003cp\u003eEl postentrenamiento cambia mucho el comportamiento percibido, m\u00e1s all\u00e1 del tama\u00f1o.\u003c/p\u003e", "id": "q4", "label": "Verdadero o falso", "lessonLinks": [{"available": true, "title": "2.1 IA generativa y modelos de lenguaje", "url": "../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"}], "lessons": ["2.1"], "options": [{"correct": true, "id": "v", "text": "Verdadero", "why": "Es uno de los resultados principales del art\u00edculo de InstructGPT."}, {"correct": false, "id": "f", "text": "Falso", "why": "El resultado figura en el resumen del art\u00edculo."}], "prompt": "\u003cp\u003e\u00abEn el estudio de Ouyang et al. (2022), un modelo de 1.300 millones de par\u00e1metros ajustado con instrucciones y preferencias fue preferido por evaluadores humanos frente a GPT-3 de 175.000 millones.\u00bb\u003c/p\u003e", "review": [{"term": "Postentrenamiento", "url": "../../../glosario/#postentrenamiento"}, {"term": "RLHF", "url": "../../../glosario/#rlhf"}], "type": "truefalse"}, {"concepts": ["llm"], "explanation": "\u003cp\u003eSin suavizado, lo no visto tiene probabilidad cero: es la limitaci\u00f3n que motiv\u00f3 los modelos neuronales.\u003c/p\u003e", "id": "q5", "kind": "data", "label": "Interpretaci\u00f3n de datos", "lessonLinks": [{"available": true, "title": "2.1 IA generativa y modelos de lenguaje", "url": "../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"}], "lessons": ["2.1"], "options": [{"correct": true, "id": "a", "text": "0", "why": "La combinaci\u00f3n no aparece en el corpus."}, {"correct": false, "id": "b", "text": "1/9", "why": "Eso ser\u00eda si apareciera una vez."}, {"correct": false, "id": "c", "text": "1/4", "why": "No se reparte por igual entre continuaciones posibles."}, {"correct": false, "id": "d", "text": "6/9", "why": "Es la probabilidad de \u00abindustriales\u00bb."}], "prompt": "\u003cp\u003eEn un corpus, \u00abnaves\u00bb aparece 9 veces: 6 seguida de \u00abindustriales\u00bb, 2 de \u00abagr\u00edcolas\u00bb y 1 de \u00ablog\u00edsticas\u00bb. \u00bfQu\u00e9 probabilidad asigna un modelo de bigramas sin suavizado a \u00abnaves comerciales\u00bb?\u003c/p\u003e", "review": [{"term": "Modelo de lenguaje grande", "url": "../../../glosario/#llm"}], "type": "single"}, {"concepts": ["motor-generativo"], "explanation": "\u003cp\u003eSin producto, modo, fecha y repeticiones, una captura no es una prueba.\u003c/p\u003e", "id": "q6", "label": "Respuesta m\u00faltiple", "lessonLinks": [{"available": true, "title": "2.1 IA generativa y modelos de lenguaje", "url": "../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"}], "lessons": ["2.1"], "options": [{"correct": true, "id": "a", "text": "Si la consulta se hizo con b\u00fasqueda web o sin ella.", "why": "Cambia la fuente del conocimiento (recuperado o param\u00e9trico)."}, {"correct": true, "id": "b", "text": "La consulta exacta y la fecha.", "why": "Las respuestas y los productos cambian con el tiempo."}, {"correct": true, "id": "c", "text": "Cu\u00e1ntas veces se repiti\u00f3 la consulta.", "why": "Una sola respuesta es una muestra."}, {"correct": false, "id": "d", "text": "El n\u00famero de seguidores de la marca en redes sociales.", "why": "No es necesario para describir la observaci\u00f3n."}], "prompt": "\u003cp\u003eUn cliente dice: \u00abChatGPT no nos menciona\u00bb. \u00bfQu\u00e9 datos necesitas antes de diagnosticar? Marca todas las correctas.\u003c/p\u003e", "review": [{"term": "Motor generativo", "url": "../../../glosario/#motor-generativo"}], "type": "multiple"}, {"concepts": ["motor-generativo"], "explanation": "\u003cp\u003eMezclar modelo y producto es uno de los errores habituales de esta lecci\u00f3n.\u003c/p\u003e", "id": "q7", "kind": "error", "label": "Identificaci\u00f3n de errores", "lessonLinks": [{"available": true, "title": "2.1 IA generativa y modelos de lenguaje", "url": "../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"}], "lessons": ["2.1"], "options": [{"correct": true, "id": "a", "text": "No especifica qu\u00e9 producto (app Gemini, AI Overviews, AI Mode, API), ni modo, ni fecha ni repeticiones.", "why": "Son sistemas distintos con fuentes distintas."}, {"correct": false, "id": "b", "text": "Gemini nunca habla de env\u00edos.", "why": "No es un problema metodol\u00f3gico ni es cierto en general."}, {"correct": false, "id": "c", "text": "Deber\u00eda haberse preguntado en ingl\u00e9s.", "why": "El idioma importa, pero no es el error principal."}, {"correct": false, "id": "d", "text": "Las respuestas de IA no se pueden documentar.", "why": "Se pueden y deben documentar con protocolo."}], "prompt": "\u003cp\u003eUn informe dice: \u00abGemini dice que no hacemos env\u00edos a Canarias\u00bb. \u00bfCu\u00e1l es el principal problema metodol\u00f3gico?\u003c/p\u003e", "review": [{"term": "Motor generativo", "url": "../../../glosario/#motor-generativo"}], "type": "single"}, {"concepts": ["token", "llm"], "explanation": "\u003cp\u003eEs el diagrama de la lecci\u00f3n: cada token generado pasa a ser entrada del siguiente.\u003c/p\u003e", "id": "q8", "items": ["Recibir el texto de entrada", "Dividirlo en tokens", "Calcular la distribuci\u00f3n de probabilidad del siguiente token", "Elegir un token", "A\u00f1adirlo a la entrada y repetir"], "label": "Ordenaci\u00f3n de procesos", "lessonLinks": [{"available": true, "title": "2.1 IA generativa y modelos de lenguaje", "url": "../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"}], "lessons": ["2.1"], "prompt": "\u003cp\u003eOrdena el bucle de generaci\u00f3n de un token.\u003c/p\u003e", "review": [{"term": "Token", "url": "../../../glosario/#token"}, {"term": "Modelo de lenguaje grande", "url": "../../../glosario/#llm"}], "type": "order"}, {"concepts": ["llm"], "explanation": "\u003cp\u003eUna buena explicaci\u00f3n combina mecanismo, l\u00edmites y plan de trabajo.\u003c/p\u003e", "id": "q9", "label": "Pregunta abierta", "lessonLinks": [{"available": true, "title": "2.1 IA generativa y modelos de lenguaje", "url": "../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"}], "lessons": ["2.1"], "model": "\u003cp\u003eRespuesta orientativa: \u00abLos asistentes generan cada respuesta palabra a palabra a partir de probabilidades, lo que aprendieron en su entrenamiento y, cuando buscan, las p\u00e1ginas que encuentran en ese momento. La misma pregunta puede producir respuestas distintas. No hay una lista de posiciones que podamos ocupar. Lo que s\u00ed podemos hacer es que su web sea accesible y clara, que terceros fiables hablen de ustedes y medir con muchas consultas c\u00f3mo evoluciona su presencia.\u00bb\u003c/p\u003e", "prompt": "\u003cp\u003eRedacta en 5 a 8 l\u00edneas una explicaci\u00f3n para un cliente no t\u00e9cnico de por qu\u00e9 no podemos garantizar que un asistente mencione su marca.\u003c/p\u003e", "review": [{"term": "Modelo de lenguaje grande", "url": "../../../glosario/#llm"}], "rubric": ["Explica la generaci\u00f3n probabil\u00edstica sin tecnicismos innecesarios.", "Distingue conocimiento aprendido y p\u00e1ginas recuperadas.", "Menciona la variabilidad de las respuestas.", "Propone acciones y medici\u00f3n realistas.", "No promete resultados."], "type": "open"}], "title": "Evaluaci\u00f3n de la lecci\u00f3n 2.1"}</script>    <footer class="site-footer">
+      <p><strong>GEO Academy</strong> · Formación profesional avanzada en Generative Engine Optimization.</p>
+      <p>Formación abierta y gratuita. Sin cuentas, sin cookies, sin seguimiento: no se guarda ningún progreso ni resultado. <a href="../../../acerca/">Metodología, evidencia y privacidad</a>.</p>
+      <p class="muted">Versión 0.2.0. Las afirmaciones sobre plataformas indican su fecha de consulta y pueden quedar desactualizadas.</p>
+    </footer>
+  </main>
+<aside class="toc" aria-labelledby="toc-title">
+  <p id="toc-title" class="toc-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg> En esta lección</p>
+  <ol>
+    <li><a href="#objetivos">Objetivos y conocimientos previos</a></li>
+<li><a href="#introduccion">Introducción</a>
+    </li><li><a href="#desarrollo-teorico">Desarrollo teórico</a>
+<ol><li><a href="#modelo-lenguaje">Qué es un modelo de lenguaje</a></li><li><a href="#contar-palabras-redes-neuronales">De contar palabras a redes neuronales</a></li><li><a href="#modelo-base-asistente-producto">Modelo base, asistente y producto</a></li></ol>    </li><li><a href="#explicacion-tecnica-avanzada">Explicación técnica avanzada</a>
+    </li><li><a href="#diagramas-visualizaciones">Diagramas y visualizaciones</a>
+    </li><li><a href="#ejemplos">Ejemplos</a>
+    </li><li><a href="#aplicaciones-profesionales">Aplicaciones profesionales</a>
+    </li><li><a href="#ejemplos-implementacion">Ejemplos de implementación</a>
+    </li><li><a href="#fragmentos-codigo">Fragmentos de código</a>
+    </li><li><a href="#comparativas">Comparativas</a>
+    </li><li><a href="#errores-habituales">Errores habituales</a>
+    </li><li><a href="#mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</a>
+    </li><li><a href="#ejercicio-practico">Ejercicio práctico</a>
+    </li><li><a href="#resumen">Resumen</a>
+    </li>    <li><a href="#evaluacion">Preguntas de evaluación</a></li>
+    <li><a href="#profundizar-ia">Profundizar con IA</a></li>
+    <li><a href="#conceptos-fundamentales">Conceptos fundamentales</a></li>
+    <li><a href="#nivel-evidencia">Nivel de evidencia</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+  </ol>
+</aside>
+</div>
+
+<div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 id="search-title" class="visually-hidden">Buscar</h2>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <input type="search" id="search-input" placeholder="Busca lecciones, conceptos, fuentes…" autocomplete="off" spellcheck="false" aria-describedby="search-help" aria-controls="search-results">
+      <button type="button" class="icon-btn search-close" aria-label="Cerrar búsqueda"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+    </div>
+    <p id="search-help" class="search-help">La búsqueda funciona en tu navegador. Usa ↑ ↓ para moverte y Intro para abrir.</p>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Resultados"></ul>
+  </div>
+</div>
+<script src="../../../assets/js/core.js" defer></script>
+<script src="../../../assets/js/glossary-tips.js" defer></script>
+<script src="../../../assets/js/quiz.js" defer></script><script src="../../../assets/js/ai-prompt.js" defer></script>
+</body>
+</html>

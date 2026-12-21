@@ -278,20 +278,203 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** Control específico de Google; no afecta a otros motores. Documentación cambiante.
 - **Nivel:** A (fuente con interés comercial). **Consulta:** 2026-12-21.
 
+### Añadidas para el módulo 2
+
+### S031 — Attention Is All You Need
+- **Autores:** Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin
+- **Organización:** Google Brain / Google Research (NeurIPS 2017)
+- **Fecha:** 2017-06-12 (v1) · 2023-08-02 (v7)
+- **URL:** https://arxiv.org/abs/1706.03762
+- **Respalda:** Atención por producto escalar escalado, atención multi-cabeza y codificación posicional; 28,4 BLEU en WMT 2014 inglés-alemán y 41,8 en inglés-francés tras 3,5 días de entrenamiento en 8 GPU.
+- **Limitaciones:** Evaluado en traducción automática, no en modelos generativos de propósito general; la arquitectura original es codificador-decodificador.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S032 — Neural Machine Translation of Rare Words with Subword Units
+- **Autores:** Rico Sennrich, Barry Haddow, Alexandra Birch
+- **Organización:** University of Edinburgh (ACL 2016)
+- **Fecha:** 2015-08-31 (v1) · ACL 2016
+- **URL:** https://arxiv.org/abs/1508.07909
+- **Respalda:** Un vocabulario de subpalabras permite representar palabras raras y desconocidas como secuencias de unidades conocidas.
+- **Limitaciones:** Probado en traducción automática; los tokenizadores actuales usan variantes (BPE a nivel de byte, SentencePiece, etc.).
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S033 — Language Model Tokenizers Introduce Unfairness Between Languages
+- **Autores:** Aleksandar Petrov, Emanuele La Malfa, Philip H. S. Torr, Adel Bibi
+- **Organización:** University of Oxford (NeurIPS 2023)
+- **Fecha:** 2023-05-17 (v1) · 2023-10-20 (v2)
+- **URL:** https://arxiv.org/abs/2305.15425
+- **Respalda:** La longitud tokenizada del mismo contenido puede variar hasta 15 veces según el idioma; los modelos a nivel de carácter o byte también muestran diferencias de más de 4 veces.
+- **Limitaciones:** Mide tokenizadores concretos en 2023; no mide calidad de respuesta ni efectos sobre la selección de fuentes.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S034 — What are tokens and how to count them?
+- **Autores:** OpenAI
+- **Organización:** OpenAI Help Center
+- **Fecha:** Sin fecha visible
+- **URL:** https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
+- **Respalda:** Regla práctica para inglés: 1 token ≈ 4 caracteres ≈ ¾ de palabra; la división depende del idioma (ejemplo: «Cómo estás» = 5 tokens para 10 caracteres) y eso encarece el uso en otros idiomas.
+- **Limitaciones:** Regla aproximada para tokenizadores de OpenAI; no se aplica igual a otros proveedores ni a todos los modelos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S035 — Efficient Estimation of Word Representations in Vector Space
+- **Autores:** Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean
+- **Organización:** Google
+- **Fecha:** 2013-01-16 (v1) · 2013-09-07 (v3)
+- **URL:** https://arxiv.org/abs/1301.3781
+- **Respalda:** Vectores de palabras de calidad aprendidos en menos de un día con 1.600 millones de palabras; capturan similitudes sintácticas y semánticas.
+- **Limitaciones:** Vectores estáticos (una representación por palabra, sin contexto), superados por representaciones contextuales.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S036 — Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks
+- **Autores:** Nils Reimers, Iryna Gurevych
+- **Organización:** UKP Lab, TU Darmstadt (EMNLP-IJCNLP 2019)
+- **Fecha:** 2019-08-27
+- **URL:** https://arxiv.org/abs/1908.10084
+- **Respalda:** Encontrar el par más similar entre 10.000 frases pasa de unas 65 horas con BERT a unos 5 segundos con SBERT, manteniendo la precisión.
+- **Limitaciones:** Resultados en tareas de similitud textual de 2019; los modelos de embeddings actuales son distintos.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S037 — A Neural Probabilistic Language Model
+- **Autores:** Yoshua Bengio, Réjean Ducharme, Pascal Vincent, Christian Jauvin
+- **Organización:** Journal of Machine Learning Research, 3, 1137–1155
+- **Fecha:** 2003-02
+- **URL:** https://www.jmlr.org/papers/v3/bengio03a.html
+- **Respalda:** Las representaciones distribuidas permiten asignar probabilidad alta a secuencias no vistas formadas por palabras similares; supera a los n-gramas en dos corpus.
+- **Limitaciones:** Modelo pequeño y de contexto fijo; interés histórico y conceptual.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S038 — Language Models are Few-Shot Learners
+- **Autores:** Tom B. Brown, Benjamin Mann, Nick Ryder et al. (37 autores)
+- **Organización:** OpenAI (NeurIPS 2020)
+- **Fecha:** 2020-05-28 (v1) · 2020-07-22 (v4)
+- **URL:** https://arxiv.org/abs/2005.14165
+- **Respalda:** Un modelo base grande puede realizar tareas nuevas a partir de instrucciones y ejemplos en el texto de entrada, sin actualizar sus parámetros.
+- **Limitaciones:** Modelo base sin postentrenamiento para seguir instrucciones; los autores señalan problemas metodológicos por entrenar con corpus web.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S039 — Training language models to follow instructions with human feedback
+- **Autores:** Long Ouyang, Jeff Wu, Xu Jiang, Diogo Almeida et al. (20 autores)
+- **Organización:** OpenAI (NeurIPS 2022)
+- **Fecha:** 2022-03-04
+- **URL:** https://arxiv.org/abs/2203.02155
+- **Respalda:** En evaluaciones humanas, InstructGPT de 1.300 millones de parámetros se prefirió a GPT-3 de 175.000 millones; mejora la veracidad y reduce la toxicidad.
+- **Limitaciones:** Proceso de 2022; los proveedores no publican con detalle sus procesos actuales.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S040 — Direct Preference Optimization: Your Language Model is Secretly a Reward Model
+- **Autores:** Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano Ermon, Christopher D. Manning, Chelsea Finn
+- **Organización:** Stanford University (NeurIPS 2023)
+- **Fecha:** 2023-05-29 (v1) · 2024-07-29 (v3)
+- **URL:** https://arxiv.org/abs/2305.18290
+- **Respalda:** DPO alinea modelos con preferencias tan bien o mejor que los métodos basados en PPO en las tareas probadas.
+- **Limitaciones:** Experimentos con modelos y tareas concretos; no indica qué método usa cada proveedor comercial.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S041 — The Curious Case of Neural Text Degeneration
+- **Autores:** Ari Holtzman, Jan Buys, Li Du, Maxwell Forbes, Yejin Choi
+- **Organización:** University of Washington / Allen Institute for AI (ICLR 2020)
+- **Fecha:** 2019-04-22 (v1) · 2020-02-14 (v2)
+- **URL:** https://arxiv.org/abs/1904.09751
+- **Respalda:** La estrategia de decodificación cambia mucho la calidad del texto con el mismo modelo; el muestreo top-p da más diversidad sin perder fluidez.
+- **Limitaciones:** Experimentos con GPT-2; los productos actuales no publican sus parámetros de decodificación.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S042 — Experiment with parameter values
+- **Autores:** Google Cloud
+- **Organización:** Google Cloud Documentation (Gemini)
+- **Fecha:** Consulta 2026-12-21
+- **URL:** https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/adjust-parameter-values
+- **Respalda:** La temperatura controla la aleatoriedad de la selección de tokens; con temperatura 0 las respuestas son «mayoritariamente deterministas», pero aún puede haber algo de variación.
+- **Limitaciones:** Se refiere a la API; no documenta los parámetros que usan los productos de consumo (Gemini app, AI Overviews).
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S043 — Lost in the Middle: How Language Models Use Long Contexts
+- **Autores:** Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, Percy Liang
+- **Organización:** Stanford University et al. (TACL, 2024)
+- **Fecha:** 2023-07-06 (v1) · 2023-11-20 (v3)
+- **URL:** https://arxiv.org/abs/2307.03172
+- **Respalda:** El rendimiento suele ser mayor cuando la información relevante está al principio o al final del contexto y cae cuando está en medio, incluso en modelos de contexto largo.
+- **Limitaciones:** Modelos de 2023; los modelos posteriores pueden mostrar efectos distintos. No mide motores generativos comerciales.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S044 — Context windows
+- **Autores:** Anthropic
+- **Organización:** Claude Platform Docs
+- **Fecha:** Consulta 2026-12-21
+- **URL:** https://platform.claude.com/docs/en/build-with-claude/context-windows
+- **Respalda:** La ventana de contexto es la «memoria de trabajo» del modelo, distinta del corpus de entrenamiento; los turnos se acumulan; la precisión y la recuperación empeoran al crecer el número de tokens («context rot»); la mayoría de modelos tienen 1M de tokens.
+- **Limitaciones:** Específico de Claude y de su API; las cifras cambian con cada modelo.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S045 — Anthropic Transparency Hub: Model Report
+- **Autores:** Anthropic
+- **Organización:** Anthropic
+- **Fecha:** Consulta 2026-12-21
+- **URL:** https://www.anthropic.com/transparency
+- **Respalda:** Cada modelo tiene una fecha de corte de conocimiento hasta la que su conocimiento es más amplio y fiable; los datos de entrenamiento combinan información pública de Internet, conjuntos de datos públicos y privados, y datos sintéticos.
+- **Limitaciones:** Descripción general: no permite saber si una web concreta está en los datos de entrenamiento.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S046 — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+- **Autores:** Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin et al.
+- **Organización:** Facebook AI Research / UCL / NYU (NeurIPS 2020)
+- **Fecha:** 2020-05-22 (v1) · 2021-04-12 (v4)
+- **URL:** https://arxiv.org/abs/2005.11401
+- **Respalda:** Acceder a conocimiento recuperado mejora la exactitud en preguntas de dominio abierto, permite dar procedencia y facilita actualizar el conocimiento sin reentrenar.
+- **Limitaciones:** Arquitectura de investigación de 2020; los motores comerciales usan sistemas propios no documentados.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S047 — When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric Memories
+- **Autores:** Alex Mallen, Akari Asai, Victor Zhong, Rajarshi Das, Daniel Khashabi, Hannaneh Hajishirzi
+- **Organización:** University of Washington et al. (ACL 2023)
+- **Fecha:** 2022-12-20 (v1) · 2023-07-02 (v4)
+- **URL:** https://arxiv.org/abs/2212.10511
+- **Respalda:** Los modelos fallan más con entidades poco populares; escalar no mejora mucho la memorización de la cola larga; la recuperación ayuda sobre todo en entidades poco populares, y los modelos sin ayuda siguen siendo competitivos en las muy populares.
+- **Limitaciones:** Popularidad medida con visitas a Wikipedia; preguntas factuales simples; modelos de 2022–2023.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S048 — Large Language Models Struggle to Learn Long-Tail Knowledge
+- **Autores:** Nikhil Kandpal, Haikang Deng, Adam Roberts, Eric Wallace, Colin Raffel
+- **Organización:** UNC Chapel Hill et al. (ICML 2023)
+- **Fecha:** 2022-11-15 (v1) · 2023-07-27 (v2)
+- **URL:** https://arxiv.org/abs/2211.08411
+- **Respalda:** Relación fuerte, correlacional y causal, entre exactitud y número de documentos relevantes vistos; la recuperación reduce esa dependencia.
+- **Limitaciones:** Corpus abiertos (p. ej., ROOTS) y modelos de investigación; no se puede comprobar en modelos comerciales con datos no públicos.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S049 — Why Language Models Hallucinate
+- **Autores:** Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, Edwin Zhang
+- **Organización:** OpenAI / Georgia Tech
+- **Fecha:** 2025-09-04
+- **URL:** https://arxiv.org/abs/2509.04664
+- **Respalda:** Los modelos adivinan cuando no saben porque el entrenamiento y la mayoría de evaluaciones premian adivinar frente a reconocer incertidumbre.
+- **Limitaciones:** Análisis principalmente teórico con autores de OpenAI; no cuantifica tasas de alucinación de productos concretos.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+
+### S050 — Use Claude's chat search and memory to build on previous context
+- **Autores:** Anthropic
+- **Organización:** Claude Help Center
+- **Fecha:** Consulta 2026-12-21 (página «actualizada esta semana»)
+- **URL:** https://support.claude.com/en/articles/11817273-use-claudes-chat-search-and-memory-to-build-on-previous-context
+- **Respalda:** Claude puede buscar en conversaciones anteriores y guardar memoria como temas individuales; ambas funciones son opcionales y controlables por el usuario; las conversaciones en modo incógnito no se usan para la búsqueda ni para la memoria.
+- **Limitaciones:** Específico de un producto y de sus planes; las funciones cambian con frecuencia.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.
 
 | ID | Fuente prevista | Uso previsto |
 |---|---|---|
-| P01 | Vaswani et al., «Attention Is All You Need» (NeurIPS 2017, arXiv:1706.03762) | M02 Transformer |
-| P02 | Lewis et al., «Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks» (NeurIPS 2020, arXiv:2005.11401) | M03 RAG |
+| P01 | ~~Vaswani et al., «Attention Is All You Need» (NeurIPS 2017, arXiv:1706.03762)~~ → verificada como S031 | M02 Transformer |
+| P02 | ~~Lewis et al., «Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks» (NeurIPS 2020, arXiv:2005.11401)~~ → verificada como S046 | M03 RAG |
 | P03 | ~~Robertson y Zaragoza (2009)~~ → verificada como S010 | M03 BM25 |
 | P04 | Karpukhin et al., «Dense Passage Retrieval for Open-Domain Question Answering» (EMNLP 2020) | M03 dense retrieval |
 | P05 | Cormack et al., «Reciprocal Rank Fusion…» (SIGIR 2009) | M03 hybrid search |
-| P06 | Sennrich et al., BPE para traducción neuronal (ACL 2016) | M02 tokenización |
-| P07 | Liu et al., «Lost in the Middle» (TACL 2024) | M02 contexto largo |
-| P08 | Ouyang et al., InstructGPT / RLHF (2022) | M02 postentrenamiento |
+| P06 | ~~Sennrich et al., BPE para traducción neuronal (ACL 2016)~~ → verificada como S032 | M02 tokenización |
+| P07 | ~~Liu et al., «Lost in the Middle» (TACL 2024)~~ → verificada como S043 | M02 contexto largo |
+| P08 | ~~Ouyang et al., InstructGPT / RLHF (2022)~~ → verificada como S039 | M02 postentrenamiento |
 | P09 | Google Search Central: «Top ways to ensure your content performs well in Google's AI experiences on Search» (blog, mayo 2025) | M01, M09 |
 | P10 | Google: lista de crawlers comunes y fetchers | M05 |
 | P11 | RFC 9309 Robots Exclusion Protocol (IETF, 2022) | M05 |

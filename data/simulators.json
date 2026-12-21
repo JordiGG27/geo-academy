@@ -21,20 +21,44 @@
  {
   "id": "tokenizacion",
   "title": "Simulador de tokenización",
-  "available": false,
+  "available": true,
   "lessons": [
    "2.2"
   ],
-  "summary": "Tokenización BPE simplificada; no reproduce el tokenizador de un modelo comercial."
+  "summary": "Entrena un tokenizador BPE con un corpus editable y observa cómo cambia la segmentación según el número de fusiones y el idioma del corpus.",
+  "intro": "Escribe un texto, ajusta el número de fusiones y cambia el idioma del corpus de entrenamiento. El simulador aprende las fusiones con el algoritmo BPE y tokeniza el texto con ellas.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** el algoritmo Byte Pair Encoding de Sennrich et al. (2016): partir de caracteres y fusionar repetidamente el par adyacente más frecuente del corpus. La marca ▁ de inicio de palabra sigue la convención de SentencePiece.\n\n**Simplificado:** el corpus tiene unas 80 palabras (los tokenizadores reales se entrenan con miles de millones), se trabaja con caracteres en lugar de bytes, se separan las palabras por espacios y signos, y se ignoran mayúsculas y puntuación. Ningún tokenizador comercial produce exactamente estos tokens.\n:::"
  },
  {
   "id": "similitud",
-  "title": "Similitud semántica (coseno)",
-  "available": false,
+  "title": "Similitud semántica y espacio de embeddings",
+  "available": true,
   "lessons": [
+   "2.3",
    "3.3"
   ],
-  "summary": "Vectores de ejemplo editables y visualización de la similitud coseno."
+  "summary": "Vectores interpretables editables, ranking por similitud coseno y proyección 2D por PCA con la varianza que se pierde.",
+  "intro": "Elige una consulta de ejemplo o mueve los deslizadores para construir su vector. El simulador ordena los textos por similitud coseno y los proyecta en un plano.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** la similitud coseno, la distancia euclídea y la proyección por análisis de componentes principales (PCA), calculadas en tu navegador.\n\n**Simplificado:** los vectores tienen 5 dimensiones con nombre y los ha escrito una persona. Los embeddings de un modelo real tienen cientos o miles de dimensiones aprendidas que no corresponden a conceptos con nombre.\n:::"
+ },
+ {
+  "id": "atencion",
+  "title": "Visualizador de pesos de atención",
+  "available": true,
+  "lessons": [
+   "2.4"
+  ],
+  "summary": "Atención por producto escalar escalado con máscara causal, sobre vectores de 4 dimensiones hechos a mano.",
+  "intro": "Elige un token de la frase y observa qué peso asigna a cada uno de los demás. Activa o desactiva la máscara causal y la división entre √d.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** la fórmula de atención por producto escalar escalado de Vaswani et al. (2017), softmax(q·k/√d), y la máscara causal de los modelos decoder-only.\n\n**Simplificado:** una sola capa, dos cabezas, vectores de 4 dimensiones escritos a mano y sin proyecciones aprendidas ni vectores de valor. Sirve para entender el cálculo, no para interpretar lo que hace un modelo real.\n:::"
+ },
+ {
+  "id": "muestreo",
+  "title": "Simulador de muestreo con temperatura",
+  "available": true,
+  "lessons": [
+   "2.6",
+   "15.3"
+  ],
+  "summary": "Temperatura, top-k y top-p aplicados a una distribución de candidatos; genera 1 o 100 respuestas y observa la variabilidad.",
+  "intro": "Ajusta la temperatura, top-k y top-p y genera respuestas. La tabla de 100 respuestas muestra por qué una sola consulta a un motor generativo no basta para medir visibilidad.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** el cálculo de softmax con temperatura y los filtros top-k y top-p (nucleus sampling, Holtzman et al.), aplicados en el orden temperatura → top-k → top-p, habitual en bibliotecas abiertas.\n\n**Simplificado:** solo hay 6 candidatos para un único paso, con logits inventados; las marcas son ficticias. Un modelo real elige entre decenas de miles de tokens en cada paso y una respuesta tiene cientos de pasos. Cada proveedor puede aplicar los filtros de otra forma, y los productos de consumo no muestran sus parámetros.\n:::"
  },
  {
   "id": "chunking",

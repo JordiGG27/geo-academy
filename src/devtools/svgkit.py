@@ -18,7 +18,7 @@ def _e(s: str) -> str:
 
 
 def _wrap(text: str, chars: int) -> list[str]:
-    return textwrap.wrap(text, chars) or [""]
+    return textwrap.wrap(text, chars, break_on_hyphens=False) or [""]
 
 
 def _head(name: str, title: str, desc: str, h: int) -> list[str]:
@@ -114,8 +114,8 @@ def columns(name: str, title: str, desc: str, cols: list[tuple[str, list[str]]],
     n = len(cols)
     gap = 20
     bw = (W - 20 - gap * (n - 1)) / n
-    chars = max(12, int(bw / 7.0))
-    wrapped = [[_wrap(p, chars - 2) for p in pts] for _, pts in cols]
+    chars = max(12, int(bw / 7.6))
+    wrapped = [[_wrap(p, chars - 3) for p in pts] for _, pts in cols]
     lines_n = max(sum(len(w) for w in col) + len(col) * 0.5 for col in wrapped)
     bh = int(56 + 17 * lines_n + 10)
     h = bh + 20

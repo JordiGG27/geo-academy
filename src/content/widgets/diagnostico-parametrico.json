@@ -1,0 +1,21 @@
+{
+ "type": "classifier",
+ "title": "Diagnóstico: ¿paramétrico o recuperado?",
+ "badge": "Ejercicio",
+ "intro": "Para cada situación, decide de dónde procede con más probabilidad la información de la respuesta y pulsa «Comprobar». Todas las situaciones son hipotéticas.",
+ "options": [
+  {"id": "P", "label": "Conocimiento paramétrico"},
+  {"id": "R", "label": "Información recuperada"},
+  {"id": "?", "label": "No se puede determinar con estos datos"}
+ ],
+ "items": [
+  {"text": "Un asistente, en modo sin búsqueda, describe correctamente la historia de una gran marca de automóviles fundada hace un siglo.", "answer": "P", "why": "Sin búsqueda solo hay conocimiento paramétrico, y una entidad muy presente en los datos suele estar bien representada."},
+  {"text": "La respuesta menciona una oferta que la empresa publicó en su web hace tres días y enlaza a esa página.", "answer": "R", "why": "Es posterior a cualquier fecha de corte plausible y lleva cita: procede de la recuperación."},
+  {"text": "Sin enlaces, el asistente atribuye a una pyme local un año de fundación incorrecto pero verosímil.", "answer": "P", "why": "Sin citas ni búsqueda, el dato sale de la memoria del modelo; en entidades de la cola larga es frecuente que adivine."},
+  {"text": "Un cliente envía una captura con una frase sobre su empresa, sin indicar el producto ni si había búsqueda activada.", "answer": "?", "why": "Sin saber el modo ni ver fuentes, no se puede atribuir el origen. Hay que reproducir la consulta con protocolo."},
+  {"text": "Con búsqueda activada, la respuesta incluye el nuevo nombre comercial adoptado hace dos meses y cita una nota de prensa.", "answer": "R", "why": "El cambio es reciente y hay cita: recuperación."},
+  {"text": "Con búsqueda activada y citas a la web del cliente, el asistente dice que la empresa tiene 200 empleados, cifra que no aparece en ninguna fuente citada.", "answer": "?", "why": "Puede venir de otra fuente no mostrada, de la memoria del modelo o ser una mala lectura. Hay que investigar antes de atribuirlo."},
+  {"text": "Mediante la API, sin herramientas de búsqueda, un modelo define correctamente qué es la norma EN 1090.", "answer": "P", "why": "Sin herramientas, todo es conocimiento paramétrico; una norma documentada ampliamente suele estar en los datos de entrenamiento."},
+  {"text": "Perplexity responde sobre el horario de verano de una tienda y enlaza su ficha actualizada esta semana.", "answer": "R", "why": "Información reciente con enlace: recuperación."}
+ ]
+}

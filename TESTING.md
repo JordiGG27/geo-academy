@@ -1,5 +1,15 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-21: versión 0.4.0 (módulo 2 completo)
+
+- `python3 src/build.py --strict`: 0 avisos; 17 lecciones disponibles, 156 entradas de búsqueda.
+- `python3 tests/check_links.py`: 58 páginas, 4901 enlaces internos y anclas correctos; ningún recurso externo.
+- `node tests/browser_tests.mjs … dist`: **278 de 278 comprobaciones superadas** (axe claro/oscuro en las 9 lecciones nuevas, el examen y los 4 simuladores; claves de respuesta de los 10 bancos nuevos; componentes; almacenamiento; peticiones externas; consola).
+- Simuladores contrastados con implementaciones independientes en Python: BPE (10 tokens con corpus castellano y 34 con corpus inglés, 60 fusiones; mismas fusiones en el mismo orden), coseno y PCA (0,994; varianza conservada 87,2 %, igual que numpy), atención (81,5 % con √d, 98,0 % sin escalar, 78,3 % sin máscara), muestreo (37,7/25,3/17,0/10,3/6,9/2,8 % con T = 1; núcleo de 4 candidatos con top-p 0,9).
+- Todos los fragmentos de código de las lecciones 2.1–2.9 ejecutados; salidas idénticas al texto. Cálculos de los ejercicios y del examen (softmax, tamaños de muestra, presupuestos de contexto, márgenes) recalculados.
+- Revisión visual de los 4 diagramas y de los simuladores; corregidos el desbordamiento de texto en columnas y las etiquetas del gráfico de dispersión (ahora numeradas con leyenda).
+- Corrección detectada en la revisión: la frase de ejemplo de la 2.2 tiene 7 palabras (no 6); tokens por palabra corregidos (1,43 y 4,86).
+
 ## 2026-12-21: versión 0.3.0 (módulo 1 completo)
 
 - `python3 src/build.py --strict`: 0 avisos; 8 lecciones disponibles, 106 entradas en el índice de búsqueda.

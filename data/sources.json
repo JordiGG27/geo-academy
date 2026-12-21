@@ -593,5 +593,396 @@
    "M05"
   ],
   "accessed": "2026-12-21"
+ },
+ {
+  "id": "S031",
+  "short": "Vaswani et al., 2017",
+  "title": "Attention Is All You Need",
+  "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin",
+  "organization": "Google Brain / Google Research (NeurIPS 2017)",
+  "date": "2017-06-12 (v1) · 2023-08-02 (v7)",
+  "url": "https://arxiv.org/abs/1706.03762",
+  "category": "Modelos de lenguaje",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Presenta la arquitectura Transformer, basada solo en mecanismos de atención, sin recurrencia ni convoluciones.",
+  "supports": "Atención por producto escalar escalado, atención multi-cabeza y codificación posicional; 28,4 BLEU en WMT 2014 inglés-alemán y 41,8 en inglés-francés tras 3,5 días de entrenamiento en 8 GPU.",
+  "limitations": "Evaluado en traducción automática, no en modelos generativos de propósito general; la arquitectura original es codificador-decodificador.",
+  "modules": [
+   "M02",
+   "M03"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S032",
+  "short": "Sennrich, Haddow y Birch, 2016",
+  "title": "Neural Machine Translation of Rare Words with Subword Units",
+  "authors": "Rico Sennrich, Barry Haddow, Alexandra Birch",
+  "organization": "University of Edinburgh (ACL 2016)",
+  "date": "2015-08-31 (v1) · ACL 2016",
+  "url": "https://arxiv.org/abs/1508.07909",
+  "category": "Modelos de lenguaje",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Adapta el algoritmo de compresión Byte Pair Encoding (BPE) para segmentar palabras en unidades subpalabra.",
+  "supports": "Un vocabulario de subpalabras permite representar palabras raras y desconocidas como secuencias de unidades conocidas.",
+  "limitations": "Probado en traducción automática; los tokenizadores actuales usan variantes (BPE a nivel de byte, SentencePiece, etc.).",
+  "modules": [
+   "M02"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S033",
+  "short": "Petrov et al., 2023",
+  "title": "Language Model Tokenizers Introduce Unfairness Between Languages",
+  "authors": "Aleksandar Petrov, Emanuele La Malfa, Philip H. S. Torr, Adel Bibi",
+  "organization": "University of Oxford (NeurIPS 2023)",
+  "date": "2023-05-17 (v1) · 2023-10-20 (v2)",
+  "url": "https://arxiv.org/abs/2305.15425",
+  "category": "Modelos de lenguaje",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Compara cuántos tokens necesitan 17 tokenizadores para el mismo texto traducido a distintos idiomas.",
+  "supports": "La longitud tokenizada del mismo contenido puede variar hasta 15 veces según el idioma; los modelos a nivel de carácter o byte también muestran diferencias de más de 4 veces.",
+  "limitations": "Mide tokenizadores concretos en 2023; no mide calidad de respuesta ni efectos sobre la selección de fuentes.",
+  "modules": [
+   "M02"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S034",
+  "short": "OpenAI, s. f. (tokens)",
+  "title": "What are tokens and how to count them?",
+  "authors": "OpenAI",
+  "organization": "OpenAI Help Center",
+  "date": "Sin fecha visible",
+  "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+  "category": "Modelos de lenguaje",
+  "evidence": "A",
+  "commercial": false,
+  "summary": "Artículo de ayuda de OpenAI sobre qué es un token y cómo estimar su número.",
+  "supports": "Regla práctica para inglés: 1 token ≈ 4 caracteres ≈ ¾ de palabra; la división depende del idioma (ejemplo: «Cómo estás» = 5 tokens para 10 caracteres) y eso encarece el uso en otros idiomas.",
+  "limitations": "Regla aproximada para tokenizadores de OpenAI; no se aplica igual a otros proveedores ni a todos los modelos.",
+  "modules": [
+   "M02"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S035",
+  "short": "Mikolov et al., 2013",
+  "title": "Efficient Estimation of Word Representations in Vector Space",
+  "authors": "Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean",
+  "organization": "Google",
+  "date": "2013-01-16 (v1) · 2013-09-07 (v3)",
+  "url": "https://arxiv.org/abs/1301.3781",
+  "category": "Modelos de lenguaje",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Propone dos arquitecturas (word2vec) para aprender vectores de palabras a partir de grandes corpus.",
+  "supports": "Vectores de palabras de calidad aprendidos en menos de un día con 1.600 millones de palabras; capturan similitudes sintácticas y semánticas.",
+  "limitations": "Vectores estáticos (una representación por palabra, sin contexto), superados por representaciones contextuales.",
+  "modules": [
+   "M02",
+   "M03"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S036",
+  "short": "Reimers y Gurevych, 2019",
+  "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+  "authors": "Nils Reimers, Iryna Gurevych",
+  "organization": "UKP Lab, TU Darmstadt (EMNLP-IJCNLP 2019)",
+  "date": "2019-08-27",
+  "url": "https://arxiv.org/abs/1908.10084",
+  "category": "Modelos de lenguaje",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Modifica BERT para producir embeddings de frase comparables con similitud coseno.",
+  "supports": "Encontrar el par más similar entre 10.000 frases pasa de unas 65 horas con BERT a unos 5 segundos con SBERT, manteniendo la precisión.",
+  "limitations": "Resultados en tareas de similitud textual de 2019; los modelos de embeddings actuales son distintos.",
+  "modules": [
+   "M02",
+   "M03"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S037",
+  "short": "Bengio et al., 2003",
+  "title": "A Neural Probabilistic Language Model",
+  "authors": "Yoshua Bengio, Réjean Ducharme, Pascal Vincent, Christian Jauvin",
+  "organization": "Journal of Machine Learning Research, 3, 1137–1155",
+  "date": "2003-02",
+  "url": "https://www.jmlr.org/papers/v3/bengio03a.html",
+  "category": "Modelos de lenguaje",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Primer modelo de lenguaje neuronal que aprende a la vez representaciones distribuidas de las palabras y la probabilidad de las secuencias.",
+  "supports": "Las representaciones distribuidas permiten asignar probabilidad alta a secuencias no vistas formadas por palabras similares; supera a los n-gramas en dos corpus.",
+  "limitations": "Modelo pequeño y de contexto fijo; interés histórico y conceptual.",
+  "modules": [
+   "M02"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S038",
+  "short": "Brown et al., 2020",
+  "title": "Language Models are Few-Shot Learners",
+  "authors": "Tom B. Brown, Benjamin Mann, Nick Ryder et al. (37 autores)",
+  "organization": "OpenAI (NeurIPS 2020)",
+  "date": "2020-05-28 (v1) · 2020-07-22 (v4)",
+  "url": "https://arxiv.org/abs/2005.14165",
+  "category": "Modelos de lenguaje",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Presenta GPT-3, modelo autorregresivo de 175.000 millones de parámetros, evaluado sin ajuste fino (few-shot).",
+  "supports": "Un modelo base grande puede realizar tareas nuevas a partir de instrucciones y ejemplos en el texto de entrada, sin actualizar sus parámetros.",
+  "limitations": "Modelo base sin postentrenamiento para seguir instrucciones; los autores señalan problemas metodológicos por entrenar con corpus web.",
+  "modules": [
+   "M02"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S039",
+  "short": "Ouyang et al., 2022",
+  "title": "Training language models to follow instructions with human feedback",
+  "authors": "Long Ouyang, Jeff Wu, Xu Jiang, Diogo Almeida et al. (20 autores)",
+  "organization": "OpenAI (NeurIPS 2022)",
+  "date": "2022-03-04",
+  "url": "https://arxiv.org/abs/2203.02155",
+  "category": "Modelos de lenguaje",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Describe InstructGPT: ajuste supervisado con demostraciones y aprendizaje por refuerzo a partir de preferencias humanas (RLHF).",
+  "supports": "En evaluaciones humanas, InstructGPT de 1.300 millones de parámetros se prefirió a GPT-3 de 175.000 millones; mejora la veracidad y reduce la toxicidad.",
+  "limitations": "Proceso de 2022; los proveedores no publican con detalle sus procesos actuales.",
+  "modules": [
+   "M02"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S040",
+  "short": "Rafailov et al., 2023",
+  "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+  "authors": "Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano Ermon, Christopher D. Manning, Chelsea Finn",
+  "organization": "Stanford University (NeurIPS 2023)",
+  "date": "2023-05-29 (v1) · 2024-07-29 (v3)",
+  "url": "https://arxiv.org/abs/2305.18290",
+  "category": "Modelos de lenguaje",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Propone DPO, que optimiza preferencias humanas con una pérdida de clasificación, sin modelo de recompensa separado ni aprendizaje por refuerzo.",
+  "supports": "DPO alinea modelos con preferencias tan bien o mejor que los métodos basados en PPO en las tareas probadas.",
+  "limitations": "Experimentos con modelos y tareas concretos; no indica qué método usa cada proveedor comercial.",
+  "modules": [
+   "M02"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S041",
+  "short": "Holtzman et al., 2020",
+  "title": "The Curious Case of Neural Text Degeneration",
+  "authors": "Ari Holtzman, Jan Buys, Li Du, Maxwell Forbes, Yejin Choi",
+  "organization": "University of Washington / Allen Institute for AI (ICLR 2020)",
+  "date": "2019-04-22 (v1) · 2020-02-14 (v2)",
+  "url": "https://arxiv.org/abs/1904.09751",
+  "category": "Modelos de lenguaje",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Analiza por qué decodificar maximizando la probabilidad produce texto repetitivo y propone el muestreo de núcleo (top-p).",
+  "supports": "La estrategia de decodificación cambia mucho la calidad del texto con el mismo modelo; el muestreo top-p da más diversidad sin perder fluidez.",
+  "limitations": "Experimentos con GPT-2; los productos actuales no publican sus parámetros de decodificación.",
+  "modules": [
+   "M02"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S042",
+  "short": "Google Cloud, 2026 (parámetros)",
+  "title": "Experiment with parameter values",
+  "authors": "Google Cloud",
+  "organization": "Google Cloud Documentation (Gemini)",
+  "date": "Consulta 2026-12-21",
+  "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/adjust-parameter-values",
+  "category": "Modelos de lenguaje",
+  "evidence": "A",
+  "commercial": false,
+  "summary": "Documentación de Google sobre temperatura, top-K y top-P en los modelos Gemini.",
+  "supports": "La temperatura controla la aleatoriedad de la selección de tokens; con temperatura 0 las respuestas son «mayoritariamente deterministas», pero aún puede haber algo de variación.",
+  "limitations": "Se refiere a la API; no documenta los parámetros que usan los productos de consumo (Gemini app, AI Overviews).",
+  "modules": [
+   "M02",
+   "M15"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S043",
+  "short": "Liu et al., 2024",
+  "title": "Lost in the Middle: How Language Models Use Long Contexts",
+  "authors": "Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, Percy Liang",
+  "organization": "Stanford University et al. (TACL, 2024)",
+  "date": "2023-07-06 (v1) · 2023-11-20 (v3)",
+  "url": "https://arxiv.org/abs/2307.03172",
+  "category": "Modelos de lenguaje",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Mide cómo cambia el rendimiento según la posición de la información relevante en contextos largos (preguntas sobre varios documentos y recuperación clave-valor).",
+  "supports": "El rendimiento suele ser mayor cuando la información relevante está al principio o al final del contexto y cae cuando está en medio, incluso en modelos de contexto largo.",
+  "limitations": "Modelos de 2023; los modelos posteriores pueden mostrar efectos distintos. No mide motores generativos comerciales.",
+  "modules": [
+   "M02",
+   "M03",
+   "M09"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S044",
+  "short": "Anthropic, 2026 (ventanas de contexto)",
+  "title": "Context windows",
+  "authors": "Anthropic",
+  "organization": "Claude Platform Docs",
+  "date": "Consulta 2026-12-21",
+  "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+  "category": "Modelos de lenguaje",
+  "evidence": "A",
+  "commercial": false,
+  "summary": "Documentación de Anthropic sobre la ventana de contexto de Claude.",
+  "supports": "La ventana de contexto es la «memoria de trabajo» del modelo, distinta del corpus de entrenamiento; los turnos se acumulan; la precisión y la recuperación empeoran al crecer el número de tokens («context rot»); la mayoría de modelos tienen 1M de tokens.",
+  "limitations": "Específico de Claude y de su API; las cifras cambian con cada modelo.",
+  "modules": [
+   "M02"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S045",
+  "short": "Anthropic, 2026 (Transparency Hub)",
+  "title": "Anthropic Transparency Hub: Model Report",
+  "authors": "Anthropic",
+  "organization": "Anthropic",
+  "date": "Consulta 2026-12-21",
+  "url": "https://www.anthropic.com/transparency",
+  "category": "Modelos de lenguaje",
+  "evidence": "A",
+  "commercial": false,
+  "summary": "Ficha de cada modelo de Claude con fecha de corte de conocimiento y descripción general de los datos de entrenamiento.",
+  "supports": "Cada modelo tiene una fecha de corte de conocimiento hasta la que su conocimiento es más amplio y fiable; los datos de entrenamiento combinan información pública de Internet, conjuntos de datos públicos y privados, y datos sintéticos.",
+  "limitations": "Descripción general: no permite saber si una web concreta está en los datos de entrenamiento.",
+  "modules": [
+   "M02"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S046",
+  "short": "Lewis et al., 2020",
+  "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+  "authors": "Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin et al.",
+  "organization": "Facebook AI Research / UCL / NYU (NeurIPS 2020)",
+  "date": "2020-05-22 (v1) · 2021-04-12 (v4)",
+  "url": "https://arxiv.org/abs/2005.11401",
+  "category": "Modelos de lenguaje",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Combina un modelo generativo (memoria paramétrica) con un índice vectorial de Wikipedia (memoria no paramétrica) consultado por un recuperador neuronal.",
+  "supports": "Acceder a conocimiento recuperado mejora la exactitud en preguntas de dominio abierto, permite dar procedencia y facilita actualizar el conocimiento sin reentrenar.",
+  "limitations": "Arquitectura de investigación de 2020; los motores comerciales usan sistemas propios no documentados.",
+  "modules": [
+   "M02",
+   "M03"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S047",
+  "short": "Mallen et al., 2023",
+  "title": "When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric Memories",
+  "authors": "Alex Mallen, Akari Asai, Victor Zhong, Rajarshi Das, Daniel Khashabi, Hannaneh Hajishirzi",
+  "organization": "University of Washington et al. (ACL 2023)",
+  "date": "2022-12-20 (v1) · 2023-07-02 (v4)",
+  "url": "https://arxiv.org/abs/2212.10511",
+  "category": "Modelos de lenguaje",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Evalúa 10 modelos y 4 métodos de recuperación con PopQA (14.000 preguntas) según la popularidad de la entidad.",
+  "supports": "Los modelos fallan más con entidades poco populares; escalar no mejora mucho la memorización de la cola larga; la recuperación ayuda sobre todo en entidades poco populares, y los modelos sin ayuda siguen siendo competitivos en las muy populares.",
+  "limitations": "Popularidad medida con visitas a Wikipedia; preguntas factuales simples; modelos de 2022–2023.",
+  "modules": [
+   "M02",
+   "M06",
+   "M10"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S048",
+  "short": "Kandpal et al., 2023",
+  "title": "Large Language Models Struggle to Learn Long-Tail Knowledge",
+  "authors": "Nikhil Kandpal, Haikang Deng, Adam Roberts, Eric Wallace, Colin Raffel",
+  "organization": "UNC Chapel Hill et al. (ICML 2023)",
+  "date": "2022-11-15 (v1) · 2023-07-27 (v2)",
+  "url": "https://arxiv.org/abs/2211.08411",
+  "category": "Modelos de lenguaje",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Relaciona la exactitud de un modelo en preguntas factuales con el número de documentos del preentrenamiento relacionados con la pregunta.",
+  "supports": "Relación fuerte, correlacional y causal, entre exactitud y número de documentos relevantes vistos; la recuperación reduce esa dependencia.",
+  "limitations": "Corpus abiertos (p. ej., ROOTS) y modelos de investigación; no se puede comprobar en modelos comerciales con datos no públicos.",
+  "modules": [
+   "M02",
+   "M10"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S049",
+  "short": "Kalai et al., 2025",
+  "title": "Why Language Models Hallucinate",
+  "authors": "Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, Edwin Zhang",
+  "organization": "OpenAI / Georgia Tech",
+  "date": "2025-09-04",
+  "url": "https://arxiv.org/abs/2509.04664",
+  "category": "Modelos de lenguaje",
+  "evidence": "B",
+  "commercial": false,
+  "summary": "Explica las alucinaciones como errores de clasificación binaria inducidos por presión estadística en el preentrenamiento y mantenidos por evaluaciones que premian adivinar.",
+  "supports": "Los modelos adivinan cuando no saben porque el entrenamiento y la mayoría de evaluaciones premian adivinar frente a reconocer incertidumbre.",
+  "limitations": "Análisis principalmente teórico con autores de OpenAI; no cuantifica tasas de alucinación de productos concretos.",
+  "modules": [
+   "M02"
+  ],
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S050",
+  "short": "Anthropic, 2026 (memoria)",
+  "title": "Use Claude's chat search and memory to build on previous context",
+  "authors": "Anthropic",
+  "organization": "Claude Help Center",
+  "date": "Consulta 2026-12-21 (página «actualizada esta semana»)",
+  "url": "https://support.claude.com/en/articles/11817273-use-claudes-chat-search-and-memory-to-build-on-previous-context",
+  "category": "Modelos de lenguaje",
+  "evidence": "A",
+  "commercial": false,
+  "summary": "Ayuda oficial sobre la búsqueda en conversaciones anteriores y la memoria de Claude.",
+  "supports": "Claude puede buscar en conversaciones anteriores y guardar memoria como temas individuales; ambas funciones son opcionales y controlables por el usuario; las conversaciones en modo incógnito no se usan para la búsqueda ni para la memoria.",
+  "limitations": "Específico de un producto y de sus planes; las funciones cambian con frecuencia.",
+  "modules": [
+   "M02",
+   "M15"
+  ],
+  "accessed": "2026-12-21"
  }
 ]
