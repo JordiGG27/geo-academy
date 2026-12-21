@@ -1,5 +1,12 @@
 # CHANGELOG.md
 
+## [0.13.0] — 2026-12-21
+### Añadido
+- Módulo 13 completo: lecciones 13.1–13.9 (comité de compra y ciclo largo, documentación técnica, PDF y fichas, normas y certificaciones, páginas de aplicación y casos de uso, comparativas y alternativas, mercados internacionales, captación y atribución de leads, catálogos con miles de referencias, madurez y plan GEO B2B) con las 26 secciones, fragmentos de código ejecutados y 9 bancos de preguntas; examen del módulo 13 (16 preguntas, 30 min).
+- Componente interactivo «¿Qué rol del comité pregunta esto?».
+- Tres diagramas SVG (`src/devtools/diagrams_m13.py`).
+- Fuentes S186–S190 (encuesta de G2 sobre compradores B2B y chat de IA, tipos de archivo que indexa Google, técnicas PDF de WCAG, UNE «La Normalización», agrupación de canales por defecto de GA4 con el canal AI Assistant) y 6 términos de glosario nuevos (136).
+
 ## [0.12.0] — 2026-12-21
 ### Añadido
 - Módulo 10 completo: lecciones 10.1–10.8 (E-E-A-T según las directrices de evaluadores, métricas de autoridad de terceros y PageRank, enlaces y menciones, corroboración y earned media, reseñas y comunidades, Wikipedia y Wikidata en una estrategia de autoridad, consistencia y fuentes citadas de competidores, metodología off-page) con las 26 secciones, fragmentos de código ejecutados y 8 bancos de preguntas; examen del módulo 10 (16 preguntas, 30 min).

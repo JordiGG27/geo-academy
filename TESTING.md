@@ -1,5 +1,14 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-21: versión 0.13.0 (módulo 13)
+
+- `python3 src/build.py --strict`: 0 avisos; 99 lecciones disponibles, 496 entradas de búsqueda.
+- `python3 tests/check_links.py`: 172 páginas, 30.774 enlaces internos y anclas correctos; ningún recurso externo.
+- `node tests/browser_tests.mjs … dist`: **1097 de 1097 comprobaciones superadas** con las 9 lecciones y el examen nuevos (axe claro/oscuro, claves de respuesta de todos los bancos, almacenamiento, peticiones externas y consola).
+- Fragmentos de código de 13.1–13.9 ejecutados (Python 3.13) e insertados automáticamente con su salida real (16 prompts por rol y fase, auditoría de PDF, matriz norma × página con 16 de 20 celdas vacías, comparativas, puntuación de mercados 57,6/40/28,8/21,6/20, atribución de leads 2/7 y 3/7, reducción 14 → 3 = 78,6 %, madurez 2/12, 8/12 y 11/12).
+- Errores detectados y corregidos: referencias a lecciones (3.5 → 3.6 en 13.1; 17.x → M17 en 13.2; prerrequisitos de 13.7); mito sobre contenido duplicado reescrito con S123/S162; afirmación sobre ccTLD matizada; descripción de la empresa B de 13.9 alineada con los datos del código; término relacionado inexistente en el glosario. No se citan por no verificarse: parámetro utm_source de OpenAI, página de Gartner sin datos y página principal de UNE (se usa el PDF oficial).
+- Revisión visual de los 3 diagramas del M13 y del clasificador.
+
 ## 2026-12-21: versión 0.12.0 (módulo 10)
 
 - `python3 src/build.py --strict`: 0 avisos; 90 lecciones disponibles, 475 entradas de búsqueda.

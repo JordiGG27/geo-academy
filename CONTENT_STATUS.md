@@ -47,7 +47,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M10. Autoridad y reputación digital | 8 | 8 | Publicada | Completo |
 | M11. GEO local | 6 | 0 | Planificada | Planificado |
 | M12. GEO para comercio electrónico | 7 | 0 | Planificada | Planificado |
-| M13. GEO para empresas B2B e industriales | 9 | 0 | Planificada | Planificado |
+| M13. GEO para empresas B2B e industriales | 9 | 9 | Publicada | Completo |
 | M14. Análisis de competencia GEO | 4 | 0 | Planificada | Planificado |
 | M15. Medición y analítica GEO | 8 | 0 | Planificada | Planificado |
 | M16. Automatización, APIs y MCP | 7 | 0 | Planificada | Planificado |
@@ -188,16 +188,16 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 12.7 | Medición de conversiones | 30 min | — | Planificada | No | 0/26 | — |
 | M12-EV | Evaluación del módulo 12 | 24 min | Sí | Planificada | No | — | — |
 | **M13** | **GEO para empresas B2B e industriales** | | | | | | |
-| 13.1 | Particularidades B2B: ciclos largos, comité de compra y búsquedas técnicas | 35 min | — | Planificada | No | 0/26 | — |
-| 13.2 | Consultas sobre fabricantes, proveedores y recomendaciones industriales | 40 min | — | Planificada | No | 0/26 | — |
-| 13.3 | Documentación técnica: fichas, especificaciones, certificaciones, normativas, capacidades y catálogos PDF | 50 min | — | Planificada | No | 0/26 | — |
-| 13.4 | Contenidos para ingenieros y para responsables de compras; sectores de aplicación y comparativas | 40 min | — | Planificada | No | 0/26 | — |
-| 13.5 | Casos de éxito y autoridad en nichos especializados | 30 min | — | Planificada | No | 0/26 | — |
-| 13.6 | Mercados internacionales y estrategias multilingües | 35 min | — | Planificada | No | 0/26 | — |
-| 13.7 | Captación de leads y medición comercial | 35 min | — | Planificada | No | 0/26 | — |
-| 13.8 | Estrategias para fabricantes, distribuidores y servicios industriales | 35 min | — | Planificada | No | 0/26 | — |
-| 13.9 | Casos: empresas industriales españolas con distinta madurez digital | 35 min | — | Planificada | No | 0/26 | — |
-| M13-EV | Evaluación del módulo 13 | 30 min | Sí | Planificada | No | — | — |
+| 13.1 | Particularidades B2B: ciclos largos, comité de compra y búsquedas técnicas | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 13.2 | Consultas sobre fabricantes, proveedores y recomendaciones industriales | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 13.3 | Documentación técnica: fichas, especificaciones, certificaciones, normativas, capacidades y catálogos PDF | 50 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 13.4 | Contenidos para ingenieros y para responsables de compras; sectores de aplicación y comparativas | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 13.5 | Casos de éxito y autoridad en nichos especializados | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 13.6 | Mercados internacionales y estrategias multilingües | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 13.7 | Captación de leads y medición comercial | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 13.8 | Estrategias para fabricantes, distribuidores y servicios industriales | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 13.9 | Casos: empresas industriales españolas con distinta madurez digital | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| M13-EV | Evaluación del módulo 13 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M14** | **Análisis de competencia GEO** | | | | | | |
 | 14.1 | Competidores GEO frente a competidores SEO | 35 min | — | Planificada | No | 0/26 | — |
 | 14.2 | Análisis de menciones, citaciones y recomendaciones | 40 min | — | Planificada | No | 0/26 | — |

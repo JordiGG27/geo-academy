@@ -1691,6 +1691,53 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** Documentación del proveedor sobre su métrica propietaria; no es una métrica de Google. La documentación equivalente de Moz (Domain Authority) no se pudo consultar (acceso bloqueado).
 - **Nivel:** A (fuente comercial). **Consulta:** 2026-12-21.
 
+### Añadidas para el módulo 13
+
+### S186 — How AI Chat is Rewriting B2B Software Buying [Insights From 1,000+ Decision Makers]
+- **Autores:** Tim Sanders
+- **Organización:** G2
+- **Fecha:** 2025-10-06
+- **URL:** https://learn.g2.com/ai-search-surging-for-b2b-buyers
+- **Respalda:** Encuesta de G2 (agosto de 2025) a más de 1.000 compradores de software B2B: el 87 % dice que los chatbots de IA están cambiando cómo investigan; la mitad empieza el proceso de compra en un chatbot en lugar de en Google; el chat de IA es la primera fuente para elaborar la lista corta de proveedores, por delante de las webs de reseñas y de las webs de los proveedores.
+- **Limitaciones:** Fuente comercial de una plataforma de reseñas con interés en el tema; solo compradores de software; no publica el cuestionario ni el detalle de la muestra; no extrapolable a compras industriales.
+- **Nivel:** C (fuente comercial). **Consulta:** 2026-12-21.
+
+### S187 — File types indexable by Google
+- **Autores:** Google Search Central
+- **Organización:** Google for Developers
+- **Fecha:** 2026-02-03 (última actualización)
+- **URL:** https://developers.google.com/search/docs/crawling-indexing/indexable-file-types
+- **Respalda:** Google puede indexar el contenido textual de numerosos tipos de archivo, entre ellos PDF (Adobe Portable Document Format), que figura entre los formatos codificados que requieren un analizador específico para extraer el texto.
+- **Limitaciones:** Solo Google Search; no describe cómo tratan los PDF otros motores ni los sistemas de recuperación de los motores generativos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S188 — Techniques for WCAG 2.0: PDF Techniques
+- **Autores:** W3C Web Accessibility Initiative
+- **Organización:** W3C
+- **Fecha:** Nota del W3C (versión vigente consultada)
+- **URL:** https://www.w3.org/TR/WCAG20-TECHS/pdf
+- **Respalda:** Técnicas de accesibilidad para PDF: texto alternativo en imágenes (PDF1), orden de lectura (PDF3), etiquetas de tabla (PDF6), OCR de documentos escaneados para tener texto real (PDF7), encabezados etiquetados (PDF9), idioma del documento (PDF16), título del documento (PDF18) y listas etiquetadas (PDF21), entre otras.
+- **Limitaciones:** Técnicas de accesibilidad, no de posicionamiento; que un PDF etiquetado se recupere mejor en motores generativos es una inferencia.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S189 — La Normalización (Informes de Normalización)
+- **Autores:** UNE Asociación Española de Normalización
+- **Organización:** UNE
+- **Fecha:** Sin fecha visible
+- **URL:** https://www.une.org/normalizacion_documentos/normalizacion_une.pdf
+- **Respalda:** Una norma es un documento de aplicación voluntaria que contiene especificaciones técnicas, elaborado por consenso y aprobado por un organismo reconocido (art. 8 de la Ley 21/1992); UNE es el único organismo de normalización en España y representa a España en CEN e ISO; más del 90 % de las normas tienen alcance internacional.
+- **Limitaciones:** Documento divulgativo de la propia UNE; la página principal sobre qué es una norma no respondió y se consultó este PDF.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S190 — [GA4] Default channel group
+- **Autores:** Google
+- **Organización:** Ayuda de Google Analytics
+- **Fecha:** Sin fecha visible (consulta 2026-12-21)
+- **URL:** https://support.google.com/analytics/answer/9756891
+- **Respalda:** La agrupación de canales predeterminada de GA4 incluye el canal AI Assistant para usuarios que llegan desde fuentes como ChatGPT, Gemini, Deepseek, Copilot o Grok; excluye AI Overviews y AI Mode de Google; la regla es que el medio coincida con «ai-assistant», asignado cuando el referente está en la lista de asistentes de Google.
+- **Limitaciones:** La lista completa de fuentes está en una hoja descargable que no se pudo abrir; no indica desde cuándo existe el canal; no recoge el tráfico sin referente.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.
