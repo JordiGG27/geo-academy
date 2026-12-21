@@ -1,5 +1,14 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-21: versión 0.14.0 (módulos 11 y 12, Bloque 3)
+
+- `python3 src/build.py --strict`: 0 avisos; 112 lecciones disponibles, 545 entradas de búsqueda.
+- `python3 tests/check_links.py`: 188 páginas, 36.248 enlaces internos y anclas correctos; ningún recurso externo.
+- `node tests/browser_tests.mjs … dist`: **1148 de 1148** tras el M11 y **1213 de 1213 comprobaciones superadas** con el M12, su examen y la evaluación del Bloque 3 (axe claro/oscuro, claves de respuesta de todos los bancos, almacenamiento, peticiones externas y consola).
+- Fragmentos de código de 11.1–11.6 y 12.1–12.7 ejecutados (Python 3.13) e insertados con su salida real (clasificación de intención local, auditoría de perfiles, normalización de NAP y grafo multisede, media bayesiana 4,39/4,66/4,37, Wilson por zonas, restricciones de compra, dígitos de control GTIN comprobados con el algoritmo EAN-13, coherencia feed–web 3 de 6, estado fechado de protocolos, conversión por canal con intervalos). Cálculos de preguntas comprobados (4,55; 4,12; 4,47; 37,5 %; 2,45–3,67 %).
+- Errores detectados y corregidos: mensaje de rango por zonas («7 %» → mínimo real 10 %); GTIN de ejemplo con dígitos de control incorrectos; afirmaciones no respaldadas retiradas o matizadas (suspensión de perfiles, carga masiva en Google, integraciones oficiales por plataforma, propiedad `areaServed` comprobada como ausente en la documentación de Google, origen de datos del Shopping Graph). Instant Checkout de ChatGPT documentado como reorientado (S201, marzo de 2026) en lugar de disponible.
+- Revisión visual de los 6 diagramas nuevos.
+
 ## 2026-12-21: versión 0.13.0 (módulo 13)
 
 - `python3 src/build.py --strict`: 0 avisos; 99 lecciones disponibles, 496 entradas de búsqueda.

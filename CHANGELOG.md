@@ -1,5 +1,13 @@
 # CHANGELOG.md
 
+## [0.14.0] — 2026-12-21
+### Añadido
+- Módulo 11 completo: lecciones 11.1–11.6 (SEO local y motores generativos, perfiles en Google, Bing y Apple, NAP, páginas de ubicación y LocalBusiness, reseñas y personalización, medición por zonas, cuatro casos hipotéticos) con las 26 secciones, fragmentos de código ejecutados y 6 bancos de preguntas; examen del módulo 11.
+- Módulo 12 completo: lecciones 12.1–12.7 (compra conversacional y restricciones, identificadores y variantes, Merchant Center y feeds, reseñas y categorías, comercio agéntico con estado fechado de ACP, UCP y AP2, plataformas, medición de conversiones) con las 26 secciones, fragmentos de código ejecutados y 7 bancos de preguntas; examen del módulo 12.
+- Evaluación acumulativa del Bloque 3 (M10–M13, 16 preguntas, 30 min).
+- Componentes interactivos «¿Lo permiten las políticas de Google para perfiles y reseñas?» y «¿Disponible, limitado o no documentado?». Seis diagramas SVG (`diagrams_m11.py`, `diagrams_m12.py`).
+- Fuentes S191–S210 (ranking local, directrices y rendimiento de Business Profile, reseñas, Bing Places, Apple Business Connect y Apple Business, Ask Maps, BrightLocal, Instant Checkout y ACP, descubrimiento de productos en ChatGPT, UCP, AP2, compras en AI Mode, variantes, identificadores, devoluciones, fichas gratuitas, Pfrommer et al. 2024) y 13 términos de glosario nuevos (149). Ampliadas S066 (ubicación en ChatGPT) y S162 (páginas puerta).
+
 ## [0.13.0] — 2026-12-21
 ### Añadido
 - Módulo 13 completo: lecciones 13.1–13.9 (comité de compra y ciclo largo, documentación técnica, PDF y fichas, normas y certificaciones, páginas de aplicación y casos de uso, comparativas y alternativas, mercados internacionales, captación y atribución de leads, catálogos con miles de referencias, madurez y plan GEO B2B) con las 26 secciones, fragmentos de código ejecutados y 9 bancos de preguntas; examen del módulo 13 (16 preguntas, 30 min).

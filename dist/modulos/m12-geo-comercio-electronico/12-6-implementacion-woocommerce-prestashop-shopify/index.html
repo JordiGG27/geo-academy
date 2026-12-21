@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Implementación en WooCommerce, PrestaShop y Shopify · GEO Academy</title>
+<meta name="description" content="Lección 12.6. Implementación en WooCommerce, PrestaShop y Shopify — GEO Academy">
+<link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="stylesheet" href="../../../assets/css/highlight.css">
+</head>
+<body class="page-lesson" data-root="../../../">
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><!-- Iconos Lucide (ISC License), ver LICENSE-lucide.txt -->
+<symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol>
+<symbol id="i-clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol>
+<symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol>
+<symbol id="i-book-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /> <path d="m8 13 4-7 4 7" /> <path d="M9.1 11h5.7" /></symbol>
+<symbol id="i-file-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-message-square-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+</svg>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <button type="button" class="icon-btn nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg></button>
+  <a class="brand" href="../../../">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="bm-bg"/><path d="M9 16a7 7 0 1 0 7-7" class="bm-line"/><circle cx="16" cy="16" r="2.6" class="bm-dot"/><path d="M16 9v4M23 16h-4" class="bm-line"/></svg>
+    <span class="brand-name">GEO Academy</span>
+  </a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog" aria-controls="search-dialog">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg><span class="search-trigger-text">Buscar en la formación</span><kbd>/</kbd>
+  </button>
+  <button type="button" class="icon-btn theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro" title="Cambiar entre modo claro y oscuro">
+    <span class="theme-icon-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></span><span class="theme-icon-light"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span>
+  </button>
+</header>
+
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-house"></use></svg><span>Inicio</span></a></li>
+    <li><a class="nav-link" href="../../../programa/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>Programa formativo</span></a></li>
+  </ul>
+  <p class="nav-heading">Bloques</p>
+  <ul class="nav-list nav-tree">
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B1</span><span>Fundamentos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b1-fundamentos-geo/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M01</span><span>Introducción al Generative Engine Optimization</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m01-introduccion-generative-engine-optimization/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-1-geo-definicion-origen-terminologia/"><span class="nav-code">1.1</span><span>Qué es el GEO: definición, origen y terminología</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-2-investigacion-original-geo-aggarwal-et/"><span class="nav-code">1.2</span><span>La investigación original: GEO (Aggarwal et al., KDD 2024)</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-3-evolucion-motores-buscadores-motores-respuesta/"><span class="nav-code">1.3</span><span>Evolución de los motores: buscadores, motores de respuesta y búsqueda conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-4-busquedas-sin-clic-comportamiento-consumidor/"><span class="nav-code">1.4</span><span>Búsquedas sin clic, comportamiento del consumidor e impacto en el tráfico orgánico</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-5-descubrimiento-marcas-cambios-funnel-adquisicion/"><span class="nav-code">1.5</span><span>Descubrimiento de marcas y cambios en el funnel de adquisición</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-6-seo-geo-cambia-sigue-siendo/"><span class="nav-code">1.6</span><span>SEO y GEO: qué cambia y qué sigue siendo válido</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-7-mercado-oportunidades-limitaciones-falsas-promesas/"><span class="nav-code">1.7</span><span>Mercado, oportunidades, limitaciones y falsas promesas</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M02</span><span>Funcionamiento de los modelos de lenguaje</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"><span class="nav-code">2.1</span><span>IA generativa y modelos de lenguaje</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-2-tokens-tokenizacion/"><span class="nav-code">2.2</span><span>Tokens y tokenización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-3-embeddings-vectores-espacios-semanticos/"><span class="nav-code">2.3</span><span>Embeddings, vectores y espacios semánticos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-4-arquitectura-transformer-mecanismo-atencion/"><span class="nav-code">2.4</span><span>Arquitectura Transformer y mecanismo de atención</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-5-preentrenamiento-fine-tuning-postentrenamiento/"><span class="nav-code">2.5</span><span>Preentrenamiento, fine-tuning y postentrenamiento</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-6-inferencia-decodificacion-temperatura-variabilidad/"><span class="nav-code">2.6</span><span>Inferencia: decodificación, temperatura y variabilidad</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-7-ventana-contexto-memoria-contexto-conversacional/"><span class="nav-code">2.7</span><span>Ventana de contexto, memoria y contexto conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-8-conocimiento-parametrico-informacion-recuperada-alucinaciones/"><span class="nav-code">2.8</span><span>Conocimiento paramétrico, información recuperada y alucinaciones</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-9-entrenamiento-indexacion-implicaciones-geo/"><span class="nav-code">2.9</span><span>Entrenamiento frente a indexación: implicaciones para el GEO</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M03</span><span>Recuperación de información y RAG</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m03-recuperacion-informacion-rag/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-1-fundamentos-information-retrieval-rastreo-indexacion/"><span class="nav-code">3.1</span><span>Fundamentos de Information Retrieval: rastreo, indexación y recuperación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"><span class="nav-code">3.2</span><span>Búsqueda léxica: TF-IDF y BM25</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-3-busqueda-semantica-dense-retrieval-similitud/"><span class="nav-code">3.3</span><span>Búsqueda semántica: dense retrieval, similitud coseno y vector databases</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-4-sparse-dense-hybrid-search/"><span class="nav-code">3.4</span><span>Sparse, dense y hybrid search</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-5-chunking-passage-retrieval/"><span class="nav-code">3.5</span><span>Chunking y passage retrieval</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-6-transformacion-consultas-rewriting-decomposition-fan-out/"><span class="nav-code">3.6</span><span>Transformación de consultas: rewriting, decomposition, fan-out y multi-query</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-7-seleccion-documentos-reranking/"><span class="nav-code">3.7</span><span>Selección de documentos y reranking</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-8-rag-construccion-contexto-grounding-generacion/"><span class="nav-code">3.8</span><span>RAG: construcción del contexto, grounding y generación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-9-agentic-rag-busqueda-multi-paso/"><span class="nav-code">3.9</span><span>Agentic RAG y búsqueda multi-paso</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-10-citacion-atribucion-limites-sistemas-comerciales/"><span class="nav-code">3.10</span><span>Citación, atribución y límites de los sistemas comerciales</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M04</span><span>Ecosistema de motores generativos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m04-ecosistema-motores-generativos/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-1-marco-analisis-plataformas/"><span class="nav-code">4.1</span><span>Marco de análisis de plataformas</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-2-chatgpt/"><span class="nav-code">4.2</span><span>ChatGPT</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-3-google-ai-overviews-ai-mode/"><span class="nav-code">4.3</span><span>Google AI Overviews y AI Mode</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-4-gemini/"><span class="nav-code">4.4</span><span>Gemini</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-5-claude/"><span class="nav-code">4.5</span><span>Claude</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-6-perplexity/"><span class="nav-code">4.6</span><span>Perplexity</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-7-microsoft-copilot-bing/"><span class="nav-code">4.7</span><span>Microsoft Copilot y Bing</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-8-grok-otros-motores-relevantes/"><span class="nav-code">4.8</span><span>Grok y otros motores relevantes</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-9-matriz-comparativa-laboratorio-variabilidad/"><span class="nav-code">4.9</span><span>Matriz comparativa y laboratorio de variabilidad</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B2</span><span>Optimización técnica y semántica</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b2-optimizacion-tecnica-semantica/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M05</span><span>SEO técnico aplicado al GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m05-seo-tecnico-aplicado-geo/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-1-arquitectura-web-rastreo-profundidad-enlazado/"><span class="nav-code">5.1</span><span>Arquitectura web, rastreo, profundidad y enlazado interno</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-2-control-acceso-robots-txt-meta/"><span class="nav-code">5.2</span><span>Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"><span class="nav-code">5.3</span><span>Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-4-paginacion-navegacion-facetada-parametros-url/"><span class="nav-code">5.4</span><span>Paginación, navegación facetada y parámetros de URL</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/"><span class="nav-code">5.5</span><span>Renderizado JavaScript: SSR, CSR y qué ven los crawlers</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-6-html-semantico-accesibilidad-jerarquia-encabezados/"><span class="nav-code">5.6</span><span>HTML semántico, accesibilidad y jerarquía de encabezados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-7-seo-internacional-hreflang-webs-multilingues/"><span class="nav-code">5.7</span><span>SEO internacional: hreflang y webs multilingües</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-8-infraestructura-cdn-cache-firewalls-waf/"><span class="nav-code">5.8</span><span>Infraestructura: CDN, caché, firewalls, WAF y Cloudflare</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-9-crawlers-ia-entrenamiento-busqueda-recuperacion/"><span class="nav-code">5.9</span><span>Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-10-analisis-logs/"><span class="nav-code">5.10</span><span>Análisis de logs</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-11-llms-txt-llms-full-txt-especificacion/"><span class="nav-code">5.11</span><span>llms.txt y llms-full.txt: especificación y estado real de adopción</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-12-mcp-apis-publicas-feeds-rendimiento/"><span class="nav-code">5.12</span><span>MCP, APIs públicas, feeds y rendimiento web</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-13-checklist-tecnico-geo-validacion/"><span class="nav-code">5.13</span><span>Checklist técnico GEO y validación</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M06</span><span>Entidades y SEO semántico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m06-entidades-seo-semantico/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-1-entidad-entidades-palabras-clave/"><span class="nav-code">6.1</span><span>Qué es una entidad: entidades frente a palabras clave</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/"><span class="nav-code">6.2</span><span>NER, entity linking y desambiguación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/"><span class="nav-code">6.3</span><span>Knowledge Graphs: tripletas, RDF y ontologías</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-4-wikidata-wikipedia/"><span class="nav-code">6.4</span><span>Wikidata y Wikipedia</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-5-identidad-digital-entity-home-consolidacion/"><span class="nav-code">6.5</span><span>Identidad digital: Entity Home, consolidación y desambiguación de marca</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-6-entidades-autor-organizacion/"><span class="nav-code">6.6</span><span>Entidades de autor y de organización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-7-topic-clusters-autoridad-tematica-coocurrencia/"><span class="nav-code">6.7</span><span>Topic clusters, autoridad temática y coocurrencia</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-8-taller-mapa-entidades-empresa-traslado/"><span class="nav-code">6.8</span><span>Taller: mapa de entidades de una empresa y traslado a la arquitectura</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M07</span><span>Datos estructurados</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m07-datos-estructurados/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-1-schema-org-formatos-json-ld-microdata/"><span class="nav-code">7.1</span><span>Schema.org y formatos: JSON-LD, Microdata y RDFa</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-2-grafos-datos-estructurados-id-graph/"><span class="nav-code">7.2</span><span>Grafos de datos estructurados: @id, @graph, sameAs, mainEntity y mainEntityOfPage</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-3-tipos-corporativos-organization-localbusiness-professionalservice/"><span class="nav-code">7.3</span><span>Tipos corporativos: Organization, LocalBusiness, ProfessionalService, Person, WebSite y WebPage</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-4-tipos-contenido-article-blogposting-faqpage/"><span class="nav-code">7.4</span><span>Tipos de contenido: Article, BlogPosting, FAQPage, BreadcrumbList e ItemList</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-5-tipos-comerciales-product-offer-service/"><span class="nav-code">7.5</span><span>Tipos comerciales: Product, Offer, Service, Review, AggregateRating y SoftwareApplication</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-6-validacion-valido-elegible-beneficioso-son/"><span class="nav-code">7.6</span><span>Validación: válido, elegible y beneficioso no son lo mismo</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-7-implementacion-wordpress-comercio-electronico/"><span class="nav-code">7.7</span><span>Implementación en WordPress y comercio electrónico</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-8-relacion-real-entre-datos-estructurados/"><span class="nav-code">7.8</span><span>Relación real entre datos estructurados y GEO</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-9-laboratorio-generador-json-ld/"><span class="nav-code">7.9</span><span>Laboratorio: generador de JSON-LD</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M08</span><span>Investigación de prompts</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m08-investigacion-prompts/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-1-keyword-research-prompt-research/"><span class="nav-code">8.1</span><span>Keyword research frente a prompt research</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-2-tipologia-intenciones-conversacionales/"><span class="nav-code">8.2</span><span>Tipología de intenciones conversacionales</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-3-jobs-to-be-done-customer/"><span class="nav-code">8.3</span><span>Jobs to Be Done y customer journey como generadores de prompts</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-4-universos-prompts-construccion-agrupacion-tematica/"><span class="nav-code">8.4</span><span>Universos de prompts: construcción y agrupación temática</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-5-priorizacion-comercial-limitaciones-datos-volumen/"><span class="nav-code">8.5</span><span>Priorización comercial y limitaciones de los datos de volumen</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-6-muestreo-representativo-diseno-baterias-prompts/"><span class="nav-code">8.6</span><span>Muestreo representativo y diseño de baterías de prompts</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-7-universos-ejemplo-sector/"><span class="nav-code">8.7</span><span>Universos de ejemplo por sector</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M09</span><span>Estrategia de contenidos GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m09-estrategia-contenidos-geo/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-1-como-recuperan-fragmentos-answer-first-contenidos/"><span class="nav-code">9.1</span><span>Cómo se recuperan fragmentos: answer-first y contenidos autocontenidos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-2-claridad-precision-jerarquia-semantica-formatos/"><span class="nav-code">9.2</span><span>Claridad, precisión, jerarquía semántica y formatos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-3-datos-cuantitativos-estadisticas-citas-fuentes/"><span class="nav-code">9.3</span><span>Datos cuantitativos, estadísticas, citas y fuentes primarias</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-4-information-gain-experiencia-primera-mano/"><span class="nav-code">9.4</span><span>Information gain, experiencia de primera mano y estudios propios</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-5-cobertura-tematica-content-gaps-actualizacion/"><span class="nav-code">9.5</span><span>Cobertura temática, content gaps y actualización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-6-autoria-transparencia-contenidos-generados-ia/"><span class="nav-code">9.6</span><span>Autoría, transparencia y contenidos generados con IA</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-7-tipologias-servicios-fichas-producto-categorias/"><span class="nav-code">9.7</span><span>Tipologías: servicios, fichas de producto, categorías, comparativas, guías de compra y casos de éxito</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-8-contenidos-multilingues/"><span class="nav-code">9.8</span><span>Contenidos multilingües</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-9-optimizacion-contenidos-existentes-antes-despues/"><span class="nav-code">9.9</span><span>Optimización de contenidos existentes: antes y después</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-10-sobreoptimizacion-nivel-evidencia-cada-mejora/"><span class="nav-code">9.10</span><span>Sobreoptimización y nivel de evidencia de cada mejora</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block" open>
+        <summary><span class="nav-num">B3</span><span>Estrategia y aplicación sectorial</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b3-estrategia-aplicacion-sectorial/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M10</span><span>Autoridad y reputación digital</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m10-autoridad-reputacion-digital/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-1-e-e-a-t/"><span class="nav-code">10.1</span><span>E-E-A-T: qué es y qué no es</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-2-autoridad-tematica-autoridad-marca-metricas/"><span class="nav-code">10.2</span><span>Autoridad temática, autoridad de marca y métricas de terceros</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-3-enlaces-brand-mentions-menciones-sin/"><span class="nav-code">10.3</span><span>Enlaces, brand mentions y menciones sin enlace</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-4-corroboracion-fuentes-externas-earned-media/"><span class="nav-code">10.4</span><span>Corroboración y fuentes externas: earned media, directorios, asociaciones y medios</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-5-resenas-foros-comunidades-reddit-youtube/"><span class="nav-code">10.5</span><span>Reseñas, foros, comunidades, Reddit, YouTube y LinkedIn</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-6-wikipedia-wikidata-estrategia-autoridad/"><span class="nav-code">10.6</span><span>Wikipedia y Wikidata en una estrategia de autoridad</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-7-consistencia-corporativa-analisis-fuentes-externas/"><span class="nav-code">10.7</span><span>Consistencia corporativa y análisis de fuentes externas de competidores</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-8-metodologia-geo-off-page-completa/"><span class="nav-code">10.8</span><span>Metodología GEO off-page completa</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M11</span><span>GEO local</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m11-geo-local/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m11-geo-local/11-1-seo-local-aplicado-motores-generativos/"><span class="nav-code">11.1</span><span>SEO local aplicado a motores generativos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m11-geo-local/11-2-perfiles-google-business-profile-bing/"><span class="nav-code">11.2</span><span>Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m11-geo-local/11-3-nap-entidades-geograficas-localbusiness-paginas/"><span class="nav-code">11.3</span><span>NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m11-geo-local/11-4-resenas-reputacion-personalizacion-geografica/"><span class="nav-code">11.4</span><span>Reseñas, reputación y personalización geográfica</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m11-geo-local/11-5-medicion-visibilidad-local-motores-generativos/"><span class="nav-code">11.5</span><span>Medición de visibilidad local en motores generativos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m11-geo-local/11-6-casos-practicos-clinica-despacho-abogados/"><span class="nav-code">11.6</span><span>Casos prácticos: clínica, despacho de abogados, restaurante y empresa de servicios</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module" open>
+              <summary><span class="nav-num">M12</span><span>GEO para comercio electrónico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m12-geo-comercio-electronico/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m12-geo-comercio-electronico/12-1-descubrimiento-productos-busquedas-transaccionales-conversacionales/"><span class="nav-code">12.1</span><span>Descubrimiento de productos y búsquedas transaccionales conversacionales</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m12-geo-comercio-electronico/12-2-datos-producto-product-offer-gtin/"><span class="nav-code">12.2</span><span>Datos de producto: Product, Offer, GTIN, MPN, SKU, atributos y variantes</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m12-geo-comercio-electronico/12-3-google-merchant-center-feeds-precios/"><span class="nav-code">12.3</span><span>Google Merchant Center, feeds, precios, disponibilidad y políticas</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m12-geo-comercio-electronico/12-4-resenas-reputacion-vendedor-guias-compra/"><span class="nav-code">12.4</span><span>Reseñas, reputación del vendedor, guías de compra y categorías</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m12-geo-comercio-electronico/12-5-agentic-commerce-agentes-compra-protocolos/"><span class="nav-code">12.5</span><span>Agentic commerce: agentes de compra y protocolos emergentes</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson is-current" href="../../../modulos/m12-geo-comercio-electronico/12-6-implementacion-woocommerce-prestashop-shopify/" aria-current="page"><span class="nav-code">12.6</span><span>Implementación en WooCommerce, PrestaShop y Shopify</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m12-geo-comercio-electronico/12-7-medicion-conversiones/"><span class="nav-code">12.7</span><span>Medición de conversiones</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M13</span><span>GEO para empresas B2B e industriales</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-1-particularidades-b2b-ciclos-largos-comite/"><span class="nav-code">13.1</span><span>Particularidades B2B: ciclos largos, comité de compra y búsquedas técnicas</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-2-consultas-sobre-fabricantes-proveedores-recomendaciones/"><span class="nav-code">13.2</span><span>Consultas sobre fabricantes, proveedores y recomendaciones industriales</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-3-documentacion-tecnica-fichas-especificaciones-certificaciones/"><span class="nav-code">13.3</span><span>Documentación técnica: fichas, especificaciones, certificaciones, normativas, capacidades y catálogos PDF</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-4-contenidos-ingenieros-responsables-compras-sectores/"><span class="nav-code">13.4</span><span>Contenidos para ingenieros y para responsables de compras; sectores de aplicación y comparativas</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-5-casos-exito-autoridad-nichos-especializados/"><span class="nav-code">13.5</span><span>Casos de éxito y autoridad en nichos especializados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-6-mercados-internacionales-estrategias-multilingues/"><span class="nav-code">13.6</span><span>Mercados internacionales y estrategias multilingües</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-7-captacion-leads-medicion-comercial/"><span class="nav-code">13.7</span><span>Captación de leads y medición comercial</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-8-estrategias-fabricantes-distribuidores-servicios-industriales/"><span class="nav-code">13.8</span><span>Estrategias para fabricantes, distribuidores y servicios industriales</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-9-casos-empresas-industriales-espanolas-distinta/"><span class="nav-code">13.9</span><span>Casos: empresas industriales españolas con distinta madurez digital</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B4</span><span>Medición e investigación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b4-medicion-e-investigacion/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M14</span><span>Análisis de competencia GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m14-analisis-competencia-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.1</span><span>Competidores GEO frente a competidores SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.2</span><span>Análisis de menciones, citaciones y recomendaciones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.3</span><span>Dominios y URLs citados, fuentes externas, cobertura temática, entidades y reputación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.4</span><span>Matrices competitivas, oportunidades y priorización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M15</span><span>Medición y analítica GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m15-medicion-analitica-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.1</span><span>Marco de métricas: AI Visibility, Mention Rate, Citation Rate, Recommendation Rate y Share of Voice<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.2</span><span>Presencia por plataforma, intención y temática; orden, sentimiento y precisión<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.3</span><span>Variabilidad y muestreo: repeticiones, tamaño de muestra e intervalos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.4</span><span>Variables de contexto y sesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.5</span><span>Tráfico procedente de IA en GA4<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.6</span><span>Search Console y análisis de logs para medición<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.7</span><span>Herramientas de seguimiento: Ahrefs Brand Radar y alternativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.8</span><span>Dashboards en Looker Studio y reporting<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M16</span><span>Automatización, APIs y MCP</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m16-automatizacion-apis-mcp/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.1</span><span>Arquitecturas de automatización GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.2</span><span>APIs de modelos de lenguaje y de búsqueda<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.3</span><span>APIs de herramientas SEO y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.4</span><span>Model Context Protocol y agentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.5</span><span>Pipeline de monitorización: extracción de menciones y citaciones y clasificación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.6</span><span>Almacenamiento, comparación histórica e informes; n8n y Make<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.7</span><span>Seguridad, protección de datos y prompt injection<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M17</span><span>Investigación científica y experimentación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m17-investigacion-cientifica-experimentacion/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.1</span><span>Lectura crítica de la investigación sobre GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.2</span><span>Diseño experimental: hipótesis, variables y grupos de control<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.3</span><span>Estadística aplicada: tamaño de muestra, significación y repetibilidad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.4</span><span>Sesgos, factores de confusión, correlación y causalidad; límites de los benchmarks<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.5</span><span>Catálogo de experimentos GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.6</span><span>Laboratorio: diseñador de experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B5</span><span>Aplicación profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b5-aplicacion-profesional/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M18</span><span>Auditoría GEO profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m18-auditoria-geo-profesional/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.1</span><span>Metodología y fases; análisis del negocio, objetivos y público<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.2</span><span>Universo de prompts, visibilidad inicial y análisis de plataformas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.3</span><span>SEO técnico y accesibilidad para crawlers<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.4</span><span>Contenidos, semántica, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.5</span><span>Autoridad externa, reputación, presencia local y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.6</span><span>Registro de hallazgos: confirmados, oportunidades e hipótesis<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.7</span><span>Priorización, roadmap, KPIs y validación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.8</span><span>Auditoría de ejemplo completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M19</span><span>Comercialización de servicios GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m19-comercializacion-servicios-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.1</span><span>Definición del servicio, alcance e integración con SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.2</span><span>Tres modalidades: auditoría inicial, servicio recurrente y SEO+GEO avanzado<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.3</span><span>Estimación de horas, costes y presupuestos orientativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.4</span><span>Equipo, procesos internos, documentación y entregables<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.5</span><span>Propuesta comercial, argumentación, cliente adecuado y riesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.6</span><span>Reporting y retorno<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M20</span><span>Proyecto final</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m20-proyecto-final/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.1</span><span>Brief del proyecto, elección de empresa y reglas de trabajo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.2</span><span>Fase 1: diagnóstico, investigación de prompts y benchmark competitivo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.3</span><span>Fase 2: auditoría técnica, análisis semántico, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.4</span><span>Fase 3: optimización de contenidos y estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.5</span><span>Fase 4: medición, dashboard, automatización y experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.6</span><span>Fase 5: roadmap 30/60/90/180, recursos y presentación ejecutiva<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.7</span><span>Rúbrica de evaluación y solución orientativa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+  <p class="nav-heading">Recursos</p>
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../simuladores/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flask-conical"></use></svg><span>Simuladores</span></a></li>
+    <li><a class="nav-link" href="../../../evaluaciones/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard-check"></use></svg><span>Evaluaciones</span></a></li>
+    <li><a class="nav-link" href="../../../biblioteca/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-library"></use></svg><span>Biblioteca</span></a></li>
+    <li><a class="nav-link" href="../../../glosario/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-a"></use></svg><span>Glosario</span></a></li>
+    <li><a class="nav-link" href="../../../plantillas/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-down"></use></svg><span>Plantillas</span></a></li>
+    <li><a class="nav-link" href="../../../proyecto-final/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg><span>Proyecto final</span></a></li>
+  </ul>
+  <p class="nav-legend"><span class="pending-dot" aria-hidden="true"></span> Lección en preparación</p>
+</nav>  <div class="sidebar-backdrop" hidden></div>
+  <main id="contenido" class="main" tabindex="-1">
+<article class="lesson">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <ol>
+      <li><a href="../../../">Inicio</a></li>
+      <li><a href="../../../bloques/b3-estrategia-aplicacion-sectorial/">Bloque 3</a></li>
+      <li><a href="../../../modulos/m12-geo-comercio-electronico/">Módulo 12</a></li>
+      <li aria-current="page">Lección 12.6</li>
+    </ol>
+  </nav>
+  <header class="lesson-head">
+    <p class="eyebrow">Bloque 3 · Estrategia y aplicación sectorial &nbsp;/&nbsp; Módulo 12 · GEO para comercio electrónico</p>
+    <h1><span class="lesson-code">12.6</span> Implementación en WooCommerce, PrestaShop y Shopify</h1>
+    <ul class="meta-chips" aria-label="Datos de la lección">
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span><strong>35 min</strong> · teoría 10 min, práctica 25 min</span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg><span>Dificultad: <strong>Avanzado</strong></span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"></use></svg><span>Revisada el <time datetime="2026-12-21">2026-12-21</time></span></li>
+    </ul>
+<p class="lead">WooCommerce, PrestaShop y Shopify generan marcado y feeds de forma distinta, y cada una tiene sus problemas típicos: marcado duplicado entre el núcleo y los plugins, variantes mal representadas, precios o stock que no coinciden con la página. Esta lección da un procedimiento de auditoría común y lo aplica a las tres plataformas.</p>  </header>
+
+  <section class="lesson-frame" aria-labelledby="objetivos">
+    <div class="frame-col">
+      <h2 id="objetivos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg> Objetivos de aprendizaje</h2>
+      <ul class="check-list"><li>Identificar quién genera el marcado y el feed en cada plataforma.</li><li>Detectar marcado duplicado, precios cero, disponibilidad incoherente y GTIN vacíos.</li><li>Definir una configuración objetivo por plataforma con un único responsable de cada dato.</li><li>Comunicar al equipo técnico los cambios con criterios de aceptación verificables.</li></ul>
+    </div>
+    <div class="frame-col">
+      <h2 id="conocimientos-previos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"></use></svg> Conocimientos previos</h2>
+      <ul class="plain-list">
+<li>Lecciones 7.7 (implementación en WordPress y comercio electrónico), 12.2 y 12.3.</li><li><a href="../../../modulos/m07-datos-estructurados/7-7-implementacion-wordpress-comercio-electronico/">7.7 Implementación en WordPress y comercio electrónico</a></li><li><a href="../../../modulos/m12-geo-comercio-electronico/12-2-datos-producto-product-offer-gtin/">12.2 Datos de producto: Product, Offer, GTIN, MPN, SKU, atributos y variantes</a></li><li><a href="../../../modulos/m12-geo-comercio-electronico/12-3-google-merchant-center-feeds-precios/">12.3 Google Merchant Center, feeds, precios, disponibilidad y políticas</a></li>      </ul>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2 id="introduccion">Introducción</h2>
+<p>En una auditoría de comercio electrónico, la pregunta «¿tiene marcado de producto?» casi siempre tiene respuesta afirmativa. Las preguntas útiles son otras: ¿quién lo genera?, ¿hay más de uno?, ¿coincide con lo que ve el usuario?, ¿qué pasa con las variantes y los agotados? Cada plataforma responde de forma diferente.</p>
+<aside class="callout callout-sencillo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightbulb"></use></svg><span>Explicación sencilla</span></p>
+<p><p class="callout-title">En una frase</p></p>
+<p>En cada plataforma, un solo componente debe generar cada dato (marcado, feed), desde la misma fuente que la página, y hay que comprobarlo con la página real, no con la configuración.</p>
+</aside>
+<h2 id="desarrollo-teorico">Desarrollo teórico</h2>
+<h3 id="procedimiento-comun-auditoria">Procedimiento común de auditoría</h3>
+<ol>
+<li><strong>Inventario de generadores:</strong> núcleo de la plataforma, tema, plugins o apps de SEO, de reseñas y de feeds.</li>
+<li><strong>Extracción</strong> del marcado de una muestra de fichas (con variantes, agotadas, en oferta) desde la página renderizada.</li>
+<li><strong>Comparación</strong> con lo visible: precio, disponibilidad, variante, identificadores.</li>
+<li><strong>Comprobación del feed</strong> de Merchant Center frente a esas mismas fichas (12.3).</li>
+<li><strong>Configuración objetivo:</strong> un responsable por dato y criterios de aceptación.</li>
+</ol>
+<h3 id="woocommerce">WooCommerce</h3>
+<p>WooCommerce genera datos estructurados de producto desde su núcleo (S148). Los plugins de SEO (por ejemplo, Rank Math, S147) pueden generar también su propio marcado. Problema típico: dos nodos Product en la misma página con datos que pueden divergir. Solución: decidir qué componente genera el marcado y desactivar el otro, y comprobar cómo trata las variantes y los agotados.</p>
+<h3 id="shopify">Shopify</h3>
+<p>Los temas generan el marcado de producto; Shopify ofrece el filtro Liquid <code>structured_data</code> para producir el JSON-LD de producto (S149). Problemas típicos: temas antiguos con marcado propio incompleto, apps que añaden otro bloque y variantes sin identificadores. En cuanto a ChatGPT, OpenAI indicó en marzo de 2026 que los comercios de Shopify no necesitan trabajo adicional para que su catálogo esté representado mediante ACP (S201; comprueba el estado vigente y la disponibilidad por país).</p>
+<h3 id="prestashop">PrestaShop</h3>
+<p>El marcado depende del tema y de los módulos instalados. Problemas típicos: módulos que no actualizan la disponibilidad, precios con o sin impuestos distintos de los visibles y productos con «precio 0» para «consultar precio», que no cumplen el requisito de precio mayor que cero de las fichas de comerciante (S137).</p>
+<aside class="callout callout-pregunta">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pregunta para reflexionar</span></p>
+<p class="callout-title">¿Por qué se audita la página renderizada y no la configuración del plugin?</p>
+<details class="reveal reveal-respuesta">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Ver respuesta razonada</span></summary>
+<p>Porque el marcado final es la suma de lo que generan el núcleo, el tema y los plugins, y puede cambiar con actualizaciones. Lo que importa es lo que recibe un rastreador en la página real (7.6). La configuración dice lo que debería pasar; la página dice lo que pasa.</p>
+</details>
+</aside>
+<h2 id="explicacion-tecnica-avanzada">Explicación técnica avanzada</h2>
+<h3 id="variantes-plataforma">Variantes por plataforma</h3>
+<p>Google pide un identificador único y una URL que preseleccione cada variante (S206). Comprueba en cada plataforma:</p>
+<ul>
+<li>Si la URL con el parámetro de la variante cambia el precio, la disponibilidad y el marcado en el HTML servido (no solo con JavaScript tras cargar).</li>
+<li>Si cada variante tiene su SKU y su GTIN en el marcado y en el feed.</li>
+<li>Si el marcado usa ProductGroup o un único Product con varias ofertas, y si eso coincide con la estructura del feed.</li>
+</ul>
+<h3 id="criterios-aceptacion">Criterios de aceptación</h3>
+<p>Para que el equipo técnico pueda cerrar la tarea, cada cambio necesita criterios verificables, por ejemplo:</p>
+<ul>
+<li>«En 20 fichas de la muestra hay exactamente un nodo Product o ProductGroup».</li>
+<li>«El precio del marcado coincide con el visible en las 20 fichas, incluidas 5 en oferta».</li>
+<li>«Las 5 fichas agotadas tienen <code>OutOfStock</code> en el marcado y en el feed».</li>
+<li>«La prueba de resultados enriquecidos no muestra errores en la muestra» (7.6).</li>
+</ul>
+<h2 id="diagramas-visualizaciones">Diagramas y visualizaciones</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>WooCommerce</th>
+<th>Shopify</th>
+<th>PrestaShop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marcado de producto</td>
+<td>Núcleo (S148) y plugins SEO</td>
+<td>Tema; filtro <code>structured_data</code> (S149)</td>
+<td>Tema y módulos</td>
+</tr>
+<tr>
+<td>Riesgo principal</td>
+<td>Duplicado núcleo + plugin</td>
+<td>Tema antiguo o app duplicada</td>
+<td>Disponibilidad y precio 0</td>
+</tr>
+<tr>
+<td>Feed de Merchant Center</td>
+<td>Extensiones</td>
+<td>Canal o app de integración</td>
+<td>Módulos</td>
+</tr>
+<tr>
+<td>Catálogo para ChatGPT</td>
+<td>Según la vía vigente de ACP</td>
+<td>Sin trabajo adicional según OpenAI (S201)</td>
+<td>Según la vía vigente de ACP</td>
+</tr>
+</tbody>
+</table></div>
+<p>Consulta: 2026-12-21. Las integraciones cambian: comprueba la documentación vigente de cada plataforma.</p>
+<h2 id="ejemplos">Ejemplos</h2>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Tienda WooCommerce (simulación educativa)</p></p>
+<p>El núcleo y un plugin SEO generaban un nodo Product cada uno; el del plugin tenía la disponibilidad fija en «InStock». Se desactiva el marcado de producto del plugin, se mantiene el del núcleo y se comprueba con 20 fichas.</p>
+</aside>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Tienda Shopify (simulación educativa)</p></p>
+<p>El tema tenía el campo <code>gtin</code> vacío porque los códigos de barras no estaban rellenados en las variantes. Se cargan los GTIN del proveedor en el campo de código de barras de cada variante y se comprueba que llegan al marcado y al canal de Google.</p>
+</aside>
+<h2 id="aplicaciones-profesionales">Aplicaciones profesionales</h2>
+<ul>
+<li><strong>Plantilla de auditoría por plataforma</strong> con la muestra de fichas y los criterios de aceptación.</li>
+<li><strong>Mapa de generadores</strong> (qué componente genera cada dato) como anexo técnico.</li>
+<li><strong>Revisión tras actualizaciones</strong> de tema o plugins.</li>
+</ul>
+<aside class="callout callout-aplicacion">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg><span>Aplicación profesional</span></p>
+<p><p class="callout-title">Cómo medirlo</p></p>
+<p>Fichas de la muestra que cumplen los criterios de aceptación; errores en Merchant Center y en la prueba de resultados enriquecidos; incoherencias feed–web (12.3).</p>
+</aside>
+<h2 id="ejemplos-implementacion">Ejemplos de implementación</h2>
+<ul>
+<li><strong>Extracción del marcado</strong> con un rastreador que renderice (Screaming Frog con extracción de JSON-LD) sobre la muestra.</li>
+<li><strong>Desactivar duplicados</strong> en la configuración del plugin SEO o del tema.</li>
+<li><strong>Campos de identificadores</strong> rellenados en el maestro de productos de la plataforma.</li>
+</ul>
+<h2 id="fragmentos-codigo">Fragmentos de código</h2>
+<p>Detección de marcado duplicado, precio cero, disponibilidad distinta de la visible y GTIN vacío en tres páginas extraídas. La página visible muestra el producto agotado. Datos ficticios. Código ejecutado; la salida se muestra debajo.</p>
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code><span class="c1"># Problemas típicos de marcado en plataformas de comercio electrónico (páginas FICTICIAS ya extraídas).</span>
+<span class="n">paginas</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"WooCommerce + plugin SEO"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"@type"</span><span class="p">:</span> <span class="s2">"Product"</span><span class="p">,</span> <span class="s2">"offers"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="s2">"29.90"</span><span class="p">,</span> <span class="s2">"availability"</span><span class="p">:</span> <span class="s2">"InStock"</span><span class="p">}},</span>
+                                 <span class="p">{</span><span class="s2">"@type"</span><span class="p">:</span> <span class="s2">"Product"</span><span class="p">,</span> <span class="s2">"offers"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="s2">"29.90"</span><span class="p">,</span> <span class="s2">"availability"</span><span class="p">:</span> <span class="s2">"InStock"</span><span class="p">}}],</span>
+    <span class="s2">"Shopify (tema)"</span><span class="p">:</span>           <span class="p">[{</span><span class="s2">"@type"</span><span class="p">:</span> <span class="s2">"Product"</span><span class="p">,</span> <span class="s2">"gtin"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"offers"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="s2">"29.90"</span><span class="p">,</span> <span class="s2">"availability"</span><span class="p">:</span> <span class="s2">"InStock"</span><span class="p">}}],</span>
+    <span class="s2">"PrestaShop (módulo)"</span><span class="p">:</span>      <span class="p">[{</span><span class="s2">"@type"</span><span class="p">:</span> <span class="s2">"Product"</span><span class="p">,</span> <span class="s2">"offers"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"price"</span><span class="p">:</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"availability"</span><span class="p">:</span> <span class="s2">"InStock"</span><span class="p">}}],</span>
+<span class="p">}</span>
+<span class="n">visible</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"precio"</span><span class="p">:</span> <span class="s2">"29.90"</span><span class="p">,</span> <span class="s2">"disponible"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>   <span class="c1"># lo que ve el usuario: agotado</span>
+<span class="k">for</span> <span class="n">plataforma</span><span class="p">,</span> <span class="n">nodos</span> <span class="ow">in</span> <span class="n">paginas</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">avisos</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">productos</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">nodos</span> <span class="k">if</span> <span class="n">n</span><span class="p">[</span><span class="s2">"@type"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Product"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">productos</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span> <span class="n">avisos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">productos</span><span class="p">)</span><span class="si">}</span><span class="s2"> nodos Product (marcado duplicado por dos componentes)"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">productos</span><span class="p">:</span>
+        <span class="n">o</span> <span class="o">=</span> <span class="n">n</span><span class="p">[</span><span class="s2">"offers"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">float</span><span class="p">(</span><span class="n">o</span><span class="p">[</span><span class="s2">"price"</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span> <span class="n">avisos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"precio 0 en el marcado"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">o</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">visible</span><span class="p">[</span><span class="s2">"precio"</span><span class="p">]:</span> <span class="n">avisos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"precio distinto del visible"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">o</span><span class="p">[</span><span class="s2">"availability"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"InStock"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">visible</span><span class="p">[</span><span class="s2">"disponible"</span><span class="p">]:</span> <span class="n">avisos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"disponibilidad distinta de la visible"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"gtin"</span> <span class="ow">in</span> <span class="n">n</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">n</span><span class="p">[</span><span class="s2">"gtin"</span><span class="p">]:</span> <span class="n">avisos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"gtin vacío"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">plataforma</span><span class="si">:</span><span class="s2">25</span><span class="si">}</span><span class="s2"> "</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">avisos</span><span class="p">))</span> <span class="ow">or</span> <span class="s2">"OK"</span><span class="p">))</span>
+</code></pre></div></div>
+
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code>WooCommerce + plugin SEO  2 nodos Product (marcado duplicado por dos componentes); disponibilidad distinta de la visible
+Shopify (tema)            disponibilidad distinta de la visible; gtin vacío
+PrestaShop (módulo)       precio 0 en el marcado; disponibilidad distinta de la visible
+</code></pre></div></div>
+
+<p>Las tres plataformas dicen «InStock» cuando la página muestra el producto agotado: el problema más grave, porque un asistente o un comprador recibirían información falsa. Además, WooCommerce duplica el nodo, Shopify tiene el GTIN vacío y PrestaShop marca precio 0.</p>
+<h2 id="comparativas">Comparativas</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Enfoque</th>
+<th>Qué revisa</th>
+<th>Qué se le escapa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revisar la configuración</td>
+<td>Opciones activadas</td>
+<td>Lo que realmente sale en la página</td>
+</tr>
+<tr>
+<td>Validar una ficha</td>
+<td>Errores de sintaxis</td>
+<td>Variantes, agotados, ofertas</td>
+</tr>
+<tr>
+<td>Muestra con casos difíciles</td>
+<td>Lo que ve un rastreador en situaciones reales</td>
+<td>Poco, si la muestra está bien elegida</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="errores-habituales">Errores habituales</h2>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Validar solo una ficha estándar</p></p>
+<p>Las incoherencias aparecen en variantes, ofertas y agotados.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Dos generadores de marcado activos</p></p>
+<p>Datos duplicados que pueden divergir.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Precio 0 para «consultar precio»</p></p>
+<p>No cumple el requisito de las fichas de comerciante (S137); en esos casos se usa marcado de producto sin oferta o no se marca la oferta.</p>
+</aside>
+<h2 id="mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</h2>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Shopify posiciona mejor en ChatGPT que WooCommerce»</p></p>
+<p>Especulación (D). OpenAI facilita la vía para Shopify (S201), lo que no equivale a mejor posición.</p>
+</aside>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Si el plugin dice que el schema está activo, está bien»</p></p>
+<p>Hay que comprobar la página real (7.6).</p>
+</aside>
+<h2 id="ejercicio-practico">Ejercicio práctico</h2>
+<aside class="callout callout-ejercicio">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pencil"></use></svg><span>Ejercicio</span></p>
+<p><p class="callout-title">Criterios de aceptación</p></p>
+<p>Para la tienda PrestaShop del código, redacta tres criterios de aceptación verificables para cerrar las incidencias.</p>
+<details class="reveal reveal-solucion">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Solución razonada</span></summary>
+<p>1) «En una muestra de 20 fichas (incluidas 5 agotadas y 5 en oferta), la disponibilidad del marcado y del feed coincide con la visible en el 100 %». 2) «Ninguna ficha de la muestra tiene <code>price</code> igual a 0 en el marcado; los productos sin precio público no llevan Offer o no se marcan como fichas de comerciante». 3) «El precio del marcado coincide con el visible (mismo tratamiento de impuestos) en las 20 fichas, y la prueba de resultados enriquecidos no muestra errores».</p>
+</details>
+</aside>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Audita la página renderizada, no la configuración.</li>
+<li>Un solo generador por dato; WooCommerce genera marcado desde el núcleo (S148) y Shopify ofrece <code>structured_data</code> (S149).</li>
+<li>Variantes, ofertas y agotados son donde aparecen los errores.</li>
+<li>Criterios de aceptación verificables para el equipo técnico.</li>
+<li>Ninguna plataforma «posiciona mejor» en asistentes por sí misma (D).</li>
+</ul>
+
+    <h2 id="evaluacion">Preguntas de evaluación</h2>
+    <p>Responde y comprueba cada pregunta. Verás por qué la respuesta correcta lo es y por qué fallan las alternativas. Nada de lo que respondas se guarda: al recargar la página, la evaluación empieza de cero.</p>
+    <div class="quiz-mount" data-quiz="page"></div>
+
+    <h2 id="profundizar-ia">Profundizar con IA (opcional)</h2>
+    <div class="ia-mount"></div>
+
+    <h2 id="conceptos-fundamentales">Conceptos fundamentales</h2>
+    <dl class="concept-list">
+      <div><dt><a href="../../../glosario/#ficha-comerciante">Ficha de comerciante</a></dt><dd>Experiencia de Google para páginas donde se puede comprar un producto, con precio, envío y devoluciones.</dd></div>
+      <div><dt><a href="../../../glosario/#grupo-productos">Grupo de productos (variantes)</a></dt><dd>Conjunto de versiones de un mismo producto que solo cambian en talla, color, material u otro atributo.</dd></div>
+      <div><dt><a href="../../../glosario/#feed-productos">Feed de productos</a></dt><dd>Archivo o conexión que envía el catálogo de una tienda (productos, precios, disponibilidad) a una plataforma como Merchant Center o ChatGPT.</dd></div>
+      <div><dt><a href="../../../glosario/#gtin">GTIN</a></dt><dd>Código numérico estándar que identifica un producto en todo el mundo (el código de barras EAN o UPC).</dd></div>
+    </dl>
+
+    <h2 id="nivel-evidencia">Nivel de evidencia de las afirmaciones principales</h2>
+    <div class="table-wrap" tabindex="0">
+      <table class="evidence-table">
+        <thead><tr><th scope="col">Afirmación</th><th scope="col">Nivel</th><th scope="col">Tipo</th><th scope="col">Fuentes</th></tr></thead>
+        <tbody>
+          <tr><td>WooCommerce genera datos estructurados de producto desde su núcleo (clase WC_Structured_Data).</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial</td><td><a href="#fuente-S148">WooCommerce: clase WC_Structured_Data</a></td></tr>
+          <tr><td>Shopify ofrece el filtro Liquid structured_data para generar el marcado de producto en los temas.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial</td><td><a href="#fuente-S149">Shopify: filtro structured_data</a></td></tr>
+          <tr><td>Según OpenAI, los comercios de Shopify no necesitan trabajo adicional para que su catálogo llegue a ChatGPT mediante ACP.</td><td><span class="evidence-badge ev-A">A</span></td><td>Confirmado oficialmente (con fecha)</td><td><a href="#fuente-S201">OpenAI, 2026 (descubrimiento de productos en ChatGPT)</a></td></tr>
+          <tr><td>Una plataforma concreta posiciona mejor en los asistentes que otra.</td><td><span class="evidence-badge ev-D">D</span></td><td>Especulación</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend-evidence"><span class="evidence-badge ev-A">A</span> Confirmado oficialmente · <span class="evidence-badge ev-B">B</span> Respaldado por evidencia empírica · <span class="evidence-badge ev-C">C</span> Hipótesis razonable · <span class="evidence-badge ev-D">D</span> Especulación o evidencia insuficiente</p>
+
+    <h2 id="fuentes">Fuentes bibliográficas</h2>
+    <ol class="source-list">
+      <li id="fuente-S148">
+        <p class="src-title"><a href="https://woocommerce.github.io/code-reference/files/woocommerce-includes-class-wc-structured-data.html" rel="noopener noreferrer" target="_blank">WC_Structured_Data (WooCommerce code reference)<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">WooCommerce · WooCommerce / Automattic · Clase desde 3.0.0; métodos modificados en 11.2.0 y 11.3.0 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> WooCommerce genera JSON-LD propio: Product (ofertas, imágenes, SKU, GTIN/MPN, valoración), Review, BreadcrumbList, WebSite con SearchAction, Order en correos y OnlineStore con política de devoluciones.</p>
+        <p><strong>Limitaciones:</strong> Referencia de código; el resultado depende de la versión y del tema o plugins que lo modifiquen.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S149">
+        <p class="src-title"><a href="https://shopify.dev/docs/api/liquid/filters/structured_data" rel="noopener noreferrer" target="_blank">structured_data (Liquid filter)<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Shopify · Shopify · Sin fecha visible · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> El filtro structured_data de Liquid convierte los objetos product y article en schema.org: Product (sin variantes), ProductGroup (con variantes) y Article.</p>
+        <p><strong>Limitaciones:</strong> El marcado real depende de que el tema lo use.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S147">
+        <p class="src-title"><a href="https://rankmath.com/kb/rich-snippets/" rel="noopener noreferrer" target="_blank">Configuring “Schema Markup” in Rank Math for Rich Snippets<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Rank Math · Rank Math · 2026-11-18 (modificación) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Rank Math asigna un tipo de schema por defecto a cada tipo de contenido (Article para entradas), añade automáticamente WebPage, WebSite, CollectionPage y ProfilePage, genera el de WooCommerce a partir de los datos del producto y solo permite varios tipos de schema por página en la versión PRO.</p>
+        <p><strong>Limitaciones:</strong> Documentación de un proveedor sobre su propio producto; cambia con las versiones.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S137">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/appearance/structured-data/merchant-listing" rel="noopener noreferrer" target="_blank">Merchant listing (Product, Offer) structured data<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google Search Central · Sin fecha visible en la parte consultada · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Propiedades obligatorias para fichas de comerciante: name, image, offers (Offer, no AggregateOffer) con precio mayor que cero y priceCurrency ISO 4217; recomendadas, entre otras, gtin, brand, aggregateRating, review, sku, availability, shippingDetails y hasMerchantReturnPolicy.</p>
+        <p><strong>Limitaciones:</strong> La página es larga y solo se leyó en parte; la fecha de actualización no se pudo ver.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S206">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/appearance/structured-data/product-variants" rel="noopener noreferrer" target="_blank">Product variant structured data (ProductGroup, Product)<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google Search Central · Google for Developers · 2026-09-08 (última actualización) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> ProductGroup agrupa variantes (color, talla, edad o género sugeridos, material, patrón) con hasVariant, variesBy y productGroupID (SKU padre); cada variante necesita un identificador único y el sitio debe poder preseleccionar cada variante con una URL distinta; dos enfoques: una sola página (recomendado, con una URL canónica para el grupo) o varias páginas autocontenidas; obligatorio name en el grupo.</p>
+        <p><strong>Limitaciones:</strong> Documenta la elegibilidad para fichas de comerciante de Google, no el uso por motores generativos.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S201">
+        <p class="src-title"><a href="https://openai.com/index/powering-product-discovery-in-chatgpt/" rel="noopener noreferrer" target="_blank">Powering product discovery in ChatGPT<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">OpenAI · OpenAI · 2026-03-24 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> OpenAI reconoce que la versión inicial de Instant Checkout no ofrecía la flexibilidad deseada, permite a los comercios usar su propio proceso de pago y se centra en el descubrimiento de productos; amplía el Agentic Commerce Protocol como capa entre comercios y usuarios durante el descubrimiento: los comercios comparten feeds de productos y promociones mediante varias vías (incluidos Salesforce y Stripe); los comercios de Shopify no necesitan trabajo adicional y la compra se completa en la tienda del comercio dentro de un navegador integrado.</p>
+        <p><strong>Limitaciones:</strong> No explica cómo se ordenan los productos ni si hay resultados patrocinados; producto en evolución rápida.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S209">
+        <p class="src-title"><a href="https://support.google.com/merchants/answer/13889434" rel="noopener noreferrer" target="_blank">Free listings for products<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Ayuda de Google Merchant Center · Sin fecha visible (consulta 2026-12-21) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Los productos pueden aparecer gratis en Google Search, la pestaña Shopping, Images, Lens, Maps, YouTube y Gemini; requisitos: cumplir las políticas, añadir la política de devoluciones, configurar el envío (obligatorio en muchos países, incluida España) y enviar los atributos obligatorios (id, título, enlace, imagen, precio, descripción, disponibilidad) y los que dependen del producto (GTIN o MPN, marca, color y talla en moda).</p>
+        <p><strong>Limitaciones:</strong> No menciona AI Overviews ni AI Mode por separado.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+    </ol>
+
+    <h2 id="fecha-revision">Fecha de última revisión</h2>
+    <p>Contenido revisado el <time datetime="2026-12-21">2026-12-21</time>. Esta lección contiene información de <strong>caducidad alta</strong>.</p>
+
+    <h2 id="relacionadas">Contenidos relacionados</h2>
+    <ul class="related-list">
+<li><a href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-13-checklist-tecnico-geo-validacion/">5.13 Checklist técnico GEO y validación</a></li><li><a href="../../../modulos/m07-datos-estructurados/7-6-validacion-valido-elegible-beneficioso-son/">7.6 Validación: válido, elegible y beneficioso no son lo mismo</a></li><li><a href="../../../modulos/m12-geo-comercio-electronico/12-3-google-merchant-center-feeds-precios/">12.3 Google Merchant Center, feeds, precios, disponibilidad y políticas</a></li>    </ul>
+  </div>
+
+  <nav class="pager" aria-label="Lecciones anterior y siguiente">
+<a class="pager-link prev" href="../../../modulos/m12-geo-comercio-electronico/12-5-agentic-commerce-agentes-compra-protocolos/" rel="prev"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg><span><small>Anterior</small>12.5 Agentic commerce: agentes de compra y protocolos emergentes</span></a><a class="pager-link next" href="../../../modulos/m12-geo-comercio-electronico/12-7-medicion-conversiones/" rel="next"><span><small>Siguiente</small>12.7 Medición de conversiones</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></a>  </nav>
+</article>
+<script type="application/json" id="page-terms">{"feed-productos": {"def": "Archivo o conexi\u00f3n que env\u00eda el cat\u00e1logo de una tienda (productos, precios, disponibilidad) a una plataforma como Merchant Center o ChatGPT.", "term": "Feed de productos"}, "ficha-comerciante": {"def": "Experiencia de Google para p\u00e1ginas donde se puede comprar un producto, con precio, env\u00edo y devoluciones.", "term": "Ficha de comerciante"}, "grupo-productos": {"def": "Conjunto de versiones de un mismo producto que solo cambian en talla, color, material u otro atributo.", "term": "Grupo de productos (variantes)"}, "gtin": {"def": "C\u00f3digo num\u00e9rico est\u00e1ndar que identifica un producto en todo el mundo (el c\u00f3digo de barras EAN o UPC).", "term": "GTIN"}}</script>
+<script type="application/json" id="ia-context">{"block": "Estrategia y aplicaci\u00f3n sectorial", "concepts": ["Ficha de comerciante", "Grupo de productos (variantes)", "Feed de productos", "GTIN"], "course": "GEO Academy", "lesson": "Lecci\u00f3n 12.6. Implementaci\u00f3n en WooCommerce, PrestaShop y Shopify", "module": "M\u00f3dulo 12. GEO para comercio electr\u00f3nico", "objectives": ["Identificar qui\u00e9n genera el marcado y el feed en cada plataforma.", "Detectar marcado duplicado, precios cero, disponibilidad incoherente y GTIN vac\u00edos.", "Definir una configuraci\u00f3n objetivo por plataforma con un \u00fanico responsable de cada dato.", "Comunicar al equipo t\u00e9cnico los cambios con criterios de aceptaci\u00f3n verificables."]}</script>
+<script type="application/json" id="quiz-data">{"id": "l12-6", "questions": [{"concepts": ["ficha-comerciante"], "explanation": "\u003cp\u003eLecci\u00f3n.\u003c/p\u003e", "id": "q1", "label": "Concepto", "lessonLinks": [{"available": true, "title": "12.6 Implementaci\u00f3n en WooCommerce, PrestaShop y Shopify", "url": "../../../modulos/m12-geo-comercio-electronico/12-6-implementacion-woocommerce-prestashop-shopify/"}], "lessons": ["12.6"], "options": [{"correct": true, "id": "a", "text": "Porque el marcado final es la suma de n\u00facleo, tema y plugins y puede cambiar.", "why": "Lecci\u00f3n."}, {"correct": false, "id": "b", "text": "Porque es m\u00e1s r\u00e1pido.", "why": "No es el motivo."}, {"correct": false, "id": "c", "text": "Porque la configuraci\u00f3n no existe.", "why": "No."}, {"correct": false, "id": "d", "text": "Da igual.", "why": "No."}], "prompt": "\u003cp\u003e\u00bfPor qu\u00e9 se audita la p\u00e1gina renderizada y no la configuraci\u00f3n del plugin?\u003c/p\u003e", "review": [{"term": "Ficha de comerciante", "url": "../../../glosario/#ficha-comerciante"}], "type": "single"}, {"concepts": ["datos-estructurados"], "explanation": "\u003cp\u003eS148.\u003c/p\u003e", "id": "q2", "label": "Concepto", "lessonLinks": [{"available": true, "title": "12.6 Implementaci\u00f3n en WooCommerce, PrestaShop y Shopify", "url": "../../../modulos/m12-geo-comercio-electronico/12-6-implementacion-woocommerce-prestashop-shopify/"}], "lessons": ["12.6"], "options": [{"correct": true, "id": "a", "text": "JSON-LD de producto con ofertas, SKU, GTIN/MPN y valoraci\u00f3n, entre otros.", "why": "S148."}, {"correct": false, "id": "b", "text": "Nada.", "why": "S\u00ed genera."}, {"correct": false, "id": "c", "text": "Solo microdatos.", "why": "JSON-LD."}, {"correct": false, "id": "d", "text": "Solo BreadcrumbList.", "why": "M\u00e1s tipos."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 genera WooCommerce desde su n\u00facleo?\u003c/p\u003e", "review": [{"term": "Datos estructurados", "url": "../../../glosario/#datos-estructurados"}], "type": "single"}, {"concepts": ["grupo-productos"], "explanation": "\u003cp\u003eS149.\u003c/p\u003e", "id": "q3", "label": "Concepto", "lessonLinks": [{"available": true, "title": "12.6 Implementaci\u00f3n en WooCommerce, PrestaShop y Shopify", "url": "../../../modulos/m12-geo-comercio-electronico/12-6-implementacion-woocommerce-prestashop-shopify/"}], "lessons": ["12.6"], "options": [{"correct": true, "id": "a", "text": "ProductGroup.", "why": "S149."}, {"correct": false, "id": "b", "text": "Article.", "why": "Para art\u00edculos."}, {"correct": false, "id": "c", "text": "Nada.", "why": "S\u00ed."}, {"correct": false, "id": "d", "text": "LocalBusiness.", "why": "No."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 produce el filtro structured_data de Shopify con variantes?\u003c/p\u003e", "review": [{"term": "Grupo de productos (variantes)", "url": "../../../glosario/#grupo-productos"}], "type": "single"}, {"concepts": ["ficha-comerciante"], "explanation": "\u003cp\u003eFragmento.\u003c/p\u003e", "id": "q4", "kind": "data", "label": "Interpretaci\u00f3n de datos", "lessonLinks": [{"available": true, "title": "12.6 Implementaci\u00f3n en WooCommerce, PrestaShop y Shopify", "url": "../../../modulos/m12-geo-comercio-electronico/12-6-implementacion-woocommerce-prestashop-shopify/"}], "lessons": ["12.6"], "options": [{"correct": true, "id": "a", "text": "Disponibilidad \u00abInStock\u00bb cuando la p\u00e1gina muestra el producto agotado.", "why": "Fragmento."}, {"correct": false, "id": "b", "text": "Precio 0.", "why": "Solo PrestaShop."}, {"correct": false, "id": "c", "text": "Nodo duplicado.", "why": "Solo WooCommerce."}, {"correct": false, "id": "d", "text": "GTIN vac\u00edo.", "why": "Solo Shopify."}], "prompt": "\u003cp\u003eEn el fragmento, \u00bfqu\u00e9 problema comparten las tres plataformas?\u003c/p\u003e", "review": [{"term": "Ficha de comerciante", "url": "../../../glosario/#ficha-comerciante"}], "type": "single"}, {"concepts": ["ficha-comerciante"], "explanation": "\u003cp\u003eLecci\u00f3n.\u003c/p\u003e", "id": "q5", "label": "Respuesta m\u00faltiple", "lessonLinks": [{"available": true, "title": "12.6 Implementaci\u00f3n en WooCommerce, PrestaShop y Shopify", "url": "../../../modulos/m12-geo-comercio-electronico/12-6-implementacion-woocommerce-prestashop-shopify/"}], "lessons": ["12.6"], "options": [{"correct": true, "id": "a", "text": "Fichas con variantes.", "why": "S\u00ed."}, {"correct": true, "id": "b", "text": "Fichas agotadas.", "why": "S\u00ed."}, {"correct": true, "id": "c", "text": "Fichas en oferta.", "why": "S\u00ed."}, {"correct": false, "id": "d", "text": "Solo la ficha m\u00e1s vendida.", "why": "Insuficiente."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 incluir\u00edas en la muestra de fichas de la auditor\u00eda? Marca todas las correctas.\u003c/p\u003e", "review": [{"term": "Ficha de comerciante", "url": "../../../glosario/#ficha-comerciante"}], "type": "multiple"}, {"concepts": ["ficha-comerciante"], "explanation": "\u003cp\u003eS137.\u003c/p\u003e", "id": "q6", "kind": "error", "label": "Detecci\u00f3n de errores", "lessonLinks": [{"available": true, "title": "12.6 Implementaci\u00f3n en WooCommerce, PrestaShop y Shopify", "url": "../../../modulos/m12-geo-comercio-electronico/12-6-implementacion-woocommerce-prestashop-shopify/"}], "lessons": ["12.6"], "options": [{"correct": true, "id": "a", "text": "Las fichas de comerciante exigen precio mayor que cero.", "why": "S137."}, {"correct": false, "id": "b", "text": "Ninguno.", "why": "S\u00ed hay."}, {"correct": false, "id": "c", "text": "Est\u00e1 prohibido vender sin precio.", "why": "No es el problema."}, {"correct": false, "id": "d", "text": "Mejora el CTR.", "why": "No."}], "prompt": "\u003cp\u003eUna tienda marca precio 0 en productos \u00abconsultar precio\u00bb. \u00bfQu\u00e9 problema hay?\u003c/p\u003e", "review": [{"term": "Ficha de comerciante", "url": "../../../glosario/#ficha-comerciante"}], "type": "single"}, {"concepts": ["comercio-agentico"], "explanation": "\u003cp\u003eS201.\u003c/p\u003e", "id": "q7", "label": "Verdadero o falso", "lessonLinks": [{"available": true, "title": "12.6 Implementaci\u00f3n en WooCommerce, PrestaShop y Shopify", "url": "../../../modulos/m12-geo-comercio-electronico/12-6-implementacion-woocommerce-prestashop-shopify/"}], "lessons": ["12.6"], "options": [{"correct": true, "id": "v", "text": "Verdadero", "why": "Correcto (S201); comprueba el estado vigente por pa\u00eds."}, {"correct": false, "id": "f", "text": "Falso", "why": "No: lo dice S201."}], "prompt": "\u003cp\u003eSeg\u00fan OpenAI (marzo de 2026), los comercios de Shopify no necesitan trabajo adicional para que su cat\u00e1logo llegue a ChatGPT mediante ACP.\u003c/p\u003e", "review": [{"term": "Comercio ag\u00e9ntico", "url": "../../../glosario/#comercio-agentico"}], "type": "truefalse"}, {"concepts": ["ficha-comerciante"], "explanation": "\u003cp\u003eLecci\u00f3n.\u003c/p\u003e", "id": "q8", "label": "Concepto", "lessonLinks": [{"available": true, "title": "12.6 Implementaci\u00f3n en WooCommerce, PrestaShop y Shopify", "url": "../../../modulos/m12-geo-comercio-electronico/12-6-implementacion-woocommerce-prestashop-shopify/"}], "lessons": ["12.6"], "options": [{"correct": true, "id": "a", "text": "\u00abEn 20 fichas, incluidas 5 agotadas, la disponibilidad del marcado coincide con la visible en el 100 %\u00bb.", "why": "Lecci\u00f3n."}, {"correct": false, "id": "b", "text": "\u00abEl schema est\u00e1 bien\u00bb.", "why": "No verificable."}, {"correct": false, "id": "c", "text": "\u00abEl plugin est\u00e1 activado\u00bb.", "why": "No basta."}, {"correct": false, "id": "d", "text": "\u00abParece correcto\u00bb.", "why": "No verificable."}], "prompt": "\u003cp\u003e\u00bfCu\u00e1l es un buen criterio de aceptaci\u00f3n?\u003c/p\u003e", "review": [{"term": "Ficha de comerciante", "url": "../../../glosario/#ficha-comerciante"}], "type": "single"}, {"concepts": ["ficha-comerciante"], "explanation": "\u003cp\u003eLecci\u00f3n.\u003c/p\u003e", "id": "q9", "label": "Pregunta abierta", "lessonLinks": [{"available": true, "title": "12.6 Implementaci\u00f3n en WooCommerce, PrestaShop y Shopify", "url": "../../../modulos/m12-geo-comercio-electronico/12-6-implementacion-woocommerce-prestashop-shopify/"}], "lessons": ["12.6"], "model": "\u003cp\u003e1) Inventario de generadores: n\u00facleo, tema, plugins o apps de SEO, rese\u00f1as y feeds. 2) Muestra de fichas con casos dif\u00edciles (variantes, agotadas, en oferta) y extracci\u00f3n del marcado de la p\u00e1gina renderizada. 3) Comparaci\u00f3n con lo visible: precio, disponibilidad, variante e identificadores. 4) Comparaci\u00f3n del feed de Merchant Center con esas fichas. 5) Configuraci\u00f3n objetivo con un solo generador por dato y criterios de aceptaci\u00f3n verificables para el equipo t\u00e9cnico, y revisi\u00f3n tras actualizaciones.\u003c/p\u003e", "prompt": "\u003cp\u003eDescribe en 80\u2013120 palabras el procedimiento com\u00fan de auditor\u00eda de marcado y feed en una tienda.\u003c/p\u003e", "review": [{"term": "Ficha de comerciante", "url": "../../../glosario/#ficha-comerciante"}], "rubric": ["Inventario de generadores", "Muestra con casos dif\u00edciles", "Comparaci\u00f3n con lo visible y el feed", "Configuraci\u00f3n objetivo y criterios"], "type": "open"}], "title": "Evaluaci\u00f3n de la lecci\u00f3n 12.6"}</script>    <footer class="site-footer">
+      <p><strong>GEO Academy</strong> · Formación profesional avanzada en Generative Engine Optimization.</p>
+      <p>Formación abierta y gratuita. Sin cuentas, sin cookies, sin seguimiento: no se guarda ningún progreso ni resultado. <a href="../../../acerca/">Metodología, evidencia y privacidad</a>.</p>
+      <p class="muted">Versión 0.14.0. Las afirmaciones sobre plataformas indican su fecha de consulta y pueden quedar desactualizadas.</p>
+    </footer>
+  </main>
+<aside class="toc" aria-labelledby="toc-title">
+  <p id="toc-title" class="toc-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg> En esta lección</p>
+  <ol>
+    <li><a href="#objetivos">Objetivos y conocimientos previos</a></li>
+<li><a href="#introduccion">Introducción</a>
+    </li><li><a href="#desarrollo-teorico">Desarrollo teórico</a>
+<ol><li><a href="#procedimiento-comun-auditoria">Procedimiento común de auditoría</a></li><li><a href="#woocommerce">WooCommerce</a></li><li><a href="#shopify">Shopify</a></li><li><a href="#prestashop">PrestaShop</a></li></ol>    </li><li><a href="#explicacion-tecnica-avanzada">Explicación técnica avanzada</a>
+<ol><li><a href="#variantes-plataforma">Variantes por plataforma</a></li><li><a href="#criterios-aceptacion">Criterios de aceptación</a></li></ol>    </li><li><a href="#diagramas-visualizaciones">Diagramas y visualizaciones</a>
+    </li><li><a href="#ejemplos">Ejemplos</a>
+    </li><li><a href="#aplicaciones-profesionales">Aplicaciones profesionales</a>
+    </li><li><a href="#ejemplos-implementacion">Ejemplos de implementación</a>
+    </li><li><a href="#fragmentos-codigo">Fragmentos de código</a>
+    </li><li><a href="#comparativas">Comparativas</a>
+    </li><li><a href="#errores-habituales">Errores habituales</a>
+    </li><li><a href="#mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</a>
+    </li><li><a href="#ejercicio-practico">Ejercicio práctico</a>
+    </li><li><a href="#resumen">Resumen</a>
+    </li>    <li><a href="#evaluacion">Preguntas de evaluación</a></li>
+    <li><a href="#profundizar-ia">Profundizar con IA</a></li>
+    <li><a href="#conceptos-fundamentales">Conceptos fundamentales</a></li>
+    <li><a href="#nivel-evidencia">Nivel de evidencia</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+  </ol>
+</aside>
+</div>
+
+<div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 id="search-title" class="visually-hidden">Buscar</h2>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <input type="search" id="search-input" placeholder="Busca lecciones, conceptos, fuentes…" autocomplete="off" spellcheck="false" aria-describedby="search-help" aria-controls="search-results">
+      <button type="button" class="icon-btn search-close" aria-label="Cerrar búsqueda"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+    </div>
+    <p id="search-help" class="search-help">La búsqueda funciona en tu navegador. Usa ↑ ↓ para moverte y Intro para abrir.</p>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Resultados"></ul>
+  </div>
+</div>
+<script src="../../../assets/js/core.js" defer></script>
+<script src="../../../assets/js/glossary-tips.js" defer></script>
+<script src="../../../assets/js/quiz.js" defer></script><script src="../../../assets/js/ai-prompt.js" defer></script>
+</body>
+</html>

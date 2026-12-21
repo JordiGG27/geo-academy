@@ -2,7 +2,7 @@
 
 > Planificación de módulos y lecciones de GEO Academy y seguimiento de su desarrollo.
 > **Última actualización:** 2026-12-21
-> **Resumen:** 20 módulos y 158 lecciones planificadas. **99 lecciones completas: módulos 1 a 10 y 13 enteros, cada uno con examen de módulo.** Evaluaciones globales publicadas: inicial (diagnóstico, 12 preguntas) y acumulativas de los Bloques 1 y 2 (16 preguntas cada una). Pendientes: M11, M12, M14–M20, evaluaciones acumulativas de B3 y B4 y evaluación final. La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las fichas de plataformas del M04 y las lecciones 5.9 y 5.11 tienen caducidad alta (revisión trimestral). Las tablas de este archivo se regeneran con `regen.sh`.
+> **Resumen:** 20 módulos y 158 lecciones planificadas. **112 lecciones completas: módulos 1 a 13 enteros, cada uno con examen de módulo.** Evaluaciones globales publicadas: inicial (diagnóstico, 12 preguntas) y acumulativas de los Bloques 1, 2 y 3 (16 preguntas cada una). Pendientes: M14–M20, evaluación acumulativa de B4 y evaluación final. La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las fichas de plataformas del M04 y las lecciones 5.9 y 5.11 tienen caducidad alta (revisión trimestral). Las tablas de este archivo se regeneran con `regen.sh`.
 
 ## Leyenda de estados
 
@@ -46,7 +46,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M09. Estrategia de contenidos GEO | 10 | 10 | Publicada | Completo |
 | M10. Autoridad y reputación digital | 8 | 8 | Publicada | Completo |
 | M11. GEO local | 6 | 6 | Publicada | Completo |
-| M12. GEO para comercio electrónico | 7 | 0 | Planificada | Planificado |
+| M12. GEO para comercio electrónico | 7 | 7 | Publicada | Completo |
 | M13. GEO para empresas B2B e industriales | 9 | 9 | Publicada | Completo |
 | M14. Análisis de competencia GEO | 4 | 0 | Planificada | Planificado |
 | M15. Medición y analítica GEO | 8 | 0 | Planificada | Planificado |
@@ -179,14 +179,14 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 11.6 | Casos prácticos: clínica, despacho de abogados, restaurante y empresa de servicios | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
 | M11-EV | Evaluación del módulo 11 | 24 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M12** | **GEO para comercio electrónico** | | | | | | |
-| 12.1 | Descubrimiento de productos y búsquedas transaccionales conversacionales | 30 min | — | Planificada | No | 0/26 | — |
-| 12.2 | Datos de producto: Product, Offer, GTIN, MPN, SKU, atributos y variantes | 45 min | — | Planificada | No | 0/26 | — |
-| 12.3 | Google Merchant Center, feeds, precios, disponibilidad y políticas | 40 min | — | Planificada | No | 0/26 | — |
-| 12.4 | Reseñas, reputación del vendedor, guías de compra y categorías | 35 min | — | Planificada | No | 0/26 | — |
-| 12.5 | Agentic commerce: agentes de compra y protocolos emergentes | 35 min | — | Planificada | No | 0/26 | — |
-| 12.6 | Implementación en WooCommerce, PrestaShop y Shopify | 35 min | — | Planificada | No | 0/26 | — |
-| 12.7 | Medición de conversiones | 30 min | — | Planificada | No | 0/26 | — |
-| M12-EV | Evaluación del módulo 12 | 24 min | Sí | Planificada | No | — | — |
+| 12.1 | Descubrimiento de productos y búsquedas transaccionales conversacionales | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 12.2 | Datos de producto: Product, Offer, GTIN, MPN, SKU, atributos y variantes | 45 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 12.3 | Google Merchant Center, feeds, precios, disponibilidad y políticas | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 12.4 | Reseñas, reputación del vendedor, guías de compra y categorías | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 12.5 | Agentic commerce: agentes de compra y protocolos emergentes | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 12.6 | Implementación en WooCommerce, PrestaShop y Shopify | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 12.7 | Medición de conversiones | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| M12-EV | Evaluación del módulo 12 | 24 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M13** | **GEO para empresas B2B e industriales** | | | | | | |
 | 13.1 | Particularidades B2B: ciclos largos, comité de compra y búsquedas técnicas | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
 | 13.2 | Consultas sobre fabricantes, proveedores y recomendaciones industriales | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
