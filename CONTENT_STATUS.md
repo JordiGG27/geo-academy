@@ -2,7 +2,7 @@
 
 > Planificación de módulos y lecciones de GEO Academy y seguimiento de su desarrollo.
 > **Última actualización:** 2026-12-21
-> **Resumen:** 20 módulos y 158 lecciones planificadas. **56 lecciones completas: módulos 1 (1.1–1.7), 2 (2.1–2.9), 3 (3.1–3.10), 4 (4.1–4.9), 5 (5.1–5.13) y 6 (6.1–6.8) enteros, cada uno con examen de módulo.** Evaluaciones globales publicadas: inicial (diagnóstico, 12 preguntas) y acumulativa del Bloque 1 (16 preguntas). Pendientes: evaluaciones acumulativas de B2–B4 y evaluación final. La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las fichas de plataformas del M04 y las lecciones 5.9 y 5.11 tienen caducidad alta (revisión trimestral). Las tablas de este archivo se regeneran con `regen.sh`. El resto, en desarrollo progresivo (fase 7).
+> **Resumen:** 20 módulos y 158 lecciones planificadas. **99 lecciones completas: módulos 1 a 10 y 13 enteros, cada uno con examen de módulo.** Evaluaciones globales publicadas: inicial (diagnóstico, 12 preguntas) y acumulativas de los Bloques 1 y 2 (16 preguntas cada una). Pendientes: M11, M12, M14–M20, evaluaciones acumulativas de B3 y B4 y evaluación final. La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las fichas de plataformas del M04 y las lecciones 5.9 y 5.11 tienen caducidad alta (revisión trimestral). Las tablas de este archivo se regeneran con `regen.sh`.
 
 ## Leyenda de estados
 
@@ -45,7 +45,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M08. Investigación de prompts | 7 | 7 | Publicada | Completo |
 | M09. Estrategia de contenidos GEO | 10 | 10 | Publicada | Completo |
 | M10. Autoridad y reputación digital | 8 | 8 | Publicada | Completo |
-| M11. GEO local | 6 | 0 | Planificada | Planificado |
+| M11. GEO local | 6 | 6 | Publicada | Completo |
 | M12. GEO para comercio electrónico | 7 | 0 | Planificada | Planificado |
 | M13. GEO para empresas B2B e industriales | 9 | 9 | Publicada | Completo |
 | M14. Análisis de competencia GEO | 4 | 0 | Planificada | Planificado |
@@ -171,13 +171,13 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 10.8 | Metodología GEO off-page completa | 40 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | M10-EV | Evaluación del módulo 10 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M11** | **GEO local** | | | | | | |
-| 11.1 | SEO local aplicado a motores generativos | 30 min | — | Planificada | No | 0/26 | — |
-| 11.2 | Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios | 40 min | — | Planificada | No | 0/26 | — |
-| 11.3 | NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio | 45 min | — | Planificada | No | 0/26 | — |
-| 11.4 | Reseñas, reputación y personalización geográfica | 35 min | — | Planificada | No | 0/26 | — |
-| 11.5 | Medición de visibilidad local en motores generativos | 30 min | — | Planificada | No | 0/26 | — |
-| 11.6 | Casos prácticos: clínica, despacho de abogados, restaurante y empresa de servicios | 35 min | — | Planificada | No | 0/26 | — |
-| M11-EV | Evaluación del módulo 11 | 24 min | Sí | Planificada | No | — | — |
+| 11.1 | SEO local aplicado a motores generativos | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 11.2 | Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 11.3 | NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio | 45 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 11.4 | Reseñas, reputación y personalización geográfica | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 11.5 | Medición de visibilidad local en motores generativos | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 11.6 | Casos prácticos: clínica, despacho de abogados, restaurante y empresa de servicios | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| M11-EV | Evaluación del módulo 11 | 24 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M12** | **GEO para comercio electrónico** | | | | | | |
 | 12.1 | Descubrimiento de productos y búsquedas transaccionales conversacionales | 30 min | — | Planificada | No | 0/26 | — |
 | 12.2 | Datos de producto: Product, Offer, GTIN, MPN, SKU, atributos y variantes | 45 min | — | Planificada | No | 0/26 | — |

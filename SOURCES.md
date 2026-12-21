@@ -603,9 +603,9 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 ### S066 — ChatGPT search (Searching the web with ChatGPT)
 - **Autores:** OpenAI
 - **Organización:** OpenAI Help Center
-- **Fecha:** Sin fecha visible («Updated over a month ago»)
+- **Fecha:** Sin fecha visible (actualizado en diciembre de 2026)
 - **URL:** https://help.openai.com/en/articles/9237897-chatgpt-search
-- **Respalda:** ChatGPT busca automáticamente cuando la pregunta puede beneficiarse de información web (o cuando el usuario lo pide); las respuestas con búsqueda incluyen citas en línea y un botón «Sources»; las consultas se comparten de forma desasociada con proveedores de búsqueda externos como Bing; se usa una ubicación general derivada de la IP.
+- **Respalda:** ChatGPT busca automáticamente cuando la pregunta puede beneficiarse de información web (o cuando el usuario lo pide); las respuestas con búsqueda incluyen citas en línea y un botón «Sources»; las consultas se comparten de forma desasociada con proveedores de búsqueda externos como Bing. Ubicación: puede usar una ubicación aproximada derivada de la IP para resultados locales (restaurantes, sanidad, noticias, tiempo); compartir la ubicación del dispositivo es opcional y está desactivado por defecto; la VPN y la memoria guardada pueden influir; recomienda incluir ciudad, barrio o código postal en la pregunta; puede compartir la ubicación con proveedores externos de información local.
 - **Limitaciones:** Documentación de producto sin fecha exacta; no explica cómo se reescriben las consultas ni cómo se eligen las fuentes.
 - **Nivel:** A. **Consulta:** 2026-12-21.
 
@@ -1478,7 +1478,7 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Organización:** Google for Developers
 - **Fecha:** 2026-11-23 (última actualización)
 - **URL:** https://developers.google.com/search/docs/essentials/spam-policies
-- **Respalda:** Define el abuso de contenido a escala (muchas páginas generadas con el fin principal de manipular el ranking y sin ayudar a los usuarios, sea con IA, scraping, combinación de contenidos o varios sitios), la política de reputación del sitio (contenido de terceros alojado para aprovechar las señales del sitio anfitrión), el abuso de dominios caducados y el relleno de palabras clave. Define el spam de enlaces (crear enlaces con el fin principal de manipular el ranking): compraventa de enlaces, intercambios excesivos, programas automáticos, publirreportajes, artículos de invitados o notas de prensa con anclas optimizadas, directorios de baja calidad y comentarios en foros con enlaces optimizados; los enlaces pagados con rel="nofollow" o "sponsored" no infringen la política.
+- **Respalda:** Define el abuso de contenido a escala (muchas páginas generadas con el fin principal de manipular el ranking y sin ayudar a los usuarios, sea con IA, scraping, combinación de contenidos o varios sitios), la política de reputación del sitio (contenido de terceros alojado para aprovechar las señales del sitio anfitrión), el abuso de dominios caducados y el relleno de palabras clave. Define el spam de enlaces (crear enlaces con el fin principal de manipular el ranking): compraventa de enlaces, intercambios excesivos, programas automáticos, publirreportajes, artículos de invitados o notas de prensa con anclas optimizadas, directorios de baja calidad y comentarios en foros con enlaces optimizados; los enlaces pagados con rel="nofollow" o "sponsored" no infringen la política. Define el abuso de páginas puerta (doorway abuse): sitios o páginas creados para posicionar en consultas específicas y similares que llevan a páginas intermedias menos útiles que el destino final; entre los ejemplos, varios dominios o páginas dirigidos a regiones o ciudades concretas que canalizan a los usuarios hacia una sola página.
 - **Limitaciones:** Políticas de Google Search; otros motores tienen directrices propias.
 - **Nivel:** A. **Consulta:** 2026-12-21.
 
@@ -1737,6 +1737,190 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Respalda:** La agrupación de canales predeterminada de GA4 incluye el canal AI Assistant para usuarios que llegan desde fuentes como ChatGPT, Gemini, Deepseek, Copilot o Grok; excluye AI Overviews y AI Mode de Google; la regla es que el medio coincida con «ai-assistant», asignado cuando el referente está en la lista de asistentes de Google.
 - **Limitaciones:** La lista completa de fuentes está en una hoja descargable que no se pudo abrir; no indica desde cuándo existe el canal; no recoge el tráfico sin referente.
 - **Nivel:** A. **Consulta:** 2026-12-21.
+
+### Añadidas para el módulo 11
+
+### S191 — Tips to improve your local ranking on Google
+- **Autores:** Google
+- **Organización:** Ayuda de Google Business Profile
+- **Fecha:** Sin fecha visible (consulta 2026-12-21)
+- **URL:** https://support.google.com/business/answer/7091
+- **Respalda:** Los resultados locales se basan sobre todo en relevancia (cuánto encaja el perfil con lo que se busca), distancia (lo lejos que está el negocio de quien busca; si no comparte su ubicación, Google usa lo que sabe de ella) y prominencia (lo conocido que es el negocio, también por enlaces, artículos y directorios). «More reviews and positive ratings can help your business's local ranking». «There's no way to request or pay for a better local ranking on Google». Consejos: verificar, mantener la información al día, responder reseñas, añadir fotos y vídeos, añadir productos.
+- **Limitaciones:** Descripción general sin pesos ni detalle de señales; solo Google Search y Maps, no otros motores ni asistentes.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S192 — Guidelines for representing your business on Google
+- **Autores:** Google
+- **Organización:** Ayuda de Google Business Profile
+- **Fecha:** Sin fecha visible (consulta 2026-12-21)
+- **URL:** https://support.google.com/business/answer/3038177
+- **Respalda:** Nombre del mundo real sin información innecesaria (eslóganes, horarios, teléfonos, URL); dirección precisa, sin apartados de correo ni oficinas virtuales; los negocios con área de servicio ocultan la dirección y su área no debería superar unas 2 horas en coche desde la base; usar las menos categorías posibles para describir el negocio principal; un solo perfil por ubicación; departamentos de cara al público con nombre y categoría propios; profesionales individuales sin varios perfiles por especialidad; teléfono local bajo control directo del negocio en lugar de una centralita; la web debe representar esa ubicación.
+- **Limitaciones:** Normas de elegibilidad, no factores de posicionamiento; se actualizan sin fecha visible.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S193 — Tips to get more Google reviews
+- **Autores:** Google
+- **Organización:** Ayuda de Google Business Profile
+- **Fecha:** Sin fecha visible (consulta 2026-12-21)
+- **URL:** https://support.google.com/business/answer/7035772
+- **Respalda:** Se puede pedir reseñas con un enlace o un código QR; ofrecer incentivos (bienes o servicios gratis o con descuento) a cambio de reseñas, de cambiarlas o de retirar reseñas negativas está prohibido y se considera contenido falso; las respuestas deben ser profesionales, breves y pertinentes, sin promociones ni datos privados, reconociendo errores en las negativas.
+- **Limitaciones:** No menciona la solicitud selectiva (review gating), que sí prohíbe la política de contenido de Maps (S177).
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S194 — Understand your Business Profile performance & insights
+- **Autores:** Google
+- **Organización:** Ayuda de Google Business Profile
+- **Fecha:** Sin fecha visible (consulta 2026-12-21)
+- **URL:** https://support.google.com/business/answer/9918094
+- **Respalda:** Métricas disponibles solo para perfiles verificados: interacciones, búsquedas (términos usados para encontrar el negocio, actualizados al inicio de cada mes con hasta 5 días de retraso), visualizaciones en Search y Maps (usuarios únicos, una vez por persona y día), solicitudes de cómo llegar, llamadas, clics en el sitio web, conversaciones por mensajes, reservas, productos, menús y ofertas; incluyen resultados orgánicos y de Google Ads.
+- **Limitaciones:** No distingue AI Overviews ni AI Mode; no hay desglose por dispositivo; puede no estar disponible para todos los perfiles.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S195 — Introducing the New Bing Places for Business: Built for Business Owners, Powered by Research
+- **Autores:** Microsoft Bing (sin autor visible)
+- **Organización:** Microsoft
+- **Fecha:** 2025-10-03
+- **URL:** https://blogs.bing.com/search/October-2025/Introducing-the-New-Bing-Places-for-Business-Built-for-Business-Owners,-Powered-by-Research
+- **Respalda:** La gestión de fichas pasa de bingplaces.com a bing.com/forbusiness con migración automática; importación mejorada desde Google Business Profile que conserva nombre, horario y contacto; edición masiva y estado en tiempo real; herramienta de recomendaciones (fotos, web, horario, redes y enlaces propios de cada categoría); las fichas aparecen en los resultados de Bing y en Bing Maps; integración más profunda con Bing Maps y Copilot anunciada como plan futuro.
+- **Limitaciones:** Anuncio de producto; no describe métodos de verificación ni si los datos de Bing Places alimentan las respuestas de Copilot.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S196 — Introducing Apple Business Connect
+- **Autores:** Apple Newsroom
+- **Organización:** Apple
+- **Fecha:** 2023-01-11
+- **URL:** https://apple.com/newsroom/2023/01/introducing-apple-business-connect
+- **Respalda:** Herramienta gratuita para que los negocios personalicen sus fichas de lugar (place cards) en Apple Maps, Messages, Wallet, Siri y otras apps: fotos, logotipo, Showcases con ofertas y acciones (pedir, reservar); Apple verifica el negocio antes de reclamar ubicaciones; las empresas con muchas ubicaciones pueden usar la API mediante agencias de gestión de fichas.
+- **Limitaciones:** Anuncio de 2023: el producto se integró en Apple Business en 2026 (S197).
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S197 — Introducing Apple Business: a new all-in-one platform for businesses of all sizes
+- **Autores:** Apple Newsroom
+- **Organización:** Apple
+- **Fecha:** 2026-03-24
+- **URL:** https://apple.com/ca/newsroom/2026/03/introducing-apple-business-a-new-all-in-one-platform-for-businesses-of-all-sizes
+- **Respalda:** Desde el 14 de abril de 2026 Apple Business sustituye a Apple Business Connect, Business Essentials y Business Manager (los datos de Business Connect se migran); es gratuito en más de 200 países y regiones; las fichas enriquecidas con fotos, ubicación y horario aparecen en Maps, Safari y Spotlight; Showcases, acciones personalizadas e información sobre cómo encuentran los clientes el negocio en Maps; anuncios en Maps (Estados Unidos y Canadá) a partir del verano de 2026, marcados como tales.
+- **Limitaciones:** Nota de prensa de la propia Apple; algunas funciones varían por país; no explica cómo Siri o Apple Intelligence usan los datos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S198 — How we're reimagining Maps with Gemini
+- **Autores:** Miriam Daniel (VP y GM de Google Maps)
+- **Organización:** Google
+- **Fecha:** 2026-03-12
+- **URL:** https://blog.google/products-and-platforms/products/maps/ask-maps-immersive-navigation/
+- **Respalda:** Ask Maps responde en conversación a preguntas complejas sobre lugares con un mapa personalizado; analiza información de más de 300 millones de lugares y consejos de más de 500 millones de colaboradores; adapta los resultados a los lugares que el usuario ha buscado o guardado; permite reservar, guardar, compartir y obtener indicaciones; despliegue inicial en Estados Unidos e India (Android e iOS).
+- **Limitaciones:** Anuncio de producto: no explica cómo se seleccionan los lugares ni qué peso tienen las reseñas; disponibilidad limitada en la fecha de consulta.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S199 — Uncovering ChatGPT Search Sources
+- **Autores:** Sammy Paget
+- **Organización:** BrightLocal
+- **Fecha:** 2024-12-12 (modificado 2025-11-14)
+- **URL:** https://www.brightlocal.com/research/uncovering-chatgpt-search-sources/
+- **Respalda:** 800 búsquedas locales manuales en ChatGPT (noviembre de 2024; 20 sectores, 20 ciudades de EE. UU., una consulta transaccional y otra informativa por sector), registrando las 10 primeras fuentes: webs de negocios 58 %, menciones de negocios 27 % (Wikipedia, el 39 % de ellas), directorios 15 %; en consultas transaccionales las webs de negocios suben al 72 %; Yelp, Facebook y Google Maps no aparecieron como fuentes de directorio.
+- **Limitaciones:** Empresa de software local con interés comercial; instantánea de noviembre de 2024 solo en EE. UU.; no indica el modelo; analiza tipos de fuente, no qué negocios se recomiendan ni con qué exactitud; los propios autores señalan patrones que no saben explicar.
+- **Nivel:** C (fuente comercial). **Consulta:** 2026-12-21.
+
+### Añadidas para el módulo 12
+
+### S200 — Buy it in ChatGPT: Instant Checkout and the Agentic Commerce Protocol
+- **Autores:** OpenAI
+- **Organización:** OpenAI
+- **Fecha:** 2025-09-29
+- **URL:** https://openai.com/index/buy-it-in-chatgpt/
+- **Respalda:** Presenta Instant Checkout (compra sin salir de ChatGPT, primero con vendedores de Etsy en EE. UU. y una sola unidad por pedido) y publica como estándar abierto el Agentic Commerce Protocol, desarrollado con Stripe. Afirma que los resultados de producto son orgánicos y no patrocinados, ordenados por relevancia, y que los artículos con Instant Checkout no tienen preferencia; cuando varios comercios venden el mismo producto, ChatGPT considera disponibilidad, precio, calidad y si el comercio tiene Instant Checkout. El comercio paga una comisión por compra completada.
+- **Limitaciones:** Anuncio de producto: no detalla el algoritmo; en marzo de 2026 OpenAI cambió el enfoque de Instant Checkout (S201).
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S201 — Powering product discovery in ChatGPT
+- **Autores:** OpenAI
+- **Organización:** OpenAI
+- **Fecha:** 2026-03-24
+- **URL:** https://openai.com/index/powering-product-discovery-in-chatgpt/
+- **Respalda:** OpenAI reconoce que la versión inicial de Instant Checkout no ofrecía la flexibilidad deseada, permite a los comercios usar su propio proceso de pago y se centra en el descubrimiento de productos; amplía el Agentic Commerce Protocol como capa entre comercios y usuarios durante el descubrimiento: los comercios comparten feeds de productos y promociones mediante varias vías (incluidos Salesforce y Stripe); los comercios de Shopify no necesitan trabajo adicional y la compra se completa en la tienda del comercio dentro de un navegador integrado.
+- **Limitaciones:** No explica cómo se ordenan los productos ni si hay resultados patrocinados; producto en evolución rápida.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S202 — New tech and tools for retailers to succeed in an agentic shopping era
+- **Autores:** Vidhya Srinivasan (VP/GM Ads and Commerce)
+- **Organización:** Google
+- **Fecha:** 2026-01-11
+- **URL:** https://blog.google/products/ads-commerce/agentic-commerce-ai-tools-protocol-retailers-platforms
+- **Respalda:** Google lanza el Universal Commerce Protocol (UCP), estándar abierto de comercio agéntico para todo el recorrido de compra (descubrimiento, compra y posventa), compatible con A2A, AP2 y MCP y desarrollado con Shopify, Etsy, Wayfair, Target y Walmart; UCP impulsará el pago en fichas de producto elegibles de AI Mode y la app Gemini para comercios de EE. UU., con el comercio como vendedor; presenta Business Agent y docenas de atributos nuevos de Merchant Center para superficies conversacionales (preguntas frecuentes, accesorios compatibles, sustitutos), primero para un grupo reducido de comercios.
+- **Limitaciones:** Anuncio de la propia Google; disponibilidad limitada a EE. UU. y a comercios seleccionados en la fecha del anuncio.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S203 — About the Universal Commerce Protocol (UCP) and UCP-powered checkout feature on Google
+- **Autores:** Google
+- **Organización:** Ayuda de Google Merchant Center
+- **Fecha:** Sin fecha visible (consulta 2026-12-21)
+- **URL:** https://support.google.com/merchants/answer/16837055
+- **Respalda:** El pago con UCP añade un botón «Comprar» a fichas elegibles en AI Mode, Gemini y formatos de YouTube (EE. UU.); el cliente paga con Google Pay y el comercio sigue siendo el vendedor; requisitos: formulario de interés, implementación técnica, cuenta en Google Pay & Wallet Console y el atributo de producto native_commerce; despliegue gradual en EE. UU., con Canadá y Australia después; limitado a comercios seleccionados.
+- **Limitaciones:** Página de ayuda sin fecha; condiciones y países cambiantes.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S204 — Announcing Agent Payments Protocol (AP2)
+- **Autores:** Stavan Parikh y Rao Surapaneni
+- **Organización:** Google Cloud
+- **Fecha:** 2025-09-16
+- **URL:** https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol
+- **Respalda:** AP2 es un protocolo abierto para iniciar y completar pagos dirigidos por agentes; usa mandatos firmados criptográficamente como prueba verificable de las instrucciones del usuario: un Intent Mandate con las reglas (límite de precio, plazos, condiciones) y un Cart Mandate que registra los artículos y el precio exactos aprobados; funciona como extensión de A2A y MCP; más de 60 organizaciones colaboran (Adyen, American Express, Mastercard, PayPal, Etsy, entre otras); especificación pública en GitHub.
+- **Limitaciones:** Anuncio del promotor; no indica licencia ni adopción real en comercios.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S205 — Shop with AI Mode, use AI to buy and try clothes on yourself virtually
+- **Autores:** Lilian Rincon (VP de Producto)
+- **Organización:** Google
+- **Fecha:** 2025-05-20
+- **URL:** https://blog.google/products-and-platforms/products/shopping/google-shopping-ai-mode-virtual-try-on-update/
+- **Respalda:** El Shopping Graph tiene más de 50.000 millones de fichas de producto, con reseñas, precios, colores y disponibilidad, y más de 2.000 millones se actualizan cada hora; en compras, AI Mode lanza un query fan-out con varias búsquedas simultáneas; presenta el pago agéntico (seguimiento de precio y «buy for me» con Google Pay) y la prueba virtual de ropa, primero en EE. UU.
+- **Limitaciones:** Anuncio de producto; no explica cómo se eligen los productos; despliegue limitado a EE. UU. en su fecha.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S206 — Product variant structured data (ProductGroup, Product)
+- **Autores:** Google Search Central
+- **Organización:** Google for Developers
+- **Fecha:** 2026-09-08 (última actualización)
+- **URL:** https://developers.google.com/search/docs/appearance/structured-data/product-variants
+- **Respalda:** ProductGroup agrupa variantes (color, talla, edad o género sugeridos, material, patrón) con hasVariant, variesBy y productGroupID (SKU padre); cada variante necesita un identificador único y el sitio debe poder preseleccionar cada variante con una URL distinta; dos enfoques: una sola página (recomendado, con una URL canónica para el grupo) o varias páginas autocontenidas; obligatorio name en el grupo.
+- **Limitaciones:** Documenta la elegibilidad para fichas de comerciante de Google, no el uso por motores generativos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S207 — About unique product identifiers
+- **Autores:** Google
+- **Organización:** Ayuda de Google Merchant Center
+- **Fecha:** Sin fecha visible (consulta 2026-12-21)
+- **URL:** https://support.google.com/merchants/answer/160161
+- **Respalda:** Los identificadores únicos (GTIN, MPN y marca) distinguen los productos y ayudan a relacionar las búsquedas con ellos; se recomienda un GTIN válido por producto y es muy recomendable si el producto se fabrica ampliamente y lo tiene; si no tiene GTIN no hay que enviarlo; no inventar, adivinar ni copiar valores de productos similares: los identificadores incorrectos pueden provocar la desaprobación.
+- **Limitaciones:** La página contiene indicaciones algo contradictorias para productos sin identificadores; documenta Merchant Center, no motores generativos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S208 — Merchant return policy (MerchantReturnPolicy) structured data
+- **Autores:** Google Search Central
+- **Organización:** Google for Developers
+- **Fecha:** 2026-09-08 (última actualización)
+- **URL:** https://developers.google.com/search/docs/appearance/structured-data/return-policy
+- **Respalda:** La política estándar se marca en Organization con hasMerchantReturnPolicy y las excepciones por producto en Offer; requisitos: applicableCountry y returnPolicyCategory (con merchantReturnDays si el plazo es finito) o bien merchantReturnLink; orden de prioridad de mayor a menor: Content API, configuración de Merchant Center o Search Console, marcado de producto y marcado de organización; si hay marcado y configuración en Search Console, Google usa solo la de Search Console.
+- **Limitaciones:** Documenta Google; otros sistemas pueden leer la política de otra forma.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S209 — Free listings for products
+- **Autores:** Google
+- **Organización:** Ayuda de Google Merchant Center
+- **Fecha:** Sin fecha visible (consulta 2026-12-21)
+- **URL:** https://support.google.com/merchants/answer/13889434
+- **Respalda:** Los productos pueden aparecer gratis en Google Search, la pestaña Shopping, Images, Lens, Maps, YouTube y Gemini; requisitos: cumplir las políticas, añadir la política de devoluciones, configurar el envío (obligatorio en muchos países, incluida España) y enviar los atributos obligatorios (id, título, enlace, imagen, precio, descripción, disponibilidad) y los que dependen del producto (GTIN o MPN, marca, color y talla en moda).
+- **Limitaciones:** No menciona AI Overviews ni AI Mode por separado.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S210 — Ranking Manipulation for Conversational Search Engines
+- **Autores:** Samuel Pfrommer, Yatong Bai, Tanmay Gautam y Somayeh Sojoudi
+- **Organización:** UC Berkeley (EMNLP 2024)
+- **Fecha:** 2024-06-05 (v1) · 2024-09-25 (v3)
+- **URL:** https://arxiv.org/abs/2406.03589
+- **Respalda:** Con un conjunto de webs reales de productos de consumo, muestran que, sin manipulación, distintos modelos ponderan de forma muy diferente el nombre del producto, el contenido del documento y su posición en el contexto; un ataque basado en jailbreak (tree of attacks) inyectado en la página promueve de forma fiable productos mal clasificados y se transfiere a buscadores conversacionales como Perplexity.
+- **Limitaciones:** Técnica adversaria, no una práctica legítima; entorno experimental con modelos de 2024; los proveedores trabajan para neutralizar estas inyecciones.
+- **Nivel:** B. **Consulta:** 2026-12-21.
 
 ## Pendientes de verificación (no usar hasta verificar)
 

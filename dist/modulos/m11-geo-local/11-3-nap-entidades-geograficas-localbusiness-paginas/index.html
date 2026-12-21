@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio · GEO Academy</title>
+<meta name="description" content="Lección 11.3. NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio — GEO Academy">
+<link rel="icon" href="../../../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="stylesheet" href="../../../assets/css/highlight.css">
+</head>
+<body class="page-lesson" data-root="../../../">
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false"><!-- Iconos Lucide (ISC License), ver LICENSE-lucide.txt -->
+<symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol>
+<symbol id="i-clipboard-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol>
+<symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol>
+<symbol id="i-book-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /> <path d="m8 13 4-7 4 7" /> <path d="M9.1 11h5.7" /></symbol>
+<symbol id="i-file-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol>
+<symbol id="i-file-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-message-square-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+</svg>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <button type="button" class="icon-btn nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg></button>
+  <a class="brand" href="../../../">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="bm-bg"/><path d="M9 16a7 7 0 1 0 7-7" class="bm-line"/><circle cx="16" cy="16" r="2.6" class="bm-dot"/><path d="M16 9v4M23 16h-4" class="bm-line"/></svg>
+    <span class="brand-name">GEO Academy</span>
+  </a>
+  <button type="button" class="search-trigger" aria-haspopup="dialog" aria-controls="search-dialog">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg><span class="search-trigger-text">Buscar en la formación</span><kbd>/</kbd>
+  </button>
+  <button type="button" class="icon-btn theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro" title="Cambiar entre modo claro y oscuro">
+    <span class="theme-icon-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></span><span class="theme-icon-light"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span>
+  </button>
+</header>
+
+<div class="layout has-toc">
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-house"></use></svg><span>Inicio</span></a></li>
+    <li><a class="nav-link" href="../../../programa/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>Programa formativo</span></a></li>
+  </ul>
+  <p class="nav-heading">Bloques</p>
+  <ul class="nav-list nav-tree">
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B1</span><span>Fundamentos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b1-fundamentos-geo/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M01</span><span>Introducción al Generative Engine Optimization</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m01-introduccion-generative-engine-optimization/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-1-geo-definicion-origen-terminologia/"><span class="nav-code">1.1</span><span>Qué es el GEO: definición, origen y terminología</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-2-investigacion-original-geo-aggarwal-et/"><span class="nav-code">1.2</span><span>La investigación original: GEO (Aggarwal et al., KDD 2024)</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-3-evolucion-motores-buscadores-motores-respuesta/"><span class="nav-code">1.3</span><span>Evolución de los motores: buscadores, motores de respuesta y búsqueda conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-4-busquedas-sin-clic-comportamiento-consumidor/"><span class="nav-code">1.4</span><span>Búsquedas sin clic, comportamiento del consumidor e impacto en el tráfico orgánico</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-5-descubrimiento-marcas-cambios-funnel-adquisicion/"><span class="nav-code">1.5</span><span>Descubrimiento de marcas y cambios en el funnel de adquisición</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-6-seo-geo-cambia-sigue-siendo/"><span class="nav-code">1.6</span><span>SEO y GEO: qué cambia y qué sigue siendo válido</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m01-introduccion-generative-engine-optimization/1-7-mercado-oportunidades-limitaciones-falsas-promesas/"><span class="nav-code">1.7</span><span>Mercado, oportunidades, limitaciones y falsas promesas</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M02</span><span>Funcionamiento de los modelos de lenguaje</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-1-ia-generativa-modelos-lenguaje/"><span class="nav-code">2.1</span><span>IA generativa y modelos de lenguaje</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-2-tokens-tokenizacion/"><span class="nav-code">2.2</span><span>Tokens y tokenización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-3-embeddings-vectores-espacios-semanticos/"><span class="nav-code">2.3</span><span>Embeddings, vectores y espacios semánticos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-4-arquitectura-transformer-mecanismo-atencion/"><span class="nav-code">2.4</span><span>Arquitectura Transformer y mecanismo de atención</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-5-preentrenamiento-fine-tuning-postentrenamiento/"><span class="nav-code">2.5</span><span>Preentrenamiento, fine-tuning y postentrenamiento</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-6-inferencia-decodificacion-temperatura-variabilidad/"><span class="nav-code">2.6</span><span>Inferencia: decodificación, temperatura y variabilidad</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-7-ventana-contexto-memoria-contexto-conversacional/"><span class="nav-code">2.7</span><span>Ventana de contexto, memoria y contexto conversacional</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-8-conocimiento-parametrico-informacion-recuperada-alucinaciones/"><span class="nav-code">2.8</span><span>Conocimiento paramétrico, información recuperada y alucinaciones</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m02-funcionamiento-modelos-lenguaje/2-9-entrenamiento-indexacion-implicaciones-geo/"><span class="nav-code">2.9</span><span>Entrenamiento frente a indexación: implicaciones para el GEO</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M03</span><span>Recuperación de información y RAG</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m03-recuperacion-informacion-rag/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-1-fundamentos-information-retrieval-rastreo-indexacion/"><span class="nav-code">3.1</span><span>Fundamentos de Information Retrieval: rastreo, indexación y recuperación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/"><span class="nav-code">3.2</span><span>Búsqueda léxica: TF-IDF y BM25</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-3-busqueda-semantica-dense-retrieval-similitud/"><span class="nav-code">3.3</span><span>Búsqueda semántica: dense retrieval, similitud coseno y vector databases</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-4-sparse-dense-hybrid-search/"><span class="nav-code">3.4</span><span>Sparse, dense y hybrid search</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-5-chunking-passage-retrieval/"><span class="nav-code">3.5</span><span>Chunking y passage retrieval</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-6-transformacion-consultas-rewriting-decomposition-fan-out/"><span class="nav-code">3.6</span><span>Transformación de consultas: rewriting, decomposition, fan-out y multi-query</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-7-seleccion-documentos-reranking/"><span class="nav-code">3.7</span><span>Selección de documentos y reranking</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-8-rag-construccion-contexto-grounding-generacion/"><span class="nav-code">3.8</span><span>RAG: construcción del contexto, grounding y generación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-9-agentic-rag-busqueda-multi-paso/"><span class="nav-code">3.9</span><span>Agentic RAG y búsqueda multi-paso</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m03-recuperacion-informacion-rag/3-10-citacion-atribucion-limites-sistemas-comerciales/"><span class="nav-code">3.10</span><span>Citación, atribución y límites de los sistemas comerciales</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M04</span><span>Ecosistema de motores generativos</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m04-ecosistema-motores-generativos/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-1-marco-analisis-plataformas/"><span class="nav-code">4.1</span><span>Marco de análisis de plataformas</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-2-chatgpt/"><span class="nav-code">4.2</span><span>ChatGPT</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-3-google-ai-overviews-ai-mode/"><span class="nav-code">4.3</span><span>Google AI Overviews y AI Mode</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-4-gemini/"><span class="nav-code">4.4</span><span>Gemini</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-5-claude/"><span class="nav-code">4.5</span><span>Claude</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-6-perplexity/"><span class="nav-code">4.6</span><span>Perplexity</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-7-microsoft-copilot-bing/"><span class="nav-code">4.7</span><span>Microsoft Copilot y Bing</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-8-grok-otros-motores-relevantes/"><span class="nav-code">4.8</span><span>Grok y otros motores relevantes</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m04-ecosistema-motores-generativos/4-9-matriz-comparativa-laboratorio-variabilidad/"><span class="nav-code">4.9</span><span>Matriz comparativa y laboratorio de variabilidad</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B2</span><span>Optimización técnica y semántica</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b2-optimizacion-tecnica-semantica/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M05</span><span>SEO técnico aplicado al GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m05-seo-tecnico-aplicado-geo/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-1-arquitectura-web-rastreo-profundidad-enlazado/"><span class="nav-code">5.1</span><span>Arquitectura web, rastreo, profundidad y enlazado interno</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-2-control-acceso-robots-txt-meta/"><span class="nav-code">5.2</span><span>Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-3-sitemaps-canonicalizacion-redirecciones-codigos-http/"><span class="nav-code">5.3</span><span>Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-4-paginacion-navegacion-facetada-parametros-url/"><span class="nav-code">5.4</span><span>Paginación, navegación facetada y parámetros de URL</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-5-renderizado-javascript-ssr-csr-ven/"><span class="nav-code">5.5</span><span>Renderizado JavaScript: SSR, CSR y qué ven los crawlers</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-6-html-semantico-accesibilidad-jerarquia-encabezados/"><span class="nav-code">5.6</span><span>HTML semántico, accesibilidad y jerarquía de encabezados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-7-seo-internacional-hreflang-webs-multilingues/"><span class="nav-code">5.7</span><span>SEO internacional: hreflang y webs multilingües</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-8-infraestructura-cdn-cache-firewalls-waf/"><span class="nav-code">5.8</span><span>Infraestructura: CDN, caché, firewalls, WAF y Cloudflare</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-9-crawlers-ia-entrenamiento-busqueda-recuperacion/"><span class="nav-code">5.9</span><span>Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-10-analisis-logs/"><span class="nav-code">5.10</span><span>Análisis de logs</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-11-llms-txt-llms-full-txt-especificacion/"><span class="nav-code">5.11</span><span>llms.txt y llms-full.txt: especificación y estado real de adopción</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-12-mcp-apis-publicas-feeds-rendimiento/"><span class="nav-code">5.12</span><span>MCP, APIs públicas, feeds y rendimiento web</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m05-seo-tecnico-aplicado-geo/5-13-checklist-tecnico-geo-validacion/"><span class="nav-code">5.13</span><span>Checklist técnico GEO y validación</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M06</span><span>Entidades y SEO semántico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m06-entidades-seo-semantico/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-1-entidad-entidades-palabras-clave/"><span class="nav-code">6.1</span><span>Qué es una entidad: entidades frente a palabras clave</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-2-ner-entity-linking-desambiguacion/"><span class="nav-code">6.2</span><span>NER, entity linking y desambiguación</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-3-knowledge-graphs-tripletas-rdf-ontologias/"><span class="nav-code">6.3</span><span>Knowledge Graphs: tripletas, RDF y ontologías</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-4-wikidata-wikipedia/"><span class="nav-code">6.4</span><span>Wikidata y Wikipedia</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-5-identidad-digital-entity-home-consolidacion/"><span class="nav-code">6.5</span><span>Identidad digital: Entity Home, consolidación y desambiguación de marca</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-6-entidades-autor-organizacion/"><span class="nav-code">6.6</span><span>Entidades de autor y de organización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-7-topic-clusters-autoridad-tematica-coocurrencia/"><span class="nav-code">6.7</span><span>Topic clusters, autoridad temática y coocurrencia</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m06-entidades-seo-semantico/6-8-taller-mapa-entidades-empresa-traslado/"><span class="nav-code">6.8</span><span>Taller: mapa de entidades de una empresa y traslado a la arquitectura</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M07</span><span>Datos estructurados</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m07-datos-estructurados/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-1-schema-org-formatos-json-ld-microdata/"><span class="nav-code">7.1</span><span>Schema.org y formatos: JSON-LD, Microdata y RDFa</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-2-grafos-datos-estructurados-id-graph/"><span class="nav-code">7.2</span><span>Grafos de datos estructurados: @id, @graph, sameAs, mainEntity y mainEntityOfPage</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-3-tipos-corporativos-organization-localbusiness-professionalservice/"><span class="nav-code">7.3</span><span>Tipos corporativos: Organization, LocalBusiness, ProfessionalService, Person, WebSite y WebPage</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-4-tipos-contenido-article-blogposting-faqpage/"><span class="nav-code">7.4</span><span>Tipos de contenido: Article, BlogPosting, FAQPage, BreadcrumbList e ItemList</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-5-tipos-comerciales-product-offer-service/"><span class="nav-code">7.5</span><span>Tipos comerciales: Product, Offer, Service, Review, AggregateRating y SoftwareApplication</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-6-validacion-valido-elegible-beneficioso-son/"><span class="nav-code">7.6</span><span>Validación: válido, elegible y beneficioso no son lo mismo</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-7-implementacion-wordpress-comercio-electronico/"><span class="nav-code">7.7</span><span>Implementación en WordPress y comercio electrónico</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-8-relacion-real-entre-datos-estructurados/"><span class="nav-code">7.8</span><span>Relación real entre datos estructurados y GEO</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m07-datos-estructurados/7-9-laboratorio-generador-json-ld/"><span class="nav-code">7.9</span><span>Laboratorio: generador de JSON-LD</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M08</span><span>Investigación de prompts</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m08-investigacion-prompts/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-1-keyword-research-prompt-research/"><span class="nav-code">8.1</span><span>Keyword research frente a prompt research</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-2-tipologia-intenciones-conversacionales/"><span class="nav-code">8.2</span><span>Tipología de intenciones conversacionales</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-3-jobs-to-be-done-customer/"><span class="nav-code">8.3</span><span>Jobs to Be Done y customer journey como generadores de prompts</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-4-universos-prompts-construccion-agrupacion-tematica/"><span class="nav-code">8.4</span><span>Universos de prompts: construcción y agrupación temática</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-5-priorizacion-comercial-limitaciones-datos-volumen/"><span class="nav-code">8.5</span><span>Priorización comercial y limitaciones de los datos de volumen</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-6-muestreo-representativo-diseno-baterias-prompts/"><span class="nav-code">8.6</span><span>Muestreo representativo y diseño de baterías de prompts</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m08-investigacion-prompts/8-7-universos-ejemplo-sector/"><span class="nav-code">8.7</span><span>Universos de ejemplo por sector</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M09</span><span>Estrategia de contenidos GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m09-estrategia-contenidos-geo/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-1-como-recuperan-fragmentos-answer-first-contenidos/"><span class="nav-code">9.1</span><span>Cómo se recuperan fragmentos: answer-first y contenidos autocontenidos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-2-claridad-precision-jerarquia-semantica-formatos/"><span class="nav-code">9.2</span><span>Claridad, precisión, jerarquía semántica y formatos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-3-datos-cuantitativos-estadisticas-citas-fuentes/"><span class="nav-code">9.3</span><span>Datos cuantitativos, estadísticas, citas y fuentes primarias</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-4-information-gain-experiencia-primera-mano/"><span class="nav-code">9.4</span><span>Information gain, experiencia de primera mano y estudios propios</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-5-cobertura-tematica-content-gaps-actualizacion/"><span class="nav-code">9.5</span><span>Cobertura temática, content gaps y actualización</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-6-autoria-transparencia-contenidos-generados-ia/"><span class="nav-code">9.6</span><span>Autoría, transparencia y contenidos generados con IA</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-7-tipologias-servicios-fichas-producto-categorias/"><span class="nav-code">9.7</span><span>Tipologías: servicios, fichas de producto, categorías, comparativas, guías de compra y casos de éxito</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-8-contenidos-multilingues/"><span class="nav-code">9.8</span><span>Contenidos multilingües</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-9-optimizacion-contenidos-existentes-antes-despues/"><span class="nav-code">9.9</span><span>Optimización de contenidos existentes: antes y después</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m09-estrategia-contenidos-geo/9-10-sobreoptimizacion-nivel-evidencia-cada-mejora/"><span class="nav-code">9.10</span><span>Sobreoptimización y nivel de evidencia de cada mejora</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block" open>
+        <summary><span class="nav-num">B3</span><span>Estrategia y aplicación sectorial</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b3-estrategia-aplicacion-sectorial/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M10</span><span>Autoridad y reputación digital</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m10-autoridad-reputacion-digital/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-1-e-e-a-t/"><span class="nav-code">10.1</span><span>E-E-A-T: qué es y qué no es</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-2-autoridad-tematica-autoridad-marca-metricas/"><span class="nav-code">10.2</span><span>Autoridad temática, autoridad de marca y métricas de terceros</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-3-enlaces-brand-mentions-menciones-sin/"><span class="nav-code">10.3</span><span>Enlaces, brand mentions y menciones sin enlace</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-4-corroboracion-fuentes-externas-earned-media/"><span class="nav-code">10.4</span><span>Corroboración y fuentes externas: earned media, directorios, asociaciones y medios</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-5-resenas-foros-comunidades-reddit-youtube/"><span class="nav-code">10.5</span><span>Reseñas, foros, comunidades, Reddit, YouTube y LinkedIn</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-6-wikipedia-wikidata-estrategia-autoridad/"><span class="nav-code">10.6</span><span>Wikipedia y Wikidata en una estrategia de autoridad</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-7-consistencia-corporativa-analisis-fuentes-externas/"><span class="nav-code">10.7</span><span>Consistencia corporativa y análisis de fuentes externas de competidores</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m10-autoridad-reputacion-digital/10-8-metodologia-geo-off-page-completa/"><span class="nav-code">10.8</span><span>Metodología GEO off-page completa</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module" open>
+              <summary><span class="nav-num">M11</span><span>GEO local</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m11-geo-local/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m11-geo-local/11-1-seo-local-aplicado-motores-generativos/"><span class="nav-code">11.1</span><span>SEO local aplicado a motores generativos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m11-geo-local/11-2-perfiles-google-business-profile-bing/"><span class="nav-code">11.2</span><span>Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson is-current" href="../../../modulos/m11-geo-local/11-3-nap-entidades-geograficas-localbusiness-paginas/" aria-current="page"><span class="nav-code">11.3</span><span>NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m11-geo-local/11-4-resenas-reputacion-personalizacion-geografica/"><span class="nav-code">11.4</span><span>Reseñas, reputación y personalización geográfica</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m11-geo-local/11-5-medicion-visibilidad-local-motores-generativos/"><span class="nav-code">11.5</span><span>Medición de visibilidad local en motores generativos</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m11-geo-local/11-6-casos-practicos-clinica-despacho-abogados/"><span class="nav-code">11.6</span><span>Casos prácticos: clínica, despacho de abogados, restaurante y empresa de servicios</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M12</span><span>GEO para comercio electrónico</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m12-geo-comercio-electronico/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.1</span><span>Descubrimiento de productos y búsquedas transaccionales conversacionales<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.2</span><span>Datos de producto: Product, Offer, GTIN, MPN, SKU, atributos y variantes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.3</span><span>Google Merchant Center, feeds, precios, disponibilidad y políticas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.4</span><span>Reseñas, reputación del vendedor, guías de compra y categorías<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.5</span><span>Agentic commerce: agentes de compra y protocolos emergentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.6</span><span>Implementación en WooCommerce, PrestaShop y Shopify<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">12.7</span><span>Medición de conversiones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M13</span><span>GEO para empresas B2B e industriales</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/">Visión general del módulo</a></li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-1-particularidades-b2b-ciclos-largos-comite/"><span class="nav-code">13.1</span><span>Particularidades B2B: ciclos largos, comité de compra y búsquedas técnicas</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-2-consultas-sobre-fabricantes-proveedores-recomendaciones/"><span class="nav-code">13.2</span><span>Consultas sobre fabricantes, proveedores y recomendaciones industriales</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-3-documentacion-tecnica-fichas-especificaciones-certificaciones/"><span class="nav-code">13.3</span><span>Documentación técnica: fichas, especificaciones, certificaciones, normativas, capacidades y catálogos PDF</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-4-contenidos-ingenieros-responsables-compras-sectores/"><span class="nav-code">13.4</span><span>Contenidos para ingenieros y para responsables de compras; sectores de aplicación y comparativas</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-5-casos-exito-autoridad-nichos-especializados/"><span class="nav-code">13.5</span><span>Casos de éxito y autoridad en nichos especializados</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-6-mercados-internacionales-estrategias-multilingues/"><span class="nav-code">13.6</span><span>Mercados internacionales y estrategias multilingües</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-7-captacion-leads-medicion-comercial/"><span class="nav-code">13.7</span><span>Captación de leads y medición comercial</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-8-estrategias-fabricantes-distribuidores-servicios-industriales/"><span class="nav-code">13.8</span><span>Estrategias para fabricantes, distribuidores y servicios industriales</span></a>
+                </li>
+                <li>
+                  <a class="nav-link nav-lesson" href="../../../modulos/m13-geo-empresas-b2b-e-industriales/13-9-casos-empresas-industriales-espanolas-distinta/"><span class="nav-code">13.9</span><span>Casos: empresas industriales españolas con distinta madurez digital</span></a>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B4</span><span>Medición e investigación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b4-medicion-e-investigacion/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M14</span><span>Análisis de competencia GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m14-analisis-competencia-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.1</span><span>Competidores GEO frente a competidores SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.2</span><span>Análisis de menciones, citaciones y recomendaciones<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.3</span><span>Dominios y URLs citados, fuentes externas, cobertura temática, entidades y reputación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">14.4</span><span>Matrices competitivas, oportunidades y priorización<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M15</span><span>Medición y analítica GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m15-medicion-analitica-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.1</span><span>Marco de métricas: AI Visibility, Mention Rate, Citation Rate, Recommendation Rate y Share of Voice<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.2</span><span>Presencia por plataforma, intención y temática; orden, sentimiento y precisión<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.3</span><span>Variabilidad y muestreo: repeticiones, tamaño de muestra e intervalos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.4</span><span>Variables de contexto y sesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.5</span><span>Tráfico procedente de IA en GA4<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.6</span><span>Search Console y análisis de logs para medición<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.7</span><span>Herramientas de seguimiento: Ahrefs Brand Radar y alternativas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">15.8</span><span>Dashboards en Looker Studio y reporting<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M16</span><span>Automatización, APIs y MCP</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m16-automatizacion-apis-mcp/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.1</span><span>Arquitecturas de automatización GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.2</span><span>APIs de modelos de lenguaje y de búsqueda<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.3</span><span>APIs de herramientas SEO y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.4</span><span>Model Context Protocol y agentes<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.5</span><span>Pipeline de monitorización: extracción de menciones y citaciones y clasificación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.6</span><span>Almacenamiento, comparación histórica e informes; n8n y Make<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">16.7</span><span>Seguridad, protección de datos y prompt injection<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M17</span><span>Investigación científica y experimentación</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m17-investigacion-cientifica-experimentacion/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.1</span><span>Lectura crítica de la investigación sobre GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.2</span><span>Diseño experimental: hipótesis, variables y grupos de control<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.3</span><span>Estadística aplicada: tamaño de muestra, significación y repetibilidad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.4</span><span>Sesgos, factores de confusión, correlación y causalidad; límites de los benchmarks<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.5</span><span>Catálogo de experimentos GEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">17.6</span><span>Laboratorio: diseñador de experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details class="nav-block">
+        <summary><span class="nav-num">B5</span><span>Aplicación profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+        <ul>
+          <li><a class="nav-link nav-sub" href="../../../bloques/b5-aplicacion-profesional/">Presentación del bloque</a></li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M18</span><span>Auditoría GEO profesional</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m18-auditoria-geo-profesional/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.1</span><span>Metodología y fases; análisis del negocio, objetivos y público<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.2</span><span>Universo de prompts, visibilidad inicial y análisis de plataformas<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.3</span><span>SEO técnico y accesibilidad para crawlers<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.4</span><span>Contenidos, semántica, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.5</span><span>Autoridad externa, reputación, presencia local y analítica<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.6</span><span>Registro de hallazgos: confirmados, oportunidades e hipótesis<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.7</span><span>Priorización, roadmap, KPIs y validación<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">18.8</span><span>Auditoría de ejemplo completa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M19</span><span>Comercialización de servicios GEO</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m19-comercializacion-servicios-geo/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.1</span><span>Definición del servicio, alcance e integración con SEO<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.2</span><span>Tres modalidades: auditoría inicial, servicio recurrente y SEO+GEO avanzado<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.3</span><span>Estimación de horas, costes y presupuestos orientativos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.4</span><span>Equipo, procesos internos, documentación y entregables<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.5</span><span>Propuesta comercial, argumentación, cliente adecuado y riesgos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">19.6</span><span>Reporting y retorno<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details class="nav-module">
+              <summary><span class="nav-num">M20</span><span>Proyecto final</span><svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+              <ul>
+                <li><a class="nav-link nav-sub" href="../../../modulos/m20-proyecto-final/">Visión general del módulo</a></li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.1</span><span>Brief del proyecto, elección de empresa y reglas de trabajo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.2</span><span>Fase 1: diagnóstico, investigación de prompts y benchmark competitivo<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.3</span><span>Fase 2: auditoría técnica, análisis semántico, entidades y datos estructurados<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.4</span><span>Fase 3: optimización de contenidos y estrategia de autoridad<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.5</span><span>Fase 4: medición, dashboard, automatización y experimentos<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.6</span><span>Fase 5: roadmap 30/60/90/180, recursos y presentación ejecutiva<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+                <li>
+                  <span class="nav-link nav-lesson is-pending"><span class="nav-code">20.7</span><span>Rúbrica de evaluación y solución orientativa<span class="visually-hidden"> (en preparación)</span></span><span class="pending-dot" aria-hidden="true"></span></span>
+                </li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+  <p class="nav-heading">Recursos</p>
+  <ul class="nav-list">
+    <li><a class="nav-link" href="../../../simuladores/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flask-conical"></use></svg><span>Simuladores</span></a></li>
+    <li><a class="nav-link" href="../../../evaluaciones/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard-check"></use></svg><span>Evaluaciones</span></a></li>
+    <li><a class="nav-link" href="../../../biblioteca/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-library"></use></svg><span>Biblioteca</span></a></li>
+    <li><a class="nav-link" href="../../../glosario/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-a"></use></svg><span>Glosario</span></a></li>
+    <li><a class="nav-link" href="../../../plantillas/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-down"></use></svg><span>Plantillas</span></a></li>
+    <li><a class="nav-link" href="../../../proyecto-final/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg><span>Proyecto final</span></a></li>
+  </ul>
+  <p class="nav-legend"><span class="pending-dot" aria-hidden="true"></span> Lección en preparación</p>
+</nav>  <div class="sidebar-backdrop" hidden></div>
+  <main id="contenido" class="main" tabindex="-1">
+<article class="lesson">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <ol>
+      <li><a href="../../../">Inicio</a></li>
+      <li><a href="../../../bloques/b3-estrategia-aplicacion-sectorial/">Bloque 3</a></li>
+      <li><a href="../../../modulos/m11-geo-local/">Módulo 11</a></li>
+      <li aria-current="page">Lección 11.3</li>
+    </ol>
+  </nav>
+  <header class="lesson-head">
+    <p class="eyebrow">Bloque 3 · Estrategia y aplicación sectorial &nbsp;/&nbsp; Módulo 11 · GEO local</p>
+    <h1><span class="lesson-code">11.3</span> NAP, entidades geográficas, LocalBusiness, páginas de ubicación y áreas de servicio</h1>
+    <ul class="meta-chips" aria-label="Datos de la lección">
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span><strong>45 min</strong> · teoría 25 min, práctica 20 min</span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg><span>Dificultad: <strong>Avanzado</strong></span></li>
+      <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"></use></svg><span>Revisada el <time datetime="2026-12-21">2026-12-21</time></span></li>
+    </ul>
+<p class="lead">La web propia es la fuente que la empresa controla por completo, y en búsquedas locales es una de las más citadas. Esta lección trabaja la coherencia del NAP, las páginas de ubicación, el marcado LocalBusiness con varias sedes y la forma correcta de tratar los negocios con área de servicio sin crear páginas puerta.</p>  </header>
+
+  <section class="lesson-frame" aria-labelledby="objetivos">
+    <div class="frame-col">
+      <h2 id="objetivos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg> Objetivos de aprendizaje</h2>
+      <ul class="check-list"><li>Normalizar y comparar datos NAP entre fuentes.</li><li>Diseñar páginas de ubicación con contenido propio de cada sede.</li><li>Marcar varias sedes con LocalBusiness en un grafo coherente con la organización.</li><li>Tratar los negocios con área de servicio sin direcciones falsas ni páginas puerta.</li></ul>
+    </div>
+    <div class="frame-col">
+      <h2 id="conocimientos-previos" class="frame-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"></use></svg> Conocimientos previos</h2>
+      <ul class="plain-list">
+<li>Lecciones 7.2 (grafos con @id), 7.3 (tipos corporativos) y 11.2.</li><li><a href="../../../modulos/m07-datos-estructurados/7-2-grafos-datos-estructurados-id-graph/">7.2 Grafos de datos estructurados: @id, @graph, sameAs, mainEntity y mainEntityOfPage</a></li><li><a href="../../../modulos/m07-datos-estructurados/7-3-tipos-corporativos-organization-localbusiness-professionalservice/">7.3 Tipos corporativos: Organization, LocalBusiness, ProfessionalService, Person, WebSite y WebPage</a></li><li><a href="../../../modulos/m11-geo-local/11-2-perfiles-google-business-profile-bing/">11.2 Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios</a></li>      </ul>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2 id="introduccion">Introducción</h2>
+<p>Una clínica con dos sedes tiene una web con una sola página de contacto que lista ambas direcciones, un teléfono distinto en el pie de página y ningún marcado. Para un asistente que intenta responder «clínica dental en Torrent que abra los sábados», la información está, pero mezclada: no hay un pasaje que diga claramente qué ofrece la sede de Torrent y cuándo abre.</p>
+<p>En búsquedas locales, la web propia es una fuente de primer orden. En el estudio de BrightLocal sobre ChatGPT fue el tipo de fuente más citado (C, S199). Esta lección convierte la web en una buena fuente local.</p>
+<aside class="callout callout-sencillo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightbulb"></use></svg><span>Explicación sencilla</span></p>
+<p><p class="callout-title">En una frase</p></p>
+<p>Una página por sede real, con sus datos y su contenido; el mismo NAP en todas partes; y un grafo JSON-LD que diga qué sede pertenece a qué organización.</p>
+</aside>
+<h2 id="desarrollo-teorico">Desarrollo teórico</h2>
+<h3 id="nap-debe-coincidir">NAP: qué debe coincidir</h3>
+<p><a class="term" href="../../../glosario/#nap" data-term="nap">NAP</a> son el nombre, la dirección y el teléfono (con la web, NAP+W). La coherencia del NAP entre la web, los perfiles y los directorios es una buena práctica consolidada del SEO local: ayuda a que los sistemas identifiquen una única entidad. Google no publica su peso.</p>
+<p>Conviene distinguir dos tipos de diferencia:</p>
+<ul>
+<li><strong>De formato:</strong> «C/ Colón, 12» y «Calle Colon 12» son el mismo dato. No hace falta corregirlas una a una, aunque un formato único es más limpio.</li>
+<li><strong>De contenido:</strong> una dirección antigua tras una mudanza o un teléfono que ya no existe. Estas sí confunden y se corrigen primero.</li>
+</ul>
+<h3 id="paginas-ubicacion">Páginas de ubicación</h3>
+<p>Una <a class="term" href="../../../glosario/#pagina-ubicacion" data-term="pagina-ubicacion">página de ubicación</a> útil para personas y para sistemas incluye:</p>
+<ul>
+<li>Nombre de la sede, dirección completa, teléfono propio y horario (incluidos festivos y verano).</li>
+<li>Servicios que se ofrecen en esa sede (no todos los centros hacen todo).</li>
+<li>Información práctica: cómo llegar, aparcamiento, accesibilidad, idiomas.</li>
+<li>Equipo de esa sede, con sus credenciales cuando sea pertinente (despachos, clínicas).</li>
+<li>Un mapa y el enlace a su perfil de empresa.</li>
+</ul>
+<p>El perfil de cada ubicación enlaza a su página, no a la portada (S192 pide que la web represente esa ubicación).</p>
+<h3 id="negocios-area-servicio">Negocios con área de servicio</h3>
+<p>Un <a class="term" href="../../../glosario/#negocio-area-servicio" data-term="negocio-area-servicio">negocio con área de servicio</a> atiende en casa del cliente. En Google Business Profile oculta la dirección y define las zonas (S192). En la web:</p>
+<ul>
+<li>Una página de servicio general y, solo si aportan información distinta, páginas por zona con casos, plazos o condiciones de esa zona.</li>
+<li>Nada de direcciones inventadas por ciudad.</li>
+</ul>
+<p>Las páginas casi idénticas para cada ciudad que solo cambian el topónimo son el caso que Google describe como abuso de páginas puerta: páginas dirigidas a ciudades o regiones concretas que canalizan a los usuarios hacia una sola página (S162).</p>
+<aside class="callout callout-pregunta">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pregunta para reflexionar</span></p>
+<p class="callout-title">¿Cuándo está justificada una página por zona para un negocio con área de servicio?</p>
+<details class="reveal reveal-respuesta">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Ver respuesta razonada</span></summary>
+<p>Cuando la zona tiene información propia que el usuario necesita: plazos distintos, precios de desplazamiento, normativa municipal, casos realizados allí o un técnico asignado. Si la única diferencia es el nombre de la ciudad, no está justificada.</p>
+</details>
+</aside>
+<h2 id="explicacion-tecnica-avanzada">Explicación técnica avanzada</h2>
+<h3 id="localbusiness-segun-google">LocalBusiness según Google</h3>
+<p>La documentación de Google sobre LocalBusiness (S139) establece:</p>
+<ul>
+<li>Obligatorios: <code>name</code> y <code>address</code>.</li>
+<li>Recomendados, entre otros: <code>geo</code> (con al menos 5 decimales), <code>openingHoursSpecification</code>, <code>telephone</code>, <code>url</code>, <code>priceRange</code> y <code>department</code> para departamentos.</li>
+<li>Usar el subtipo más específico (por ejemplo, <code>Dentist</code>, <code>Restaurant</code>, <code>LegalService</code>; véase la jerarquía en schema.org, S153).</li>
+<li>Una entrada por ubicación.</li>
+<li><code>aggregateRating</code> y <code>review</code> solo para sitios que reseñan a otros negocios: las reseñas propias del negocio sobre sí mismo no son elegibles para fragmentos de reseña (7.5).</li>
+</ul>
+<h3 id="grafo-varias-sedes">Grafo con varias sedes</h3>
+<p>Para varias sedes, el patrón del módulo 7 funciona bien: un nodo <code>Organization</code> con <code>@id</code> estable en la raíz y un nodo de subtipo de LocalBusiness por sede, cada uno con su <code>@id</code>, en la página de esa sede, enlazado a la organización con <code>parentOrganization</code>. Así cada página describe su sede y el grafo deja claro que todas pertenecen a la misma organización (7.2).</p>
+<h3 id="areas-servicio-marcado">Áreas de servicio en el marcado</h3>
+<p>Para negocios con área de servicio, <code>areaServed</code> describe las zonas atendidas (schema.org, S153). Google no lo incluye entre las propiedades de su documentación de LocalBusiness (S139): su valor es descriptivo y de coherencia, no un requisito para resultados enriquecidos.</p>
+<h2 id="diagramas-visualizaciones">Diagramas y visualizaciones</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Página de contacto única</th>
+<th>Páginas de ubicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Datos por sede</td>
+<td>Mezclados</td>
+<td>Uno por página</td>
+</tr>
+<tr>
+<td>Horario y servicios</td>
+<td>Generales</td>
+<td>Propios de cada sede</td>
+</tr>
+<tr>
+<td>Marcado</td>
+<td>Ninguno o uno genérico</td>
+<td>Un LocalBusiness por sede con <code>@id</code></td>
+</tr>
+<tr>
+<td>Enlace desde el perfil</td>
+<td>Portada</td>
+<td>Página de la sede</td>
+</tr>
+<tr>
+<td>Pasaje recuperable para «sede X + condición»</td>
+<td>Difícil</td>
+<td>Directo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ejemplos">Ejemplos</h2>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Clínica dental con dos sedes (simulación educativa)</p></p>
+<p>Se crean <code>/valencia/</code> y <code>/torrent/</code>, cada una con dirección, teléfono, horario (Torrent abre los sábados), servicios (la ortodoncia invisible solo en Valencia) y equipo. Cada página lleva su nodo <code>Dentist</code> enlazado a la organización. Los perfiles de Google, Bing y Apple de cada sede enlazan a su página.</p>
+</aside>
+<aside class="callout callout-ejemplo">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-code"></use></svg><span>Ejemplo</span></p>
+<p><p class="callout-title">Empresa de climatización (simulación educativa)</p></p>
+<p>Atiende el área metropolitana desde un almacén. Oculta la dirección en el perfil, define el área de servicio y en la web publica una página de servicio con la lista de municipios atendidos y los plazos medios. Solo crea páginas propias para dos municipios donde tiene un técnico fijo y condiciones distintas.</p>
+</aside>
+<h2 id="aplicaciones-profesionales">Aplicaciones profesionales</h2>
+<ul>
+<li><strong>Plantilla de página de ubicación</strong> para cadenas y franquicias.</li>
+<li><strong>Auditoría de NAP</strong> con normalización antes de comparar.</li>
+<li><strong>Grafo JSON-LD multisede</strong> generado desde la hoja maestra de ubicaciones (11.2).</li>
+<li><strong>Revisión de páginas por ciudad</strong> heredadas para detectar páginas puerta.</li>
+</ul>
+<aside class="callout callout-aplicacion">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"></use></svg><span>Aplicación profesional</span></p>
+<p><p class="callout-title">Cómo medirlo</p></p>
+<p>Fuentes coherentes con la ficha de referencia (%), páginas de ubicación con contenido propio y marcado válido, y aparición en consultas «sede + condición» por zona (11.5).</p>
+</aside>
+<h2 id="ejemplos-implementacion">Ejemplos de implementación</h2>
+<ul>
+<li><strong>WordPress:</strong> un tipo de contenido «Sede» con campos personalizados (dirección, teléfono, horario, servicios) y una plantilla que imprime el JSON-LD desde esos campos, para que lo visible y el marcado no diverjan.</li>
+<li><strong>Shopify o PrestaShop con tiendas físicas:</strong> páginas de tienda con su propio horario y servicios (recogida, devoluciones).</li>
+<li><strong>Validación:</strong> prueba de resultados enriquecidos y validador de schema.org para cada plantilla (7.6).</li>
+</ul>
+<h2 id="fragmentos-codigo">Fragmentos de código</h2>
+<p>Normalización de direcciones y teléfonos para comparar NAP, y generación del nodo LocalBusiness de una sede dentro de un grafo con la organización. Datos ficticios. Código ejecutado; la salida se muestra debajo.</p>
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code><span class="c1"># Normalización de NAP y JSON-LD LocalBusiness para un negocio con dos sedes (datos FICTICIOS).</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span><span class="o">,</span><span class="w"> </span><span class="nn">unicodedata</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">norm_dir</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFKD"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">,</span> <span class="s2">"ignore"</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\b(c/|c\.|calle)\s*"</span><span class="p">,</span> <span class="s2">"calle "</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\b(avda\.?|av\.)\s*"</span><span class="p">,</span> <span class="s2">"avenida "</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[,.º°ª]"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">norm_tel</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\D"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">d</span><span class="p">[</span><span class="o">-</span><span class="mi">9</span><span class="p">:]</span>                      <span class="c1"># últimos 9 dígitos (numeración española)</span>
+
+<span class="n">fuentes</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"web"</span><span class="p">,</span>         <span class="s2">"C/ Colón, 12"</span><span class="p">,</span>  <span class="s2">"960 000 123"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"directorio A"</span><span class="p">,</span> <span class="s2">"Calle Colon 12"</span><span class="p">,</span> <span class="s2">"+34 960000123"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"directorio B"</span><span class="p">,</span> <span class="s2">"Avda. del Puerto 40"</span><span class="p">,</span> <span class="s2">"960 000 123"</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">ref_dir</span><span class="p">,</span> <span class="n">ref_tel</span> <span class="o">=</span> <span class="n">norm_dir</span><span class="p">(</span><span class="n">fuentes</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]),</span> <span class="n">norm_tel</span><span class="p">(</span><span class="n">fuentes</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">2</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">fuentes</span><span class="p">:</span>
+    <span class="n">ok</span> <span class="o">=</span> <span class="n">norm_dir</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">==</span> <span class="n">ref_dir</span> <span class="ow">and</span> <span class="n">norm_tel</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">==</span> <span class="n">ref_tel</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nombre</span><span class="si">:</span><span class="s2">12</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">norm_dir</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="si">:</span><span class="s2">24</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">norm_tel</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="s1">'coincide'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'NO COINCIDE'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">BASE</span> <span class="o">=</span> <span class="s2">"https://clinicaturia.example"</span>
+<span class="n">sedes</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"valencia"</span><span class="p">,</span> <span class="s2">"Calle Colón, 12"</span><span class="p">,</span> <span class="s2">"46004"</span><span class="p">,</span> <span class="s2">"Valencia"</span><span class="p">,</span> <span class="mf">39.47011</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.37304</span><span class="p">),</span>
+         <span class="p">(</span><span class="s2">"torrent"</span><span class="p">,</span>  <span class="s2">"Avenida del País Valencià, 5"</span><span class="p">,</span> <span class="s2">"46900"</span><span class="p">,</span> <span class="s2">"Torrent"</span><span class="p">,</span> <span class="mf">39.43712</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.46546</span><span class="p">)]</span>
+<span class="n">grafo</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"@type"</span><span class="p">:</span> <span class="s2">"Organization"</span><span class="p">,</span> <span class="s2">"@id"</span><span class="p">:</span> <span class="n">BASE</span> <span class="o">+</span> <span class="s2">"/#organizacion"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Clínica Dental Turia"</span><span class="p">,</span>
+          <span class="s2">"url"</span><span class="p">:</span> <span class="n">BASE</span> <span class="o">+</span> <span class="s2">"/"</span><span class="p">}]</span>
+<span class="k">for</span> <span class="n">slug</span><span class="p">,</span> <span class="n">calle</span><span class="p">,</span> <span class="n">cp</span><span class="p">,</span> <span class="n">ciudad</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">lon</span> <span class="ow">in</span> <span class="n">sedes</span><span class="p">:</span>
+    <span class="n">grafo</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"@type"</span><span class="p">:</span> <span class="s2">"Dentist"</span><span class="p">,</span> <span class="s2">"@id"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BASE</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">slug</span><span class="si">}</span><span class="s2">/#sede"</span><span class="p">,</span>
+        <span class="s2">"name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Clínica Dental Turia </span><span class="si">{</span><span class="n">ciudad</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"parentOrganization"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"@id"</span><span class="p">:</span> <span class="n">BASE</span> <span class="o">+</span> <span class="s2">"/#organizacion"</span><span class="p">},</span>
+        <span class="s2">"url"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BASE</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">slug</span><span class="si">}</span><span class="s2">/"</span><span class="p">,</span>
+        <span class="s2">"telephone"</span><span class="p">:</span> <span class="s2">"+34960000123"</span> <span class="k">if</span> <span class="n">slug</span> <span class="o">==</span> <span class="s2">"valencia"</span> <span class="k">else</span> <span class="s2">"+34960000456"</span><span class="p">,</span>
+        <span class="s2">"address"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"@type"</span><span class="p">:</span> <span class="s2">"PostalAddress"</span><span class="p">,</span> <span class="s2">"streetAddress"</span><span class="p">:</span> <span class="n">calle</span><span class="p">,</span> <span class="s2">"postalCode"</span><span class="p">:</span> <span class="n">cp</span><span class="p">,</span>
+                    <span class="s2">"addressLocality"</span><span class="p">:</span> <span class="n">ciudad</span><span class="p">,</span> <span class="s2">"addressCountry"</span><span class="p">:</span> <span class="s2">"ES"</span><span class="p">},</span>
+        <span class="s2">"geo"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"@type"</span><span class="p">:</span> <span class="s2">"GeoCoordinates"</span><span class="p">,</span> <span class="s2">"latitude"</span><span class="p">:</span> <span class="n">lat</span><span class="p">,</span> <span class="s2">"longitude"</span><span class="p">:</span> <span class="n">lon</span><span class="p">},</span>
+    <span class="p">})</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"@context"</span><span class="p">:</span> <span class="s2">"https://schema.org"</span><span class="p">,</span> <span class="s2">"@graph"</span><span class="p">:</span> <span class="n">grafo</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">doc</span><span class="p">[</span><span class="s2">"@graph"</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Nodos del grafo:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grafo</span><span class="p">),</span> <span class="s2">"| tipos:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">n</span><span class="p">[</span><span class="s2">"@type"</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">grafo</span><span class="p">}))</span>
+</code></pre></div></div>
+
+<div class="code-block"><button type="button" class="copy-btn" aria-label="Copiar código"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copiar</span></button><div class="hl"><pre tabindex="0"><code>web          calle colon 12           960000123  coincide
+directorio A calle colon 12           960000123  coincide
+directorio B avenida del puerto 40    960000123  NO COINCIDE
+{
+ "@type": "Dentist",
+ "@id": "https://clinicaturia.example/valencia/#sede",
+ "name": "Clínica Dental Turia Valencia",
+ "parentOrganization": {
+  "@id": "https://clinicaturia.example/#organizacion"
+ },
+ "url": "https://clinicaturia.example/valencia/",
+ "telephone": "+34960000123",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Calle Colón, 12",
+  "postalCode": "46004",
+  "addressLocality": "Valencia",
+  "addressCountry": "ES"
+ },
+ "geo": {
+  "@type": "GeoCoordinates",
+  "latitude": 39.47011,
+  "longitude": -0.37304
+ }
+}
+Nodos del grafo: 3 | tipos: ['Dentist', 'Organization']
+</code></pre></div></div>
+
+<p>La normalización evita marcar como incoherente «C/ Colón, 12» frente a «Calle Colon 12», y detecta la dirección antigua del directorio B. El grafo tiene una organización y dos sedes <code>Dentist</code>, cada una con su <code>@id</code>, su URL y sus coordenadas con 5 decimales. En la web real, cada nodo de sede va en la página de esa sede.</p>
+<h2 id="comparativas">Comparativas</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Enfoque correcto</th>
+<th>Enfoque problemático</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Varias sedes</td>
+<td>Una página y un perfil por sede</td>
+<td>Una página de contacto con todo</td>
+</tr>
+<tr>
+<td>Área de servicio</td>
+<td>Dirección oculta, área definida, páginas de zona con contenido propio</td>
+<td>Direcciones inventadas o páginas clonadas por ciudad</td>
+</tr>
+<tr>
+<td>Profesionales</td>
+<td>Fichas de equipo en la página de la sede</td>
+<td>Un perfil por especialidad</td>
+</tr>
+<tr>
+<td>Marcado</td>
+<td>Subtipo específico, un nodo por sede</td>
+<td><code>LocalBusiness</code> genérico repetido en todas las páginas</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="errores-habituales">Errores habituales</h2>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Enlazar todos los perfiles a la portada</p></p>
+<p>Cada perfil debe enlazar a la página de su ubicación (S192).</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Repetir el mismo LocalBusiness en toda la web</p></p>
+<p>El nodo de cada sede va en su página; en el resto basta con la organización.</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Páginas por ciudad que solo cambian el topónimo</p></p>
+<p>Es el patrón de páginas puerta que describen las políticas de spam (S162).</p>
+</aside>
+<aside class="callout callout-error">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
+<p><p class="callout-title">Marcar reseñas propias con aggregateRating</p></p>
+<p>Google no las admite para fragmentos de reseña cuando el negocio se reseña a sí mismo (S139).</p>
+</aside>
+<h2 id="mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</h2>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«El NAP tiene que ser idéntico carácter a carácter»</p></p>
+<p>Las diferencias de formato no son incoherencias de contenido; lo grave son los datos distintos (C).</p>
+</aside>
+<aside class="callout callout-mito">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"></use></svg><span>Mito o afirmación no demostrada</span></p>
+<p><p class="callout-title">«Con areaServed se aparece en todas las ciudades de la lista»</p></p>
+<p>No hay evidencia. Es una propiedad descriptiva y Google no la incluye en su documentación de LocalBusiness (S139).</p>
+</aside>
+<h2 id="ejercicio-practico">Ejercicio práctico</h2>
+<aside class="callout callout-ejercicio">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pencil"></use></svg><span>Ejercicio</span></p>
+<p><p class="callout-title">Ordena la arquitectura de un despacho</p></p>
+<p>Un despacho de abogados tiene sede en Madrid y oficina en Sevilla, y una página «Abogados en [ciudad]» para 40 ciudades donde no tiene oficina, con el mismo texto. Propón la arquitectura de páginas, el marcado y qué hacer con las 40 páginas.</p>
+<details class="reveal reveal-pista">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pista</span></summary>
+<p>Separa las ubicaciones reales de las zonas donde solo se presta servicio a distancia.</p>
+</details>
+<details class="reveal reveal-solucion">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Solución razonada</span></summary>
+<p>Dos páginas de ubicación (Madrid y Sevilla) con dirección, teléfono, horario, abogados y áreas de práctica de cada oficina, cada una con un nodo <code>LegalService</code> con su <code>@id</code> y <code>parentOrganization</code> hacia la organización. Las 40 páginas clonadas encajan en el patrón de páginas puerta (S162): se retiran o se fusionan en una página sobre la atención a clientes de fuera de Madrid y Sevilla (videoconferencia, desplazamientos), con redirecciones a ella. Solo se mantendría una página por ciudad si tuviera contenido propio real (por ejemplo, casos en ese juzgado o un abogado colaborador local).</p>
+</details>
+</aside>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>La web propia es una fuente local de primer orden (C, S199).</li>
+<li>Coherencia del NAP: corrige primero las diferencias de contenido, no las de formato.</li>
+<li>Una página por sede real con datos, servicios, horario y equipo propios; el perfil enlaza a ella.</li>
+<li>LocalBusiness: subtipo específico, una entrada por ubicación, name y address obligatorios (A, S139).</li>
+<li>Áreas de servicio sin direcciones falsas ni páginas clonadas por ciudad (A, S192, S162).</li>
+</ul>
+
+    <h2 id="evaluacion">Preguntas de evaluación</h2>
+    <p>Responde y comprueba cada pregunta. Verás por qué la respuesta correcta lo es y por qué fallan las alternativas. Nada de lo que respondas se guarda: al recargar la página, la evaluación empieza de cero.</p>
+    <div class="quiz-mount" data-quiz="page"></div>
+
+    <h2 id="profundizar-ia">Profundizar con IA (opcional)</h2>
+    <div class="ia-mount"></div>
+
+    <h2 id="conceptos-fundamentales">Conceptos fundamentales</h2>
+    <dl class="concept-list">
+      <div><dt><a href="../../../glosario/#nap">NAP</a></dt><dd>Nombre, dirección y teléfono de un negocio; con la web se habla de NAP+W.</dd></div>
+      <div><dt><a href="../../../glosario/#pagina-ubicacion">Página de ubicación</a></dt><dd>Página de la web dedicada a una sede o tienda concreta, con sus datos, horario, servicios y cómo llegar.</dd></div>
+      <div><dt><a href="../../../glosario/#negocio-area-servicio">Negocio con área de servicio</a></dt><dd>Negocio que atiende a los clientes en su domicilio o en su empresa y no recibe visitas en un local.</dd></div>
+      <div><dt><a href="../../../glosario/#grafo-jsonld">Grafo JSON-LD (@graph e @id)</a></dt><dd>Conjunto de nodos de datos estructurados conectados entre sí por identificadores.</dd></div>
+    </dl>
+
+    <h2 id="nivel-evidencia">Nivel de evidencia de las afirmaciones principales</h2>
+    <div class="table-wrap" tabindex="0">
+      <table class="evidence-table">
+        <thead><tr><th scope="col">Afirmación</th><th scope="col">Nivel</th><th scope="col">Tipo</th><th scope="col">Fuentes</th></tr></thead>
+        <tbody>
+          <tr><td>Google recomienda usar el subtipo de LocalBusiness más específico, una entrada por ubicación, name y address obligatorios y geo con al menos 5 decimales.</td><td><span class="evidence-badge ev-A">A</span></td><td>Confirmado oficialmente</td><td><a href="#fuente-S139">Google: LocalBusiness</a></td></tr>
+          <tr><td>Las páginas o dominios dirigidos a ciudades o regiones que canalizan a los usuarios hacia una sola página son un ejemplo de abuso de páginas puerta.</td><td><span class="evidence-badge ev-A">A</span></td><td>Confirmado oficialmente</td><td><a href="#fuente-S162">Google, 2026 (políticas de spam)</a></td></tr>
+          <tr><td>La coherencia del NAP entre fuentes facilita que buscadores y asistentes identifiquen una única entidad.</td><td><span class="evidence-badge ev-C">C</span></td><td>Buena práctica SEO consolidada, sin peso publicado</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend-evidence"><span class="evidence-badge ev-A">A</span> Confirmado oficialmente · <span class="evidence-badge ev-B">B</span> Respaldado por evidencia empírica · <span class="evidence-badge ev-C">C</span> Hipótesis razonable · <span class="evidence-badge ev-D">D</span> Especulación o evidencia insuficiente</p>
+
+    <h2 id="fuentes">Fuentes bibliográficas</h2>
+    <ol class="source-list">
+      <li id="fuente-S139">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/appearance/structured-data/local-business" rel="noopener noreferrer" target="_blank">Local Business (LocalBusiness) Structured Data<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Google Search Central · 2026-09-08 (última actualización) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Obligatorias: name y address; recomendadas: geo (5 decimales), openingHoursSpecification, telephone, url, priceRange, department, y aggregateRating/review solo para sitios que reseñan otros negocios; usar el subtipo más específico; una entrada LocalBusiness por ubicación; departamentos con department.</p>
+        <p><strong>Limitaciones:</strong> Documenta funciones de la Búsqueda.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S153">
+        <p class="src-title"><a href="https://schema.org/LocalBusiness" rel="noopener noreferrer" target="_blank">LocalBusiness (Schema.org type)<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Schema.org · Schema.org · Versión de desarrollo consultada 2026-12-21 · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> LocalBusiness es «un negocio físico concreto o una sucursal de una organización»; hereda de Organization y de Place; tiene subtipos como Dentist, LegalService, MedicalBusiness, FinancialService, Store o FoodEstablishment.</p>
+        <p><strong>Limitaciones:</strong> Vocabulario; la página se leyó en parte.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S192">
+        <p class="src-title"><a href="https://support.google.com/business/answer/3038177" rel="noopener noreferrer" target="_blank">Guidelines for representing your business on Google<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google · Ayuda de Google Business Profile · Sin fecha visible (consulta 2026-12-21) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Nombre del mundo real sin información innecesaria (eslóganes, horarios, teléfonos, URL); dirección precisa, sin apartados de correo ni oficinas virtuales; los negocios con área de servicio ocultan la dirección y su área no debería superar unas 2 horas en coche desde la base; usar las menos categorías posibles para describir el negocio principal; un solo perfil por ubicación; departamentos de cara al público con nombre y categoría propios; profesionales individuales sin varios perfiles por especialidad; teléfono local bajo control directo del negocio en lugar de una centralita; la web debe representar esa ubicación.</p>
+        <p><strong>Limitaciones:</strong> Normas de elegibilidad, no factores de posicionamiento; se actualizan sin fecha visible.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S162">
+        <p class="src-title"><a href="https://developers.google.com/search/docs/essentials/spam-policies" rel="noopener noreferrer" target="_blank">Spam policies for Google web search<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Google Search Central · Google for Developers · 2026-11-23 (última actualización) · <span class="evidence-badge ev-A">A</span></p>
+        <p><strong>Respalda:</strong> Define el abuso de contenido a escala (muchas páginas generadas con el fin principal de manipular el ranking y sin ayudar a los usuarios, sea con IA, scraping, combinación de contenidos o varios sitios), la política de reputación del sitio (contenido de terceros alojado para aprovechar las señales del sitio anfitrión), el abuso de dominios caducados y el relleno de palabras clave. Define el spam de enlaces (crear enlaces con el fin principal de manipular el ranking): compraventa de enlaces, intercambios excesivos, programas automáticos, publirreportajes, artículos de invitados o notas de prensa con anclas optimizadas, directorios de baja calidad y comentarios en foros con enlaces optimizados; los enlaces pagados con rel=&#34;nofollow&#34; o &#34;sponsored&#34; no infringen la política. Define el abuso de páginas puerta (doorway abuse): sitios o páginas creados para posicionar en consultas específicas y similares que llevan a páginas intermedias menos útiles que el destino final; entre los ejemplos, varios dominios o páginas dirigidos a regiones o ciudades concretas que canalizan a los usuarios hacia una sola página.</p>
+        <p><strong>Limitaciones:</strong> Políticas de Google Search; otros motores tienen directrices propias.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+      <li id="fuente-S199">
+        <p class="src-title"><a href="https://www.brightlocal.com/research/uncovering-chatgpt-search-sources/" rel="noopener noreferrer" target="_blank">Uncovering ChatGPT Search Sources<svg class="icon icon-xs" aria-hidden="true" focusable="false"><use href="#i-external-link"></use></svg></a></p>
+        <p class="src-meta">Sammy Paget · BrightLocal · 2024-12-12 (modificado 2025-11-14) · <span class="evidence-badge ev-C">C</span></p>
+        <p><strong>Respalda:</strong> 800 búsquedas locales manuales en ChatGPT (noviembre de 2024; 20 sectores, 20 ciudades de EE. UU., una consulta transaccional y otra informativa por sector), registrando las 10 primeras fuentes: webs de negocios 58 %, menciones de negocios 27 % (Wikipedia, el 39 % de ellas), directorios 15 %; en consultas transaccionales las webs de negocios suben al 72 %; Yelp, Facebook y Google Maps no aparecieron como fuentes de directorio.</p>
+        <p><strong>Limitaciones:</strong> Empresa de software local con interés comercial; instantánea de noviembre de 2024 solo en EE. UU.; no indica el modelo; analiza tipos de fuente, no qué negocios se recomiendan ni con qué exactitud; los propios autores señalan patrones que no saben explicar.</p>
+        <p class="muted">Consultada el 2026-12-21.</p>
+      </li>
+    </ol>
+
+    <h2 id="fecha-revision">Fecha de última revisión</h2>
+    <p>Contenido revisado el <time datetime="2026-12-21">2026-12-21</time>. Esta lección contiene información de <strong>caducidad media</strong>.</p>
+
+    <h2 id="relacionadas">Contenidos relacionados</h2>
+    <ul class="related-list">
+<li><a href="../../../modulos/m06-entidades-seo-semantico/6-6-entidades-autor-organizacion/">6.6 Entidades de autor y de organización</a></li><li><a href="../../../modulos/m07-datos-estructurados/7-6-validacion-valido-elegible-beneficioso-son/">7.6 Validación: válido, elegible y beneficioso no son lo mismo</a></li><li><a href="../../../modulos/m11-geo-local/11-2-perfiles-google-business-profile-bing/">11.2 Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios</a></li>    </ul>
+  </div>
+
+  <nav class="pager" aria-label="Lecciones anterior y siguiente">
+<a class="pager-link prev" href="../../../modulos/m11-geo-local/11-2-perfiles-google-business-profile-bing/" rel="prev"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg><span><small>Anterior</small>11.2 Perfiles: Google Business Profile, Bing Places, Apple Business Connect y directorios</span></a><a class="pager-link next" href="../../../modulos/m11-geo-local/11-4-resenas-reputacion-personalizacion-geografica/" rel="next"><span><small>Siguiente</small>11.4 Reseñas, reputación y personalización geográfica</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg></a>  </nav>
+</article>
+<script type="application/json" id="page-terms">{"grafo-jsonld": {"def": "Conjunto de nodos de datos estructurados conectados entre s\u00ed por identificadores.", "term": "Grafo JSON-LD (@graph e @id)"}, "nap": {"def": "Nombre, direcci\u00f3n y tel\u00e9fono de un negocio; con la web se habla de NAP+W.", "term": "NAP"}, "negocio-area-servicio": {"def": "Negocio que atiende a los clientes en su domicilio o en su empresa y no recibe visitas en un local.", "term": "Negocio con \u00e1rea de servicio"}, "pagina-ubicacion": {"def": "P\u00e1gina de la web dedicada a una sede o tienda concreta, con sus datos, horario, servicios y c\u00f3mo llegar.", "term": "P\u00e1gina de ubicaci\u00f3n"}}</script>
+<script type="application/json" id="ia-context">{"block": "Estrategia y aplicaci\u00f3n sectorial", "concepts": ["NAP", "P\u00e1gina de ubicaci\u00f3n", "Negocio con \u00e1rea de servicio", "Grafo JSON-LD (@graph e @id)"], "course": "GEO Academy", "lesson": "Lecci\u00f3n 11.3. NAP, entidades geogr\u00e1ficas, LocalBusiness, p\u00e1ginas de ubicaci\u00f3n y \u00e1reas de servicio", "module": "M\u00f3dulo 11. GEO local", "objectives": ["Normalizar y comparar datos NAP entre fuentes.", "Dise\u00f1ar p\u00e1ginas de ubicaci\u00f3n con contenido propio de cada sede.", "Marcar varias sedes con LocalBusiness en un grafo coherente con la organizaci\u00f3n.", "Tratar los negocios con \u00e1rea de servicio sin direcciones falsas ni p\u00e1ginas puerta."]}</script>
+<script type="application/json" id="quiz-data">{"id": "l11-3", "questions": [{"concepts": ["datos-estructurados"], "explanation": "\u003cp\u003eS139.\u003c/p\u003e", "id": "q1", "label": "Concepto", "lessonLinks": [{"available": true, "title": "11.3 NAP, entidades geogr\u00e1ficas, LocalBusiness, p\u00e1ginas de ubicaci\u00f3n y \u00e1reas de servicio", "url": "../../../modulos/m11-geo-local/11-3-nap-entidades-geograficas-localbusiness-paginas/"}], "lessons": ["11.3"], "options": [{"correct": true, "id": "a", "text": "name y address.", "why": "S139."}, {"correct": false, "id": "b", "text": "geo y telephone.", "why": "Son recomendadas."}, {"correct": false, "id": "c", "text": "aggregateRating.", "why": "Solo para sitios que rese\u00f1an a otros negocios."}, {"correct": false, "id": "d", "text": "areaServed.", "why": "No figura en la documentaci\u00f3n de Google."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 propiedades de LocalBusiness son obligatorias seg\u00fan Google?\u003c/p\u003e", "review": [{"term": "Datos estructurados", "url": "../../../glosario/#datos-estructurados"}], "type": "single"}, {"concepts": ["pagina-ubicacion"], "explanation": "\u003cp\u003eLecci\u00f3n.\u003c/p\u003e", "id": "q2", "label": "Respuesta m\u00faltiple", "lessonLinks": [{"available": true, "title": "11.3 NAP, entidades geogr\u00e1ficas, LocalBusiness, p\u00e1ginas de ubicaci\u00f3n y \u00e1reas de servicio", "url": "../../../modulos/m11-geo-local/11-3-nap-entidades-geograficas-localbusiness-paginas/"}], "lessons": ["11.3"], "options": [{"correct": true, "id": "a", "text": "Direcci\u00f3n, tel\u00e9fono y horario de esa sede.", "why": "Lecci\u00f3n."}, {"correct": true, "id": "b", "text": "Servicios que se ofrecen en esa sede.", "why": "Lecci\u00f3n."}, {"correct": true, "id": "c", "text": "Informaci\u00f3n pr\u00e1ctica (c\u00f3mo llegar, accesibilidad).", "why": "Lecci\u00f3n."}, {"correct": false, "id": "d", "text": "El mismo texto que las dem\u00e1s sedes cambiando la ciudad.", "why": "Patr\u00f3n de p\u00e1ginas puerta."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 debe tener una buena p\u00e1gina de ubicaci\u00f3n? Marca todas las correctas.\u003c/p\u003e", "review": [{"term": "P\u00e1gina de ubicaci\u00f3n", "url": "../../../glosario/#pagina-ubicacion"}], "type": "multiple"}, {"concepts": ["pagina-ubicacion"], "explanation": "\u003cp\u003eS162.\u003c/p\u003e", "id": "q3", "label": "Concepto", "lessonLinks": [{"available": true, "title": "11.3 NAP, entidades geogr\u00e1ficas, LocalBusiness, p\u00e1ginas de ubicaci\u00f3n y \u00e1reas de servicio", "url": "../../../modulos/m11-geo-local/11-3-nap-entidades-geograficas-localbusiness-paginas/"}], "lessons": ["11.3"], "options": [{"correct": true, "id": "a", "text": "Varios dominios o p\u00e1ginas dirigidos a regiones o ciudades que canalizan a los usuarios hacia una sola p\u00e1gina.", "why": "S162."}, {"correct": false, "id": "b", "text": "Una p\u00e1gina por sede real con contenido propio.", "why": "Es correcto."}, {"correct": false, "id": "c", "text": "Un mapa en la p\u00e1gina de contacto.", "why": "No."}, {"correct": false, "id": "d", "text": "Usar hreflang.", "why": "No."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 describe Google como ejemplo de abuso de p\u00e1ginas puerta?\u003c/p\u003e", "review": [{"term": "P\u00e1gina de ubicaci\u00f3n", "url": "../../../glosario/#pagina-ubicacion"}], "type": "single"}, {"concepts": ["nap"], "explanation": "\u003cp\u003eFragmento.\u003c/p\u003e", "id": "q4", "kind": "data", "label": "Interpretaci\u00f3n de datos", "lessonLinks": [{"available": true, "title": "11.3 NAP, entidades geogr\u00e1ficas, LocalBusiness, p\u00e1ginas de ubicaci\u00f3n y \u00e1reas de servicio", "url": "../../../modulos/m11-geo-local/11-3-nap-entidades-geograficas-localbusiness-paginas/"}], "lessons": ["11.3"], "options": [{"correct": true, "id": "a", "text": "Se pasan a min\u00fasculas, se quitan tildes y puntuaci\u00f3n y \u00abC/\u00bb se convierte en \u00abcalle\u00bb.", "why": "Fragmento."}, {"correct": false, "id": "b", "text": "Porque el tel\u00e9fono coincide.", "why": "Se compara tambi\u00e9n la direcci\u00f3n."}, {"correct": false, "id": "c", "text": "Por azar.", "why": "No."}, {"correct": false, "id": "d", "text": "No coinciden.", "why": "S\u00ed coinciden."}], "prompt": "\u003cp\u003eEn el fragmento, \u00bfpor qu\u00e9 \u00abC/ Col\u00f3n, 12\u00bb y \u00abCalle Colon 12\u00bb coinciden tras normalizar?\u003c/p\u003e", "review": [{"term": "NAP", "url": "../../../glosario/#nap"}], "type": "single"}, {"concepts": ["grafo-jsonld"], "explanation": "\u003cp\u003eFragmento.\u003c/p\u003e", "id": "q5", "label": "Concepto", "lessonLinks": [{"available": true, "title": "11.3 NAP, entidades geogr\u00e1ficas, LocalBusiness, p\u00e1ginas de ubicaci\u00f3n y \u00e1reas de servicio", "url": "../../../modulos/m11-geo-local/11-3-nap-entidades-geograficas-localbusiness-paginas/"}], "lessons": ["11.3"], "options": [{"correct": true, "id": "a", "text": "Con parentOrganization apuntando al @id de la organizaci\u00f3n.", "why": "Fragmento."}, {"correct": false, "id": "b", "text": "Con sameAs.", "why": "sameAs enlaza la misma entidad en otros sitios."}, {"correct": false, "id": "c", "text": "Repitiendo el nombre.", "why": "No crea relaci\u00f3n."}, {"correct": false, "id": "d", "text": "No se relacionan.", "why": "S\u00ed."}], "prompt": "\u003cp\u003e\u00bfC\u00f3mo se relaciona cada sede con la organizaci\u00f3n en el grafo del fragmento?\u003c/p\u003e", "review": [{"term": "Grafo JSON-LD (@graph e @id)", "url": "../../../glosario/#grafo-jsonld"}], "type": "single"}, {"concepts": ["resena-autoatribuida"], "explanation": "\u003cp\u003eS139.\u003c/p\u003e", "id": "q6", "label": "Verdadero o falso", "lessonLinks": [{"available": true, "title": "11.3 NAP, entidades geogr\u00e1ficas, LocalBusiness, p\u00e1ginas de ubicaci\u00f3n y \u00e1reas de servicio", "url": "../../../modulos/m11-geo-local/11-3-nap-entidades-geograficas-localbusiness-paginas/"}], "lessons": ["11.3"], "options": [{"correct": false, "id": "v", "text": "Verdadero", "why": "No."}, {"correct": true, "id": "f", "text": "Falso", "why": "Correcto: Google solo recomienda aggregateRating y review para sitios que recogen rese\u00f1as de otros negocios (S139)."}], "prompt": "\u003cp\u003eUn restaurante puede marcar con aggregateRating las rese\u00f1as de sus propios clientes para obtener estrellas en Google.\u003c/p\u003e", "review": [{"term": "Rese\u00f1a autoatribuida", "url": "../../../glosario/#resena-autoatribuida"}], "type": "truefalse"}, {"concepts": ["negocio-area-servicio"], "explanation": "\u003cp\u003eLecci\u00f3n.\u003c/p\u003e", "id": "q7", "label": "Concepto", "lessonLinks": [{"available": true, "title": "11.3 NAP, entidades geogr\u00e1ficas, LocalBusiness, p\u00e1ginas de ubicaci\u00f3n y \u00e1reas de servicio", "url": "../../../modulos/m11-geo-local/11-3-nap-entidades-geograficas-localbusiness-paginas/"}], "lessons": ["11.3"], "options": [{"correct": true, "id": "a", "text": "Cuando la zona tiene informaci\u00f3n propia: plazos, precios de desplazamiento, casos o t\u00e9cnico asignado.", "why": "Lecci\u00f3n."}, {"correct": false, "id": "b", "text": "Siempre, para cada municipio.", "why": "Riesgo de p\u00e1ginas puerta."}, {"correct": false, "id": "c", "text": "Nunca.", "why": "A veces s\u00ed."}, {"correct": false, "id": "d", "text": "Solo si tiene volumen de b\u00fasqueda.", "why": "El criterio es la informaci\u00f3n propia."}], "prompt": "\u003cp\u003e\u00bfCu\u00e1ndo se justifica una p\u00e1gina por zona para un negocio con \u00e1rea de servicio?\u003c/p\u003e", "review": [{"term": "Negocio con \u00e1rea de servicio", "url": "../../../glosario/#negocio-area-servicio"}], "type": "single"}, {"concepts": ["pagina-ubicacion"], "explanation": "\u003cp\u003eLecci\u00f3n.\u003c/p\u003e", "id": "q8", "kind": "error", "label": "Detecci\u00f3n de errores", "lessonLinks": [{"available": true, "title": "11.3 NAP, entidades geogr\u00e1ficas, LocalBusiness, p\u00e1ginas de ubicaci\u00f3n y \u00e1reas de servicio", "url": "../../../modulos/m11-geo-local/11-3-nap-entidades-geograficas-localbusiness-paginas/"}], "lessons": ["11.3"], "options": [{"correct": true, "id": "a", "text": "Cada perfil debe enlazar a la p\u00e1gina de su ubicaci\u00f3n.", "why": "S192."}, {"correct": false, "id": "b", "text": "Nada.", "why": "La web debe representar la ubicaci\u00f3n."}, {"correct": false, "id": "c", "text": "Quitar la web del perfil.", "why": "No."}, {"correct": false, "id": "d", "text": "Enlazar a un PDF.", "why": "No."}], "prompt": "\u003cp\u003eUn despacho enlaza los perfiles de sus dos oficinas a la portada. \u00bfQu\u00e9 corriges?\u003c/p\u003e", "review": [{"term": "P\u00e1gina de ubicaci\u00f3n", "url": "../../../glosario/#pagina-ubicacion"}], "type": "single"}, {"concepts": ["pagina-ubicacion", "grafo-jsonld"], "explanation": "\u003cp\u003eLecci\u00f3n.\u003c/p\u003e", "id": "q9", "label": "Pregunta abierta", "lessonLinks": [{"available": true, "title": "11.3 NAP, entidades geogr\u00e1ficas, LocalBusiness, p\u00e1ginas de ubicaci\u00f3n y \u00e1reas de servicio", "url": "../../../modulos/m11-geo-local/11-3-nap-entidades-geograficas-localbusiness-paginas/"}], "lessons": ["11.3"], "model": "\u003cp\u003eUna p\u00e1gina por \u00f3ptica con direcci\u00f3n, tel\u00e9fono, horario (incluidos festivos), servicios de esa tienda (graduaci\u00f3n, audiolog\u00eda si la hay), c\u00f3mo llegar y equipo. En cada p\u00e1gina, un nodo del subtipo m\u00e1s espec\u00edfico de LocalBusiness con su @id, name, address, geo con 5 decimales, telephone, url, openingHoursSpecification y parentOrganization hacia el nodo Organization de la cadena. Cada perfil de Google, Bing y Apple enlaza a su p\u00e1gina. Una p\u00e1gina \u00edndice de tiendas enlaza a las tres. Sin aggregateRating de rese\u00f1as propias.\u003c/p\u003e", "prompt": "\u003cp\u003eEn 80\u2013120 palabras, propone la arquitectura de p\u00e1ginas y el marcado para una cadena de 3 \u00f3pticas.\u003c/p\u003e", "review": [{"term": "P\u00e1gina de ubicaci\u00f3n", "url": "../../../glosario/#pagina-ubicacion"}, {"term": "Grafo JSON-LD (@graph e @id)", "url": "../../../glosario/#grafo-jsonld"}], "rubric": ["Una p\u00e1gina por tienda con contenido propio", "Nodo por sede con @id y parentOrganization", "Propiedades obligatorias y recomendadas", "Perfiles enlazados a su p\u00e1gina"], "type": "open"}], "title": "Evaluaci\u00f3n de la lecci\u00f3n 11.3"}</script>    <footer class="site-footer">
+      <p><strong>GEO Academy</strong> · Formación profesional avanzada en Generative Engine Optimization.</p>
+      <p>Formación abierta y gratuita. Sin cuentas, sin cookies, sin seguimiento: no se guarda ningún progreso ni resultado. <a href="../../../acerca/">Metodología, evidencia y privacidad</a>.</p>
+      <p class="muted">Versión 0.13.0. Las afirmaciones sobre plataformas indican su fecha de consulta y pueden quedar desactualizadas.</p>
+    </footer>
+  </main>
+<aside class="toc" aria-labelledby="toc-title">
+  <p id="toc-title" class="toc-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg> En esta lección</p>
+  <ol>
+    <li><a href="#objetivos">Objetivos y conocimientos previos</a></li>
+<li><a href="#introduccion">Introducción</a>
+    </li><li><a href="#desarrollo-teorico">Desarrollo teórico</a>
+<ol><li><a href="#nap-debe-coincidir">NAP: qué debe coincidir</a></li><li><a href="#paginas-ubicacion">Páginas de ubicación</a></li><li><a href="#negocios-area-servicio">Negocios con área de servicio</a></li></ol>    </li><li><a href="#explicacion-tecnica-avanzada">Explicación técnica avanzada</a>
+<ol><li><a href="#localbusiness-segun-google">LocalBusiness según Google</a></li><li><a href="#grafo-varias-sedes">Grafo con varias sedes</a></li><li><a href="#areas-servicio-marcado">Áreas de servicio en el marcado</a></li></ol>    </li><li><a href="#diagramas-visualizaciones">Diagramas y visualizaciones</a>
+    </li><li><a href="#ejemplos">Ejemplos</a>
+    </li><li><a href="#aplicaciones-profesionales">Aplicaciones profesionales</a>
+    </li><li><a href="#ejemplos-implementacion">Ejemplos de implementación</a>
+    </li><li><a href="#fragmentos-codigo">Fragmentos de código</a>
+    </li><li><a href="#comparativas">Comparativas</a>
+    </li><li><a href="#errores-habituales">Errores habituales</a>
+    </li><li><a href="#mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</a>
+    </li><li><a href="#ejercicio-practico">Ejercicio práctico</a>
+    </li><li><a href="#resumen">Resumen</a>
+    </li>    <li><a href="#evaluacion">Preguntas de evaluación</a></li>
+    <li><a href="#profundizar-ia">Profundizar con IA</a></li>
+    <li><a href="#conceptos-fundamentales">Conceptos fundamentales</a></li>
+    <li><a href="#nivel-evidencia">Nivel de evidencia</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+  </ol>
+</aside>
+</div>
+
+<div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 id="search-title" class="visually-hidden">Buscar</h2>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <input type="search" id="search-input" placeholder="Busca lecciones, conceptos, fuentes…" autocomplete="off" spellcheck="false" aria-describedby="search-help" aria-controls="search-results">
+      <button type="button" class="icon-btn search-close" aria-label="Cerrar búsqueda"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+    </div>
+    <p id="search-help" class="search-help">La búsqueda funciona en tu navegador. Usa ↑ ↓ para moverte y Intro para abrir.</p>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Resultados"></ul>
+  </div>
+</div>
+<script src="../../../assets/js/core.js" defer></script>
+<script src="../../../assets/js/glossary-tips.js" defer></script>
+<script src="../../../assets/js/quiz.js" defer></script><script src="../../../assets/js/ai-prompt.js" defer></script>
+</body>
+</html>
