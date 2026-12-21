@@ -1,0 +1,315 @@
+{
+ "id": "l5-10",
+ "title": "Evaluación de la lección 5.10",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "En el formato combined, ¿qué campo permite verificar que una petición de «Googlebot» procede realmente de Google?",
+   "options": [
+    {
+     "id": "a",
+     "text": "La IP, comparándola con los rangos publicados o con DNS inverso y directo.",
+     "correct": true,
+     "why": "S091."
+    },
+    {
+     "id": "b",
+     "text": "El user-agent.",
+     "correct": false,
+     "why": "Se puede falsificar."
+    },
+    {
+     "id": "c",
+     "text": "El referer.",
+     "correct": false,
+     "why": "Suele estar vacío."
+    },
+    {
+     "id": "d",
+     "text": "Los bytes enviados.",
+     "correct": false,
+     "why": "No identifica al cliente."
+    }
+   ],
+   "explanation": "Identificar por token, verificar por IP.",
+   "concepts": [
+    "registro-acceso",
+    "dns-inverso"
+   ],
+   "lessons": [
+    "5.10"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "En 30 días, el registro del origen no muestra ninguna petición de OAI-SearchBot, aunque robots.txt lo permite. ¿Cuál es la siguiente comprobación más útil?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Los registros o eventos de la CDN filtrados por ese agente.",
+     "correct": true,
+     "why": "Si la CDN bloquea, el origen no registra nada."
+    },
+    {
+     "id": "b",
+     "text": "Concluir que OpenAI no está interesado en el sitio.",
+     "correct": false,
+     "why": "Falta descartar el bloqueo."
+    },
+    {
+     "id": "c",
+     "text": "Añadir un llms.txt.",
+     "correct": false,
+     "why": "No resuelve un bloqueo."
+    },
+    {
+     "id": "d",
+     "text": "Revisar Search Console.",
+     "correct": false,
+     "why": "Solo ve Google."
+    }
+   ],
+   "explanation": "La ausencia en el origen no es prueba de desinterés.",
+   "concepts": [
+    "registro-acceso",
+    "waf"
+   ],
+   "lessons": [
+    "5.10"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q3",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Si ChatGPT-User pide 300 veces una página en un mes, ChatGPT la ha citado 300 veces.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No: es una prueba de recuperación, no de citación ni de exposición (C)."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto."
+    }
+   ],
+   "explanation": "Las citaciones se miden en las respuestas.",
+   "concepts": [
+    "fetcher-usuario"
+   ],
+   "lessons": [
+    "5.10"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "El análisis muestra muchas peticiones de GPTBot y ninguna de OAI-SearchBot. ¿Qué conclusión es correcta?",
+   "options": [
+    {
+     "id": "a",
+     "text": "El sitio interesa para entrenamiento, pero no hay evidencia de rastreo para ChatGPT search: revisar el acceso de OAI-SearchBot.",
+     "correct": true,
+     "why": "Funciones distintas (S002)."
+    },
+    {
+     "id": "b",
+     "text": "El sitio está bien posicionado en ChatGPT.",
+     "correct": false,
+     "why": "GPTBot no alimenta la búsqueda."
+    },
+    {
+     "id": "c",
+     "text": "Hay que bloquear GPTBot para que venga OAI-SearchBot.",
+     "correct": false,
+     "why": "No hay relación documentada."
+    },
+    {
+     "id": "d",
+     "text": "Es normal: son el mismo agente.",
+     "correct": false,
+     "why": "Son agentes distintos."
+    }
+   ],
+   "explanation": "No mezcles entrenamiento y búsqueda.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "5.10"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q5",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué indicios en un registro apuntan a un problema que merece revisión? Marca todos los correctos.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Muchas respuestas 404 de rastreadores de IA a URL antiguas.",
+     "correct": true,
+     "why": "Coincide con lo observado en S100."
+    },
+    {
+     "id": "b",
+     "text": "Respuestas 200 con muy pocos bytes en fichas de producto.",
+     "correct": true,
+     "why": "Página vacía, desafío o soft 404."
+    },
+    {
+     "id": "c",
+     "text": "403 a Claude-SearchBot cuando el cliente quiere aparecer en Claude.",
+     "correct": true,
+     "why": "Bloqueo involuntario."
+    },
+    {
+     "id": "d",
+     "text": "Peticiones periódicas de Googlebot verificado a /robots.txt.",
+     "correct": false,
+     "why": "Es comportamiento normal."
+    }
+   ],
+   "explanation": "Los códigos cuentan una historia.",
+   "concepts": [
+    "registro-acceso",
+    "soft-404"
+   ],
+   "lessons": [
+    "5.10"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "Según el estudio de Vercel (2024), ¿qué proporción de respuestas 404 recibieron los rastreadores de OpenAI frente a Googlebot?",
+   "options": [
+    {
+     "id": "a",
+     "text": "34,82 % frente a 8,22 %",
+     "correct": true,
+     "why": "S100, nivel B, datos de una red concreta."
+    },
+    {
+     "id": "b",
+     "text": "8,22 % frente a 34,82 %",
+     "correct": false,
+     "why": "Al revés."
+    },
+    {
+     "id": "c",
+     "text": "Similar en ambos",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "El estudio no midió códigos",
+     "correct": false,
+     "why": "Sí los midió."
+    }
+   ],
+   "explanation": "Limitación: un proveedor, unos meses de 2024.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "5.10"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena el proceso de análisis de registros en una auditoría GEO.",
+   "items": [
+    "Obtener 30–90 días de registros del origen y de la CDN",
+    "Filtrar por los tokens de los agentes",
+    "Verificar IP y separar suplantaciones",
+    "Calcular métricas por agente",
+    "Cruzar con la política del cliente y proponer acciones",
+    "Repetir el análisis tras los cambios"
+   ],
+   "explanation": "Lección 5.10, aplicación profesional.",
+   "concepts": [
+    "registro-acceso"
+   ],
+   "lessons": [
+    "5.10"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué nivel de evidencia tiene «cuanto más rastrea OAI-SearchBot una página, más la cita ChatGPT»?",
+   "options": [
+    {
+     "id": "a",
+     "text": "D: no está documentado ni demostrado.",
+     "correct": true,
+     "why": "Puede haber una tercera variable."
+    },
+    {
+     "id": "b",
+     "text": "A",
+     "correct": false,
+     "why": "OpenAI no lo documenta."
+    },
+    {
+     "id": "c",
+     "text": "B",
+     "correct": false,
+     "why": "No hay estudios verificados."
+    },
+    {
+     "id": "d",
+     "text": "C con datos de Vercel",
+     "correct": false,
+     "why": "S100 no mide citaciones."
+    }
+   ],
+   "explanation": "Correlación no es causa.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "5.10"
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Redacta el párrafo de hallazgos de un informe para un cliente cuyo registro muestra: Googlebot verificado 40.000 peticiones; 2.000 «Googlebot» no verificados; OAI-SearchBot 3 peticiones (todas 404 a URL de 2019); ChatGPT-User 80 peticiones a la guía de compra.",
+   "model": "Googlebot real rastrea con normalidad; las 2.000 peticiones no verificadas son suplantaciones y se excluyen (bloqueables por IP). OAI-SearchBot apenas viene y solo recibe 404 en URL antiguas: revisar CDN y redirigir esas URL a sus equivalentes; enlazar páginas clave. ChatGPT-User demuestra que la guía se recupera en sesiones de ChatGPT, no cuántas veces se cita; mantenerla actualizada y medir citaciones aparte. Validar con un nuevo análisis en 30 días; no se garantizan apariciones.",
+   "rubric": [
+    "Separa suplantaciones",
+    "Diagnostica OAI-SearchBot y propone acciones",
+    "Interpreta ChatGPT-User con prudencia",
+    "Plan de validación",
+    "No promete"
+   ],
+   "explanation": "Lección 5.10.",
+   "concepts": [
+    "registro-acceso",
+    "fetcher-usuario"
+   ],
+   "lessons": [
+    "5.10"
+   ]
+  }
+ ]
+}
