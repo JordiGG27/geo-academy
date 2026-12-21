@@ -798,6 +798,224 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** Vista previa; no muestra dominios competidores, cuota de tráfico ni puntuaciones de calidad; etiquetas de tema amplias en nichos.
 - **Nivel:** A. **Consulta:** 2026-12-21.
 
+### Añadidas para el módulo 5
+
+### S088 — Overview of Google crawlers and fetchers (user agents)
+- **Autores:** Google
+- **Organización:** Google for Developers (Crawling infrastructure)
+- **Fecha:** 2026-06-12
+- **URL:** https://developers.google.com/crawling/docs/crawlers-fetchers/overview
+- **Respalda:** Google clasifica sus agentes en rastreadores comunes (respetan siempre robots.txt en rastreos automáticos), rastreadores de casos especiales y fetchers activados por el usuario; se identifican por user-agent, IP y DNS inverso; admiten HTTP/1.1 y HTTP/2, gzip, deflate y Brotli; por defecto procesan los primeros 15 MB de un archivo (Googlebot puede usar un límite menor); admiten ETag y Last-Modified para caché.
+- **Limitaciones:** Fecha de «última actualización» de la página; los límites pueden variar por producto y tipo de archivo.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S089 — Google's common crawlers and user agents
+- **Autores:** Google
+- **Organización:** Google for Developers (Crawling infrastructure)
+- **Fecha:** 2026-12-04
+- **URL:** https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
+- **Respalda:** Lista los tokens Googlebot, Googlebot-Image, Googlebot-Video, Googlebot-News, Google-InspectionTool, GoogleOther, Google-CloudVertexBot y Google-Extended, con los productos a los que afecta cada uno; Google-Extended es solo un token de control en robots.txt (el rastreo se hace con los agentes habituales); Google indica su intención de admitir una señal común de entrenamiento de IA (user-agent: __usage_ai-training) a principios de 2027.
+- **Limitaciones:** La señal común de entrenamiento es un anuncio de intención, no una función disponible a la fecha de consulta.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S090 — Google User-Triggered Fetchers
+- **Autores:** Google
+- **Organización:** Google for Developers (Crawling infrastructure)
+- **Fecha:** 2026-11-27
+- **URL:** https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent
+- **Respalda:** Los fetchers activados por el usuario (Google-Agent, Google-GeminiNotebook, Google-Read-Aloud, FeedFetcher-Google, Google-Site-Verification, Chrome-Lighthouse, entre otros) «generalmente ignoran» robots.txt porque la petición la origina un usuario; Google-Agent lo usan agentes en la infraestructura de Google para navegar y actuar a petición del usuario.
+- **Limitaciones:** La lista no es exhaustiva y cambia con frecuencia (Google-NotebookLM se sustituye por Google-GeminiNotebook).
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S091 — Verify requests from Google crawlers and fetchers
+- **Autores:** Google
+- **Organización:** Google for Developers (Crawling infrastructure)
+- **Fecha:** 2026-11-23
+- **URL:** https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests
+- **Respalda:** Dos métodos: DNS inverso de la IP (googlebot.com, geo.googlebot.com, google.com o googleusercontent.com según el tipo) seguido de DNS directo que devuelva la misma IP, o comparación automática con los archivos JSON de rangos (common-crawlers.json, special-crawlers.json, user-triggered-fetchers.json, user-triggered-fetchers-google.json, user-triggered-agents.json).
+- **Limitaciones:** Los rangos cambian: hay que descargarlos periódicamente.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S092 — How Google interprets the robots.txt specification
+- **Autores:** Google
+- **Organización:** Google for Developers (Crawling infrastructure)
+- **Fecha:** 2026-12-04
+- **URL:** https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec
+- **Respalda:** robots.txt se aplica al host, protocolo y puerto donde está; Google sigue hasta 5 redirecciones; 4xx (salvo 429) equivale a sin restricciones; 5xx o 429 detienen el rastreo 12 horas y después se usa la última copia válida hasta 30 días; caché de hasta 24 horas; límite de 500 KiB; campos admitidos user-agent, allow, disallow y sitemap (crawl-delay no); comodines * y $; gana la regla más específica por longitud de ruta y, en empate, la menos restrictiva.
+- **Limitaciones:** Describe el comportamiento de Google; otros rastreadores pueden diferir.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S093 — How HTTP status codes affect Google's crawlers
+- **Autores:** Google
+- **Organización:** Google for Developers (Crawling infrastructure)
+- **Fecha:** 2026-02-04
+- **URL:** https://developers.google.com/crawling/docs/troubleshooting/http-status-codes
+- **Respalda:** Un 2xx no garantiza la indexación; 301/308 son señal fuerte y 302/307 débil de que el destino debe ser canónico; se siguen hasta 10 saltos de redirección; las URL con 4xx (salvo 429) se eliminan del índice con el tiempo; 5xx y 429 reducen temporalmente el rastreo; un soft 404 es un 2xx cuyo contenido indica error.
+- **Limitaciones:** Comportamiento de Google; los rastreadores de IA pueden tratar los códigos de otra forma.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S094 — How to specify a canonical URL with rel="canonical" and other methods
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2026-07-10
+- **URL:** https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+- **Respalda:** Redirecciones y rel=canonical son señales fuertes y la inclusión en el sitemap es débil; no usar robots.txt ni noindex para canonicalizar; enlazar internamente a la URL canónica; usar URL absolutas; con hreflang, la canónica debe estar en el mismo idioma.
+- **Limitaciones:** Google decide la canónica final; las señales son indicaciones, no órdenes.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S095 — Build and submit a sitemap
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2026-12-07
+- **URL:** https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- **Respalda:** Límite de 50 MB sin comprimir o 50.000 URL por sitemap; índice de sitemaps; URL absolutas y canónicas; UTF-8; Google usa lastmod solo si es coherente y verificablemente preciso e ignora priority y changefreq; envío por Search Console, API o línea Sitemap en robots.txt; enviar un sitemap es solo una indicación.
+- **Limitaciones:** Específico de Google.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S096 — Optimize your crawl budget
+- **Autores:** Google
+- **Organización:** Google for Developers (Crawling infrastructure)
+- **Fecha:** 2026-07-22
+- **URL:** https://developers.google.com/crawling/docs/crawl-budget
+- **Respalda:** La guía es para sitios grandes (aprox. 1 millón de páginas que cambian semanalmente o 10.000 que cambian a diario, o muchas URL «Descubierta: actualmente sin indexar»); define límite de capacidad de rastreo y demanda de rastreo; recomienda consolidar duplicados, bloquear URL sin importancia, devolver 404/410, eliminar soft 404, mantener sitemaps con lastmod, evitar cadenas de redirecciones y admitir 304.
+- **Limitaciones:** Las cifras son estimaciones orientativas de Google, no umbrales.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S097 — Managing crawling of faceted navigation URLs
+- **Autores:** Google
+- **Organización:** Google for Developers (Crawling infrastructure)
+- **Fecha:** 2025-12-18
+- **URL:** https://developers.google.com/crawling/docs/faceted-navigation
+- **Respalda:** Si las URL de facetas no deben aparecer en la Búsqueda, bloquearlas en robots.txt o usar fragmentos (#); si deben indexarse, usar el separador &, orden coherente de filtros y 404 para combinaciones sin resultados; rel=canonical y nofollow son menos eficaces para reducir el rastreo.
+- **Limitaciones:** Orientado a Google; el efecto en otros rastreadores no está documentado.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S098 — Pagination, incremental page loading, and their impact on Google Search
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2025-12-10
+- **URL:** https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading
+- **Respalda:** Google rastrea enlaces <a href> y no hace clic en botones; recomienda enlazar las páginas de forma secuencial, una URL única por página, no usar la primera página como canónica de toda la serie ni fragmentos para el número de página; ya no usa rel=next/prev; las variantes de orden o filtro pueden excluirse con noindex o robots.txt.
+- **Limitaciones:** Específico de Google.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S099 — Understand the JavaScript SEO basics
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2026-03-04
+- **URL:** https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- **Respalda:** Google procesa JavaScript en tres fases (rastreo, renderizado e indexación) con un Chromium actualizado; recomienda el renderizado en servidor o el prerenderizado porque «no todos los bots pueden ejecutar JavaScript»; solo descubre enlaces <a href>; un noindex en el HTML inicial puede impedir el renderizado; en SPA hay que evitar soft 404.
+- **Limitaciones:** Describe Googlebot; no documenta otros rastreadores.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S100 — The rise of the AI crawler
+- **Autores:** Giacomo Zecchini, Alice Alexandra Moore, Malte Ubl, Ryan Siddle
+- **Organización:** Vercel (con datos de MERJ)
+- **Fecha:** 2024-12-17
+- **URL:** https://vercel.com/blog/the-rise-of-the-ai-crawler
+- **Respalda:** En la red de Vercel, ninguno de los grandes rastreadores de IA analizados (OpenAI, ClaudeBot, Meta-ExternalAgent, Bytespider, PerplexityBot) renderizaba JavaScript; Gemini (infraestructura de Googlebot) y AppleBot sí; ChatGPT y Claude descargaban archivos JS (11,50 % y 23,84 % de peticiones) sin ejecutarlos; tasas de 404 del 34,82 % (ChatGPT) y 34,16 % (Claude) frente al 8,22 % de Googlebot.
+- **Limitaciones:** Datos de un proveedor de alojamiento con interés comercial, de unos meses de 2024 y de su red; el comportamiento de los rastreadores puede haber cambiado.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S101 — Tell Google about localized versions of your page
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2026-09-21
+- **URL:** https://developers.google.com/search/docs/specialty/international/localized-versions
+- **Respalda:** Tres métodos equivalentes (enlaces HTML, cabecera HTTP Link y sitemap); cada versión debe enumerarse a sí misma y a todas las demás o las anotaciones se ignoran; códigos ISO 639-1 e ISO 3166-1 alfa-2; x-default para la página de reserva; Google no usa hreflang ni el atributo lang para detectar el idioma.
+- **Limitaciones:** Documenta Google; no hay documentación equivalente de los motores generativos sobre hreflang.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S102 — AI Crawl Control (documentación)
+- **Autores:** Cloudflare
+- **Organización:** Cloudflare Docs
+- **Fecha:** 2026-08-14
+- **URL:** https://developers.cloudflare.com/ai-crawl-control/
+- **Respalda:** AI Crawl Control (antes AI Audit) muestra la actividad de rastreadores de IA, permite reglas de permitir o bloquear por rastreador, registra el estado de robots.txt e identifica rastreadores que incumplen sus directivas; pay per crawl está en beta privada; disponible en todos los planes.
+- **Limitaciones:** Documentación de un proveedor sobre su propio producto; la identificación depende de su clasificación de bots.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S103 — Managed robots.txt
+- **Autores:** Cloudflare
+- **Organización:** Cloudflare Docs
+- **Fecha:** 2026-11-02
+- **URL:** https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/
+- **Respalda:** Al activarlo, Cloudflare antepone al robots.txt del origen la política Content Signals (por ejemplo «Content-signal: search=yes, ai-train=no») y bloques Disallow para Amazonbot, Applebot-Extended, Bytespider, CCBot, ClaudeBot, Google-Extended, GPTBot y meta-externalagent; si no existe robots.txt, lo crea; Search Console puede marcar esas directivas como no reconocidas.
+- **Limitaciones:** Las Content Signals son una propuesta de Cloudflare sin adopción documentada por los proveedores de IA; robots.txt es voluntario.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S104 — Content Independence Day: no AI crawl without compensation!
+- **Autores:** Matthew Prince
+- **Organización:** Cloudflare (blog)
+- **Fecha:** 2025-07-01
+- **URL:** https://blog.cloudflare.com/content-independence-day-no-ai-crawl-without-compensation/
+- **Respalda:** Cloudflare anuncia que cambia el valor por defecto para bloquear los rastreadores de IA salvo que paguen a los creadores.
+- **Limitaciones:** Texto de posicionamiento del CEO; el alcance exacto del valor por defecto (dominios nuevos, planes) debe comprobarse en la configuración de cada cuenta.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S105 — About Applebot
+- **Autores:** Apple
+- **Organización:** Apple Support
+- **Fecha:** 2026-09-04
+- **URL:** https://support.apple.com/en-us/119829
+- **Respalda:** Applebot alimenta la búsqueda de Spotlight, Siri y Safari y sus datos pueden usarse para entrenar modelos de Apple; Applebot-Extended no rastrea: controla el uso para entrenamiento y bloquearlo no saca de los resultados; si robots.txt no menciona Applebot pero sí Googlebot, Applebot sigue las reglas de Googlebot; verificación por DNS inverso (*.applebot.apple.com) o applebot.json; puede renderizar páginas.
+- **Limitaciones:** Documentación del proveedor.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S106 — How to Verify that Bingbot is Bingbot
+- **Autores:** Vincent Wehren
+- **Organización:** Bing Webmaster Blog
+- **Fecha:** 2012-08-31
+- **URL:** https://blogs.bing.com/webmaster/2012/08/31/how-to-verify-that-bingbot-is-bingbot
+- **Respalda:** Verificar Bingbot con DNS inverso (el nombre debe terminar en search.msn.com) y DNS directo que devuelva la misma IP; no fijar listas de IP en el código.
+- **Limitaciones:** Antigua; Microsoft publicó después un archivo de IP de Bingbot (no verificado en esta revisión), por lo que el método DNS sigue siendo la referencia citada.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S107 — The /llms.txt file (v2.1)
+- **Autores:** Jeremy Howard
+- **Organización:** Answer.AI (llmstxt.org)
+- **Fecha:** 2024-09-03
+- **URL:** https://llmstxt.org/
+- **Respalda:** Propuesta para publicar un archivo Markdown /llms.txt con un H1 obligatorio, un resumen en cita y secciones H2 con listas de enlaces a documentos Markdown; puede ubicarse en subrutas; la versión 2.1 añade la versión Markdown de cada página (.md) y su descubrimiento con rel="alternate" type="text/markdown" y rel="describedby".
+- **Limitaciones:** Es una propuesta, no un estándar; no documenta qué sistemas la usan. Fecha de la v2.1 no indicada en la página.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S108 — Model Context Protocol Specification (versión 2026-07-28)
+- **Autores:** Model Context Protocol (proyecto abierto)
+- **Organización:** modelcontextprotocol.io
+- **Fecha:** 2026-07-28
+- **URL:** https://modelcontextprotocol.io/specification/2026-07-28
+- **Respalda:** MCP es un protocolo abierto basado en JSON-RPC 2.0 entre hosts (aplicaciones de IA), clientes y servidores; los servidores ofrecen recursos, prompts y herramientas; exige consentimiento explícito del usuario para acceder a datos e invocar herramientas, y las descripciones de herramientas se consideran no fiables salvo que procedan de un servidor de confianza.
+- **Limitaciones:** Define un canal de integración, no un mecanismo de visibilidad en motores de búsqueda.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S109 — Web Vitals
+- **Autores:** Philip Walton
+- **Organización:** Google (web.dev)
+- **Fecha:** 2024-10-31
+- **URL:** https://web.dev/articles/vitals
+- **Respalda:** Umbrales «buenos»: LCP ≤ 2,5 s, INP ≤ 200 ms y CLS ≤ 0,1, medidos en el percentil 75 de cargas, separando móvil y escritorio; INP pasó a ser Core Web Vital estable en 2024 en sustitución de FID.
+- **Limitaciones:** Métricas de experiencia de usuario; no miden la visibilidad en motores generativos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S110 — Understanding page experience in Google Search results
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2026-09-22
+- **URL:** https://developers.google.com/search/docs/appearance/page-experience
+- **Respalda:** Google indica que sus sistemas de clasificación usan las Core Web Vitals, que unas buenas cifras no garantizan posiciones altas y que la Búsqueda intenta mostrar el contenido más relevante aunque la experiencia de página sea mejorable.
+- **Limitaciones:** No indica el peso de estas señales.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S111 — Page Structure Tutorial
+- **Autores:** Eric Eggert, Shadi Abou-Zahra (editores); Brian Elton (actualización)
+- **Organización:** W3C Web Accessibility Initiative
+- **Fecha:** 2026-04-08
+- **URL:** https://www.w3.org/WAI/tutorials/page-structure/
+- **Respalda:** Recomienda marcar regiones con HTML5 y roles WAI-ARIA, encabezados anidados de forma lógica y elementos con significado para que la navegación y el procesamiento sean más eficientes; relaciona estas técnicas con WCAG 1.3.1, 2.4.1, 2.4.6 y 2.4.10.
+- **Limitaciones:** Trata accesibilidad, no motores de búsqueda: la relación con la extracción de pasajes es una inferencia (nivel C).
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.
@@ -813,14 +1031,14 @@ Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL,
 | P07 | ~~Liu et al., «Lost in the Middle» (TACL 2024)~~ → verificada como S043 | M02 contexto largo |
 | P08 | ~~Ouyang et al., InstructGPT / RLHF (2022)~~ → verificada como S039 | M02 postentrenamiento |
 | P09 | Google Search Central: «Top ways to ensure your content performs well in Google's AI experiences on Search» (blog, mayo 2025) | M01, M09 |
-| P10 | Google: lista de crawlers comunes y fetchers | M05 |
+| P10 | ~~Google: lista de crawlers comunes y fetchers~~ → verificada como S088–S091 | M05 |
 | P11 | ~~RFC 9309 Robots Exclusion Protocol (IETF, 2022)~~ → verificada como S086 | M05 |
-| P12 | Propuesta llms.txt (llmstxt.org, Jeremy Howard, 2024) | M05 |
-| P13 | Especificación de Model Context Protocol (modelcontextprotocol.io) | M05, M16 |
+| P12 | ~~Propuesta llms.txt~~ → verificada como S107 | M05 |
+| P13 | ~~Especificación de Model Context Protocol~~ → verificada como S108 | M05, M16 |
 | P14 | Schema.org y documentación de datos estructurados de Google | M07 |
 | P15 | Políticas de spam de Google (scaled content abuse) | M09 |
 | P16 | Search Quality Rater Guidelines (Google) | M10 |
-| P17 | Cloudflare: documentación de AI Crawl Control (pendiente); la entrada de blog sobre Perplexity está verificada como S071 | M05 |
+| P17 | ~~Cloudflare: AI Crawl Control~~ → verificada como S102–S104 (y S071) | M05 |
 | P18 | ~~Documentación de Bing Webmaster Tools / Copilot~~ → verificada como S073 (y S074, S075 secundarias) | M04 |
 | P19 | Documentación de Google Merchant Center | M12 |
 | P20 | Protocolos de agentic commerce vigentes (verificar estado a fecha de redacción) | M12 |

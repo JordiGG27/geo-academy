@@ -159,13 +159,14 @@
  },
  {
   "id": "robots",
-  "title": "Analizador de robots.txt",
-  "available": false,
+  "title": "Analizador y generador de robots.txt",
+  "available": true,
   "lessons": [
    "5.2",
    "5.9"
   ],
-  "summary": "Reglas, agentes de usuario y restricciones, con sus limitaciones."
+  "summary": "Comprueba qué agente puede rastrear cada ruta según RFC 9309 y genera una política para bots de IA que se verifica a sí misma.",
+  "intro": "Pega un robots.txt y una lista de rutas para ver qué decide cada agente, o genera una política diferenciada para búsqueda, entrenamiento y visitas de usuario.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** la selección de grupo por agente (con la reserva documentada de Applebot hacia Googlebot y de Googlebot-Image hacia Googlebot), la combinación de grupos, la regla más larga, el empate a favor de Allow y los comodines `*` y `$`, según RFC 9309 y la interpretación de Google (S086, S092).\n\n**Simplificado:** no normaliza la codificación por porcentajes, no aplica el límite de 500 KiB ni los códigos HTTP del propio robots.txt, y la lista de agentes se limita a los documentados en el curso (consulta 2026-12-21). El resultado dice lo que indica el archivo, no lo que hará cada rastreador: algunos agentes de usuario pueden no respetar robots.txt.\n:::"
  },
  {
   "id": "metricas",
@@ -222,5 +223,36 @@
    "18.2"
   ],
   "summary": "Introduce resultados de prompts, calcula métricas, genera gráficos y exporta a CSV."
+ },
+ {
+  "id": "renderizado",
+  "title": "Comparador de HTML inicial y DOM renderizado",
+  "available": true,
+  "lessons": [
+   "5.5"
+  ],
+  "summary": "Compara lo que ve un rastreador que no ejecuta JavaScript con lo que ve uno que renderiza: texto, encabezados, enlaces, meta robots, canonical y JSON-LD.",
+  "intro": "Elige un ejemplo o pega el código fuente y el DOM renderizado de una página real para ver qué señales dependen de JavaScript.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** la extracción de señales con el analizador HTML del navegador y las reglas documentadas por Google sobre enlaces `<a href>`, noindex y canonical en páginas con JavaScript (S099).\n\n**Simplificado:** no ejecuta scripts ni descarga recursos: compara los dos documentos que le das. Qué rastreadores de IA renderizan procede de un análisis de 2024 de un proveedor de alojamiento (S100, nivel B) y puede haber cambiado. Los ejemplos son ficticios.\n:::"
+ },
+ {
+  "id": "logs",
+  "title": "Analizador de registros para rastreadores de IA",
+  "available": true,
+  "lessons": [
+   "5.10"
+  ],
+  "summary": "Identifica rastreadores en un registro de acceso, verifica sus IP contra rangos y resume códigos, rutas y probables suplantaciones.",
+  "intro": "Analiza el registro de ejemplo o pega líneas de tu servidor en formato *combined*. Todo se procesa en tu navegador.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** el formato de registro combined de Apache y Nginx, la identificación por token del agente y la verificación de IP por rangos CIDR, que es uno de los métodos documentados (S091, S105).\n\n**Simplificado:** los rangos del ejemplo son simulados (direcciones de documentación RFC 5737), no los publicados por los proveedores; no hace DNS inverso; solo admite IPv4 y el formato combined. El registro de ejemplo es ficticio.\n:::"
+ },
+ {
+  "id": "checklist",
+  "title": "Checklist técnico GEO",
+  "available": true,
+  "lessons": [
+   "5.13",
+   "18.3"
+  ],
+  "summary": "Veintiocho comprobaciones técnicas con prioridad, método de detección y validación, nivel de evidencia y lección; filtrable y exportable sin guardar estado.",
+  "intro": "Marca lo revisado, filtra por categoría o prioridad y exporta el informe. Las marcas no se guardan.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** cada punto remite a documentación verificada o se rotula como buena práctica SEO o hipótesis, con su nivel de evidencia.\n\n**Simplificado:** es una lista genérica; cada proyecto necesita adaptarla a su plataforma, su tamaño y los objetivos del cliente.\n:::"
  }
 ]
