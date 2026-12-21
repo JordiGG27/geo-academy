@@ -131,22 +131,40 @@
   "intro": "Ajusta la temperatura, top-k y top-p y genera respuestas. La tabla de 100 respuestas muestra por qué una sola consulta a un motor generativo no basta para medir visibilidad.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** el cálculo de softmax con temperatura y los filtros top-k y top-p (nucleus sampling, Holtzman et al.), aplicados en el orden temperatura → top-k → top-p, habitual en bibliotecas abiertas.\n\n**Simplificado:** solo hay 6 candidatos para un único paso, con logits inventados; las marcas son ficticias. Un modelo real elige entre decenas de miles de tokens en cada paso y una respuesta tiene cientos de pasos. Cada proveedor puede aplicar los filtros de otra forma, y los productos de consumo no muestran sus parámetros.\n:::"
  },
  {
+  "id": "desambiguacion",
+  "title": "Reconocimiento y desambiguación de entidades",
+  "available": true,
+  "lessons": [
+   "6.2"
+  ],
+  "summary": "Detecta menciones, genera candidatos y elige la entidad con popularidad, contexto y coherencia; muestra cuándo una marca homónima pierde frente a la opción popular.",
+  "intro": "Elige una frase o escribe la tuya y mueve los pesos para ver por qué un sistema elige una entidad u otra.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** las fases clásicas del entity linking (detección de menciones con un diccionario de nombres, generación de candidatos, ordenación por popularidad previa, similitud de contexto y coherencia, y NIL cuando ninguna opción es suficientemente buena), descritas en la revisión de Shen, Wang y Han (S124).\n\n**Simplificado:** la base de conocimiento tiene diez entradas, la popularidad es un número fijado por el autor, el contexto es un recuento de palabras clave y la coherencia usa relaciones escritas a mano. Los sistemas reales usan modelos estadísticos o neuronales entrenados con millones de ejemplos. Las empresas son ficticias.\n:::"
+ },
+ {
   "id": "entidades",
-  "title": "Visualizador de entidades",
-  "available": false,
+  "title": "Mapa de entidades y arquitectura",
+  "available": true,
   "lessons": [
    "6.8"
   ],
-  "summary": "Crea entidades, atributos y relaciones en un grafo interactivo."
+  "summary": "Define las entidades de una empresa y sus relaciones; obtén el grafo, los centros, las entidades sin relaciones y un plan de páginas, enlaces internos y tipos de schema.org.",
+  "deps": [
+   "graph-core"
+  ],
+  "intro": "Edita el mapa del fabricante de ejemplo o escribe el de tu cliente. El plan se puede copiar en Markdown; no se guarda nada.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** la metodología de la lección 6.8: inventariar entidades, tiparlas, relacionarlas y derivar de las relaciones las páginas, los enlaces internos y el marcado (S119, S120).\n\n**Simplificado:** el plan aplica reglas fijas (una página por entidad, URL por tipo, «centro» a partir de 3 relaciones). Son convenciones de trabajo, no requisitos de ningún buscador, y no garantizan visibilidad. Decide qué entidades merecen página con criterio editorial.\n:::"
  },
  {
   "id": "knowledge-graph",
-  "title": "Visualizador de Knowledge Graphs",
-  "available": false,
+  "title": "Editor de tripletas y Knowledge Graph",
+  "available": true,
   "lessons": [
    "6.3"
   ],
-  "summary": "Organizaciones, personas, productos, servicios y ubicaciones conectados."
+  "summary": "Escribe tripletas sujeto-predicado-objeto, dibuja el grafo, detecta entidades sin tipo o aisladas, consulta por patrones y exporta a N-Triples.",
+  "deps": [
+   "graph-core"
+  ],
+  "intro": "Escribe o modifica tripletas y observa cómo cambia el grafo. Prueba el ejemplo con errores para practicar la validación.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** el modelo de tripletas de RDF (sujeto, predicado y objeto; los literales solo como objeto; un grafo es un conjunto de tripletas, S116) y la consulta por patrones con variables, que es la idea de SPARQL.\n\n**Simplificado:** los nombres hacen de identificadores (en RDF se usan IRI), el vocabulario es libre en lugar de schema.org u otra ontología, no hay inferencia y la consulta admite un solo patrón. La exportación usa IRI ficticios de empresa.example. Las entidades de los ejemplos son ficticias.\n:::"
  },
  {
   "id": "jsonld",

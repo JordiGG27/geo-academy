@@ -1033,6 +1033,143 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** No indica frecuencia de actualización ni criterios de ordenación; no afirma que el envío garantice aparecer. Documentación cambiante.
 - **Nivel:** A. **Consulta:** 2026-12-21 (copia almacenada del 2026-12-20).
 
+### Añadidas para el módulo 6
+
+### S114 — Google Knowledge Graph Search API
+- **Autores:** Google
+- **Organización:** Google for Developers
+- **Fecha:** 2024-04-26 (última actualización)
+- **URL:** https://developers.google.com/knowledge-graph
+- **Respalda:** La API permite buscar entidades del Knowledge Graph de Google con tipos de schema.org en JSON-LD; es de solo lectura, no apta como servicio crítico, devuelve entidades individuales y no grafos de entidades interconectadas (para datos de grafo remite a los volcados de Wikidata); se está migrando a Cloud Enterprise Knowledge Graph.
+- **Limitaciones:** No informa de cómo se construye el Knowledge Graph ni de su uso en la Búsqueda o en funciones de IA.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S115 — How Google's Knowledge Graph works
+- **Autores:** Google
+- **Organización:** Knowledge Panel Help
+- **Fecha:** Sin fecha visible
+- **URL:** https://support.google.com/knowledgepanel/answer/9787176
+- **Respalda:** Los hechos del Knowledge Graph proceden de fuentes que recopilan información factual, incluidas fuentes públicas, datos con licencia e información de los propietarios de contenido; las actualizaciones son mayoritariamente automáticas; los paneles aparecen automáticamente cuando hay suficiente información en la web abierta; los representantes oficiales pueden reclamar un panel y sugerir cambios; cualquiera puede enviar comentarios.
+- **Limitaciones:** No detalla qué fuentes ni con qué peso; no trata los motores generativos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S116 — RDF 1.1 Concepts and Abstract Syntax
+- **Autores:** Richard Cyganiak, David Wood, Markus Lanthaler (eds.)
+- **Organización:** W3C
+- **Fecha:** 2014-02-25 (Recomendación W3C)
+- **URL:** https://www.w3.org/TR/rdf11-concepts/
+- **Respalda:** Un grafo RDF es un conjunto de tripletas; cada tripleta tiene sujeto (IRI o nodo en blanco), predicado (IRI) y objeto (IRI, literal o nodo en blanco); los literales tienen forma léxica y tipo de dato (y etiqueta de idioma si son cadenas con idioma).
+- **Limitaciones:** Especificación del modelo de datos, sin relación directa con buscadores. La página consultada no menciona RDF 1.2.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S117 — Wikidata:Notability
+- **Autores:** Comunidad de Wikidata
+- **Organización:** Wikidata (Wikimedia Foundation)
+- **Fecha:** Sin fecha visible (página de política viva)
+- **URL:** https://www.wikidata.org/wiki/Wikidata:Notability
+- **Respalda:** Un elemento es aceptable si cumple al menos uno de tres criterios: tiene un enlace válido a una página de un proyecto Wikimedia (Wikipedia, Wikivoyage, Wikisource…); se refiere a una entidad claramente identificable que puede describirse con referencias serias y públicamente disponibles; o cubre una necesidad estructural.
+- **Limitaciones:** Política comunitaria que puede cambiar; su aplicación depende de los editores. Consultada en copia almacenada.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S118 — Wikipedia:Conflict of interest
+- **Autores:** Comunidad de Wikipedia en inglés
+- **Organización:** Wikipedia (Wikimedia Foundation)
+- **Fecha:** Sin fecha visible (guía viva)
+- **URL:** https://en.wikipedia.org/wiki/Wikipedia:Conflict_of_interest
+- **Respalda:** Editar sobre uno mismo, la empresa, clientes o empleadores es conflicto de interés y se desaconseja con fuerza; a los editores remunerados se les desaconseja muy firmemente editar artículos directamente; los Términos de Uso de Wikimedia obligan a declarar empleador, cliente y afiliación en contribuciones remuneradas; la alternativa es proponer cambios en la página de discusión con la plantilla de solicitud de edición.
+- **Limitaciones:** Guía de la Wikipedia en inglés; otras ediciones lingüísticas tienen sus propias normas. Sin fecha de última edición en la copia consultada.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S119 — Organization structured data
+- **Autores:** Google Search Central
+- **Organización:** Google for Developers
+- **Fecha:** 2026-09-08 (última actualización)
+- **URL:** https://developers.google.com/search/docs/appearance/structured-data/organization
+- **Respalda:** El marcado Organization ayuda a Google a desambiguar la organización; algunas propiedades (iso6523Code, naics) actúan internamente y otras (logo) en elementos visuales como el panel de conocimiento; no hay propiedades obligatorias; recomendadas: address, alternateName, contactPoint, description, duns, email, foundingDate, globalLocationNumber, iso6523Code, legalName, leiCode, logo, naics, name, numberOfEmployees, sameAs, taxID, telephone, url, vatID, entre otras; se coloca en la página de inicio o en una página que describa la organización; Google no garantiza que se muestren funciones basadas en datos estructurados.
+- **Limitaciones:** Documenta la Búsqueda de Google; no el uso por otros motores ni por funciones generativas.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S120 — Article structured data (author markup best practices)
+- **Autores:** Google Search Central
+- **Organización:** Google for Developers
+- **Fecha:** 2026-09-08 (última actualización)
+- **URL:** https://developers.google.com/search/docs/appearance/structured-data/article
+- **Respalda:** Incluir en el marcado a todos los autores que aparecen en la página, cada uno en su propio campo author; author.name solo con el nombre; author.url hacia una página que identifique al autor de forma única, o sameAs como alternativa; Person para personas y Organization para organizaciones.
+- **Limitaciones:** Buenas prácticas para la Búsqueda de Google; no indica efecto en clasificación ni en motores generativos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S121 — Profile page (ProfilePage) structured data
+- **Autores:** Google Search Central
+- **Organización:** Google for Developers
+- **Fecha:** Sin fecha visible en la copia consultada
+- **URL:** https://developers.google.com/search/docs/appearance/structured-data/profile-page
+- **Respalda:** ProfilePage se diseña para sitios en los que creadores (personas u organizaciones) comparten perspectivas de primera mano; mainEntity (Person u Organization) y name son obligatorios; alternateName, identifier, sameAs (perfiles externos) y agentInteractionStatistic son opcionales; dateCreated y dateModified, recomendadas.
+- **Limitaciones:** Orientado a foros, redes y perspectivas; Google no documenta su efecto en motores generativos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S122 — sameAs (Schema.org property)
+- **Autores:** Schema.org
+- **Organización:** Schema.org
+- **Fecha:** V30.1 (2026-09-16)
+- **URL:** https://schema.org/sameAs
+- **Respalda:** sameAs: URL de una página web de referencia que indica sin ambigüedad la identidad del elemento; tipo esperado URL; aplicable a Thing.
+- **Limitaciones:** Vocabulario; no dice cómo lo usan los buscadores.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S123 — Creating helpful, reliable, people-first content
+- **Autores:** Google Search Central
+- **Organización:** Google for Developers
+- **Fecha:** 2026-10-05 (última actualización)
+- **URL:** https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- **Respalda:** E-E-A-T no es un factor de clasificación específico, aunque Google usa una mezcla de factores para identificar contenido con buen E-E-A-T; la confianza es el aspecto más importante; recomienda indicar con precisión la autoría (firmas) donde el lector la espere, enlazar a información sobre los autores y evitar información de autoría engañosa; propone las preguntas Quién, Cómo y Por qué.
+- **Limitaciones:** Orientación general de Google Search; no cuantifica efectos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S124 — Entity Linking with a Knowledge Base: Issues, Techniques, and Solutions
+- **Autores:** Wei Shen, Jianyong Wang, Jiawei Han
+- **Organización:** IEEE Transactions on Knowledge and Data Engineering
+- **Fecha:** 2015
+- **URL:** https://ieeexplore.ieee.org/document/6823700
+- **Respalda:** Revisión del entity linking (también llamado desambiguación de entidades con nombre): generación de candidatos (diccionario de nombres a partir de títulos, redirecciones, páginas de desambiguación y textos de enlace), ordenación de candidatos (popularidad o probabilidad previa, similitud de contexto y coherencia entre entidades del documento) y predicción de menciones sin entidad (NIL).
+- **Limitaciones:** Revisión anterior a los modelos de lenguaje grandes; volumen y páginas no verificados en esta revisión (texto consultado en la copia del autor).
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S125 — Neural Architectures for Named Entity Recognition
+- **Autores:** Guillaume Lample, Miguel Ballesteros, Sandeep Subramanian, Kazuya Kawakami, Chris Dyer
+- **Organización:** arXiv (NAACL 2016)
+- **Fecha:** 2016-03-04 (v1) · 2016-04-07 (v3)
+- **URL:** https://arxiv.org/abs/1603.01360
+- **Respalda:** Dos arquitecturas neuronales (BiLSTM con CRF y un modelo por transiciones) con representaciones de palabras basadas en caracteres alcanzan resultados de estado del arte en NER en cuatro idiomas sin rasgos diseñados a mano ni gacetillas.
+- **Limitaciones:** Resultados de 2016 en corpus de referencia; los sistemas actuales usan otros modelos. La página de arXiv no indica el congreso.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S126 — A New Entity Salience Task with Millions of Training Examples
+- **Autores:** Jesse Dunietz, Daniel Gillick
+- **Organización:** EACL 2014 (Association for Computational Linguistics), pp. 205–209
+- **Fecha:** 2014-04
+- **URL:** https://aclanthology.org/E14-4040/
+- **Respalda:** Define la prominencia (salience) de una entidad en un documento y genera etiquetas automáticamente: una entidad es prominente si aparece en el resumen del artículo (110.639 documentos del NYT, 2,2 millones de entidades, ≈14 % prominentes); la línea base «aparece en la primera frase» obtiene F1 = 46,2 y el modelo con número de menciones, posición de la primera mención y otros rasgos alcanza F1 = 62,0.
+- **Limitaciones:** Noticias en inglés de un periódico; investigación de Google que no documenta su uso en productos.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
+### S127 — Analyzing Entities (Cloud Natural Language API)
+- **Autores:** Google Cloud
+- **Organización:** Google Cloud Documentation
+- **Fecha:** 2026-12-10 (última actualización)
+- **URL:** https://docs.cloud.google.com/natural-language/docs/analyzing-entities
+- **Respalda:** El análisis de entidades devuelve, por entidad, nombre, tipo (PERSON, LOCATION, ORGANIZATION…), menciones con desplazamiento y tipo (PROPER, COMMON), metadatos que pueden incluir mid y wikipedia_url, y una puntuación de prominencia (salience) en la versión v1.
+- **Limitaciones:** Es un producto de Google Cloud, no el sistema de la Búsqueda; la v2 no devuelve salience y los metadatos no están garantizados. De pago por uso: solo como herramienta opcional de análisis.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S128 — Wikidata: A Free Collaborative Knowledgebase
+- **Autores:** Denny Vrandečić, Markus Krötzsch
+- **Organización:** Communications of the ACM, 57, pp. 78–85
+- **Fecha:** 2014
+- **URL:** https://research.google/pubs/wikidata-a-free-collaborative-knowledge-base/
+- **Respalda:** Presenta Wikidata como base de conocimiento colaborativa y multilingüe («una Wikipedia para datos») que gestiona la información factual de Wikipedia, y describe sus decisiones de diseño y su modelo de datos.
+- **Limitaciones:** Descripción de 2014; el proyecto y sus políticas han evolucionado. Consultado el resumen.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.
@@ -1059,7 +1196,7 @@ Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL,
 | P18 | ~~Documentación de Bing Webmaster Tools / Copilot~~ → verificada como S073 (y S074, S075 secundarias) | M04 |
 | P19 | Documentación de Google Merchant Center | M12 |
 | P20 | Protocolos de agentic commerce vigentes (verificar estado a fecha de redacción) | M12 |
-| P21 | Wikidata: políticas de notabilidad; Wikipedia: conflicto de interés | M06, M10 |
+| P21 | ~~Wikidata: políticas de notabilidad; Wikipedia: conflicto de interés~~ → verificadas como S117 y S118 (la guía de notabilidad de organizaciones de Wikipedia no se pudo consultar) | M06, M10 |
 | P22 | Ahrefs Brand Radar: documentación de metodología | M15 |
 | P23 | ~~Search Console: documentación del informe de IA generativa~~ → verificada como S068 | M15 |
 | P24 | ~~Wilson (1927) intervalo de puntuación para proporciones~~ → verificada como S082 | M15, M17 |
