@@ -1,0 +1,215 @@
+{
+ "type": "bars",
+ "title": "Lector guiado de los resultados del estudio GEO",
+ "badge": "Datos del artículo",
+ "intro": "Datos de la Tabla 1, la Tabla 2 y la sección 6 de Aggarwal et al. (KDD 2024, arXiv 2311.09735 v3). Cambia de vista y pulsa cada barra para leer la interpretación. El porcentaje gris es la mejora relativa frente a la fuente sin optimizar.",
+ "views": [
+  {
+   "label": "Position-Adjusted Word Count",
+   "text": "Visibilidad medida como **proporción de palabras de la respuesta atribuidas a la fuente**, ponderada por la posición de la frase. Motor experimental (gpt-3.5-turbo, 5 fuentes de Google). Valores absolutos de la Tabla 1.",
+   "baseline": {
+    "label": "Sin optimizar (línea base)",
+    "value": 19.3
+   },
+   "rows": [
+    {
+     "label": "Keyword Stuffing",
+     "value": 17.7,
+     "note": "Añadir más palabras de la consulta, como en el SEO clásico. Es el único método que **empeora** la visibilidad en Position-Adjusted Word Count. En el motor experimental, repetir términos no ayuda a que el modelo use más la fuente."
+    },
+    {
+     "label": "Unique Words",
+     "value": 20.5,
+     "note": "Añadir palabras poco habituales. Efecto pequeño: más vocabulario no equivale a más utilidad para la respuesta."
+    },
+    {
+     "label": "Easy-to-Understand",
+     "value": 22.0,
+     "note": "Simplificar el lenguaje. Mejora moderada en la métrica de palabras; casi nula en impresión subjetiva."
+    },
+    {
+     "label": "Technical Terms",
+     "value": 22.7,
+     "note": "Añadir términos técnicos. Mejora moderada; recuerda que el conjunto de consultas es mayoritariamente informacional y generalista."
+    },
+    {
+     "label": "Authoritative",
+     "value": 21.3,
+     "note": "Reescribir con tono más persuasivo y autoritativo. Mejora más la impresión subjetiva (evaluada por un LLM) que la cantidad de texto usado."
+    },
+    {
+     "label": "Fluency Optimization",
+     "value": 24.7,
+     "note": "Mejorar la fluidez del texto. Buen resultado en palabras; combinado con Statistics Addition fue la mejor pareja en un subconjunto de 200 consultas."
+    },
+    {
+     "label": "Cite Sources",
+     "value": 24.6,
+     "note": "Añadir citas a fuentes relevantes. Mejora notable en palabras; en la vista por posición es el método que más ayuda a la fuente que estaba en 5.º lugar."
+    },
+    {
+     "label": "Statistics Addition",
+     "value": 25.2,
+     "note": "Sustituir afirmaciones cualitativas por datos cuantitativos. Segundo mejor método en ambas métricas. Ojo: en el experimento se añaden estadísticas al texto; en un proyecto real deben ser **verdaderas y verificables**."
+    },
+    {
+     "label": "Quotation Addition",
+     "value": 27.2,
+     "note": "Añadir citas textuales de fuentes creíbles. Mejor método en ambas métricas del motor experimental (≈ +41 % en palabras ajustadas por posición). Las citas deben ser reales y atribuidas."
+    }
+   ],
+   "decimals": 1
+  },
+  {
+   "label": "Subjective Impression",
+   "text": "Visibilidad **estimada por un modelo de lenguaje** (GPT-3.5) a partir de siete criterios: relevancia, influencia, unicidad, posición percibida, cantidad percibida, probabilidad de clic y diversidad. Valores absolutos de la Tabla 1.",
+   "baseline": {
+    "label": "Sin optimizar (línea base)",
+    "value": 19.3
+   },
+   "rows": [
+    {
+     "label": "Keyword Stuffing",
+     "value": 20.2,
+     "note": "Añadir más palabras de la consulta, como en el SEO clásico. Es el único método que **empeora** la visibilidad en Position-Adjusted Word Count. En el motor experimental, repetir términos no ayuda a que el modelo use más la fuente."
+    },
+    {
+     "label": "Unique Words",
+     "value": 20.4,
+     "note": "Añadir palabras poco habituales. Efecto pequeño: más vocabulario no equivale a más utilidad para la respuesta."
+    },
+    {
+     "label": "Easy-to-Understand",
+     "value": 20.5,
+     "note": "Simplificar el lenguaje. Mejora moderada en la métrica de palabras; casi nula en impresión subjetiva."
+    },
+    {
+     "label": "Technical Terms",
+     "value": 21.4,
+     "note": "Añadir términos técnicos. Mejora moderada; recuerda que el conjunto de consultas es mayoritariamente informacional y generalista."
+    },
+    {
+     "label": "Authoritative",
+     "value": 22.9,
+     "note": "Reescribir con tono más persuasivo y autoritativo. Mejora más la impresión subjetiva (evaluada por un LLM) que la cantidad de texto usado."
+    },
+    {
+     "label": "Fluency Optimization",
+     "value": 21.9,
+     "note": "Mejorar la fluidez del texto. Buen resultado en palabras; combinado con Statistics Addition fue la mejor pareja en un subconjunto de 200 consultas."
+    },
+    {
+     "label": "Cite Sources",
+     "value": 21.9,
+     "note": "Añadir citas a fuentes relevantes. Mejora notable en palabras; en la vista por posición es el método que más ayuda a la fuente que estaba en 5.º lugar."
+    },
+    {
+     "label": "Statistics Addition",
+     "value": 23.7,
+     "note": "Sustituir afirmaciones cualitativas por datos cuantitativos. Segundo mejor método en ambas métricas. Ojo: en el experimento se añaden estadísticas al texto; en un proyecto real deben ser **verdaderas y verificables**."
+    },
+    {
+     "label": "Quotation Addition",
+     "value": 24.7,
+     "note": "Añadir citas textuales de fuentes creíbles. Mejor método en ambas métricas del motor experimental (≈ +41 % en palabras ajustadas por posición). Las citas deben ser reales y atribuidas."
+    }
+   ],
+   "decimals": 1
+  },
+  {
+   "label": "Por posición: fuente en 1.º lugar",
+   "text": "Cambio relativo de visibilidad (%) cuando la fuente optimizada era el **primer** resultado de Google (Tabla 2). Valores negativos: la fuente pierde visibilidad.",
+   "rows": [
+    {
+     "label": "Cite Sources",
+     "value": -30.3,
+     "note": "La fuente que ya era la primera **pierde** un 30,3 % de visibilidad al añadir citas. Los métodos no benefician por igual a todos."
+    },
+    {
+     "label": "Quotation Addition",
+     "value": -22.9,
+     "note": "También negativo para la fuente en primera posición."
+    },
+    {
+     "label": "Statistics Addition",
+     "value": -20.6,
+     "note": "También negativo para la fuente en primera posición."
+    },
+    {
+     "label": "Authoritative",
+     "value": -6.0,
+     "note": "Efecto pequeño y negativo."
+    },
+    {
+     "label": "Fluency Optimization",
+     "value": -2.0,
+     "note": "Efecto casi nulo."
+    }
+   ],
+   "unit": " %",
+   "signed": true,
+   "decimals": 1
+  },
+  {
+   "label": "Por posición: fuente en 5.º lugar",
+   "text": "Cambio relativo de visibilidad (%) cuando la fuente optimizada era el **quinto** resultado de Google (Tabla 2). Los autores concluyen que el GEO ayuda especialmente a las fuentes peor posicionadas.",
+   "rows": [
+    {
+     "label": "Cite Sources",
+     "value": 115.1,
+     "note": "La fuente en quinta posición más que duplica su visibilidad (+115,1 %). Es el dato más citado del estudio, a menudo sin aclarar que se refiere a esta posición y a este motor experimental."
+    },
+    {
+     "label": "Quotation Addition",
+     "value": 99.7,
+     "note": "Casi duplica la visibilidad de la quinta fuente."
+    },
+    {
+     "label": "Statistics Addition",
+     "value": 97.9,
+     "note": "Efecto similar al de Quotation Addition."
+    },
+    {
+     "label": "Authoritative",
+     "value": 6.1,
+     "note": "Efecto pequeño."
+    },
+    {
+     "label": "Fluency Optimization",
+     "value": 2.2,
+     "note": "Efecto casi nulo."
+    }
+   ],
+   "unit": " %",
+   "signed": true,
+   "decimals": 1
+  },
+  {
+   "label": "Perplexity.ai",
+   "text": "Prueba en un motor real (Perplexity.ai), sección 6 y Tabla 5. Solo se publicaron algunos métodos. Position-Adjusted Word Count.",
+   "baseline": {
+    "label": "Sin optimizar (línea base)",
+    "value": 24.1
+   },
+   "rows": [
+    {
+     "label": "Quotation Addition",
+     "value": 29.1,
+     "note": "Pasa de 24,1 a 29,1 (≈ +21 % con los valores de la tabla; el texto del artículo habla de un 22 %). Es el mejor resultado en esta métrica."
+    },
+    {
+     "label": "Statistics Addition",
+     "value": 26.2,
+     "note": "Mejora más moderada en palabras (24,1 → 26,2), pero en impresión subjetiva sube de 24,7 a 33,9 (≈ +37 %): esa es la cifra de «hasta un 37 % en Perplexity» del resumen del artículo."
+    },
+    {
+     "label": "Keyword Stuffing",
+     "value": 21.9,
+     "note": "Un 10 % peor que la línea base: el mismo patrón que en el motor experimental."
+    }
+   ],
+   "decimals": 1
+  }
+ ],
+ "caveat": "Resultados de un entorno controlado con modelos de 2023-2024, un conjunto de consultas mayoritariamente informacionales y textos modificados artificialmente. No permiten predecir el efecto en ChatGPT, Gemini, Claude, Perplexity o AI Overviews actuales (nivel B dentro de su configuración, no extrapolable)."
+}

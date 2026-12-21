@@ -145,7 +145,7 @@ def preprocess_blocks(text: str) -> str:
 
 
 TERM_RE = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
-EMBED_RE = re.compile(r"\{\{\s*(sim|svg|ia|quiz)(?::([a-z0-9\-]+))?\s*\}\}")
+EMBED_RE = re.compile(r"\{\{\s*(sim|svg|ia|quiz|widget)(?::([a-z0-9\-]+))?\s*\}\}")
 
 
 class Renderer:
@@ -179,6 +179,17 @@ class Renderer:
                     warn(f"Diagrama inexistente: {arg}")
                     return ""
                 return f'\n<figure class="diagram">{p.read_text(encoding="utf-8")}</figure>\n'
+            if kind == "widget":
+                p = SRC / "content" / "widgets" / f"{arg}.json"
+                if not p.exists():
+                    warn(f"Widget inexistente: {arg}")
+                    return ""
+                self.flags.add("widgets")
+                data = json.loads(p.read_text(encoding="utf-8"))
+                data = render_widget_text(data, self)
+                js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+                return (f'\n<div class="widget-mount" data-widget="{arg}"><p class="noscript-note">Este ejercicio interactivo necesita JavaScript.</p></div>\n'
+                        f'<script type="application/json" id="wdata-{arg}">{js}</script>\n')
             if kind == "ia":
                 self.flags.add("ia")
                 return '\n<div class="ia-mount"></div>\n'
@@ -207,6 +218,18 @@ class Renderer:
         html_out, _ = self.md(text)
         m = re.fullmatch(r"<p>(.*)</p>", html_out.strip(), re.S)
         return m.group(1) if m else html_out
+
+
+WIDGET_MD_KEYS = {"intro", "text", "why", "note", "a", "b", "detail", "caveat"}
+
+
+def render_widget_text(obj, r: "Renderer"):
+    """Convierte a HTML en línea los campos de texto de un widget (Markdown y enlaces al glosario)."""
+    if isinstance(obj, dict):
+        return {k: (r.inline(v) if k in WIDGET_MD_KEYS and isinstance(v, str) else render_widget_text(v, r)) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [render_widget_text(x, r) for x in obj]
+    return obj
 
 
 def wrap_code(h: str) -> str:
