@@ -12,7 +12,7 @@ const results = []; let failed = 0;
 function ok(name, cond, detail = "") { results.push(`${cond ? "PASA" : "FALLA"} · ${name}${detail ? " · " + detail : ""}`); if (!cond) failed++; }
 
 const LESSON = "modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/";
-const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
+const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
 // Descubrir lecciones y exámenes publicados
 const QUIZ_PAGES = [];
 if (DIST) {
@@ -297,6 +297,25 @@ r3 = await m3("rag", () => { const R = window.GeoRAG, s = (q, b) => { const r = 
   return [s("q5", 300), s("q4", 150), s("q4", 210)]; });
 ok("RAG: q5 presupuesto 300 → D7, D9, D1 (227 tokens) y conflicto de precios", JSON.stringify(r3[0].ctx) === "[6,8,0]" && r3[0].used === 227 && r3[0].conflict, JSON.stringify(r3[0]));
 ok("RAG: q4 con 150 tokens responde «información suficiente»; con 210 usa D3 + D5", r3[1].a.includes("información suficiente") && JSON.stringify(r3[2].ctx) === "[2,4]" && r3[2].used === 201, JSON.stringify(r3.slice(1)));
+
+// 5f. Simuladores del módulo 5 (valores comprobados en node con las mismas funciones)
+let r5 = await m3("robots", () => { const R = window.GeoRobots, p = R.parse("User-agent: *\nDisallow: /tienda/\nAllow: /tienda/fichas/\nDisallow: /*.pdf$\n\nUser-agent: OAI-SearchBot\nDisallow: /tienda/carrito/");
+  const d = (a, u) => R.decide(p, a, u).allowed;
+  return [d("Claude-SearchBot", "/tienda/fichas/valvula.pdf"), d("Claude-SearchBot", "/tienda/ofertas"), d("OAI-SearchBot", "/tienda/ofertas"), d("OAI-SearchBot", "/tienda/carrito/x"), d("Claude-SearchBot", "/docs/manual.pdf")]; });
+ok("Robots: regla más larga, grupo propio que sustituye al general y comodín $", JSON.stringify(r5) === "[true,false,true,false,false]", JSON.stringify(r5));
+r5 = await m3("renderizado", () => { const G = window.GeoRender;
+  const a = G.analyze('<html><head><meta name="robots" content="noindex"></head><body><div id="app"></div></body></html>');
+  const b = G.analyze('<html><head><meta name="robots" content="index"></head><body><h1>Válvula DN50</h1><p>Presión nominal PN40.</p><a href="/fichas/">Fichas</a><span onclick="go()">Más</span></body></html>');
+  const c = G.compare(a, b); return { aw: a.words, bw: b.words, links: c.linksB, n: c.issues.length, fake: b.fakeLinks, dom: !!document.querySelector(".sim") }; });
+ok("Renderizado: detecta texto, enlace, meta robots y enlace falso que solo existen tras JS", r5.aw === 0 && r5.links.join() === "/fichas/" && r5.fake === 1 && r5.n >= 4 && r5.dom, JSON.stringify(r5));
+r5 = await m3("logs", () => { const G = window.GeoLogs;
+  const log = '198.51.100.5 - - [14/Dec/2026:10:08:00 +0100] "GET /x HTTP/1.1" 403 512 "-" "Mozilla/5.0 (compatible; OAI-SearchBot/1.0)"\n203.0.113.200 - - [14/Dec/2026:10:25:00 +0100] "GET /y HTTP/1.1" 200 1 "-" "Mozilla/5.0 (compatible; GPTBot/1.0)"\nbasura';
+  const r = G.analyze(log, "OAI-SearchBot 198.51.100.0/27\nGPTBot 198.51.100.32/27");
+  return [r.total, r.bad, r.agents[0].token, r.agents[0].ok, r.agents[0].codes["4xx"], r.agents[1].spoof.join(), G.inCidr("198.51.100.115", "198.51.100.112/28"), G.inCidr("198.51.100.100", "198.51.100.112/28")]; });
+ok("Logs: 2 líneas válidas, 1 errónea, OAI-SearchBot verificado con 403 y GPTBot suplantado", JSON.stringify(r5) === '[2,1,"OAI-SearchBot",1,1,"203.0.113.200",true,false]', JSON.stringify(r5));
+r5 = await m3("checklist", () => { const G = window.GeoChecklist, rep = G.report(G.ITEMS, { A1: true, R1: true });
+  return [G.ITEMS.length, rep.includes("Marcados: 2 de 28"), rep.includes("- [x] **A1**"), rep.includes("- [ ] **A2**")]; });
+ok("Checklist: 28 puntos e informe con marcas sin guardar estado", JSON.stringify(r5) === "[28,true,true,true]", JSON.stringify(r5));
 
 // 6. Sin almacenamiento ni cookies
 const writes = await page.evaluate(() => window.__storageWrites);

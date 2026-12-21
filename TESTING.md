@@ -1,5 +1,16 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-21: versión 0.7.0 (módulo 5, evaluación inicial y Bloque 1)
+
+- `python3 src/build.py --strict`: 0 avisos; 48 lecciones disponibles, 298 entradas de búsqueda. Nuevo aviso de etiquetas HTML en bruto: detectó 13 casos (5.1, 5.4, bancos l5-1, l5-4, l5-5 y glosario), corregidos.
+- `python3 tests/check_links.py`: 104 páginas, 12.883 enlaces internos y anclas correctos; ningún recurso externo.
+- `node tests/browser_tests.mjs … dist`: **614 de 614 comprobaciones superadas** (axe claro/oscuro en las 13 lecciones nuevas, los 4 simuladores y los 3 exámenes nuevos; claves de respuesta de todos los bancos; almacenamiento; peticiones externas; consola sin errores ni avisos de CSP).
+- Pruebas funcionales nuevas: robots.txt (regla más larga, grupo propio que sustituye al general, comodín `$`), renderizado (texto, enlace, meta robots y enlace falso que solo existen tras JS), logs (líneas válidas y erróneas, verificación por CIDR, suplantación) y checklist (28 puntos, informe con marcas).
+- Errores detectados y corregidos durante la sesión: CSP bloqueaba los `onclick` del HTML analizado en el comparador de renderizado (se renombran antes de analizar); frases de elementos distintos se unían en el texto extraído; la 4.5 describía mal el analizador de Python 3.13; en 5.4 un patrón de robots.txt no coincidía con la URL del ejemplo; en 5.2 la solución del ejercicio no tenía en cuenta el grupo propio de Googlebot; afirmaciones no verificadas retiradas de 5.3 y 5.5; `es-LA` corregido en 5.7.
+- Fragmentos de código de 5.1–5.13 ejecutados (Python 3.13) con salidas idénticas al texto. Cálculos del examen: combinaciones de facetas (6 × 9 × 4 − 1 = 215; × 20 = 4.300, comprobado por enumeración), decisiones de robots.txt comprobadas con el simulador en node, umbrales de CWV y p75 por rango más próximo (2900 / 180 / 0,09).
+- Cálculos del examen del Bloque 1 recalculados (softmax T = 2 → 63 %; presupuesto de contexto 33 fragmentos; RRF; Wilson 18/60 → 20–43 % y 3/12 → 9–53 %; clics perdidos 360).
+- Revisión visual de los 4 simuladores y los 10 diagramas del M05.
+
 ## 2026-12-21: versión 0.6.0 (módulo 4 completo)
 
 - `python3 src/build.py --strict`: 0 avisos; 35 lecciones disponibles, 237 entradas de búsqueda.

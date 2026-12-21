@@ -2,7 +2,7 @@
 
 > Planificación de módulos y lecciones de GEO Academy y seguimiento de su desarrollo.
 > **Última actualización:** 2026-12-21
-> **Resumen:** 20 módulos y 158 lecciones planificadas. **35 lecciones completas: módulos 1 (1.1–1.7), 2 (2.1–2.9), 3 (3.1–3.10) y 4 (4.1–4.9) enteros, cada uno con examen de módulo.** Módulos completos: M01–M04 (bloque 1 completo salvo su evaluación acumulativa). La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las tablas de este archivo se regeneran con `regen.sh`. El resto, en desarrollo progresivo (fase 7).
+> **Resumen:** 20 módulos y 158 lecciones planificadas. **48 lecciones completas: módulos 1 (1.1–1.7), 2 (2.1–2.9), 3 (3.1–3.10), 4 (4.1–4.9) y 5 (5.1–5.13) enteros, cada uno con examen de módulo.** Evaluaciones globales publicadas: inicial (diagnóstico, 12 preguntas) y acumulativa del Bloque 1 (16 preguntas). Pendientes: evaluaciones acumulativas de B2–B4 y evaluación final. La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las fichas de plataformas del M04 y las lecciones 5.9 y 5.11 tienen caducidad alta (revisión trimestral). Las tablas de este archivo se regeneran con `regen.sh`. El resto, en desarrollo progresivo (fase 7).
 
 ## Leyenda de estados
 
@@ -39,7 +39,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M02. Funcionamiento de los modelos de lenguaje | 9 | 9 | Publicada | Completo |
 | M03. Recuperación de información y RAG | 10 | 10 | Publicada | Completo |
 | M04. Ecosistema de motores generativos | 9 | 9 | Publicada | Completo |
-| M05. SEO técnico aplicado al GEO | 13 | 0 | Planificada | Planificado |
+| M05. SEO técnico aplicado al GEO | 13 | 13 | Publicada | Completo |
 | M06. Entidades y SEO semántico | 8 | 0 | Planificada | Planificado |
 | M07. Datos estructurados | 9 | 0 | Planificada | Planificado |
 | M08. Investigación de prompts | 7 | 0 | Planificada | Planificado |
@@ -104,20 +104,20 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 4.9 | Matriz comparativa y laboratorio de variabilidad | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | M04-EV | Evaluación del módulo 4 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M05** | **SEO técnico aplicado al GEO** | | | | | | |
-| 5.1 | Arquitectura web, rastreo, profundidad y enlazado interno | 40 min | — | Planificada | No | 0/26 | — |
-| 5.2 | Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet | 45 min | Sí | Planificada | No | 0/26 | — |
-| 5.3 | Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados | 40 min | — | Planificada | No | 0/26 | — |
-| 5.4 | Paginación, navegación facetada y parámetros de URL | 35 min | — | Planificada | No | 0/26 | — |
-| 5.5 | Renderizado JavaScript: SSR, CSR y qué ven los crawlers | 40 min | Sí | Planificada | No | 0/26 | — |
-| 5.6 | HTML semántico, accesibilidad y jerarquía de encabezados | 35 min | — | Planificada | No | 0/26 | — |
-| 5.7 | SEO internacional: hreflang y webs multilingües | 35 min | — | Planificada | No | 0/26 | — |
-| 5.8 | Infraestructura: CDN, caché, firewalls, WAF y Cloudflare | 40 min | — | Planificada | No | 0/26 | — |
-| 5.9 | Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda | 45 min | Sí | Planificada | No | 0/26 | — |
-| 5.10 | Análisis de logs | 45 min | Sí | Planificada | No | 0/26 | — |
-| 5.11 | llms.txt y llms-full.txt: especificación y estado real de adopción | 30 min | — | Planificada | No | 0/26 | — |
-| 5.12 | MCP, APIs públicas, feeds y rendimiento web | 35 min | — | Planificada | No | 0/26 | — |
-| 5.13 | Checklist técnico GEO y validación | 30 min | Sí | Planificada | No | 0/26 | — |
-| M05-EV | Evaluación del módulo 5 | 36 min | Sí | Planificada | No | — | — |
+| 5.1 | Arquitectura web, rastreo, profundidad y enlazado interno | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 5.2 | Control de acceso: robots.txt, meta robots, X-Robots-Tag y controles de snippet | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 5.3 | Sitemaps, canonicalización, redirecciones, códigos HTTP y duplicados | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 5.4 | Paginación, navegación facetada y parámetros de URL | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 5.5 | Renderizado JavaScript: SSR, CSR y qué ven los crawlers | 40 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 5.6 | HTML semántico, accesibilidad y jerarquía de encabezados | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 5.7 | SEO internacional: hreflang y webs multilingües | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 5.8 | Infraestructura: CDN, caché, firewalls, WAF y Cloudflare | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 5.9 | Crawlers de IA: entrenamiento, búsqueda y recuperación bajo demanda | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 5.10 | Análisis de logs | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 5.11 | llms.txt y llms-full.txt: especificación y estado real de adopción | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 5.12 | MCP, APIs públicas, feeds y rendimiento web | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 5.13 | Checklist técnico GEO y validación | 30 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| M05-EV | Evaluación del módulo 5 | 36 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M06** | **Entidades y SEO semántico** | | | | | | |
 | 6.1 | Qué es una entidad: entidades frente a palabras clave | 30 min | — | Planificada | No | 0/26 | — |
 | 6.2 | NER, entity linking y desambiguación | 40 min | Sí | Planificada | No | 0/26 | — |
@@ -262,7 +262,8 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 
 | Código | Evaluación | Duración | Estado |
 |---|---|---|---|
-| EA-B1 | Evaluación acumulativa Bloque 1 | 30 min | Planificada |
+| EI | Evaluación inicial (diagnóstico) | 20 min | Completa (12 preguntas; `evaluaciones/inicial/`) |
+| EA-B1 | Evaluación acumulativa Bloque 1 | 30 min | Completa (16 preguntas; `evaluaciones/bloque-01/`) |
 | EA-B2 | Evaluación acumulativa Bloque 2 | 30 min | Planificada |
 | EA-B3 | Evaluación acumulativa Bloque 3 | 30 min | Planificada |
 | EA-B4 | Evaluación acumulativa Bloque 4 | 30 min | Planificada |
@@ -272,14 +273,14 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 
 | Recurso | Estado |
 |---|---|
-| Glosario técnico | Planificado |
-| Biblioteca de fuentes | Planificada (base inicial en `SOURCES.md`) |
-| Checklists descargables | Planificados |
+| Glosario técnico | Publicado y en crecimiento (83 términos, M01–M05) |
+| Biblioteca de fuentes | Publicada y en crecimiento (113 fuentes verificadas; `SOURCES.md`) |
+| Checklists descargables | Checklist técnico GEO interactivo con exportación a Markdown (lección 5.13); resto planificado |
 | Plantillas de auditoría | Planificadas |
 | Plantillas de prompt research | Planificadas |
 | Plantillas de análisis competitivo | Planificadas |
 | Plantillas de reporting | Planificadas |
-| Ejemplos de robots.txt | Planificados |
+| Ejemplos de robots.txt | Generador y analizador interactivos con plantillas por política (lecciones 5.2 y 5.9) |
 | Ejemplos de JSON-LD | Planificados |
 | Ejemplos de mapas de entidades | Planificados |
 | Ejemplos de estrategias de contenidos | Planificados |

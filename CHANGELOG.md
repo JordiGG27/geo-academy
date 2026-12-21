@@ -1,5 +1,18 @@
 # CHANGELOG.md
 
+## [0.7.0] — 2026-12-21
+### Añadido
+- Módulo 5 completo: lecciones 5.1–5.13 (arquitectura y rastreo, robots.txt y controles, indexación y códigos HTTP, facetas y paginación, renderizado JavaScript, HTML semántico, internacionalización, infraestructura y CDN, crawlers de IA, análisis de logs, llms.txt, feeds/API/MCP/rendimiento y checklist técnico) con las 26 secciones, fragmentos de código ejecutados y 13 bancos de preguntas; examen del módulo 5 (16 preguntas, 36 min).
+- Evaluación inicial de diagnóstico (12 preguntas, 20 min) y evaluación acumulativa del Bloque 1 (16 preguntas, 30 min). El build reconoce exámenes `inicial`, `bloque-XX` y `final` y los enlaza desde Evaluaciones y desde la página del bloque.
+- Cuatro simuladores: analizador y generador de robots.txt (RFC 9309 con las reglas de Google), comparador de HTML inicial y renderizado, analizador de registros de acceso con verificación de IP por rangos y checklist técnico GEO de 28 puntos con exportación a Markdown (sin guardar estado).
+- Diez diagramas SVG (`src/devtools/diagrams_m05.py`).
+- Fuentes S088–S113 (documentación de rastreo de Google, Apple, Bing y Cloudflare; Vercel/MERJ; llms.txt v2.1; Common Crawl sobre llms.txt; MCP 2026-07-28; Web Vitals; feeds de productos de OpenAI; W3C WAI) y 15 términos de glosario nuevos (83).
+- Pruebas de navegador funcionales de los cuatro simuladores nuevos.
+
+### Cambiado
+- El build avisa de etiquetas HTML en bruto fuera de código (salvo `div`, `sub`, `sup`); corregidos textos de 5.1, 5.4, sus preguntas y el glosario que mostraban `<a href>` o `<span onclick>` como HTML real.
+- Lección 4.5: precisión sobre el analizador de robots.txt de Python (las versiones recientes eligen la regla más larga).
+
 ## [0.6.0] — 2026-12-21
 ### Añadido
 - Módulo 4 completo: lecciones 4.1–4.9 (marco de análisis de plataformas, ChatGPT, AI Overviews y AI Mode, Gemini, Claude, Perplexity, Copilot y Bing, Grok y otros, matriz comparativa y laboratorio de variabilidad) con las 26 secciones, fragmentos de código ejecutados y 9 bancos de preguntas; examen del módulo 4 (15 preguntas, 30 min).

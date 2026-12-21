@@ -46,8 +46,9 @@ Las pruebas de navegador necesitan `playwright-core` y `axe-core` en una carpeta
 - `:::pregunta` … `?>>` … `:::`: pregunta intercalada con respuesta razonada desplegable.
 - `[[id-termino|texto]]`: enlace al glosario con definición emergente.
 - Incrustaciones: `{{sim:id}}`, `{{svg:nombre}}` (de `src/content/diagrams/`), `{{ia}}`, `{{quiz}}`, `{{widget:id}}` (componente interactivo ligero definido en `src/content/widgets/<id>.json`; tipos `timeline`, `classifier`, `bars`, `compare` (2 columnas con `a`/`b` o N columnas con `cells` y `columnToggle`), `estimator`; lógica en `static/assets/js/widgets.js`).
-- Diagramas SVG: se generan con `src/devtools/svgkit.py` (funciones `flow`, `stack`, `columns`) desde scripts por módulo (`src/devtools/diagrams_m01.py` … `diagrams_m04.py`; ejecútalos desde `src/devtools`).
-- Exámenes de módulo: `src/quizzes/exams/modulo-XX.json` (mismo formato que las preguntas de lección más `minutes` e `intro`); se publican en `evaluaciones/modulo-XX/` y se enlazan desde el módulo.
+- Diagramas SVG: se generan con `src/devtools/svgkit.py` (funciones `flow`, `stack`, `columns`) desde scripts por módulo (`src/devtools/diagrams_m01.py` … `diagrams_m05.py`; ejecútalos desde `src/devtools`).
+- Etiquetas HTML dentro del texto (`<a href>`, `<table>`…) siempre entre comillas invertidas: el build avisa de cualquier etiqueta en bruto fuera de código salvo `div`, `sub` y `sup` (fórmulas). El build también interpreta `[[` dentro de bloques de código: escribe `[ [` en el código.
+- Exámenes de módulo: `src/quizzes/exams/modulo-XX.json` (mismo formato que las preguntas de lección más `minutes` e `intro`); se publican en `evaluaciones/modulo-XX/` y se enlazan desde el módulo. También `inicial.json`, `bloque-XX.json` y `final.json` (`kind`: initial, block, final), enlazados desde Evaluaciones y la página del bloque.
 
 ## Contenido y rigor
 - Fuente única del programa: `data/curriculum.json` (generado desde `src/devtools/curriculum/curriculum_data.py`).
@@ -69,4 +70,4 @@ Las pruebas de navegador necesitan `playwright-core` y `axe-core` en una carpeta
 ## Estado de las decisiones
 - Programa formativo y especificaciones visuales/funcionales: recibidos (2026-12-21).
 - Tema claro por defecto, conmutador a oscuro sin persistencia (decisión de Jordi).
-- Lección piloto 3.2 (BM25) entregada. M01–M04 completos (v0.6.0). Las fichas de plataformas del M04 caducan pronto: revisarlas cada trimestre. Jordi pidió (2026-12-21) avanzar por fases sin esperar revisión: producir módulo a módulo y preguntar solo decisiones imprescindibles.
+- Lección piloto 3.2 (BM25) entregada. M01–M05 completos, con evaluación inicial y del Bloque 1 (v0.7.0). Las fichas de plataformas del M04 y las lecciones 5.9 y 5.11 caducan pronto: revisarlas cada trimestre. Jordi pidió (2026-12-21) avanzar por fases sin esperar revisión: producir módulo a módulo y preguntar solo decisiones imprescindibles.
