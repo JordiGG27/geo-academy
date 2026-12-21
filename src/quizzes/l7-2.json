@@ -1,0 +1,323 @@
+{
+ "id": "l7-2",
+ "title": "Evaluación de la lección 7.2",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Para qué sirve @id en JSON-LD?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Identifica un nodo con un IRI para poder referenciarlo desde otros nodos y otras páginas.",
+     "correct": true,
+     "why": "S129."
+    },
+    {
+     "id": "b",
+     "text": "Es el título visible de la página.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "c",
+     "text": "Indica el tipo de schema.org.",
+     "correct": false,
+     "why": "Eso es @type."
+    },
+    {
+     "id": "d",
+     "text": "Es obligatorio para que Google lea el bloque.",
+     "correct": false,
+     "why": "No es obligatorio."
+    }
+   ],
+   "explanation": "Identificadores de nodo.",
+   "concepts": [
+    "grafo-jsonld"
+   ],
+   "lessons": [
+    "7.2"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué hace @graph?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Agrupa varios nodos de primer nivel en un mismo bloque.",
+     "correct": true,
+     "why": "S129."
+    },
+    {
+     "id": "b",
+     "text": "Dibuja el grafo en la página.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "c",
+     "text": "Enlaza con Wikidata.",
+     "correct": false,
+     "why": "Eso es sameAs."
+    },
+    {
+     "id": "d",
+     "text": "Declara el vocabulario.",
+     "correct": false,
+     "why": "Eso es @context."
+    }
+   ],
+   "explanation": "@graph.",
+   "concepts": [
+    "grafo-jsonld"
+   ],
+   "lessons": [
+    "7.2"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada propiedad con su función.",
+   "pairs": [
+    {
+     "left": "sameAs",
+     "right": "URL de referencia que identifica la entidad sin ambigüedad"
+    },
+    {
+     "left": "mainEntity",
+     "right": "La entidad principal que describe una página"
+    },
+    {
+     "left": "mainEntityOfPage",
+     "right": "La página de la que una entidad es la principal"
+    },
+    {
+     "left": "isPartOf",
+     "right": "La página pertenece al sitio"
+    }
+   ],
+   "explanation": "Propiedades de enlace.",
+   "concepts": [
+    "sameas",
+    "mainentity"
+   ],
+   "lessons": [
+    "7.2"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "El visor de grafo muestra una referencia a https://ejemplo.example/#website que no se define en ninguna parte. ¿Qué significa?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Es una referencia rota: el nodo referenciado no existe en el marcado analizado.",
+     "correct": true,
+     "why": "Hay que definirlo o corregir el @id."
+    },
+    {
+     "id": "b",
+     "text": "Es correcto: Google lo completa.",
+     "correct": false,
+     "why": "No consta."
+    },
+    {
+     "id": "c",
+     "text": "Es un error de sintaxis.",
+     "correct": false,
+     "why": "El JSON es válido."
+    },
+    {
+     "id": "d",
+     "text": "Significa que hay dos organizaciones.",
+     "correct": false,
+     "why": "No necesariamente."
+    }
+   ],
+   "explanation": "Referencias rotas.",
+   "concepts": [
+    "grafo-jsonld"
+   ],
+   "lessons": [
+    "7.2"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q5",
+   "type": "multiple",
+   "label": "Identificación de errores",
+   "prompt": "¿Qué produce un grafo descosido? Marca todos los correctos.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Nodos de la misma entidad con @id distintos.",
+     "correct": true,
+     "why": "No se unen."
+    },
+    {
+     "id": "b",
+     "text": "Organizaciones sin @id repetidas en cada bloque.",
+     "correct": true,
+     "why": "Duplicidad."
+    },
+    {
+     "id": "c",
+     "text": "Referencias a @id que no se definen.",
+     "correct": true,
+     "why": "Rotas."
+    },
+    {
+     "id": "d",
+     "text": "Usar @graph con varios nodos enlazados.",
+     "correct": false,
+     "why": "Eso es lo correcto."
+    }
+   ],
+   "explanation": "Errores de grafo.",
+   "concepts": [
+    "grafo-jsonld"
+   ],
+   "lessons": [
+    "7.2"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q6",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "El @id debe ser una URL que devuelva contenido al visitarla.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No es necesario."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto: es un identificador; la convención URL#fragmento es práctica, pero no tiene que resolver."
+    }
+   ],
+   "explanation": "S129.",
+   "concepts": [
+    "grafo-jsonld"
+   ],
+   "lessons": [
+    "7.2"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué conviene usar en sameAs?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Perfiles oficiales y registros de referencia que identifican la entidad (LinkedIn, Wikidata si existe…).",
+     "correct": true,
+     "why": "S122."
+    },
+    {
+     "id": "b",
+     "text": "Todas las páginas que mencionan a la marca.",
+     "correct": false,
+     "why": "No identifican."
+    },
+    {
+     "id": "c",
+     "text": "Las páginas internas del sitio.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "URL de competidores.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "sameAs.",
+   "concepts": [
+    "sameas"
+   ],
+   "lessons": [
+    "7.2"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Un artículo repite en su bloque la organización completa con otro nombre y sin @id. ¿Qué corrección propones?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sustituirla por una referencia {\"@id\": \"…/#organizacion\"} al nodo único.",
+     "correct": true,
+     "why": "Referenciar, no repetir."
+    },
+    {
+     "id": "b",
+     "text": "Añadir sameAs a la organización repetida.",
+     "correct": false,
+     "why": "Sigue duplicada."
+    },
+    {
+     "id": "c",
+     "text": "Eliminar publisher.",
+     "correct": false,
+     "why": "Se pierde la relación."
+    },
+    {
+     "id": "d",
+     "text": "Cambiar el formato a Microdata.",
+     "correct": false,
+     "why": "No resuelve."
+    }
+   ],
+   "explanation": "Consolidar entidades.",
+   "concepts": [
+    "grafo-jsonld"
+   ],
+   "lessons": [
+    "7.2"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Describe la convención de @id que usarías para una web con organización, sitio, páginas, productos y autores, y explica por qué es importante mantenerla.",
+   "model": "Organización: dominio/#organizacion; sitio: dominio/#sitio; página: URL#pagina; producto: URL#producto; persona: URL de su ficha#persona. Importa porque el mismo nodo debe tener el mismo identificador en todas las páginas para que los consumidores puedan unirlo; cambios de dominio, barra final o protocolo crean entidades distintas.",
+   "rubric": [
+    "Propone identificadores estables por tipo.",
+    "Usa URL de la entity home como base.",
+    "Explica la unión entre páginas.",
+    "Menciona riesgos de variaciones de URL."
+   ],
+   "explanation": "Síntesis.",
+   "concepts": [
+    "grafo-jsonld",
+    "entity-home"
+   ],
+   "lessons": [
+    "7.2"
+   ]
+  }
+ ]
+}

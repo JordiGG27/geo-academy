@@ -1,0 +1,569 @@
+{
+ "id": "modulo-07",
+ "title": "Examen del Módulo 7. Datos estructurados",
+ "kind": "module",
+ "minutes": 30,
+ "intro": "Dieciséis preguntas que integran las nueve lecciones del módulo: formatos y vocabulario, grafos con @id, tipos corporativos, de contenido y comerciales, validación en cuatro niveles, implementación en CMS y la relación real entre marcado y GEO, con un caso integrador con rúbrica. Hazlo sin apuntes y repasa después las lecciones que te indique el resumen. No se guarda ningún resultado.",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué afirma la guía de Google sobre datos estructurados y funciones de IA en la Búsqueda?",
+   "options": [
+    {
+     "id": "a",
+     "text": "No son necesarios ni hay marcado especial; conviene seguir usándolos en SEO.",
+     "correct": true,
+     "why": "S004."
+    },
+    {
+     "id": "b",
+     "text": "Son el factor principal de AI Overviews.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "c",
+     "text": "Solo cuenta FAQPage.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "Hay que usar Microdata.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "Lección 7.1 y 7.8.",
+   "concepts": [
+    "datos-estructurados"
+   ],
+   "lessons": [
+    "7.1",
+    "7.8"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada elemento JSON-LD con su función.",
+   "pairs": [
+    {
+     "left": "@context",
+     "right": "Asocia los nombres al vocabulario"
+    },
+    {
+     "left": "@type",
+     "right": "Clase del nodo"
+    },
+    {
+     "left": "@id",
+     "right": "Identificador del nodo"
+    },
+    {
+     "left": "@graph",
+     "right": "Conjunto de nodos de primer nivel"
+    }
+   ],
+   "explanation": "Lecciones 7.1 y 7.2.",
+   "concepts": [
+    "json-ld",
+    "grafo-jsonld"
+   ],
+   "lessons": [
+    "7.1",
+    "7.2"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "single",
+   "label": "Identificación de errores",
+   "prompt": "Un artículo define su propia Organization sin @id con el nombre «Empresa SL», mientras el inicio define /#organizacion «Empresa». ¿Problema principal?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Grafo descosido: dos nodos para la misma entidad con datos distintos.",
+     "correct": true,
+     "why": "Lección 7.2."
+    },
+    {
+     "id": "b",
+     "text": "Error de sintaxis.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "c",
+     "text": "Falta @context.",
+     "correct": false,
+     "why": "No se indica."
+    },
+    {
+     "id": "d",
+     "text": "Ninguno.",
+     "correct": false,
+     "why": "Sí lo hay."
+    }
+   ],
+   "explanation": "Lección 7.2.",
+   "concepts": [
+    "grafo-jsonld"
+   ],
+   "lessons": [
+    "7.2"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q4",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "¿Qué tipo usar para la oficina de una gestoría abierta al público?",
+   "options": [
+    {
+     "id": "a",
+     "text": "AccountingService, con una entrada por oficina.",
+     "correct": true,
+     "why": "S139, S152."
+    },
+    {
+     "id": "b",
+     "text": "ProfessionalService.",
+     "correct": false,
+     "why": "Obsoleto."
+    },
+    {
+     "id": "c",
+     "text": "Service.",
+     "correct": false,
+     "why": "No describe el lugar."
+    },
+    {
+     "id": "d",
+     "text": "Organization en todas las páginas.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "Lección 7.3.",
+   "concepts": [
+    "schema-org"
+   ],
+   "lessons": [
+    "7.3"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q5",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "LocalBusiness exige name y address en la documentación de Google.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": true,
+     "why": "Correcto (S139)."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": false,
+     "why": "Lo exige."
+    }
+   ],
+   "explanation": "Lección 7.3.",
+   "concepts": [
+    "datos-estructurados"
+   ],
+   "lessons": [
+    "7.3"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Desde cuándo no se muestra el resultado enriquecido de FAQ en Google?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Desde el 2026-05-07.",
+     "correct": true,
+     "why": "S134."
+    },
+    {
+     "id": "b",
+     "text": "Desde 2023.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "c",
+     "text": "Sigue mostrándose.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "Desde el 2025-01-22.",
+     "correct": false,
+     "why": "Esa fecha es de breadcrumb."
+    }
+   ],
+   "explanation": "Lección 7.4.",
+   "concepts": [
+    "resultado-enriquecido"
+   ],
+   "lessons": [
+    "7.4"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué es correcto en el marcado de autoría según Google? Marca todo lo correcto.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cada autor en su propio author.",
+     "correct": true,
+     "why": "S120."
+    },
+    {
+     "id": "b",
+     "text": "author.name solo con el nombre.",
+     "correct": true,
+     "why": "S120."
+    },
+    {
+     "id": "c",
+     "text": "author.url hacia una página que identifique al autor.",
+     "correct": true,
+     "why": "S120."
+    },
+    {
+     "id": "d",
+     "text": "Un único author con todos los nombres separados por comas.",
+     "correct": false,
+     "why": "Contra S120."
+    }
+   ],
+   "explanation": "Lección 7.4.",
+   "concepts": [
+    "datos-estructurados"
+   ],
+   "lessons": [
+    "7.4",
+    "7.3"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "Una ficha de tienda usa AggregateOffer con lowPrice «12,50» y priceCurrency «€». ¿Cuántos problemas de ficha de comerciante ves?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Tres: AggregateOffer en vez de Offer, precio con coma y sin price, y moneda no ISO 4217.",
+     "correct": true,
+     "why": "S137."
+    },
+    {
+     "id": "b",
+     "text": "Ninguno.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "c",
+     "text": "Solo la moneda.",
+     "correct": false,
+     "why": "Hay más."
+    },
+    {
+     "id": "d",
+     "text": "Solo la coma.",
+     "correct": false,
+     "why": "Hay más."
+    }
+   ],
+   "explanation": "Lección 7.5.",
+   "concepts": [
+    "ficha-comerciante"
+   ],
+   "lessons": [
+    "7.5"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q9",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Por qué una clínica no obtiene estrellas con las opiniones de su propio formulario marcadas en su Dentist?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Son reseñas autoatribuidas: no elegibles en LocalBusiness u Organization.",
+     "correct": true,
+     "why": "S138."
+    },
+    {
+     "id": "b",
+     "text": "Porque falta Merchant Center.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "c",
+     "text": "Porque usa JSON-LD.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "Porque son menos de cien.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "Lección 7.5.",
+   "concepts": [
+    "resena-autoatribuida"
+   ],
+   "lessons": [
+    "7.5"
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena los niveles de validación.",
+   "items": [
+    "Sintaxis",
+    "Vocabulario",
+    "Elegibilidad en Google",
+    "Beneficio"
+   ],
+   "explanation": "Lección 7.6.",
+   "concepts": [
+    "datos-estructurados"
+   ],
+   "lessons": [
+    "7.6"
+   ]
+  },
+  {
+   "id": "q11",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada herramienta con lo que comprueba.",
+   "pairs": [
+    {
+     "left": "Schema Markup Validator",
+     "right": "Uso general de schema.org en tres formatos"
+    },
+    {
+     "left": "Prueba de resultados enriquecidos",
+     "right": "Funciones de Google detectadas"
+    },
+    {
+     "left": "Informes de Search Console",
+     "right": "Muestra de elementos válidos y no válidos del sitio"
+    }
+   ],
+   "explanation": "Lección 7.6.",
+   "concepts": [
+    "datos-estructurados"
+   ],
+   "lessons": [
+    "7.6"
+   ]
+  },
+  {
+   "id": "q12",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "En una tienda WooCommerce con plugin SEO aparecen dos Product en la misma ficha. ¿Primer paso?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Inventariar los bloques del HTML publicado y decidir un único responsable del Product.",
+     "correct": true,
+     "why": "Lección 7.7."
+    },
+    {
+     "id": "b",
+     "text": "Añadir otro plugin.",
+     "correct": false,
+     "why": "Empeora."
+    },
+    {
+     "id": "c",
+     "text": "Borrar todo el marcado.",
+     "correct": false,
+     "why": "Excesivo."
+    },
+    {
+     "id": "d",
+     "text": "Esperar a Search Console.",
+     "correct": false,
+     "why": "Es una muestra y llega tarde."
+    }
+   ],
+   "explanation": "Lección 7.7.",
+   "concepts": [
+    "grafo-jsonld"
+   ],
+   "lessons": [
+    "7.7"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q13",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "En el estudio de Ahrefs (S150), ¿qué resultado tuvo ChatGPT?",
+   "options": [
+    {
+     "id": "a",
+     "text": "+2,2 %, no distinguible de cero.",
+     "correct": true,
+     "why": "S150."
+    },
+    {
+     "id": "b",
+     "text": "+30 %, significativo.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "c",
+     "text": "−4,6 %, significativo.",
+     "correct": false,
+     "why": "Ese es AI Overviews."
+    },
+    {
+     "id": "d",
+     "text": "No se midió.",
+     "correct": false,
+     "why": "Sí."
+    }
+   ],
+   "explanation": "Lección 7.8.",
+   "concepts": [
+    "citacion"
+   ],
+   "lessons": [
+    "7.8"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q14",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "Un antes/después sin grupo de control basta para atribuir al marcado un aumento de citas.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No basta."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto: hay que descontar cambios del motor y del mercado (DiD)."
+    }
+   ],
+   "explanation": "Lección 7.8.",
+   "concepts": [
+    "citacion"
+   ],
+   "lessons": [
+    "7.8"
+   ]
+  },
+  {
+   "id": "q15",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "¿Cómo usas el generador del laboratorio en un WordPress con plugin SEO?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Como especificación para ampliar el grafo del plugin.",
+     "correct": true,
+     "why": "Lección 7.9."
+    },
+    {
+     "id": "b",
+     "text": "Pegando los bloques en el gestor de etiquetas.",
+     "correct": false,
+     "why": "S146."
+    },
+    {
+     "id": "c",
+     "text": "Sustituyendo el plugin por el bloque.",
+     "correct": false,
+     "why": "No necesariamente."
+    },
+    {
+     "id": "d",
+     "text": "Pegándolo junto al grafo existente.",
+     "correct": false,
+     "why": "Duplica."
+    }
+   ],
+   "explanation": "Lección 7.9.",
+   "concepts": [
+    "grafo-jsonld"
+   ],
+   "lessons": [
+    "7.9",
+    "7.7"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q16",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Caso integrador. Clínica Dental Ejemplo (dos sedes) tiene: un LocalBusiness genérico en el pie de todas las páginas con la dirección de Valencia, FAQPage en todas las páginas con preguntas no visibles, AggregateRating con opiniones de su formulario y artículos firmados «Redacción». Además, la dirección quiere «schema para salir en ChatGPT». Propón el plan de corrección y el mensaje para la dirección, con niveles de evidencia.",
+   "model": "1) Organization en el inicio y un Dentist por sede en su página con address, geo, horario y parentOrganization (S139, A). 2) Retirar FAQPage: no hay resultado enriquecido desde 2026-05-07 (S134) y el marcado no refleja lo visible (S133). 3) Retirar AggregateRating autoatribuido (S138). 4) Autores reales como Person con ficha y author.name solo con el nombre (S120). 5) Validar en cuatro niveles (lección 7.6). Mensaje: el marcado no es necesario para la IA de Google ni hay marcado especial (S004, A); el estudio verificable más amplio no encontró aumento de citas a 30 días (S150, B); se implanta por sus beneficios documentados y, si se quiere, se mide con grupo de control. Ninguna garantía de aparición.",
+   "rubric": [
+    "Corrige el modelo de sedes.",
+    "Retira FAQPage con justificación.",
+    "Retira reseñas autoatribuidas.",
+    "Corrige la autoría.",
+    "Incluye validación.",
+    "Mensaje con niveles de evidencia y sin promesas."
+   ],
+   "explanation": "Integra el módulo.",
+   "concepts": [
+    "datos-estructurados",
+    "resena-autoatribuida",
+    "grafo-jsonld"
+   ],
+   "lessons": [
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.6",
+    "7.8"
+   ]
+  }
+ ]
+}

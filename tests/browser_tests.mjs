@@ -12,7 +12,7 @@ const results = []; let failed = 0;
 function ok(name, cond, detail = "") { results.push(`${cond ? "PASA" : "FALLA"} · ${name}${detail ? " · " + detail : ""}`); if (!cond) failed++; }
 
 const LESSON = "modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/";
-const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
+const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "simuladores/jsonld/", "simuladores/jsonld-grafo/", "simuladores/jsonld-validador/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
 // Descubrir lecciones y exámenes publicados
 const QUIZ_PAGES = [];
 if (DIST) {
@@ -327,6 +327,19 @@ ok("Knowledge Graph: tripletas, errores (duplicado, sujeto literal, partes), con
 r6 = await m3("entidades", () => { const G = window.GeoEntities, m = G.parse("Org | Organization | fabrica: P1; fabrica: P2; ofrece: S\nP1 | Product |\nP2 | Product | cumple: ATEX\nS | Service | cubre: P1\nISO | Concept |\nX | Raro |"), p = G.plan(m);
   return [m.nodes.length, m.edges.length, m.errors.length, m.undeclared.join(), p.hubs.join(), p.orphans.join(), p.linkCount, p.rows[1].url]; });
 ok("Entidades: centros, entidad suelta, destino no declarado, enlaces y URL por tipo", JSON.stringify(r6) === '[5,4,1,"ATEX","Org","ISO",8,"/productos/p1/"]', JSON.stringify(r6));
+
+// 5h. Simuladores del módulo 7 (valores comprobados en node con las mismas funciones)
+let r7 = await m3("jsonld-grafo", () => { const J = window.GeoJSONLD, V = window.GeoJSONLDGraph.view;
+  return [V(J.PRESETS.conectado.text), V(J.PRESETS.descosido.text).dangling.length, V(J.PRESETS.sintaxis.text).error.line, !!document.querySelector(".sim .graph-svg")]; });
+ok("Grafo JSON-LD: 6 nodos y 8 enlaces, referencias rotas detectadas y error de sintaxis con línea", JSON.stringify(r7) === '[{"nodes":6,"edges":8,"dangling":["https://valvulas.example/productos/vb50/#producto"],"roots":5},2,6,true]', JSON.stringify(r7));
+r7 = await m3("jsonld-validador", () => { const J = window.GeoJSONLD, v = window.GeoJSONLDValidator.validate, s = v(J.PRESETS.sintaxis.text);
+  return [v(J.PRESETS.producto.text).counts, s.ok, s.syntax.line, s.syntax.col, !!document.querySelector(".sim")]; });
+ok("Validador JSON-LD: producto con 3 problemas de Google y coma final en línea 6, columna 1", JSON.stringify(r7) === '[{"error":0,"warn":2,"info":1,"google":3},false,6,1,true]', JSON.stringify(r7));
+r7 = await m3("jsonld", () => { const J = window.GeoJSONLD, G = window.GeoJSONLDGen;
+  const all = Object.keys(G.KINDS).map(k => J.check(G.build(k, G.defaults(k))).items.length);
+  const sinDir = J.check(G.build("local", Object.assign(G.defaults("local"), { street: "", postalCode: "", city: "" }))).items.map(i => i.level);
+  const pre = document.querySelector(".sim pre.mono"); return [all, sinDir, !!pre && pre.textContent.includes("@graph")]; });
+ok("Generador JSON-LD: 5 plantillas sin avisos, negocio local sin dirección con aviso de Google y bloque generado al cargar", JSON.stringify(r7) === '[[0,0,0,0,0],["google"],true]', JSON.stringify(r7));
 
 // 6. Sin almacenamiento ni cookies
 const writes = await page.evaluate(() => window.__storageWrites);

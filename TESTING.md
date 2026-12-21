@@ -1,5 +1,15 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-21: versión 0.9.0 (módulo 7)
+
+- `python3 src/build.py --strict`: 0 avisos; 65 lecciones disponibles, 385 entradas de búsqueda.
+- `python3 tests/check_links.py`: 129 páginas, 18.426 enlaces internos y anclas correctos; ningún recurso externo.
+- `node tests/browser_tests.mjs … dist`: **789 de 789 comprobaciones superadas** (axe claro/oscuro en las 9 lecciones, los 3 simuladores y el examen nuevos; claves de respuesta; almacenamiento; peticiones externas; consola).
+- Pruebas funcionales nuevas: visor de grafo (6 nodos, 8 enlaces, 1 referencia sin definir; grafo descosido con 2 referencias rotas; error de sintaxis en línea 6), validador (ficha de producto con 2 avisos, 1 nota y 3 requisitos de Google; coma final en línea 6, columna 1) y generador (5 plantillas sin avisos; negocio local sin dirección con aviso de Google; bloque generado al cargar). Valores calculados antes en node con las mismas funciones.
+- Fragmentos de código de 7.1–7.9 ejecutados (Python 3.13) e insertados automáticamente con su salida real. Afirmaciones de la lección 7.9 sobre el generador (avisos de imagen, autor con cargos, dirección y ProfessionalService) comprobadas en node.
+- Errores detectados y corregidos: la etiqueta «Ruta del artículo» aparecía en todas las plantillas del generador; el validador mostraba el ejemplo «descosido» con el selector en otro ejemplo; etiquetas de nodos cortadas en el borde del grafo y tabla de nodos desbordada; la 7.9 describía la plantilla de negocio local como multisede y la página de empresa como AboutPage (corregido al comportamiento real); referencias a lecciones (9.6 → 9.5, 2.4 → 1.2, módulo 18 → 17); afirmaciones sin fuente retiradas de 7.4 (guía de fechas, FAQ en 2023) y de 7.6 (funciones de Screaming Frog).
+- Revisión visual de los 5 diagramas del M07 y de los 3 simuladores.
+
 ## 2026-12-21: versión 0.8.0 (módulo 6)
 
 - `python3 src/build.py --strict`: 0 avisos; 56 lecciones disponibles, 342 entradas de búsqueda.

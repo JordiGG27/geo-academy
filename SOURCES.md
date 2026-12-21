@@ -38,7 +38,7 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Autor / organización:** Google Search Central
 - **Fecha:** Actualizado el 02-12-2026
 - **URL:** https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
-- **Respalda:** Elegibilidad para funciones de IA (indexada y apta para mostrarse con snippet; requisitos técnicos de Search); no se necesitan llms.txt, marcado especial ni Markdown y Google Search los ignora; no es necesario reescribir ni fragmentar contenidos para IA; definición de query fan-out; crear páginas para variaciones de fan-out infringe la política de scaled content abuse; informes de IA generativa e Insights en Search Console.
+- **Respalda:** Para ser elegible basta con estar indexado y apto para mostrarse con snippet; llms.txt y marcado especial no son necesarios; define el query fan-out; advierte contra crear páginas para variaciones de fan-out. Sobre datos estructurados: no son necesarios para la búsqueda generativa y no hay marcado schema.org especial que añadir; conviene seguir usándolos dentro de la estrategia SEO y ayudan a ser elegible para resultados enriquecidos.
 - **Limitaciones:** Solo aplica a Google Search (AI Overviews, AI Mode).
 - **Nivel:** A. **Consulta:** 2026-12-21 (copia almacenada del mismo día).
 
@@ -1094,7 +1094,7 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Organización:** Google for Developers
 - **Fecha:** 2026-09-08 (última actualización)
 - **URL:** https://developers.google.com/search/docs/appearance/structured-data/article
-- **Respalda:** Incluir en el marcado a todos los autores que aparecen en la página, cada uno en su propio campo author; author.name solo con el nombre; author.url hacia una página que identifique al autor de forma única, o sameAs como alternativa; Person para personas y Organization para organizaciones.
+- **Respalda:** Incluir en el marcado a todos los autores que aparecen en la página, cada uno en su propio campo author; author.name solo con el nombre; author.url hacia una página que identifique al autor de forma única, o sameAs como alternativa; Person para personas y Organization para organizaciones. Article (también NewsArticle y BlogPosting) no tiene propiedades obligatorias; recomendadas: author, dateModified, datePublished, headline, image.
 - **Limitaciones:** Buenas prácticas para la Búsqueda de Google; no indica efecto en clasificación ni en motores generativos.
 - **Nivel:** A. **Consulta:** 2026-12-21.
 
@@ -1213,6 +1213,188 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **URL:** https://developers.google.com/search/docs/appearance/structured-data/sd-policies
 - **Respalda:** No marcar contenido invisible, irrelevante o engañoso; el marcado debe representar fielmente el contenido de la página; incluir las propiedades obligatorias; Google no garantiza que el marcado se muestre; un problema de datos estructurados puede causar una acción manual que retira la elegibilidad para resultados enriquecidos sin afectar a la clasificación en la búsqueda web.
 - **Limitaciones:** Directrices para resultados enriquecidos de Google; no cubre otros motores.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### Añadidas para el módulo 7
+
+### S134 — Latest Google Search documentation updates
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** Registro continuo; última entrada consultada 2026-12-11
+- **URL:** https://developers.google.com/search/updates
+- **Respalda:** Registro oficial de cambios: el resultado enriquecido de FAQ dejó de mostrarse el 2026-05-07 (aviso añadido el 2026-05-08; documentación retirada el 2026-06-15); en 2025 se retiraron course info, estimated salary, learning video, special announcement, vehicle listing y, en noviembre, practice problems; el 2025-01-22 se indicó que las rutas de navegación (breadcrumb) solo se muestran en ordenador.
+- **Limitaciones:** Registro de cambios; no explica los motivos ni el efecto en clasificación.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S135 — Structured data markup that Google Search supports (Search gallery)
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2026-10-16 (última actualización)
+- **URL:** https://developers.google.com/search/docs/appearance/structured-data/search-gallery
+- **Respalda:** Lista de 25 funciones con datos estructurados admitidas en la Búsqueda (entre ellas Article, Breadcrumb, Local business, Organization, Product, Profile page, Review snippet, Software app); FAQ y HowTo ya no figuran.
+- **Limitaciones:** Cambia con frecuencia; revisar antes de cada auditoría.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S136 — Intro to Product Structured Data on Google
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2025-12-10 (última actualización)
+- **URL:** https://developers.google.com/search/docs/appearance/structured-data/product
+- **Respalda:** Distingue fragmentos de producto (páginas donde no se puede comprar directamente; más opciones de reseña, como pros y contras) y fichas de comerciante (páginas donde se compra; más detalle de producto, envío y devoluciones); recomienda combinar marcado en la página y feeds de Merchant Center para maximizar la elegibilidad y ayudar a verificar los datos.
+- **Limitaciones:** Documenta funciones de Google Shopping y Búsqueda, no motores generativos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S137 — Merchant listing (Product, Offer) structured data
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** Sin fecha visible en la parte consultada
+- **URL:** https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
+- **Respalda:** Propiedades obligatorias para fichas de comerciante: name, image, offers (Offer, no AggregateOffer) con precio mayor que cero y priceCurrency ISO 4217; recomendadas, entre otras, gtin, brand, aggregateRating, review, sku, availability, shippingDetails y hasMerchantReturnPolicy.
+- **Limitaciones:** La página es larga y solo se leyó en parte; la fecha de actualización no se pudo ver.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S138 — Review Snippet (Review, AggregateRating) Structured Data
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2026-09-08 (última actualización)
+- **URL:** https://developers.google.com/search/docs/appearance/structured-data/review-snippet
+- **Respalda:** Las páginas con marcado LocalBusiness u Organization son inelegibles para estrellas cuando la entidad controla las reseñas sobre sí misma (reseñas autoatribuidas); lista de tipos admitidos (incluye Product, SoftwareApplication, LocalBusiness y Organization solo para sitios que reseñan a terceros); prohíbe reseñas falsas o incentivadas sin indicarlo de forma clara.
+- **Limitaciones:** Se refiere a estrellas en la Búsqueda.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S139 — Local Business (LocalBusiness) Structured Data
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2026-09-08 (última actualización)
+- **URL:** https://developers.google.com/search/docs/appearance/structured-data/local-business
+- **Respalda:** Obligatorias: name y address; recomendadas: geo (5 decimales), openingHoursSpecification, telephone, url, priceRange, department, y aggregateRating/review solo para sitios que reseñan otros negocios; usar el subtipo más específico; una entrada LocalBusiness por ubicación; departamentos con department.
+- **Limitaciones:** Documenta funciones de la Búsqueda.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S140 — How To Add Breadcrumb (BreadcrumbList) Markup
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2026-09-08 (última actualización)
+- **URL:** https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
+- **Respalda:** BreadcrumbList requiere itemListElement con al menos dos ListItem; cada ListItem lleva position, name e item (URL; puede omitirse en el último); la función se ofrece en ordenador.
+- **Limitaciones:** Documenta la Búsqueda.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S141 — Software App (SoftwareApplication) Structured Data
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2026-09-08 (última actualización)
+- **URL:** https://developers.google.com/search/docs/appearance/structured-data/software-app
+- **Respalda:** Obligatorias: name, offers.price (0 si es gratuita) y aggregateRating o review; recomendadas: applicationCategory (de una lista admitida) y operatingSystem.
+- **Limitaciones:** Documenta la Búsqueda.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S142 — Provide a site name to Google Search
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** Sin fecha anotada
+- **URL:** https://developers.google.com/search/docs/appearance/site-names
+- **Respalda:** Google genera el nombre del sitio automáticamente; el marcado WebSite (name y url obligatorios, alternateName opcional) en la página de inicio es la principal forma de indicar la preferencia; no se admite a nivel de subdirectorio.
+- **Limitaciones:** Solo trata el nombre del sitio en resultados.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S143 — Rich Results Test (Search Console Help)
+- **Autores:** Google
+- **Organización:** Google Search Console Help
+- **Fecha:** Sin fecha visible
+- **URL:** https://support.google.com/webmasters/answer/7445569
+- **Respalda:** Prueba una URL o un fragmento en JSON-LD, RDFa o Microdata y muestra qué tipos de resultado enriquecido encuentra, con errores y sugerencias; Google no garantiza que la página aparezca como en la vista previa; las páginas deben ser accesibles de forma anónima.
+- **Limitaciones:** Solo valida los tipos admitidos por Google.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S144 — Announcing Schema Markup Validator: validator.schema.org (beta)
+- **Autores:** Schema.org
+- **Organización:** Schema.org
+- **Fecha:** 2021-05-21
+- **URL:** https://blog.schema.org/2021/05/21/announcing-schema-markup-validator-validator-schema-org-beta/
+- **Respalda:** El validador comprueba que JSON-LD, RDFa y Microdata se usan de forma comprensible y avisa de combinaciones inusuales de tipos y propiedades; no comprueba los requisitos de servicios concretos (como la prueba de resultados enriquecidos de Google); sustituye al Structured Data Testing Tool de Google como validador general.
+- **Limitaciones:** Anuncio de 2021 (beta); la herramienta puede haber cambiado.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S145 — Rich result report overview (Search Console Help)
+- **Autores:** Google
+- **Organización:** Google Search Console Help
+- **Fecha:** Sin fecha visible
+- **URL:** https://support.google.com/webmasters/answer/7552505
+- **Respalda:** Cada informe cubre un tipo de datos estructurados; un elemento no válido tiene al menos un problema crítico que impide el resultado enriquecido; uno válido no tiene problemas críticos y puede tener problemas no críticos («mejorar el aspecto»); los informes muestran una muestra, no todos los elementos.
+- **Limitaciones:** Solo para tipos con informe en Search Console.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S146 — Schema - Specification (Yoast developer portal)
+- **Autores:** Yoast
+- **Organización:** Yoast BV
+- **Fecha:** Sin fecha (consultado 2026-12-21)
+- **URL:** https://developer.yoast.com/features/schema/functional-specification/
+- **Respalda:** Yoast genera un @graph en JSON-LD con nodos separados (WebSite, WebPage, Organization o Person, Article, BreadcrumbList…) enlazados por @id; recomienda que las integraciones usen su API para evitar grafos descosidos, propiedades duplicadas o @id compartidos, y desaconseja inyectar marcado con gestores de etiquetas.
+- **Limitaciones:** Documentación de un proveedor sobre su propio producto.
+- **Nivel:** A (fuente comercial). **Consulta:** 2026-12-21.
+
+### S147 — Configuring “Schema Markup” in Rank Math for Rich Snippets
+- **Autores:** Rank Math
+- **Organización:** Rank Math
+- **Fecha:** 2026-11-18 (modificación)
+- **URL:** https://rankmath.com/kb/rich-snippets/
+- **Respalda:** Rank Math asigna un tipo de schema por defecto a cada tipo de contenido (Article para entradas), añade automáticamente WebPage, WebSite, CollectionPage y ProfilePage, genera el de WooCommerce a partir de los datos del producto y solo permite varios tipos de schema por página en la versión PRO.
+- **Limitaciones:** Documentación de un proveedor sobre su propio producto; cambia con las versiones.
+- **Nivel:** A (fuente comercial). **Consulta:** 2026-12-21.
+
+### S148 — WC_Structured_Data (WooCommerce code reference)
+- **Autores:** WooCommerce
+- **Organización:** WooCommerce / Automattic
+- **Fecha:** Clase desde 3.0.0; métodos modificados en 11.2.0 y 11.3.0
+- **URL:** https://woocommerce.github.io/code-reference/files/woocommerce-includes-class-wc-structured-data.html
+- **Respalda:** WooCommerce genera JSON-LD propio: Product (ofertas, imágenes, SKU, GTIN/MPN, valoración), Review, BreadcrumbList, WebSite con SearchAction, Order en correos y OnlineStore con política de devoluciones.
+- **Limitaciones:** Referencia de código; el resultado depende de la versión y del tema o plugins que lo modifiquen.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S149 — structured_data (Liquid filter)
+- **Autores:** Shopify
+- **Organización:** Shopify
+- **Fecha:** Sin fecha visible
+- **URL:** https://shopify.dev/docs/api/liquid/filters/structured_data
+- **Respalda:** El filtro structured_data de Liquid convierte los objetos product y article en schema.org: Product (sin variantes), ProductGroup (con variantes) y Article.
+- **Limitaciones:** El marcado real depende de que el tema lo use.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S150 — We Tracked 1,885 Pages Adding Schema. AI Citations Barely Moved.
+- **Autores:** Louise Linehan, Xibeijia Guan
+- **Organización:** Ahrefs
+- **Fecha:** 2026-05-11 (modificado 2026-11-18)
+- **URL:** https://ahrefs.com/blog/schema-ai-citations/
+- **Respalda:** 1.885 páginas que añadieron JSON-LD (ago. 2025–mar. 2026) frente a unas 4.000 de control emparejadas; diferencias en diferencias con 30 días antes y después: AI Overviews −4,6 % (significativo), AI Mode +2,4 % y ChatGPT +2,2 % (no distinguibles de cero).
+- **Limitaciones:** Solo páginas ya muy citadas; todos los tipos agrupados; ventana de 30 días; solo JSON-LD en el HTML; posibles cambios simultáneos en las páginas; estudio de una empresa con producto propio de medición.
+- **Nivel:** B (fuente comercial). **Consulta:** 2026-12-21.
+
+### S151 — Microsoft Bing/Copilot use schema for its LLMs
+- **Autores:** Barry Schwartz
+- **Organización:** Search Engine Land
+- **Fecha:** 2025-03-20
+- **URL:** https://searchengineland.com/microsoft-bing-copilot-use-schema-for-its-llms-453455
+- **Respalda:** Recoge que Fabrice Canel (Microsoft Bing) indicó en SMX Munich 2025 que el marcado schema ayuda a los LLM de Microsoft a entender el contenido (afirmación difundida por David Mihm y confirmada por Canel en comentarios).
+- **Limitaciones:** Declaración informal recogida por prensa, sin documentación oficial de Microsoft ni detalle del mecanismo.
+- **Nivel:** C. **Consulta:** 2026-12-21.
+
+### S152 — ProfessionalService (Schema.org type)
+- **Autores:** Schema.org
+- **Organización:** Schema.org
+- **Fecha:** Versión de desarrollo consultada 2026-12-21
+- **URL:** https://schema.org/ProfessionalService
+- **Respalda:** ProfessionalService (subtipo de LocalBusiness) está marcado como obsoleto por la confusión con Service; incluía tipos como Dentist, AccountingService, Attorney y Notary; LegalService se introdujo como supertipo más amplio de Attorney.
+- **Limitaciones:** Vocabulario; no indica cómo lo tratan los buscadores.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S153 — LocalBusiness (Schema.org type)
+- **Autores:** Schema.org
+- **Organización:** Schema.org
+- **Fecha:** Versión de desarrollo consultada 2026-12-21
+- **URL:** https://schema.org/LocalBusiness
+- **Respalda:** LocalBusiness es «un negocio físico concreto o una sucursal de una organización»; hereda de Organization y de Place; tiene subtipos como Dentist, LegalService, MedicalBusiness, FinancialService, Store o FoodEstablishment.
+- **Limitaciones:** Vocabulario; la página se leyó en parte.
 - **Nivel:** A. **Consulta:** 2026-12-21.
 
 ## Pendientes de verificación (no usar hasta verificar)

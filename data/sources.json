@@ -72,7 +72,7 @@
   "evidence": "A",
   "commercial": false,
   "summary": "Guía oficial sobre AI Overviews y AI Mode: requisitos, query fan-out, medición en Search Console y qué no hace falta hacer.",
-  "supports": "Para ser elegible basta con estar indexado y apto para mostrarse con snippet; llms.txt y marcado especial no son necesarios; define el query fan-out; advierte contra crear páginas para variaciones de fan-out.",
+  "supports": "Para ser elegible basta con estar indexado y apto para mostrarse con snippet; llms.txt y marcado especial no son necesarios; define el query fan-out; advierte contra crear páginas para variaciones de fan-out. Sobre datos estructurados: no son necesarios para la búsqueda generativa y no hay marcado schema.org especial que añadir; conviene seguir usándolos dentro de la estrategia SEO y ayudan a ser elegible para resultados enriquecidos.",
   "limitations": "Solo aplica a Google Search.",
   "modules": [
    "M01",
@@ -80,7 +80,8 @@
    "M04",
    "M05",
    "M09",
-   "M15"
+   "M15",
+   "M07"
   ],
   "accessed": "2026-12-21"
  },
@@ -2350,7 +2351,7 @@
   "evidence": "A",
   "commercial": false,
   "summary": "Article structured data (author markup best practices)",
-  "supports": "Incluir en el marcado a todos los autores que aparecen en la página, cada uno en su propio campo author; author.name solo con el nombre; author.url hacia una página que identifique al autor de forma única, o sameAs como alternativa; Person para personas y Organization para organizaciones.",
+  "supports": "Incluir en el marcado a todos los autores que aparecen en la página, cada uno en su propio campo author; author.name solo con el nombre; author.url hacia una página que identifique al autor de forma única, o sameAs como alternativa; Person para personas y Organization para organizaciones. Article (también NewsArticle y BlogPosting) no tiene propiedades obligatorias; recomendadas: author, dateModified, datePublished, headline, image.",
   "limitations": "Buenas prácticas para la Búsqueda de Google; no indica efecto en clasificación ni en motores generativos.",
   "modules": [
    "M06",
@@ -2611,6 +2612,395 @@
    "M07"
   ],
   "summary": "General Structured Data Guidelines",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S134",
+  "short": "Google: últimas actualizaciones de la documentación",
+  "title": "Latest Google Search documentation updates",
+  "authors": "Google",
+  "organization": "Google Search Central",
+  "date": "Registro continuo; última entrada consultada 2026-12-11",
+  "url": "https://developers.google.com/search/updates",
+  "category": "Datos estructurados",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "Registro oficial de cambios: el resultado enriquecido de FAQ dejó de mostrarse el 2026-05-07 (aviso añadido el 2026-05-08; documentación retirada el 2026-06-15); en 2025 se retiraron course info, estimated salary, learning video, special announcement, vehicle listing y, en noviembre, practice problems; el 2025-01-22 se indicó que las rutas de navegación (breadcrumb) solo se muestran en ordenador.",
+  "limitations": "Registro de cambios; no explica los motivos ni el efecto en clasificación.",
+  "modules": [
+   "M07",
+   "M09"
+  ],
+  "summary": "Latest Google Search documentation updates",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S135",
+  "short": "Google: galería de funciones de datos estructurados",
+  "title": "Structured data markup that Google Search supports (Search gallery)",
+  "authors": "Google",
+  "organization": "Google Search Central",
+  "date": "2026-10-16 (última actualización)",
+  "url": "https://developers.google.com/search/docs/appearance/structured-data/search-gallery",
+  "category": "Datos estructurados",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "Lista de 25 funciones con datos estructurados admitidas en la Búsqueda (entre ellas Article, Breadcrumb, Local business, Organization, Product, Profile page, Review snippet, Software app); FAQ y HowTo ya no figuran.",
+  "limitations": "Cambia con frecuencia; revisar antes de cada auditoría.",
+  "modules": [
+   "M07"
+  ],
+  "summary": "Structured data markup that Google Search supports (Search gallery)",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S136",
+  "short": "Google: datos estructurados de producto",
+  "title": "Intro to Product Structured Data on Google",
+  "authors": "Google",
+  "organization": "Google Search Central",
+  "date": "2025-12-10 (última actualización)",
+  "url": "https://developers.google.com/search/docs/appearance/structured-data/product",
+  "category": "Datos estructurados",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "Distingue fragmentos de producto (páginas donde no se puede comprar directamente; más opciones de reseña, como pros y contras) y fichas de comerciante (páginas donde se compra; más detalle de producto, envío y devoluciones); recomienda combinar marcado en la página y feeds de Merchant Center para maximizar la elegibilidad y ayudar a verificar los datos.",
+  "limitations": "Documenta funciones de Google Shopping y Búsqueda, no motores generativos.",
+  "modules": [
+   "M07",
+   "M12"
+  ],
+  "summary": "Intro to Product Structured Data on Google",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S137",
+  "short": "Google: fichas de comerciante (merchant listing)",
+  "title": "Merchant listing (Product, Offer) structured data",
+  "authors": "Google",
+  "organization": "Google Search Central",
+  "date": "Sin fecha visible en la parte consultada",
+  "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+  "category": "Datos estructurados",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "Propiedades obligatorias para fichas de comerciante: name, image, offers (Offer, no AggregateOffer) con precio mayor que cero y priceCurrency ISO 4217; recomendadas, entre otras, gtin, brand, aggregateRating, review, sku, availability, shippingDetails y hasMerchantReturnPolicy.",
+  "limitations": "La página es larga y solo se leyó en parte; la fecha de actualización no se pudo ver.",
+  "modules": [
+   "M07",
+   "M12"
+  ],
+  "summary": "Merchant listing (Product, Offer) structured data",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S138",
+  "short": "Google: fragmentos de reseña",
+  "title": "Review Snippet (Review, AggregateRating) Structured Data",
+  "authors": "Google",
+  "organization": "Google Search Central",
+  "date": "2026-09-08 (última actualización)",
+  "url": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet",
+  "category": "Datos estructurados",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "Las páginas con marcado LocalBusiness u Organization son inelegibles para estrellas cuando la entidad controla las reseñas sobre sí misma (reseñas autoatribuidas); lista de tipos admitidos (incluye Product, SoftwareApplication, LocalBusiness y Organization solo para sitios que reseñan a terceros); prohíbe reseñas falsas o incentivadas sin indicarlo de forma clara.",
+  "limitations": "Se refiere a estrellas en la Búsqueda.",
+  "modules": [
+   "M07"
+  ],
+  "summary": "Review Snippet (Review, AggregateRating) Structured Data",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S139",
+  "short": "Google: LocalBusiness",
+  "title": "Local Business (LocalBusiness) Structured Data",
+  "authors": "Google",
+  "organization": "Google Search Central",
+  "date": "2026-09-08 (última actualización)",
+  "url": "https://developers.google.com/search/docs/appearance/structured-data/local-business",
+  "category": "Datos estructurados",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "Obligatorias: name y address; recomendadas: geo (5 decimales), openingHoursSpecification, telephone, url, priceRange, department, y aggregateRating/review solo para sitios que reseñan otros negocios; usar el subtipo más específico; una entrada LocalBusiness por ubicación; departamentos con department.",
+  "limitations": "Documenta funciones de la Búsqueda.",
+  "modules": [
+   "M07",
+   "M11"
+  ],
+  "summary": "Local Business (LocalBusiness) Structured Data",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S140",
+  "short": "Google: BreadcrumbList",
+  "title": "How To Add Breadcrumb (BreadcrumbList) Markup",
+  "authors": "Google",
+  "organization": "Google Search Central",
+  "date": "2026-09-08 (última actualización)",
+  "url": "https://developers.google.com/search/docs/appearance/structured-data/breadcrumb",
+  "category": "Datos estructurados",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "BreadcrumbList requiere itemListElement con al menos dos ListItem; cada ListItem lleva position, name e item (URL; puede omitirse en el último); la función se ofrece en ordenador.",
+  "limitations": "Documenta la Búsqueda.",
+  "modules": [
+   "M07"
+  ],
+  "summary": "How To Add Breadcrumb (BreadcrumbList) Markup",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S141",
+  "short": "Google: SoftwareApplication",
+  "title": "Software App (SoftwareApplication) Structured Data",
+  "authors": "Google",
+  "organization": "Google Search Central",
+  "date": "2026-09-08 (última actualización)",
+  "url": "https://developers.google.com/search/docs/appearance/structured-data/software-app",
+  "category": "Datos estructurados",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "Obligatorias: name, offers.price (0 si es gratuita) y aggregateRating o review; recomendadas: applicationCategory (de una lista admitida) y operatingSystem.",
+  "limitations": "Documenta la Búsqueda.",
+  "modules": [
+   "M07"
+  ],
+  "summary": "Software App (SoftwareApplication) Structured Data",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S142",
+  "short": "Google: nombres de sitio",
+  "title": "Provide a site name to Google Search",
+  "authors": "Google",
+  "organization": "Google Search Central",
+  "date": "Sin fecha anotada",
+  "url": "https://developers.google.com/search/docs/appearance/site-names",
+  "category": "Datos estructurados",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "Google genera el nombre del sitio automáticamente; el marcado WebSite (name y url obligatorios, alternateName opcional) en la página de inicio es la principal forma de indicar la preferencia; no se admite a nivel de subdirectorio.",
+  "limitations": "Solo trata el nombre del sitio en resultados.",
+  "modules": [
+   "M07"
+  ],
+  "summary": "Provide a site name to Google Search",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S143",
+  "short": "Google: prueba de resultados enriquecidos",
+  "title": "Rich Results Test (Search Console Help)",
+  "authors": "Google",
+  "organization": "Google Search Console Help",
+  "date": "Sin fecha visible",
+  "url": "https://support.google.com/webmasters/answer/7445569",
+  "category": "Herramientas",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "Prueba una URL o un fragmento en JSON-LD, RDFa o Microdata y muestra qué tipos de resultado enriquecido encuentra, con errores y sugerencias; Google no garantiza que la página aparezca como en la vista previa; las páginas deben ser accesibles de forma anónima.",
+  "limitations": "Solo valida los tipos admitidos por Google.",
+  "modules": [
+   "M07"
+  ],
+  "summary": "Rich Results Test (Search Console Help)",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S144",
+  "short": "Schema.org: anuncio del Schema Markup Validator",
+  "title": "Announcing Schema Markup Validator: validator.schema.org (beta)",
+  "authors": "Schema.org",
+  "organization": "Schema.org",
+  "date": "2021-05-21",
+  "url": "https://blog.schema.org/2021/05/21/announcing-schema-markup-validator-validator-schema-org-beta/",
+  "category": "Herramientas",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "El validador comprueba que JSON-LD, RDFa y Microdata se usan de forma comprensible y avisa de combinaciones inusuales de tipos y propiedades; no comprueba los requisitos de servicios concretos (como la prueba de resultados enriquecidos de Google); sustituye al Structured Data Testing Tool de Google como validador general.",
+  "limitations": "Anuncio de 2021 (beta); la herramienta puede haber cambiado.",
+  "modules": [
+   "M07"
+  ],
+  "summary": "Announcing Schema Markup Validator: validator.schema.org (beta)",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S145",
+  "short": "Google: informes de resultados enriquecidos",
+  "title": "Rich result report overview (Search Console Help)",
+  "authors": "Google",
+  "organization": "Google Search Console Help",
+  "date": "Sin fecha visible",
+  "url": "https://support.google.com/webmasters/answer/7552505",
+  "category": "Herramientas",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "Cada informe cubre un tipo de datos estructurados; un elemento no válido tiene al menos un problema crítico que impide el resultado enriquecido; uno válido no tiene problemas críticos y puede tener problemas no críticos («mejorar el aspecto»); los informes muestran una muestra, no todos los elementos.",
+  "limitations": "Solo para tipos con informe en Search Console.",
+  "modules": [
+   "M07"
+  ],
+  "summary": "Rich result report overview (Search Console Help)",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S146",
+  "short": "Yoast: especificación de su grafo schema",
+  "title": "Schema - Specification (Yoast developer portal)",
+  "authors": "Yoast",
+  "organization": "Yoast BV",
+  "date": "Sin fecha (consultado 2026-12-21)",
+  "url": "https://developer.yoast.com/features/schema/functional-specification/",
+  "category": "Implementación",
+  "evidence": "A",
+  "commercial": true,
+  "supports": "Yoast genera un @graph en JSON-LD con nodos separados (WebSite, WebPage, Organization o Person, Article, BreadcrumbList…) enlazados por @id; recomienda que las integraciones usen su API para evitar grafos descosidos, propiedades duplicadas o @id compartidos, y desaconseja inyectar marcado con gestores de etiquetas.",
+  "limitations": "Documentación de un proveedor sobre su propio producto.",
+  "modules": [
+   "M07"
+  ],
+  "summary": "Schema - Specification (Yoast developer portal)",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S147",
+  "short": "Rank Math: configuración de schema",
+  "title": "Configuring “Schema Markup” in Rank Math for Rich Snippets",
+  "authors": "Rank Math",
+  "organization": "Rank Math",
+  "date": "2026-11-18 (modificación)",
+  "url": "https://rankmath.com/kb/rich-snippets/",
+  "category": "Implementación",
+  "evidence": "A",
+  "commercial": true,
+  "supports": "Rank Math asigna un tipo de schema por defecto a cada tipo de contenido (Article para entradas), añade automáticamente WebPage, WebSite, CollectionPage y ProfilePage, genera el de WooCommerce a partir de los datos del producto y solo permite varios tipos de schema por página en la versión PRO.",
+  "limitations": "Documentación de un proveedor sobre su propio producto; cambia con las versiones.",
+  "modules": [
+   "M07"
+  ],
+  "summary": "Configuring “Schema Markup” in Rank Math for Rich Snippets",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S148",
+  "short": "WooCommerce: clase WC_Structured_Data",
+  "title": "WC_Structured_Data (WooCommerce code reference)",
+  "authors": "WooCommerce",
+  "organization": "WooCommerce / Automattic",
+  "date": "Clase desde 3.0.0; métodos modificados en 11.2.0 y 11.3.0",
+  "url": "https://woocommerce.github.io/code-reference/files/woocommerce-includes-class-wc-structured-data.html",
+  "category": "Implementación",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "WooCommerce genera JSON-LD propio: Product (ofertas, imágenes, SKU, GTIN/MPN, valoración), Review, BreadcrumbList, WebSite con SearchAction, Order en correos y OnlineStore con política de devoluciones.",
+  "limitations": "Referencia de código; el resultado depende de la versión y del tema o plugins que lo modifiquen.",
+  "modules": [
+   "M07",
+   "M12"
+  ],
+  "summary": "WC_Structured_Data (WooCommerce code reference)",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S149",
+  "short": "Shopify: filtro structured_data",
+  "title": "structured_data (Liquid filter)",
+  "authors": "Shopify",
+  "organization": "Shopify",
+  "date": "Sin fecha visible",
+  "url": "https://shopify.dev/docs/api/liquid/filters/structured_data",
+  "category": "Implementación",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "El filtro structured_data de Liquid convierte los objetos product y article en schema.org: Product (sin variantes), ProductGroup (con variantes) y Article.",
+  "limitations": "El marcado real depende de que el tema lo use.",
+  "modules": [
+   "M07",
+   "M12"
+  ],
+  "summary": "structured_data (Liquid filter)",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S150",
+  "short": "Ahrefs: schema y citas en IA",
+  "title": "We Tracked 1,885 Pages Adding Schema. AI Citations Barely Moved.",
+  "authors": "Louise Linehan, Xibeijia Guan",
+  "organization": "Ahrefs",
+  "date": "2026-05-11 (modificado 2026-11-18)",
+  "url": "https://ahrefs.com/blog/schema-ai-citations/",
+  "category": "Estudios del sector",
+  "evidence": "B",
+  "commercial": true,
+  "supports": "1.885 páginas que añadieron JSON-LD (ago. 2025–mar. 2026) frente a unas 4.000 de control emparejadas; diferencias en diferencias con 30 días antes y después: AI Overviews −4,6 % (significativo), AI Mode +2,4 % y ChatGPT +2,2 % (no distinguibles de cero).",
+  "limitations": "Solo páginas ya muy citadas; todos los tipos agrupados; ventana de 30 días; solo JSON-LD en el HTML; posibles cambios simultáneos en las páginas; estudio de una empresa con producto propio de medición.",
+  "modules": [
+   "M07",
+   "M17"
+  ],
+  "summary": "We Tracked 1,885 Pages Adding Schema. AI Citations Barely Moved.",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S151",
+  "short": "Search Engine Land: Bing y schema para sus LLM",
+  "title": "Microsoft Bing/Copilot use schema for its LLMs",
+  "authors": "Barry Schwartz",
+  "organization": "Search Engine Land",
+  "date": "2025-03-20",
+  "url": "https://searchengineland.com/microsoft-bing-copilot-use-schema-for-its-llms-453455",
+  "category": "Prensa especializada",
+  "evidence": "C",
+  "commercial": false,
+  "supports": "Recoge que Fabrice Canel (Microsoft Bing) indicó en SMX Munich 2025 que el marcado schema ayuda a los LLM de Microsoft a entender el contenido (afirmación difundida por David Mihm y confirmada por Canel en comentarios).",
+  "limitations": "Declaración informal recogida por prensa, sin documentación oficial de Microsoft ni detalle del mecanismo.",
+  "modules": [
+   "M07"
+  ],
+  "summary": "Microsoft Bing/Copilot use schema for its LLMs",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S152",
+  "short": "Schema.org: ProfessionalService",
+  "title": "ProfessionalService (Schema.org type)",
+  "authors": "Schema.org",
+  "organization": "Schema.org",
+  "date": "Versión de desarrollo consultada 2026-12-21",
+  "url": "https://schema.org/ProfessionalService",
+  "category": "Datos estructurados",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "ProfessionalService (subtipo de LocalBusiness) está marcado como obsoleto por la confusión con Service; incluía tipos como Dentist, AccountingService, Attorney y Notary; LegalService se introdujo como supertipo más amplio de Attorney.",
+  "limitations": "Vocabulario; no indica cómo lo tratan los buscadores.",
+  "modules": [
+   "M07",
+   "M11"
+  ],
+  "summary": "ProfessionalService (Schema.org type)",
+  "accessed": "2026-12-21"
+ },
+ {
+  "id": "S153",
+  "short": "Schema.org: LocalBusiness",
+  "title": "LocalBusiness (Schema.org type)",
+  "authors": "Schema.org",
+  "organization": "Schema.org",
+  "date": "Versión de desarrollo consultada 2026-12-21",
+  "url": "https://schema.org/LocalBusiness",
+  "category": "Datos estructurados",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "LocalBusiness es «un negocio físico concreto o una sucursal de una organización»; hereda de Organization y de Place; tiene subtipos como Dentist, LegalService, MedicalBusiness, FinancialService, Store o FoodEstablishment.",
+  "limitations": "Vocabulario; la página se leyó en parte.",
+  "modules": [
+   "M07",
+   "M11"
+  ],
+  "summary": "LocalBusiness (Schema.org type)",
   "accessed": "2026-12-21"
  }
 ]

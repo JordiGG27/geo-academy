@@ -1,5 +1,17 @@
 # CHANGELOG.md
 
+## [0.9.0] — 2026-12-21
+### Añadido
+- Módulo 7 completo: lecciones 7.1–7.9 (schema.org y formatos, grafos con @id, tipos corporativos, tipos de contenido, tipos comerciales, validación en cuatro niveles, implementación en WordPress y comercio electrónico, relación real entre datos estructurados y GEO, laboratorio) con las 26 secciones, fragmentos de código ejecutados y 9 bancos de preguntas; examen del módulo 7 (16 preguntas, 30 min).
+- Tres simuladores sobre un núcleo común `sim/jsonld-core.js` (análisis JSON con errores en castellano por línea y columna, extracción del grafo, vocabulario reducido de schema.org y requisitos documentados por Google): visor de grafo JSON-LD, validador local y generador de JSON-LD con cinco plantillas.
+- Cinco diagramas SVG (`src/devtools/diagrams_m07.py`).
+- Fuentes S134–S153 (registro de cambios y galería de Google, producto, fichas de comerciante, reseñas, LocalBusiness, BreadcrumbList, SoftwareApplication, nombres de sitio, prueba de resultados enriquecidos, Schema Markup Validator, informes de Search Console, Yoast, Rank Math, WooCommerce, Shopify, estudio de Ahrefs, declaración de Bing, ProfessionalService y LocalBusiness en schema.org) y 10 términos de glosario nuevos (105).
+- Pruebas de navegador funcionales de los tres simuladores nuevos.
+
+### Cambiado
+- Los grafos dejan más margen lateral para que no se corten las etiquetas; la tabla de nodos ajusta los identificadores largos.
+
+
 ## [0.8.0] — 2026-12-21
 ### Añadido
 - Módulo 6 completo: lecciones 6.1–6.8 (entidades frente a palabras clave, NER y entity linking, Knowledge Graphs y RDF, Wikidata y Wikipedia, identidad digital y Entity Home, autoría y E-E-A-T, topic clusters y prominencia, taller de mapa de entidades) con las 26 secciones, fragmentos de código ejecutados y 8 bancos de preguntas; examen del módulo 6 (16 preguntas, 30 min).

@@ -2253,5 +2253,228 @@
   "sources": [
    "S124"
   ]
+ },
+ {
+  "id": "schema-org",
+  "term": "Schema.org",
+  "en": "Schema.org",
+  "aliases": [],
+  "simple": "Vocabulario compartido de tipos (Organization, Product…) y propiedades (name, address…) para describir contenidos en la web.",
+  "technical": "Jerarquía de tipos con herencia múltiple; cada propiedad declara dominios y rangos esperados; el modelo deriva de RDF Schema (S131).",
+  "example": "Product con la propiedad offers que apunta a un Offer.",
+  "application": "Elegir tipos y propiedades existentes en el sentido correcto antes de escribir el marcado.",
+  "related": [
+   "json-ld",
+   "ontologia",
+   "datos-estructurados"
+  ],
+  "lessons": [
+   "7.1"
+  ],
+  "sources": [
+   "S131"
+  ]
+ },
+ {
+  "id": "datos-estructurados",
+  "term": "Datos estructurados",
+  "en": "Structured data",
+  "aliases": [
+   "marcado",
+   "schema markup"
+  ],
+  "simple": "Información de la página escrita en un formato que las máquinas interpretan sin ambigüedad.",
+  "technical": "En la web suele expresarse con el vocabulario schema.org en JSON-LD, Microdata o RDFa; Google los usa para entender la página y para resultados enriquecidos (S132).",
+  "example": "Un bloque JSON-LD con el nombre, la dirección y el teléfono de una clínica.",
+  "application": "Base del módulo 7: describir entidades y relaciones que la página ya muestra.",
+  "related": [
+   "schema-org",
+   "json-ld",
+   "resultado-enriquecido"
+  ],
+  "lessons": [
+   "7.1",
+   "7.8"
+  ],
+  "sources": [
+   "S132",
+   "S133"
+  ]
+ },
+ {
+  "id": "json-ld",
+  "term": "JSON-LD",
+  "en": "JSON for Linked Data",
+  "aliases": [],
+  "simple": "Formato basado en JSON para escribir datos enlazados; es el que Google recomienda en general para datos estructurados.",
+  "technical": "Recomendación W3C (JSON-LD 1.1, 2020): @context define el vocabulario, @id identifica nodos, @type su clase y @graph agrupa nodos (S129). Se inserta en un `<script type=\"application/ld+json\">`.",
+  "example": "{\"@context\": \"https://schema.org\", \"@type\": \"Organization\", \"name\": \"Válvulas Ejemplo\"}",
+  "application": "Formato preferido para mantener el marcado separado del HTML visible.",
+  "related": [
+   "schema-org",
+   "microdata",
+   "rdfa",
+   "grafo-jsonld"
+  ],
+  "lessons": [
+   "7.1",
+   "7.2"
+  ],
+  "sources": [
+   "S129",
+   "S132"
+  ]
+ },
+ {
+  "id": "microdata",
+  "term": "Microdata",
+  "en": "Microdata",
+  "aliases": [],
+  "simple": "Forma de añadir datos estructurados con atributos dentro del propio HTML (itemscope, itemtype, itemprop).",
+  "technical": "Admitida por Google junto a JSON-LD y RDFa (S132); mezcla marcado y presentación, lo que complica el mantenimiento en plantillas.",
+  "example": "Un `<div itemscope itemtype=\"https://schema.org/Product\">` con `<span itemprop=\"name\">`.",
+  "application": "Frecuente en temas antiguos de comercio electrónico; revisar si duplica el JSON-LD de un plugin.",
+  "related": [
+   "json-ld",
+   "rdfa"
+  ],
+  "lessons": [
+   "7.1"
+  ],
+  "sources": [
+   "S132"
+  ]
+ },
+ {
+  "id": "rdfa",
+  "term": "RDFa",
+  "en": "Resource Description Framework in Attributes",
+  "aliases": [],
+  "simple": "Atributos HTML (vocab, typeof, property) para expresar datos estructurados dentro del contenido visible.",
+  "technical": "Serialización de RDF en atributos HTML; Google la admite (S132).",
+  "example": "`<div vocab=\"https://schema.org/\" typeof=\"Organization\">`.",
+  "application": "Poco habitual en sitios corporativos actuales; útil reconocerla en auditorías.",
+  "related": [
+   "json-ld",
+   "microdata"
+  ],
+  "lessons": [
+   "7.1"
+  ],
+  "sources": [
+   "S132"
+  ]
+ },
+ {
+  "id": "grafo-jsonld",
+  "term": "Grafo JSON-LD (@graph e @id)",
+  "en": "JSON-LD graph",
+  "aliases": [],
+  "simple": "Conjunto de nodos de datos estructurados conectados entre sí por identificadores.",
+  "technical": "Cada entidad es un nodo con @id estable; las relaciones son referencias {\"@id\": …}; @graph agrupa los nodos de un documento (S129). Usar el mismo @id en todas las páginas permite unir la misma entidad.",
+  "example": "Article con author {\"@id\": \"https://valvulas.example/equipo/marta-ruiz/#persona\"}.",
+  "application": "Evita organizaciones duplicadas y marcado «descosido» entre plugins.",
+  "related": [
+   "json-ld",
+   "mainentity"
+  ],
+  "lessons": [
+   "7.2"
+  ],
+  "sources": [
+   "S129",
+   "S146"
+  ]
+ },
+ {
+  "id": "mainentity",
+  "term": "mainEntity / mainEntityOfPage",
+  "en": "mainEntity / mainEntityOfPage",
+  "aliases": [],
+  "simple": "Propiedades que indican cuál es la entidad principal de una página.",
+  "technical": "mainEntity va de la página (WebPage) a la entidad; mainEntityOfPage es la inversa, de la entidad a la página.",
+  "example": "WebPage → mainEntity → Product de la ficha.",
+  "application": "Deja claro en el grafo de qué trata cada URL.",
+  "related": [
+   "grafo-jsonld",
+   "entidad"
+  ],
+  "lessons": [
+   "7.2"
+  ],
+  "sources": [
+   "S131"
+  ]
+ },
+ {
+  "id": "resultado-enriquecido",
+  "term": "Resultado enriquecido",
+  "en": "Rich result",
+  "aliases": [
+   "rich result",
+   "rich snippet"
+  ],
+  "simple": "Resultado de búsqueda con elementos adicionales (estrellas, precio, ruta de navegación…) que Google puede mostrar a partir de datos estructurados.",
+  "technical": "La elegibilidad depende de cumplir los requisitos de cada función y las directrices; Google no garantiza que se muestren (S133). La lista de funciones cambia: FAQ dejó de mostrarse el 2026-05-07 (S134).",
+  "example": "Fragmento de producto con precio y disponibilidad.",
+  "application": "Diferenciar marcado válido, elegible y beneficioso (lección 7.6).",
+  "related": [
+   "datos-estructurados",
+   "ficha-comerciante"
+  ],
+  "lessons": [
+   "7.4",
+   "7.5",
+   "7.6"
+  ],
+  "sources": [
+   "S133",
+   "S134",
+   "S135"
+  ]
+ },
+ {
+  "id": "ficha-comerciante",
+  "term": "Ficha de comerciante",
+  "en": "Merchant listing",
+  "aliases": [
+   "merchant listing"
+  ],
+  "simple": "Experiencia de Google para páginas donde se puede comprar un producto, con precio, envío y devoluciones.",
+  "technical": "Requiere Product con name, image y offers (Offer con precio mayor que cero y priceCurrency) (S137); se distingue de los fragmentos de producto, pensados para páginas sin compra directa (S136).",
+  "example": "Ficha de una tienda WooCommerce con precio y política de devoluciones.",
+  "application": "Complementar el marcado con feeds de Merchant Center (S136).",
+  "related": [
+   "resultado-enriquecido",
+   "schema-org"
+  ],
+  "lessons": [
+   "7.5"
+  ],
+  "sources": [
+   "S136",
+   "S137"
+  ]
+ },
+ {
+  "id": "resena-autoatribuida",
+  "term": "Reseña autoatribuida",
+  "en": "Self-serving review",
+  "aliases": [
+   "self-serving review"
+  ],
+  "simple": "Reseñas sobre la propia empresa publicadas por ella misma en su web.",
+  "technical": "Google declara inelegibles para estrellas las páginas con LocalBusiness u Organization cuando la entidad controla las reseñas sobre sí misma (S138).",
+  "example": "Widget de opiniones de clientes en la web de una clínica marcado con aggregateRating en LocalBusiness.",
+  "application": "No marcarlas para obtener estrellas; mostrarlas como contenido sí es posible.",
+  "related": [
+   "resultado-enriquecido"
+  ],
+  "lessons": [
+   "7.5"
+  ],
+  "sources": [
+   "S138"
+  ]
  }
 ]

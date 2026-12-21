@@ -41,7 +41,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M04. Ecosistema de motores generativos | 9 | 9 | Publicada | Completo |
 | M05. SEO técnico aplicado al GEO | 13 | 13 | Publicada | Completo |
 | M06. Entidades y SEO semántico | 8 | 8 | Publicada | Completo |
-| M07. Datos estructurados | 9 | 0 | Planificada | Planificado |
+| M07. Datos estructurados | 9 | 9 | Publicada | Completo |
 | M08. Investigación de prompts | 7 | 0 | Planificada | Planificado |
 | M09. Estrategia de contenidos GEO | 10 | 0 | Planificada | Planificado |
 | M10. Autoridad y reputación digital | 8 | 0 | Planificada | Planificado |
@@ -129,16 +129,16 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 6.8 | Taller: mapa de entidades de una empresa y traslado a la arquitectura | 50 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | M06-EV | Evaluación del módulo 6 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M07** | **Datos estructurados** | | | | | | |
-| 7.1 | Schema.org y formatos: JSON-LD, Microdata y RDFa | 35 min | — | Planificada | No | 0/26 | — |
-| 7.2 | Grafos de datos estructurados: @id, @graph, sameAs, mainEntity y mainEntityOfPage | 45 min | Sí | Planificada | No | 0/26 | — |
-| 7.3 | Tipos corporativos: Organization, LocalBusiness, ProfessionalService, Person, WebSite y WebPage | 40 min | — | Planificada | No | 0/26 | — |
-| 7.4 | Tipos de contenido: Article, BlogPosting, FAQPage, BreadcrumbList e ItemList | 35 min | — | Planificada | No | 0/26 | — |
-| 7.5 | Tipos comerciales: Product, Offer, Service, Review, AggregateRating y SoftwareApplication | 45 min | — | Planificada | No | 0/26 | — |
-| 7.6 | Validación: válido, elegible y beneficioso no son lo mismo | 35 min | Sí | Planificada | No | 0/26 | — |
-| 7.7 | Implementación en WordPress y comercio electrónico | 35 min | — | Planificada | No | 0/26 | — |
-| 7.8 | Relación real entre datos estructurados y GEO | 30 min | — | Planificada | No | 0/26 | — |
-| 7.9 | Laboratorio: generador de JSON-LD | 35 min | Sí | Planificada | No | 0/26 | — |
-| M07-EV | Evaluación del módulo 7 | 30 min | Sí | Planificada | No | — | — |
+| 7.1 | Schema.org y formatos: JSON-LD, Microdata y RDFa | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 7.2 | Grafos de datos estructurados: @id, @graph, sameAs, mainEntity y mainEntityOfPage | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 7.3 | Tipos corporativos: Organization, LocalBusiness, ProfessionalService, Person, WebSite y WebPage | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 7.4 | Tipos de contenido: Article, BlogPosting, FAQPage, BreadcrumbList e ItemList | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 7.5 | Tipos comerciales: Product, Offer, Service, Review, AggregateRating y SoftwareApplication | 45 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 7.6 | Validación: válido, elegible y beneficioso no son lo mismo | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 7.7 | Implementación en WordPress y comercio electrónico | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 7.8 | Relación real entre datos estructurados y GEO | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 7.9 | Laboratorio: generador de JSON-LD | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| M07-EV | Evaluación del módulo 7 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M08** | **Investigación de prompts** | | | | | | |
 | 8.1 | Keyword research frente a prompt research | 30 min | — | Planificada | No | 0/26 | — |
 | 8.2 | Tipología de intenciones conversacionales | 40 min | Sí | Planificada | No | 0/26 | — |
@@ -273,8 +273,8 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 
 | Recurso | Estado |
 |---|---|
-| Glosario técnico | Publicado y en crecimiento (95 términos, M01–M06) |
-| Biblioteca de fuentes | Publicada y en crecimiento (133 fuentes verificadas; `SOURCES.md`) |
+| Glosario técnico | Publicado y en crecimiento (105 términos, M01–M07) |
+| Biblioteca de fuentes | Publicada y en crecimiento (153 fuentes verificadas; `SOURCES.md`) |
 | Checklists descargables | Checklist técnico GEO interactivo con exportación a Markdown (lección 5.13); resto planificado |
 | Plantillas de auditoría | Planificadas |
 | Plantillas de prompt research | Planificadas |

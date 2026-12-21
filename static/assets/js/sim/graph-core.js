@@ -23,7 +23,7 @@
       var a = (2 * Math.PI * i) / n - Math.PI / 2;
       pos[nd.id] = { x: n === 1 ? cx : cx + R * Math.cos(a), y: n === 1 ? cy : cy + R * Math.sin(a) };
     });
-    var k = Math.sqrt((W * H) / Math.max(n, 1)) * 1.1, t = Math.min(W, H) / 8, pad = 60;
+    var k = Math.sqrt((W * H) / Math.max(n, 1)) * 1.1, t = Math.min(W, H) / 8, pad = 60, padX = 95;
     for (var it = 0; it < iters; it++) {
       var disp = {};
       nodes.forEach(function (v) { disp[v.id] = { x: 0, y: 0 }; });
@@ -45,7 +45,7 @@
         /* atracción suave hacia el centro para que los componentes sueltos no se escapen */
         p.x += (dd.x / len) * Math.min(len, t) + (cx - p.x) * 0.004;
         p.y += (dd.y / len) * Math.min(len, t) + (cy - p.y) * 0.004;
-        p.x = Math.max(pad, Math.min(W - pad, p.x));
+        p.x = Math.max(padX, Math.min(W - padX, p.x));
         p.y = Math.max(30, Math.min(H - 48, p.y));
       });
       t *= 0.985;

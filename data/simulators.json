@@ -168,12 +168,45 @@
  },
  {
   "id": "jsonld",
-  "title": "Generador JSON-LD",
-  "available": false,
+  "title": "Generador de JSON-LD",
+  "available": true,
   "lessons": [
    "7.9"
   ],
-  "summary": "Organization, LocalBusiness, Person, Service, Product y Article mediante formularios."
+  "summary": "Formularios para organización, negocio local, producto, servicio y artículo con autor; genera un @graph con @id estables, lo valida en local y dibuja el grafo.",
+  "deps": [
+   "graph-core",
+   "jsonld-core"
+  ],
+  "intro": "Elige una plantilla, rellena los datos y copia el bloque generado. La validación y el grafo se actualizan con cada generación.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** la estructura @graph con @id estables, las referencias entre nodos (publisher, worksFor, manufacturer, provider, mainEntity) y los requisitos de Google para producto, negocio local, artículo y nombre del sitio (S119, S120, S137, S139, S142), consultados el 2026-12-21.\n\n**Simplificado:** solo cinco plantillas y las propiedades más habituales; la convención de @id (dominio/#organizacion, página#producto…) es una elección de esta formación, no un requisito. El resultado debe revisarse con el validador de schema.org y la prueba de resultados enriquecidos de Google, y reflejar solo datos visibles en la página (S133). Datos de ejemplo ficticios.\n:::"
+ },
+ {
+  "id": "jsonld-grafo",
+  "title": "Visor de grafo JSON-LD",
+  "available": true,
+  "lessons": [
+   "7.2"
+  ],
+  "deps": [
+   "graph-core",
+   "jsonld-core"
+  ],
+  "summary": "Pega un bloque JSON-LD y mira sus nodos, sus referencias @id, las referencias sin definir y las entidades duplicadas.",
+  "intro": "Pega el JSON-LD de una página (o usa un ejemplo) y comprueba si forma un grafo conectado.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** la extracción de nodos y referencias sigue el modelo de JSON-LD 1.1: @id identifica nodos, @graph agrupa nodos y un objeto con solo @id es una referencia (S129).\n\n**Simplificado:** no se expande @context ni se resuelven IRIs relativas; los nodos anidados sin @id se tratan como nodos en blanco; solo se analiza el texto pegado, no la página completa ni otras páginas del sitio. Ejemplos ficticios.\n:::"
+ },
+ {
+  "id": "jsonld-validador",
+  "title": "Validador local de JSON-LD",
+  "available": true,
+  "lessons": [
+   "7.6"
+  ],
+  "deps": [
+   "graph-core",
+   "jsonld-core"
+  ],
+  "summary": "Sintaxis JSON con línea y columna, estructura JSON-LD, vocabulario reducido de schema.org, formatos (fechas, precios, monedas) y requisitos documentados por Google.",
+  "intro": "Pega un bloque JSON-LD y valida. Prueba los ejemplos con errores para ver qué detecta cada capa.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** los errores de sintaxis JSON (comas finales, comentarios, comillas), los formatos ISO 8601 e ISO 4217 y los requisitos de Google para producto, fichas de comerciante, negocio local, rutas de navegación, aplicaciones y artículos, y la retirada del resultado de FAQ (S134–S142), consultados el 2026-12-21.\n\n**Simplificado:** el vocabulario de schema.org es reducido (unos 100 tipos) y no se comprueban todos los rangos; no sustituye al validador de schema.org (S144) ni a la prueba de resultados enriquecidos (S143); no puede saber si los datos son visibles en la página ni si son ciertos. Ejemplos ficticios.\n:::"
  },
  {
   "id": "robots",
