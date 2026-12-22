@@ -3906,5 +3906,208 @@
    "14.4"
   ],
   "sources": []
+ },
+ {
+  "id": "grupo-control",
+  "term": "Grupo de control",
+  "en": "Control group",
+  "aliases": [],
+  "simple": "Conjunto de páginas, prompts o temas que no reciben el cambio y se miden igual que el grupo de tratamiento, para saber qué habría pasado sin el cambio.",
+  "technical": "Descuenta las variaciones comunes a ambos grupos (actualizaciones del motor, temporada, noticias). Es más fiable cuando se forma por asignación aleatoria, estratificada si los elementos son heterogéneos.",
+  "example": "20 guías sin resumen de respuesta frente a 20 guías con él, medidas con la misma batería.",
+  "application": "Sin grupo de control, una subida tras el cambio puede deberse a cualquier otra cosa ocurrida en el mismo periodo.",
+  "related": [
+   "asignacion-aleatoria",
+   "diferencia-en-diferencias",
+   "factor-confusion"
+  ],
+  "lessons": [
+   "17.1",
+   "17.2",
+   "17.4",
+   "17.5",
+   "17.6"
+  ],
+  "sources": []
+ },
+ {
+  "id": "asignacion-aleatoria",
+  "term": "Asignación aleatoria",
+  "en": "Random assignment",
+  "aliases": [],
+  "simple": "Repartir al azar los elementos (páginas, temas) entre tratamiento y control para que los grupos sean comparables.",
+  "technical": "Equilibra en promedio tanto las variables conocidas como las desconocidas. La estratificación (sortear dentro de bloques de tráfico, tema o plantilla) reduce desequilibrios con muestras pequeñas. La semilla se registra para que el reparto sea reproducible.",
+  "example": "Se ordenan las 40 guías por tráfico, se forman parejas y, dentro de cada pareja, se sortea cuál recibe el cambio.",
+  "application": "Evita elegir a mano las páginas «que más prometen» para el tratamiento.",
+  "related": [
+   "grupo-control",
+   "factor-confusion"
+  ],
+  "lessons": [
+   "17.2"
+  ],
+  "sources": []
+ },
+ {
+  "id": "efecto-minimo",
+  "term": "Efecto mínimo detectable",
+  "en": "Minimum detectable effect (MDE)",
+  "aliases": [],
+  "simple": "El cambio más pequeño que el experimento debe poder detectar y que justificaría actuar.",
+  "technical": "Se fija antes de medir junto con la significación y la potencia; determina el tamaño de muestra: detectar la mitad de efecto requiere aproximadamente cuatro veces más observaciones.",
+  "example": "Pasar de una tasa de citación del 20 % al 30 % (+10 puntos) requiere unas 294 ejecuciones por grupo con significación del 5 % y potencia del 80 %.",
+  "application": "Elige un efecto que tenga valor de negocio; si la muestra necesaria es inalcanzable, replantea el experimento.",
+  "related": [
+   "potencia-estadistica",
+   "grupo-control"
+  ],
+  "lessons": [
+   "17.2",
+   "17.3",
+   "17.5",
+   "17.6"
+  ],
+  "sources": [
+   "S220"
+  ]
+ },
+ {
+  "id": "preregistro",
+  "term": "Preregistro",
+  "en": "Preregistration",
+  "aliases": [],
+  "simple": "Dejar por escrito, con fecha y antes de medir, la hipótesis, la métrica, la muestra, el análisis y la regla de decisión.",
+  "technical": "Impide ajustar el análisis o el criterio de éxito tras ver los datos (análisis a la carta), que multiplica los falsos positivos. En una agencia basta con guardar la ficha fechada en el repositorio del cliente.",
+  "example": "Ficha: «extender si el intervalo al 95 % de la diferencia en diferencias excluye el 0».",
+  "application": "Revisa la ficha al analizar: cualquier desviación se documenta y se justifica.",
+  "related": [
+   "efecto-minimo",
+   "comparaciones-multiples"
+  ],
+  "lessons": [
+   "17.2",
+   "17.5",
+   "17.6"
+  ],
+  "sources": []
+ },
+ {
+  "id": "potencia-estadistica",
+  "term": "Potencia estadística",
+  "en": "Statistical power",
+  "aliases": [],
+  "simple": "Probabilidad de que el experimento detecte un efecto si realmente existe del tamaño fijado.",
+  "technical": "Es 1 − β, donde β es la probabilidad de un falso negativo. Se suele fijar en el 80 % o el 90 %. Depende del tamaño de muestra, del efecto mínimo, de la tasa base y del nivel de significación.",
+  "example": "Con 150 ejecuciones por grupo en lugar de 294, la potencia para detectar +10 puntos sobre el 20 % cae muy por debajo del 80 %.",
+  "application": "Un resultado no concluyente con poca potencia no permite concluir que el cambio no funciona.",
+  "related": [
+   "efecto-minimo",
+   "valor-p"
+  ],
+  "lessons": [
+   "17.3",
+   "17.5"
+  ],
+  "sources": [
+   "S220"
+  ]
+ },
+ {
+  "id": "valor-p",
+  "term": "Valor p",
+  "en": "p-value",
+  "aliases": [],
+  "simple": "Probabilidad de observar una diferencia al menos tan grande como la medida si en realidad no hubiera ningún efecto.",
+  "technical": "No es la probabilidad de que la hipótesis sea cierta ni mide el tamaño del efecto. Se compara con el nivel de significación fijado antes (p. ej. 0,05); con varias comparaciones el umbral se corrige.",
+  "example": "p = 0,022 en una comparación: significativo al 5 % aislado, pero no tras corregir por 6 comparaciones (umbral 0,0083).",
+  "application": "Informa siempre del efecto con su intervalo, no solo del valor p.",
+  "related": [
+   "comparaciones-multiples",
+   "potencia-estadistica",
+   "intervalo-confianza"
+  ],
+  "lessons": [
+   "17.3"
+  ],
+  "sources": [
+   "S220"
+  ]
+ },
+ {
+  "id": "comparaciones-multiples",
+  "term": "Comparaciones múltiples",
+  "en": "Multiple comparisons",
+  "aliases": [],
+  "simple": "Problema de hacer muchas pruebas a la vez: alguna saldrá «significativa» por azar.",
+  "technical": "Con 20 comparaciones independientes al 5 %, la probabilidad de al menos un falso positivo es del 64 %. La corrección de Bonferroni divide el nivel de significación entre el número de comparaciones; es conservadora pero sencilla.",
+  "example": "6 plataformas × prompts: umbral 0,05 / 6 = 0,0083 por comparación.",
+  "application": "Declara de antemano cuántas comparaciones harás (preregistro) y aplica la corrección.",
+  "related": [
+   "valor-p",
+   "preregistro"
+  ],
+  "lessons": [
+   "17.3"
+  ],
+  "sources": [
+   "S220"
+  ]
+ },
+ {
+  "id": "factor-confusion",
+  "term": "Factor de confusión",
+  "en": "Confounding variable",
+  "aliases": [],
+  "simple": "Variable que influye a la vez en la supuesta causa y en el efecto, y crea o invierte una correlación.",
+  "technical": "Si no se controla, la relación observada entre dos variables puede deberse por completo a la tercera. La asignación aleatoria lo neutraliza; en datos observacionales solo se puede ajustar por los factores conocidos y medidos.",
+  "example": "La notoriedad de la marca hace que sus páginas sean más largas y que se citen más: la longitud parece causa sin serlo.",
+  "application": "Ante un estudio de «factores», pregunta qué variables podrían explicar a la vez ambas cosas.",
+  "related": [
+   "grupo-control",
+   "asignacion-aleatoria"
+  ],
+  "lessons": [
+   "17.4"
+  ],
+  "sources": [
+   "S174"
+  ]
+ },
+ {
+  "id": "contaminacion-datos",
+  "term": "Contaminación de datos",
+  "en": "Data contamination",
+  "aliases": [],
+  "simple": "Cuando los datos de evaluación ya estaban en los datos de entrenamiento del modelo, que entonces «recuerda» en lugar de resolver.",
+  "technical": "Infla los resultados en benchmarks y dificulta comparar modelos. Afecta también a pruebas GEO: si el contenido de prueba circulaba antes del entrenamiento, el modelo puede conocerlo sin recuperarlo.",
+  "example": "Un modelo responde perfectamente a preguntas de un benchmark público publicado antes de su fecha de corte.",
+  "application": "Usa contenido nuevo o marcas ficticias cuando quieras medir recuperación y no memoria.",
+  "related": [
+   "geo-bench"
+  ],
+  "lessons": [
+   "17.4"
+  ],
+  "sources": [
+   "S221"
+  ]
+ },
+ {
+  "id": "diferencia-en-diferencias",
+  "term": "Diferencia en diferencias",
+  "en": "Difference-in-differences (DiD)",
+  "aliases": [],
+  "simple": "Efecto estimado como el cambio del grupo de tratamiento menos el cambio del grupo de control en el mismo periodo.",
+  "technical": "Efecto = (T₁ − T₀) − (C₁ − C₀). Descuenta los cambios comunes y las diferencias iniciales entre grupos. Supone tendencias paralelas: sin el cambio, ambos grupos habrían evolucionado igual.",
+  "example": "Tratamiento +16 puntos, control +6 puntos: efecto estimado +10 puntos.",
+  "application": "Calcula siempre el intervalo; un efecto puntual positivo con un intervalo que incluye el 0 no es concluyente.",
+  "related": [
+   "grupo-control",
+   "intervalo-confianza"
+  ],
+  "lessons": [
+   "17.6"
+  ],
+  "sources": []
  }
 ]

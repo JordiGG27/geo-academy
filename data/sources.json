@@ -4358,5 +4358,252 @@
   ],
   "summary": "NLP Evaluation in trouble: On the Need to Measure LLM Data Contamination for each Benchmark",
   "accessed": "2026-12-21"
+ },
+ {
+  "id": "S222",
+  "short": "OpenAI, herramienta de búsqueda web (API)",
+  "title": "Web search",
+  "authors": "OpenAI",
+  "organization": "OpenAI API Docs",
+  "date": "Sin fecha visible (consulta 2026-12-22)",
+  "url": "https://developers.openai.com/api/docs/guides/tools-web-search",
+  "category": "Motores generativos",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "En la Responses API la búsqueda se activa con una herramienta de tipo web_search y el modelo decide si buscar (tool_choice «required» la fuerza); la respuesta incluye un elemento web_search_call (acciones search, open_page, find_in_page) y un mensaje con anotaciones url_citation (URL, título y posición); el campo action.sources devuelve todas las URL consultadas, a menudo más que las citadas; filtros de hasta 100 dominios permitidos o bloqueados; localización aproximada; si la interfaz muestra resultados web, las citas en línea deben mostrarse como enlaces visibles y pulsables; las búsquedas tienen un coste por llamada además de los tokens.",
+  "limitations": "Describe la API, no la app ChatGPT; la documentación cambia con frecuencia y nombra modelos concretos que se sustituyen.",
+  "modules": [
+   "M16"
+  ],
+  "summary": "Guía de la herramienta de búsqueda web de la API de OpenAI.",
+  "accessed": "2026-12-22"
+ },
+ {
+  "id": "S223",
+  "short": "Google, Search Console API (searchanalytics.query)",
+  "title": "Search Analytics: query",
+  "authors": "Google",
+  "organization": "Google for Developers",
+  "date": "2026-12-09 (última actualización)",
+  "url": "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+  "category": "Medición",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "POST a sites/{siteUrl}/searchAnalytics/query con startDate y endDate obligatorios (hora del Pacífico), dimensiones (query, page, country, device, date, hour, searchAppearance), tipo (web, image, video, news, googleNews, discover, webMultimodal), filtros por dimensión (incluidas expresiones regulares), rowLimit de 1 a 25.000 (1.000 por defecto) y startRow para paginar; scope «generativeAi» para web, webMultimodal y discover con datos desde el 18 de mayo de 2026, sin posición media; la API no garantiza devolver todas las filas, solo las principales.",
+  "limitations": "Datos limitados por los umbrales internos de Search Console; no es un registro completo de consultas.",
+  "modules": [
+   "M16"
+  ],
+  "summary": "Referencia del método de consulta de rendimiento de la API de Search Console.",
+  "accessed": "2026-12-22"
+ },
+ {
+  "id": "S224",
+  "short": "Google, GA4 Data API (crear un informe)",
+  "title": "Create a report (Google Analytics Data API v1)",
+  "authors": "Google",
+  "organization": "Google for Developers",
+  "date": "Sin fecha visible (consulta 2026-12-22)",
+  "url": "https://developers.google.com/analytics/devguides/reporting/data/v1/basics",
+  "category": "Medición",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "runReport es el método recomendado: POST a properties/{id}:runReport con dateRanges, al menos una dimensión (hasta nueve) y una métrica, dimensionFilter opcional con expresiones de filtro (and, or, not) y paginación con limit y offset (10.000 filas por defecto).",
+  "limitations": "Sujeto a cuotas por propiedad; los datos pueden tener umbrales y no incluir el tráfico sin referente identificable.",
+  "modules": [
+   "M16"
+  ],
+  "summary": "Guía básica de informes de la Data API de GA4.",
+  "accessed": "2026-12-22"
+ },
+ {
+  "id": "S225",
+  "short": "Perplexity, funciones de la API Sonar",
+  "title": "Sonar features",
+  "authors": "Perplexity",
+  "organization": "Perplexity API Docs",
+  "date": "Sin fecha visible (consulta 2026-12-22)",
+  "url": "https://docs.perplexity.ai/docs/sonar/features",
+  "category": "Motores generativos",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "Las respuestas de Sonar incluyen citations (URL de las fuentes) y search_results (título, URL, fecha, fecha de actualización y fragmento); la página indica que el soporte de Sonar Chat Completions terminó el 27 de septiembre de 2026 y que las peticiones se reformulan como peticiones de la Agent API.",
+  "limitations": "Documentación en transición; describe la API, no la app de consumo.",
+  "modules": [
+   "M16"
+  ],
+  "summary": "Funciones y campos de respuesta de la API Sonar de Perplexity.",
+  "accessed": "2026-12-22"
+ },
+ {
+  "id": "S226",
+  "short": "WordPress, autenticación de la REST API",
+  "title": "Authentication (REST API Handbook)",
+  "authors": "WordPress.org",
+  "organization": "WordPress Developer Resources",
+  "date": "Sin fecha visible (consulta 2026-12-22)",
+  "url": "https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/",
+  "category": "Documentación oficial",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "La autenticación por cookie con nonce (wp_rest) es la estándar para peticiones desde el propio WordPress; para integraciones externas, las contraseñas de aplicación (desde WordPress 5.6) se generan en el perfil del usuario y se envían con autenticación básica sobre HTTPS; el plugin Basic Authentication solo es para desarrollo.",
+  "limitations": "No cubre permisos por rol ni plugins de autenticación de terceros en detalle.",
+  "modules": [
+   "M16"
+  ],
+  "summary": "Métodos de autenticación de la REST API de WordPress.",
+  "accessed": "2026-12-22"
+ },
+ {
+  "id": "S227",
+  "short": "MCP, buenas prácticas de seguridad (2026-07-28)",
+  "title": "Security Best Practices (Model Context Protocol, versión 2026-07-28)",
+  "authors": "Model Context Protocol (proyecto abierto)",
+  "organization": "modelcontextprotocol.io",
+  "date": "2026-07-28 (versión de la especificación)",
+  "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices",
+  "category": "Documentación oficial",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "Describe ataques y mitigaciones: confused deputy en servidores proxy (consentimiento por cliente obligatorio), token passthrough (los servidores no deben aceptar tokens no emitidos para ellos), SSRF, secuestro de identificadores de estado, compromiso de servidores MCP locales (mostrar el comando completo y pedir aprobación explícita antes de ejecutarlo; sandbox con privilegios mínimos) y minimización de permisos (scopes mínimos y elevación progresiva).",
+  "limitations": "Centrado en autorización e implementación; no resuelve la inyección de instrucciones en el contenido que procesan las herramientas.",
+  "modules": [
+   "M16"
+  ],
+  "summary": "Riesgos de seguridad y mitigaciones en implementaciones MCP.",
+  "accessed": "2026-12-22"
+ },
+ {
+  "id": "S228",
+  "short": "OWASP, LLM01:2025 Prompt Injection",
+  "title": "LLM01:2025 Prompt Injection",
+  "authors": "OWASP Gen AI Security Project",
+  "organization": "OWASP",
+  "date": "2025 (página modificada el 2025-04-17)",
+  "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+  "category": "Seguridad",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "Distingue la inyección directa (la entrada del usuario altera el comportamiento) de la indirecta (contenido externo, como webs o archivos, contiene datos que alteran el comportamiento al interpretarse); propone limitar el comportamiento del modelo, validar formatos de salida con código determinista, filtrar entradas y salidas, privilegios mínimos, aprobación humana para acciones de alto riesgo, separar y marcar el contenido no fiable y pruebas adversarias; advierte que no está claro que existan métodos de prevención infalibles.",
+  "limitations": "Guía de buenas prácticas, no un estándar normativo; las mitigaciones reducen el riesgo sin eliminarlo.",
+  "modules": [
+   "M16"
+  ],
+  "summary": "Riesgo n.º 1 del OWASP Top 10 para aplicaciones con LLM (2025).",
+  "accessed": "2026-12-22"
+ },
+ {
+  "id": "S229",
+  "short": "Greshake et al., 2023 (inyección indirecta de instrucciones)",
+  "title": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+  "authors": "Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, Mario Fritz",
+  "organization": "CISPA Helmholtz Center y otros · arXiv:2302.12173",
+  "date": "2023-02-23 (v1) · 2023-05-05 (v2)",
+  "url": "https://arxiv.org/abs/2302.12173",
+  "category": "Seguridad",
+  "evidence": "B",
+  "commercial": false,
+  "supports": "Las aplicaciones que integran LLM difuminan la frontera entre datos e instrucciones: un atacante puede colocar instrucciones en datos que la aplicación probablemente recuperará, sin acceso directo al modelo; demuestran ataques contra Bing Chat basado en GPT-4 y otras aplicaciones (robo de datos, manipulación de la funcionalidad, contaminación del ecosistema de información) y señalan que faltan mitigaciones eficaces.",
+  "limitations": "Demostraciones de 2023 sobre sistemas que han cambiado; no mide la frecuencia real de ataques.",
+  "modules": [
+   "M16"
+  ],
+  "summary": "Artículo pionero sobre inyección indirecta de instrucciones.",
+  "accessed": "2026-12-22"
+ },
+ {
+  "id": "S230",
+  "short": "Reglamento (UE) 2016/679 (RGPD), versión consolidada de la AEPD",
+  "title": "Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016 (Reglamento general de protección de datos)",
+  "authors": "Parlamento Europeo y Consejo de la UE",
+  "organization": "Agencia Española de Protección de Datos (versión consolidada no oficial)",
+  "date": "2016-04-27",
+  "url": "https://www.aepd.es/documento/reglamento-ue-2016-679-consolidado.pdf",
+  "category": "Normativa",
+  "evidence": "A",
+  "commercial": false,
+  "supports": "Los datos personales deben ser adecuados, pertinentes y limitados a lo necesario para sus fines (considerando 39, minimización); protección de datos desde el diseño y por defecto (considerando 78); el tratamiento por un encargado debe regirse por un contrato u otro acto jurídico (considerando 81); medidas de seguridad como el cifrado (considerando 83).",
+  "limitations": "Versión consolidada no oficial; la referencia jurídica es el texto publicado en el DOUE; este curso no ofrece asesoramiento jurídico.",
+  "modules": [
+   "M16"
+  ],
+  "summary": "Texto del RGPD en castellano.",
+  "accessed": "2026-12-22"
+ },
+ {
+  "id": "S231",
+  "short": "n8n, nodo Schedule Trigger",
+  "title": "Schedule Trigger node documentation",
+  "authors": "n8n",
+  "organization": "n8n Docs",
+  "date": "Sin fecha visible (consulta 2026-12-22)",
+  "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/",
+  "category": "Herramientas",
+  "evidence": "A",
+  "commercial": true,
+  "supports": "El nodo inicia flujos a intervalos fijos (segundos a meses) o con expresiones cron; el flujo debe guardarse y publicarse para ejecutarse; usa la zona horaria del flujo o de la instancia; la versión 1.4 permite decidir qué hacer con las ejecuciones perdidas durante caídas.",
+  "limitations": "Documentación de producto; las opciones varían según la versión de n8n.",
+  "modules": [
+   "M16"
+  ],
+  "summary": "Programación de flujos en n8n.",
+  "accessed": "2026-12-22"
+ },
+ {
+  "id": "S232",
+  "short": "Make, almacenes de datos (data stores)",
+  "title": "Data stores",
+  "authors": "Make",
+  "organization": "Make Help Center",
+  "date": "Sin fecha visible (consulta 2026-12-22)",
+  "url": "https://help.make.com/l6du-data-stores",
+  "category": "Herramientas",
+  "evidence": "A",
+  "commercial": true,
+  "supports": "Los data stores guardan datos de un escenario o los pasan entre escenarios y ejecuciones, «similar a una base de datos sencilla»; se definen con una estructura de datos; el espacio depende de las operaciones del plan (1 MB por cada 1.000 operaciones, 1 MB en el plan gratuito); renombrar un campo deja inaccesibles sus datos y los registros borrados no se pueden recuperar.",
+  "limitations": "Documentación de producto; límites sujetos a cambios de plan.",
+  "modules": [
+   "M16"
+  ],
+  "summary": "Almacenamiento de datos en escenarios de Make.",
+  "accessed": "2026-12-22"
+ },
+ {
+  "id": "S233",
+  "short": "Ahrefs, API v3: Brand Radar (respuestas de IA) y consumo de unidades",
+  "title": "Brand Radar: AI responses (API v3) · Limits and consumption",
+  "authors": "Ahrefs",
+  "organization": "Ahrefs API Docs",
+  "date": "Sin fecha visible (consulta 2026-12-22)",
+  "url": "https://docs.ahrefs.com/api/reference/brand-radar/get-ai-responses",
+  "category": "Herramientas",
+  "evidence": "A",
+  "commercial": true,
+  "supports": "El endpoint devuelve prompts y respuestas de IA que mencionan una marca o sus competidores, con fuentes citadas, para fuentes de datos como chatgpt, google_ai_overviews, google_ai_mode, gemini, perplexity, copilot, claude, meta o grok; con prompts propios no consume unidades, pero requiere complementos de pago; cada petición facturable cuesta como mínimo 50 unidades (docs.ahrefs.com/api/docs/limits-consumption).",
+  "limitations": "Documentación de un proveedor comercial; la versión GET está marcada como obsoleta en favor de POST; la metodología de su índice de prompts se describe en S211.",
+  "modules": [
+   "M16"
+  ],
+  "summary": "Endpoint de Brand Radar y reglas de consumo de la API de Ahrefs.",
+  "accessed": "2026-12-22"
+ },
+ {
+  "id": "S234",
+  "short": "Semrush, introducción a la API",
+  "title": "Semrush API: introduction",
+  "authors": "Semrush",
+  "organization": "Semrush Developer",
+  "date": "2026-11-20 (última actualización)",
+  "url": "https://developer.semrush.com/api/basics/introduction/",
+  "category": "Herramientas",
+  "evidence": "A",
+  "commercial": true,
+  "supports": "La API estándar (SEO y Projects) es un complemento de la suscripción Business con unidades de API compradas aparte; cada petición consume unidades según el endpoint; se autentica con clave de API; existen versiones v3 y v4 según el producto.",
+  "limitations": "Documentación de un proveedor comercial; precios y límites cambian.",
+  "modules": [
+   "M16"
+  ],
+  "summary": "Modelo de acceso y unidades de la API de Semrush.",
+  "accessed": "2026-12-22"
  }
 ]

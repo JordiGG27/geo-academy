@@ -2025,6 +2025,125 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** Artículo de posición, no un experimento cuantitativo amplio; trata benchmarks de PLN en general, no de GEO.
 - **Nivel:** B. **Consulta:** 2026-12-21.
 
+### Añadidas para el módulo 16
+
+### S222 — Web search
+- **Autores:** OpenAI
+- **Organización:** OpenAI API Docs
+- **Fecha:** Sin fecha visible (consulta 2026-12-22)
+- **URL:** https://developers.openai.com/api/docs/guides/tools-web-search
+- **Respalda:** En la Responses API la búsqueda se activa con una herramienta de tipo web_search y el modelo decide si buscar (tool_choice «required» la fuerza); la respuesta incluye un elemento web_search_call (acciones search, open_page, find_in_page) y un mensaje con anotaciones url_citation (URL, título y posición); el campo action.sources devuelve todas las URL consultadas, a menudo más que las citadas; filtros de hasta 100 dominios permitidos o bloqueados; localización aproximada; si la interfaz muestra resultados web, las citas en línea deben mostrarse como enlaces visibles y pulsables; las búsquedas tienen un coste por llamada además de los tokens.
+- **Limitaciones:** Describe la API, no la app ChatGPT; la documentación cambia con frecuencia y nombra modelos concretos que se sustituyen.
+- **Nivel:** A. **Consulta:** 2026-12-22.
+
+### S223 — Search Analytics: query
+- **Autores:** Google
+- **Organización:** Google for Developers
+- **Fecha:** 2026-12-09 (última actualización)
+- **URL:** https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+- **Respalda:** POST a sites/{siteUrl}/searchAnalytics/query con startDate y endDate obligatorios (hora del Pacífico), dimensiones (query, page, country, device, date, hour, searchAppearance), tipo (web, image, video, news, googleNews, discover, webMultimodal), filtros por dimensión (incluidas expresiones regulares), rowLimit de 1 a 25.000 (1.000 por defecto) y startRow para paginar; scope «generativeAi» para web, webMultimodal y discover con datos desde el 18 de mayo de 2026, sin posición media; la API no garantiza devolver todas las filas, solo las principales.
+- **Limitaciones:** Datos limitados por los umbrales internos de Search Console; no es un registro completo de consultas.
+- **Nivel:** A. **Consulta:** 2026-12-22.
+
+### S224 — Create a report (Google Analytics Data API v1)
+- **Autores:** Google
+- **Organización:** Google for Developers
+- **Fecha:** Sin fecha visible (consulta 2026-12-22)
+- **URL:** https://developers.google.com/analytics/devguides/reporting/data/v1/basics
+- **Respalda:** runReport es el método recomendado: POST a properties/{id}:runReport con dateRanges, al menos una dimensión (hasta nueve) y una métrica, dimensionFilter opcional con expresiones de filtro (and, or, not) y paginación con limit y offset (10.000 filas por defecto).
+- **Limitaciones:** Sujeto a cuotas por propiedad; los datos pueden tener umbrales y no incluir el tráfico sin referente identificable.
+- **Nivel:** A. **Consulta:** 2026-12-22.
+
+### S225 — Sonar features
+- **Autores:** Perplexity
+- **Organización:** Perplexity API Docs
+- **Fecha:** Sin fecha visible (consulta 2026-12-22)
+- **URL:** https://docs.perplexity.ai/docs/sonar/features
+- **Respalda:** Las respuestas de Sonar incluyen citations (URL de las fuentes) y search_results (título, URL, fecha, fecha de actualización y fragmento); la página indica que el soporte de Sonar Chat Completions terminó el 27 de septiembre de 2026 y que las peticiones se reformulan como peticiones de la Agent API.
+- **Limitaciones:** Documentación en transición; describe la API, no la app de consumo.
+- **Nivel:** A. **Consulta:** 2026-12-22.
+
+### S226 — Authentication (REST API Handbook)
+- **Autores:** WordPress.org
+- **Organización:** WordPress Developer Resources
+- **Fecha:** Sin fecha visible (consulta 2026-12-22)
+- **URL:** https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/
+- **Respalda:** La autenticación por cookie con nonce (wp_rest) es la estándar para peticiones desde el propio WordPress; para integraciones externas, las contraseñas de aplicación (desde WordPress 5.6) se generan en el perfil del usuario y se envían con autenticación básica sobre HTTPS; el plugin Basic Authentication solo es para desarrollo.
+- **Limitaciones:** No cubre permisos por rol ni plugins de autenticación de terceros en detalle.
+- **Nivel:** A. **Consulta:** 2026-12-22.
+
+### S227 — Security Best Practices (Model Context Protocol, versión 2026-07-28)
+- **Autores:** Model Context Protocol (proyecto abierto)
+- **Organización:** modelcontextprotocol.io
+- **Fecha:** 2026-07-28 (versión de la especificación)
+- **URL:** https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices
+- **Respalda:** Describe ataques y mitigaciones: confused deputy en servidores proxy (consentimiento por cliente obligatorio), token passthrough (los servidores no deben aceptar tokens no emitidos para ellos), SSRF, secuestro de identificadores de estado, compromiso de servidores MCP locales (mostrar el comando completo y pedir aprobación explícita antes de ejecutarlo; sandbox con privilegios mínimos) y minimización de permisos (scopes mínimos y elevación progresiva).
+- **Limitaciones:** Centrado en autorización e implementación; no resuelve la inyección de instrucciones en el contenido que procesan las herramientas.
+- **Nivel:** A. **Consulta:** 2026-12-22.
+
+### S228 — LLM01:2025 Prompt Injection
+- **Autores:** OWASP Gen AI Security Project
+- **Organización:** OWASP
+- **Fecha:** 2025 (página modificada el 2025-04-17)
+- **URL:** https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+- **Respalda:** Distingue la inyección directa (la entrada del usuario altera el comportamiento) de la indirecta (contenido externo, como webs o archivos, contiene datos que alteran el comportamiento al interpretarse); propone limitar el comportamiento del modelo, validar formatos de salida con código determinista, filtrar entradas y salidas, privilegios mínimos, aprobación humana para acciones de alto riesgo, separar y marcar el contenido no fiable y pruebas adversarias; advierte que no está claro que existan métodos de prevención infalibles.
+- **Limitaciones:** Guía de buenas prácticas, no un estándar normativo; las mitigaciones reducen el riesgo sin eliminarlo.
+- **Nivel:** A. **Consulta:** 2026-12-22.
+
+### S229 — Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection
+- **Autores:** Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, Mario Fritz
+- **Organización:** CISPA Helmholtz Center y otros · arXiv:2302.12173
+- **Fecha:** 2023-02-23 (v1) · 2023-05-05 (v2)
+- **URL:** https://arxiv.org/abs/2302.12173
+- **Respalda:** Las aplicaciones que integran LLM difuminan la frontera entre datos e instrucciones: un atacante puede colocar instrucciones en datos que la aplicación probablemente recuperará, sin acceso directo al modelo; demuestran ataques contra Bing Chat basado en GPT-4 y otras aplicaciones (robo de datos, manipulación de la funcionalidad, contaminación del ecosistema de información) y señalan que faltan mitigaciones eficaces.
+- **Limitaciones:** Demostraciones de 2023 sobre sistemas que han cambiado; no mide la frecuencia real de ataques.
+- **Nivel:** B. **Consulta:** 2026-12-22.
+
+### S230 — Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016 (Reglamento general de protección de datos)
+- **Autores:** Parlamento Europeo y Consejo de la UE
+- **Organización:** Agencia Española de Protección de Datos (versión consolidada no oficial)
+- **Fecha:** 2016-04-27
+- **URL:** https://www.aepd.es/documento/reglamento-ue-2016-679-consolidado.pdf
+- **Respalda:** Los datos personales deben ser adecuados, pertinentes y limitados a lo necesario para sus fines (considerando 39, minimización); protección de datos desde el diseño y por defecto (considerando 78); el tratamiento por un encargado debe regirse por un contrato u otro acto jurídico (considerando 81); medidas de seguridad como el cifrado (considerando 83).
+- **Limitaciones:** Versión consolidada no oficial; la referencia jurídica es el texto publicado en el DOUE; este curso no ofrece asesoramiento jurídico.
+- **Nivel:** A. **Consulta:** 2026-12-22.
+
+### S231 — Schedule Trigger node documentation
+- **Autores:** n8n
+- **Organización:** n8n Docs
+- **Fecha:** Sin fecha visible (consulta 2026-12-22)
+- **URL:** https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/
+- **Respalda:** El nodo inicia flujos a intervalos fijos (segundos a meses) o con expresiones cron; el flujo debe guardarse y publicarse para ejecutarse; usa la zona horaria del flujo o de la instancia; la versión 1.4 permite decidir qué hacer con las ejecuciones perdidas durante caídas.
+- **Limitaciones:** Documentación de producto; las opciones varían según la versión de n8n.
+- **Nivel:** A. **Consulta:** 2026-12-22.
+
+### S232 — Data stores
+- **Autores:** Make
+- **Organización:** Make Help Center
+- **Fecha:** Sin fecha visible (consulta 2026-12-22)
+- **URL:** https://help.make.com/l6du-data-stores
+- **Respalda:** Los data stores guardan datos de un escenario o los pasan entre escenarios y ejecuciones, «similar a una base de datos sencilla»; se definen con una estructura de datos; el espacio depende de las operaciones del plan (1 MB por cada 1.000 operaciones, 1 MB en el plan gratuito); renombrar un campo deja inaccesibles sus datos y los registros borrados no se pueden recuperar.
+- **Limitaciones:** Documentación de producto; límites sujetos a cambios de plan.
+- **Nivel:** A. **Consulta:** 2026-12-22.
+
+### S233 — Brand Radar: AI responses (API v3) · Limits and consumption
+- **Autores:** Ahrefs
+- **Organización:** Ahrefs API Docs
+- **Fecha:** Sin fecha visible (consulta 2026-12-22)
+- **URL:** https://docs.ahrefs.com/api/reference/brand-radar/get-ai-responses
+- **Respalda:** El endpoint devuelve prompts y respuestas de IA que mencionan una marca o sus competidores, con fuentes citadas, para fuentes de datos como chatgpt, google_ai_overviews, google_ai_mode, gemini, perplexity, copilot, claude, meta o grok; con prompts propios no consume unidades, pero requiere complementos de pago; cada petición facturable cuesta como mínimo 50 unidades (docs.ahrefs.com/api/docs/limits-consumption).
+- **Limitaciones:** Documentación de un proveedor comercial; la versión GET está marcada como obsoleta en favor de POST; la metodología de su índice de prompts se describe en S211.
+- **Nivel:** A. **Consulta:** 2026-12-22.
+
+### S234 — Semrush API: introduction
+- **Autores:** Semrush
+- **Organización:** Semrush Developer
+- **Fecha:** 2026-11-20 (última actualización)
+- **URL:** https://developer.semrush.com/api/basics/introduction/
+- **Respalda:** La API estándar (SEO y Projects) es un complemento de la suscripción Business con unidades de API compradas aparte; cada petición consume unidades según el endpoint; se autentica con clave de API; existen versiones v3 y v4 según el producto.
+- **Limitaciones:** Documentación de un proveedor comercial; precios y límites cambian.
+- **Nivel:** A. **Consulta:** 2026-12-22.
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.

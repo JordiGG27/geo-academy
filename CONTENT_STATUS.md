@@ -51,7 +51,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M14. Análisis de competencia GEO | 4 | 4 | Publicada | Completo |
 | M15. Medición y analítica GEO | 8 | 8 | Publicada | Completo |
 | M16. Automatización, APIs y MCP | 7 | 0 | Planificada | Planificado |
-| M17. Investigación científica y experimentación | 6 | 0 | Planificada | Planificado |
+| M17. Investigación científica y experimentación | 6 | 6 | Publicada | Completo |
 | M18. Auditoría GEO profesional | 8 | 0 | Planificada | Planificado |
 | M19. Comercialización de servicios GEO | 6 | 0 | Planificada | Planificado |
 | M20. Proyecto final | 7 | 0 | Planificada | Planificado |
@@ -224,13 +224,13 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 16.7 | Seguridad, protección de datos y prompt injection | 30 min | — | Planificada | No | 0/26 | — |
 | M16-EV | Evaluación del módulo 16 | 24 min | Sí | Planificada | No | — | — |
 | **M17** | **Investigación científica y experimentación** | | | | | | |
-| 17.1 | Lectura crítica de la investigación sobre GEO | 45 min | — | Planificada | No | 0/26 | — |
-| 17.2 | Diseño experimental: hipótesis, variables y grupos de control | 45 min | — | Planificada | No | 0/26 | — |
-| 17.3 | Estadística aplicada: tamaño de muestra, significación y repetibilidad | 55 min | Sí | Planificada | No | 0/26 | — |
-| 17.4 | Sesgos, factores de confusión, correlación y causalidad; límites de los benchmarks | 40 min | — | Planificada | No | 0/26 | — |
-| 17.5 | Catálogo de experimentos GEO | 45 min | — | Planificada | No | 0/26 | — |
-| 17.6 | Laboratorio: diseñador de experimentos | 35 min | Sí | Planificada | No | 0/26 | — |
-| M17-EV | Evaluación del módulo 17 | 30 min | Sí | Planificada | No | — | — |
+| 17.1 | Lectura crítica de la investigación sobre GEO | 45 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 17.2 | Diseño experimental: hipótesis, variables y grupos de control | 45 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 17.3 | Estadística aplicada: tamaño de muestra, significación y repetibilidad | 55 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 17.4 | Sesgos, factores de confusión, correlación y causalidad; límites de los benchmarks | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 17.5 | Catálogo de experimentos GEO | 45 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 17.6 | Laboratorio: diseñador de experimentos | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| M17-EV | Evaluación del módulo 17 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M18** | **Auditoría GEO profesional** | | | | | | |
 | 18.1 | Metodología y fases; análisis del negocio, objetivos y público | 40 min | — | Planificada | No | 0/26 | — |
 | 18.2 | Universo de prompts, visibilidad inicial y análisis de plataformas | 40 min | — | Planificada | No | 0/26 | — |
