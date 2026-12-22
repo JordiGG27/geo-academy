@@ -12,7 +12,8 @@ Mismo entorno local que la 2.0.0.
 - `node tests/sim_tests.cjs`: 46 de 46.
 - Contenido comparado con la 1.1.0, sin contar el nombre de la academia: 158 lecciones, 25 exámenes, 187 términos, 237 fuentes y 17 plantillas sin diferencias.
 - Revisión visual de portada, panel, lección, cuenta, «Sobre mí», diplomas y PDF, en claro, oscuro y 390 px.
-- No probado: Safari, Firefox, dispositivos reales, impresión en papel ni lectores de pantalla.
+- **Publicación en https://geo.jordigomez.es** (12 de 12 por HTTP): 349 archivos idénticos a `dist/`, `noindex` y cabeceras presentes, `geo-config.php` y `api/diplomas.php` no muestran nada, y con una cuenta de prueba ya eliminada: registro, diploma denegado sin requisitos, emitido al cumplirlos, verificado sin sesión, visible desde otra sesión y anulado al borrar la cuenta. Las cuentas anteriores no se han tocado. Copia de la 2.0.0 guardada antes de publicar.
+- No probado: el diploma en un navegador real contra la web publicada, Safari, Firefox, dispositivos reales, impresión en papel ni lectores de pantalla.
 
 ## 2026-12-22: versión 2.0.0 (cuentas, progreso y rediseño)
 
