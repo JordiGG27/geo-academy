@@ -1,0 +1,317 @@
+{
+ "id": "l18-3",
+ "title": "Evaluación de la lección 18.3",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "Según RFC 9309, si existe un grupo «User-agent: OAI-SearchBot», ¿se le aplican las reglas de «User-agent: *»?",
+   "options": [
+    {
+     "id": "a",
+     "text": "No: sigue solo su grupo propio.",
+     "correct": true,
+     "why": "S086."
+    },
+    {
+     "id": "b",
+     "text": "Sí, se suman.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "c",
+     "text": "Solo las de Disallow.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "Depende del orden.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "S086.",
+   "concepts": [
+    "robots-txt"
+   ],
+   "lessons": [
+    "18.3"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "En el fragmento, ¿para qué agente está permitido /buscar?q=atex?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Solo para OAI-SearchBot.",
+     "correct": true,
+     "why": "Su grupo propio no bloquea /buscar."
+    },
+    {
+     "id": "b",
+     "text": "Para todos.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "c",
+     "text": "Para Googlebot.",
+     "correct": false,
+     "why": "Bloqueado por el grupo *."
+    },
+    {
+     "id": "d",
+     "text": "Para GPTBot.",
+     "correct": false,
+     "why": "Bloqueado todo."
+    }
+   ],
+   "explanation": "Fragmento.",
+   "concepts": [
+    "robots-txt"
+   ],
+   "lessons": [
+    "18.3"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q3",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "Bloquear GPTBot, ¿impide aparecer en las búsquedas de ChatGPT?",
+   "options": [
+    {
+     "id": "a",
+     "text": "No: la búsqueda usa OAI-SearchBot, que se controla por separado.",
+     "correct": true,
+     "why": "S002."
+    },
+    {
+     "id": "b",
+     "text": "Sí.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "c",
+     "text": "Solo en móvil.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "Depende del idioma.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "S002.",
+   "concepts": [
+    "rastreador-ia"
+   ],
+   "lessons": [
+    "18.3"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada situación con su tipo de conclusión.",
+   "pairs": [
+    {
+     "left": "robots.txt bloquea el bot y no hay peticiones en registros",
+     "right": "Confirmado"
+    },
+    {
+     "left": "El WAF podría bloquear agentes desconocidos",
+     "right": "Riesgo"
+    },
+    {
+     "left": "Mejorar Core Web Vitals",
+     "right": "Recomendación sin efecto GEO probado"
+    }
+   ],
+   "explanation": "Lección 18.3.",
+   "concepts": [
+    "registro-acceso"
+   ],
+   "lessons": [
+    "18.3"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "La configuración de robots.txt basta como evidencia de que un bot accede a las páginas.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": true,
+     "why": "Correcto: se confirma con registros; puede haber bloqueos en otras capas."
+    }
+   ],
+   "explanation": "Lección 18.3.",
+   "concepts": [
+    "registro-acceso"
+   ],
+   "lessons": [
+    "18.3"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Caso práctico",
+   "prompt": "Las tablas de especificaciones se cargan con JavaScript tras una interacción. ¿Qué riesgo hay?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Agentes que no renderizan o no interactúan no verán ese contenido.",
+     "correct": true,
+     "why": "5.5."
+    },
+    {
+     "id": "b",
+     "text": "Ninguno.",
+     "correct": false,
+     "why": "Sí."
+    },
+    {
+     "id": "c",
+     "text": "Que la página pese menos.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "Que Google la penalice siempre.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "Lección 18.3.",
+   "concepts": [
+    "renderizado-js"
+   ],
+   "lessons": [
+    "18.3"
+   ],
+   "kind": "case"
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué URL se revisan en detalle en la fase técnica?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Plantillas y URL consultadas o citadas en la línea base.",
+     "correct": true,
+     "why": "Lección."
+    },
+    {
+     "id": "b",
+     "text": "Todas a mano.",
+     "correct": false,
+     "why": "Inviable."
+    },
+    {
+     "id": "c",
+     "text": "Solo la portada.",
+     "correct": false,
+     "why": "Insuficiente."
+    },
+    {
+     "id": "d",
+     "text": "Las de la competencia.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "Lección 18.3.",
+   "concepts": [
+    "registro-acceso"
+   ],
+   "lessons": [
+    "18.3"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Detecta el error",
+   "prompt": "Un auditor afirma que mejorar la velocidad aumentará la citación en IA. ¿Error?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Atribuir efecto GEO sin evidencia; se recomienda por SEO y experiencia de usuario.",
+     "correct": true,
+     "why": "Lección."
+    },
+    {
+     "id": "b",
+     "text": "Ninguno.",
+     "correct": false,
+     "why": "Sí."
+    },
+    {
+     "id": "c",
+     "text": "Que la velocidad no importa nunca.",
+     "correct": false,
+     "why": "Importa para usuarios."
+    },
+    {
+     "id": "d",
+     "text": "Que debería decir llms.txt.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "Lección 18.3.",
+   "concepts": [
+    "core-web-vitals"
+   ],
+   "lessons": [
+    "18.3"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "En 80–120 palabras, redacta el hallazgo confirmado del bloqueo de OAI-SearchBot en las fichas.",
+   "model": "H01 · Técnico · Confirmado. Problema: OAI-SearchBot no puede rastrear /fichas/ porque su grupo propio en robots.txt incluye Disallow: /fichas/, y al tener grupo propio no hereda las reglas generales. Evidencia: robots.txt analizado por agente y URL; ninguna petición del bot a fichas en 30 días de registros verificados. Alcance: 140 fichas. Impacto GEO y comercial altos; confianza alta; esfuerzo bajo. Solución: eliminar esa línea. Validación: peticiones del bot a 7 días y citas de fichas en la siguiente medición.",
+   "rubric": [
+    "Problema y causa",
+    "Evidencia doble",
+    "Impacto, confianza y esfuerzo",
+    "Solución y validación"
+   ],
+   "explanation": "Lección 18.3.",
+   "concepts": [
+    "robots-txt"
+   ],
+   "lessons": [
+    "18.3"
+   ]
+  }
+ ]
+}

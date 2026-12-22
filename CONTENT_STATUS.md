@@ -52,7 +52,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M15. Medición y analítica GEO | 8 | 8 | Publicada | Completo |
 | M16. Automatización, APIs y MCP | 7 | 7 | Publicada | Completo |
 | M17. Investigación científica y experimentación | 6 | 6 | Publicada | Completo |
-| M18. Auditoría GEO profesional | 8 | 0 | Planificada | Planificado |
+| M18. Auditoría GEO profesional | 8 | 8 | Publicada | Completo |
 | M19. Comercialización de servicios GEO | 6 | 0 | Planificada | Planificado |
 | M20. Proyecto final | 7 | 0 | Planificada | Planificado |
 
@@ -232,15 +232,15 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 17.6 | Laboratorio: diseñador de experimentos | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | M17-EV | Evaluación del módulo 17 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M18** | **Auditoría GEO profesional** | | | | | | |
-| 18.1 | Metodología y fases; análisis del negocio, objetivos y público | 40 min | — | Planificada | No | 0/26 | — |
-| 18.2 | Universo de prompts, visibilidad inicial y análisis de plataformas | 40 min | — | Planificada | No | 0/26 | — |
-| 18.3 | SEO técnico y accesibilidad para crawlers | 40 min | — | Planificada | No | 0/26 | — |
-| 18.4 | Contenidos, semántica, entidades y datos estructurados | 40 min | — | Planificada | No | 0/26 | — |
-| 18.5 | Autoridad externa, reputación, presencia local y analítica | 35 min | — | Planificada | No | 0/26 | — |
-| 18.6 | Registro de hallazgos: confirmados, oportunidades e hipótesis | 35 min | Sí | Planificada | No | 0/26 | — |
-| 18.7 | Priorización, roadmap, KPIs y validación | 35 min | — | Planificada | No | 0/26 | — |
-| 18.8 | Auditoría de ejemplo completa | 35 min | — | Planificada | No | 0/26 | — |
-| M18-EV | Evaluación del módulo 18 | 30 min | Sí | Planificada | No | — | — |
+| 18.1 | Metodología y fases; análisis del negocio, objetivos y público | 40 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 18.2 | Universo de prompts, visibilidad inicial y análisis de plataformas | 40 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 18.3 | SEO técnico y accesibilidad para crawlers | 40 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 18.4 | Contenidos, semántica, entidades y datos estructurados | 40 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 18.5 | Autoridad externa, reputación, presencia local y analítica | 35 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 18.6 | Registro de hallazgos: confirmados, oportunidades e hipótesis | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-22 |
+| 18.7 | Priorización, roadmap, KPIs y validación | 35 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 18.8 | Auditoría de ejemplo completa | 35 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| M18-EV | Evaluación del módulo 18 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M19** | **Comercialización de servicios GEO** | | | | | | |
 | 19.1 | Definición del servicio, alcance e integración con SEO | 30 min | — | Planificada | No | 0/26 | — |
 | 19.2 | Tres modalidades: auditoría inicial, servicio recurrente y SEO+GEO avanzado | 35 min | — | Planificada | No | 0/26 | — |

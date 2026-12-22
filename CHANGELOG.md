@@ -1,7 +1,10 @@
 # CHANGELOG.md
 
-## [Sin publicar] — Bloque 4 en curso
+## [Sin publicar] — Bloques 4 y 5 en curso
 ### Añadido
+- Módulo 18 completo: lecciones 18.1–18.8 (fases y descubrimiento, línea base con intervalos, fase técnica con robots.txt por agente y registros, contenido, entidad y JSON-LD, autoridad, NAP y analítica, registro de hallazgos confirmados, oportunidades e hipótesis, priorización, roadmap 30/60/90 y KPIs, auditoría completa de una empresa ficticia) con las 26 secciones, fragmentos de código ejecutados y 8 bancos de preguntas; examen del módulo 18.
+- Simulador «Registro de hallazgos de auditoría» (fichas con prioridad impacto × confianza / esfuerzo, avisos de incoherencia, exportación CSV y Markdown). Ocho diagramas (`diagrams_m18.py`) y 3 términos de glosario nuevos (187).
+- Fuentes S235–S237 (guías de Google para contratar SEO y sobre servicios SEO/GEO de terceros, Operation AI Comply de la FTC).
 - Módulo 16 completo: lecciones 16.1–16.7 (arquitectura de monitorización, APIs de modelos con búsqueda, APIs de Search Console con ámbito generativeAi, GA4, Ahrefs, Semrush y WordPress, MCP y agentes, pipeline de extracción y clasificación, almacenamiento, series y alertas con n8n y Make, seguridad, RGPD e inyección de instrucciones) con las 26 secciones, fragmentos de código ejecutados (sin llamadas externas) y 7 bancos de preguntas; examen del módulo 16.
 - Simulador «Extractor de menciones y citas». Componentes interactivos «¿Automatizar, automatizar con revisión o mantener manual?» y «¿Qué riesgo tiene esta práctica?». Siete diagramas (`diagrams_m16.py`) y 9 términos de glosario nuevos (184).
 - Evaluación acumulativa del Bloque 4 (M14–M17, 16 preguntas, 30 min).

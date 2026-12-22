@@ -4298,5 +4298,61 @@
   "sources": [
    "S230"
   ]
+ },
+ {
+  "id": "hallazgo-auditoria",
+  "term": "Hallazgo de auditoría",
+  "en": "Audit finding",
+  "aliases": [],
+  "simple": "Problema u oportunidad documentado en una ficha con evidencia, impacto, confianza, solución, esfuerzo, responsable y forma de validarlo.",
+  "technical": "En GEO se distinguen tres tipos: confirmado (verificado con evidencia directa), oportunidad (carencia observada con efecto plausible) e hipótesis (idea con poca evidencia, que se prueba con un experimento). La prioridad se calcula con una fórmula explícita y se revisa.",
+  "example": "H01 · Confirmado · OAI-SearchBot bloqueado en /fichas/ · evidencia: robots.txt y registros · prioridad 9,0.",
+  "application": "No mezcles tipos: el cliente debe saber qué está roto, qué podría mejorar y qué hay que probar.",
+  "related": [
+   "nivel-confianza",
+   "kpi"
+  ],
+  "lessons": [
+   "18.6",
+   "18.7",
+   "18.8"
+  ],
+  "sources": []
+ },
+ {
+  "id": "nivel-confianza",
+  "term": "Confianza de un hallazgo",
+  "en": "Finding confidence",
+  "aliases": [],
+  "simple": "Grado de certeza de que corregir un hallazgo tendrá el impacto previsto, puntuado por separado del impacto.",
+  "technical": "Se expresa en una escala con definiciones escritas (por ejemplo, 3 = barrera confirmada cuya corrección elimina la causa; 1 = hipótesis sin evidencia directa). Separarla del impacto evita ocultar el riesgo de las acciones con efecto incierto.",
+  "example": "Entrar en un medio sectorial: impacto 3, confianza 2; corregir un teléfono: impacto 1, confianza 3.",
+  "application": "Una hipótesis no debería puntuarse con confianza alta hasta validarla con un experimento.",
+  "related": [
+   "hallazgo-auditoria"
+  ],
+  "lessons": [
+   "18.6"
+  ],
+  "sources": []
+ },
+ {
+  "id": "kpi",
+  "term": "KPI",
+  "en": "Key Performance Indicator",
+  "aliases": [],
+  "simple": "Indicador elegido para seguir si un plan avanza hacia su objetivo.",
+  "technical": "En GEO se distinguen KPIs de resultado (tasas de mención o citación por tema y plataforma, tráfico y eventos clave desde asistentes), de actividad (hallazgos corregidos y validados) y de salud (peticiones de bots, JSON-LD válido). Los de resultado se fijan con línea base, intervalo y criterio de cambio.",
+  "example": "Tasa de mención en ATEX en ChatGPT: 22,8 % (IC 17,3–29,4 %); se considera cambio si el nuevo intervalo no se solapa.",
+  "application": "Declara de antemano los KPIs principales para no buscar a posteriori el que haya mejorado.",
+  "related": [
+   "hallazgo-auditoria",
+   "intervalo-wilson"
+  ],
+  "lessons": [
+   "18.7",
+   "19.6"
+  ],
+  "sources": []
  }
 ]

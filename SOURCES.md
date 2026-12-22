@@ -2144,6 +2144,35 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** Documentación de un proveedor comercial; precios y límites cambian.
 - **Nivel:** A. **Consulta:** 2026-12-22.
 
+### Añadidas para el módulo 19
+
+### S235 — Do you need an SEO?
+- **Autores:** Google Search Central
+- **Organización:** Google
+- **Fecha:** 2026-06-05 (última actualización)
+- **URL:** https://developers.google.com/search/docs/fundamentals/do-i-need-seo
+- **Respalda:** «Nadie puede garantizar un primer puesto en Google»; si un proveedor garantiza el primer puesto, hay que buscar a otro; recomienda preguntar por ejemplos de trabajo previo, qué resultados espera y en qué plazo y cómo mide el éxito; desconfiar de quien no explica lo que hará, de herramientas que dicen estar aprobadas por Google y comprobar que los consejos sobre experiencias de IA coinciden con la guía oficial de Google.
+- **Limitaciones:** Guía de Google para contratar SEO; no trata de precios ni de otros motores.
+- **Nivel:** A. **Consulta:** 2026-12-22.
+
+### S236 — Google Search's guidance on using third-party SEO tools, services, and advice
+- **Autores:** Google Search Central
+- **Organización:** Google
+- **Fecha:** Sin fecha visible (consulta 2026-12-22)
+- **URL:** https://developers.google.com/search/docs/fundamentals/third-party-seo
+- **Respalda:** Usar un servicio o herramienta no garantiza el éxito en el ranking y no pueden garantizar el rendimiento; menciona expresamente servicios que prometen mejoras en experiencias de IA (también llamados herramientas «AEO» o «GEO»); algunos consejos malinterpretan o atribuyen a Google afirmaciones sobre cómo funcionan sus sistemas; Google no evalúa servicios de terceros, por lo que hay que desconfiar de quien diga estar «aprobado» por Google Search.
+- **Limitaciones:** Guía general; no evalúa proveedores concretos.
+- **Nivel:** A. **Consulta:** 2026-12-22.
+
+### S237 — FTC Announces Crackdown on Deceptive AI Claims and Schemes
+- **Autores:** Federal Trade Commission
+- **Organización:** FTC (EE. UU.)
+- **Fecha:** 2024-09-25
+- **URL:** https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes
+- **Respalda:** La FTC anunció cinco actuaciones contra afirmaciones engañosas relacionadas con IA; su presidenta declaró que «no hay exención por IA» en las leyes vigentes; entre los casos, un servicio que se anunciaba como «abogado robot» sin pruebas que lo respaldaran y esquemas que prometían ingresos con herramientas de IA.
+- **Limitaciones:** Jurisdicción de EE. UU.; ilustra el riesgo de las promesas sin respaldo, no es normativa española.
+- **Nivel:** A. **Consulta:** 2026-12-22.
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.

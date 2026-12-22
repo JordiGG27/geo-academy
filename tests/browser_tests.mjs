@@ -12,7 +12,7 @@ const results = []; let failed = 0;
 function ok(name, cond, detail = "") { results.push(`${cond ? "PASA" : "FALLA"} · ${name}${detail ? " · " + detail : ""}`); if (!cond) failed++; }
 
 const LESSON = "modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/";
-const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "simuladores/jsonld/", "simuladores/jsonld-grafo/", "simuladores/jsonld-validador/", "simuladores/universo/", "simuladores/priorizacion/", "simuladores/fragmentos/", "simuladores/offpage/", "simuladores/metricas/", "simuladores/share-of-voice/", "simuladores/laboratorio/", "simuladores/referentes/", "simuladores/dashboard/", "simuladores/competidores/", "simuladores/experimentos/", "simuladores/extractor/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
+const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "simuladores/jsonld/", "simuladores/jsonld-grafo/", "simuladores/jsonld-validador/", "simuladores/universo/", "simuladores/priorizacion/", "simuladores/fragmentos/", "simuladores/offpage/", "simuladores/metricas/", "simuladores/share-of-voice/", "simuladores/laboratorio/", "simuladores/referentes/", "simuladores/dashboard/", "simuladores/competidores/", "simuladores/experimentos/", "simuladores/extractor/", "simuladores/hallazgos/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
 // Descubrir lecciones y exámenes publicados
 const QUIZ_PAGES = [];
 if (DIST) {
@@ -395,6 +395,14 @@ ok("Diseñador de experimentos: muestra, semanas, Bonferroni, ficha y diferencia
 let r16 = await m3("extractor", () => { const X = window.GeoExtractor, r = X.process(X.EXAMPLE_DICT, X.EXAMPLE_RESP);
   return [r.records.map(x => x.brands.join("+") + ">" + (x.recommended || "-")).join(), r.records.map(x => x.sources.map(s => s.type[0]).join("")).join(), r.records.map(x => x.review.length).join(""), X.parseDict("sin formato").errors.length, document.querySelectorAll('.sim-mount[data-sim="extractor"] tbody tr').length, X.toRows(r.records).split("\n")[0]]; });
 ok("Extractor de menciones: alias, orden, recomendación, tipos de fuente, revisión y filas", JSON.stringify(r16) === '["Delta+Ejemplo>Delta,Ejemplo+Norte>Ejemplo,Ejemplo>-,Delta+Norte>Delta","ct,pt,,c","0011",1,4,"P1 | chatgpt | Delta, Ejemplo | valvulas-delta.example, revista-industria.example | Delta"]', JSON.stringify(r16));
+let r18 = await m3("hallazgos", () => { const H = window.GeoHallazgos, r = H.ranked(H.EXAMPLE), mount = document.querySelector('.sim-mount[data-sim="hallazgos"]');
+  const pr = r.map(h => h.prioridad).join(","), w = H.warnings({ tipo: "Hipótesis", problema: "x", evidencia: "", validacion: "", impacto: 2, confianza: 3, esfuerzo: 1 }).length;
+  const csv = H.toCSV(H.EXAMPLE).split("\n")[0].includes(";"), rows0 = mount.querySelectorAll("tbody tr").length;
+  mount.querySelector('input[id$="-problema"]').value = "Prueba"; mount.querySelector('button[id$="-add"]').click();
+  const rows1 = mount.querySelectorAll("tbody tr").length; mount.querySelector('button[id$="-clear"]').click();
+  return [pr, w, csv, rows0, rows1, mount.querySelectorAll("tbody tr").length]; });
+ok("Registro de hallazgos: prioridades, avisos, CSV y alta/vaciado", JSON.stringify(r18) === '["9,6,3,2,2,1",2,true,6,7,0]', JSON.stringify(r18));
+
 // 6. Sin almacenamiento ni cookies
 const writes = await page.evaluate(() => window.__storageWrites);
 const ls = await page.evaluate(() => localStorage.length + sessionStorage.length);
