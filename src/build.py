@@ -18,6 +18,7 @@ from pathlib import Path
 
 import markdown
 import yaml
+from markupsafe import Markup
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from pygments.formatters import HtmlFormatter
 
@@ -398,6 +399,7 @@ def main() -> int:
                       trim_blocks=True, lstrip_blocks=True)
     env.globals.update(fmt_minutes=fmt_minutes, hours=hours, icon=icon)
     env.filters["md"] = lambda t: t
+    env.filters["cites"] = lambda t, root: Markup(link_cites(html.escape(t or ""), s.sources, root))
     sprite = (STATIC / "assets" / "icons" / "sprite.svg").read_text(encoding="utf-8")
 
     # CSS de resaltado de código (claro + oscuro). Estilos elegidos por contraste ≥ 4,5:1 sobre el fondo de código
@@ -449,6 +451,8 @@ def main() -> int:
             for x in e.get("fuentes", []):
                 if x not in s.sources:
                     warn(f"Fuente inexistente {x} en {l['code']}")
+            if e["nivel"] in ("A", "B") and not e.get("fuentes"):
+                warn(f"Lección {l['code']}: afirmación de nivel {e['nivel']} sin fuente: {e['afirmacion'][:60]}")
         srcs = []
         for x in fm.get("fuentes", []):
             if x in s.sources:
@@ -568,8 +572,26 @@ def load_quiz(qid: str, r: Renderer, s: Site) -> dict | None:
     return load_quiz_data(json.loads(p.read_text(encoding="utf-8")), r, s)
 
 
+MIN_EXPLANATION_WORDS = 12
+
+
+def check_question(quiz_id: str, item: dict) -> None:
+    """Avisa de preguntas sin explicación suficiente o con la respuesta correcta delatada por su longitud."""
+    if item["type"] == "open":
+        return
+    where = f"Pregunta {quiz_id}/{item['id']}"
+    if len(item.get("explanation", "").split()) < MIN_EXPLANATION_WORDS:
+        warn(f"{where}: explicación de menos de {MIN_EXPLANATION_WORDS} palabras")
+    if item["type"] == "single":
+        right = max(len(o["text"]) for o in item["options"] if o.get("correct"))
+        wrong = max(len(o["text"]) for o in item["options"] if not o.get("correct"))
+        if right > 1.25 * wrong + 6:
+            warn(f"{where}: la opción correcta destaca por su longitud ({right} frente a {wrong} caracteres)")
+
+
 def load_quiz_data(q: dict, r: Renderer, s: Site) -> dict:
     for item in q["questions"]:
+        check_question(q["id"], item)
         for c in item.get("concepts", []):
             if c not in s.glossary:
                 warn(f"Concepto sin glosario en pregunta {q['id']}/{item['id']}: {c}")

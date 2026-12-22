@@ -875,6 +875,44 @@
 <li><strong>Contextos mezclados.</strong> Ubicación, idioma o cuenta distintos cambian la probabilidad (15.4).</li>
 </ul>
 <p>Por eso se ejecuta en sesiones limpias, en un intervalo de fechas corto y con el contexto documentado, y se interpreta el intervalo como una aproximación optimista.</p>
+<h3 id="cuando-repeticiones-comparten-prompt">Cuando las repeticiones comparten prompt</h3>
+<p>Las repeticiones de un mismo prompt se parecen entre sí más que las de prompts distintos: si una pregunta favorece a la marca, saldrá en casi todas sus repeticiones. En estadística se llama <strong>muestreo por conglomerados</strong>, y su consecuencia es que 120 ejecuciones aportan menos información que 120 respuestas independientes.</p>
+<p>El ajuste habitual es el <strong>efecto de diseño</strong>: deff = 1 + (m − 1) × ρ, donde m son las repeticiones por prompt y ρ (la correlación intraclase) indica cuánto se parecen, de 0 (nada) a 1 (idénticas). La muestra efectiva es n / deff.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Diseño (120 ejecuciones)</th>
+<th>ρ</th>
+<th>deff</th>
+<th>Muestra efectiva</th>
+<th>Margen con p = 50 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40 prompts × 3</td>
+<td>0</td>
+<td>1,0</td>
+<td>120</td>
+<td>±8,9 puntos</td>
+</tr>
+<tr>
+<td>40 prompts × 3</td>
+<td>0,5</td>
+<td>2,0</td>
+<td>60</td>
+<td>±12,7 puntos</td>
+</tr>
+<tr>
+<td>12 prompts × 10</td>
+<td>0,5</td>
+<td>5,5</td>
+<td>22</td>
+<td>±21,0 puntos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los valores de ρ son ilustrativos: no conocemos ninguno publicado para asistentes, y hay que estimarlo con los datos del propio proyecto. La lectura práctica no depende del valor exacto: <strong>a igualdad de ejecuciones, más prompts distintos informan más que más repeticiones</strong>. En esta formación los intervalos se calculan sin este ajuste para mantener la aritmética sencilla, así que debes leerlos como el margen mínimo.</p>
 <h3 id="muestreo-estratificado">Muestreo estratificado</h3>
 <p>Si la batería está estratificada por tema o intención (<a class="term" href="../../../glosario/#muestreo-estratificado" data-term="muestreo-estratificado">muestreo estratificado</a>, <a class="cite" href="../../../biblioteca/#S160" title="NIST/SEMATECH e-Handbook of Statistical Methods: Glossary">NIST/SEMATECH, glosario de estadística</a>), la tasa global se calcula ponderando cada estrato por su peso en el universo, no por el número de prompts que se eligieron de cada uno. Si se sobrerrepresentó un tema para estudiarlo, sin ponderar se sesga la media.</p>
 <h2 id="diagramas-visualizaciones">Diagramas y visualizaciones</h2>
@@ -1152,7 +1190,7 @@ Diferencia +10.0 puntos; z = 1.58; p = 0.114 -&gt; no concluyente al 5 %
 <li><a href="#introduccion">Introducción</a>
     </li><li><a href="#desarrollo-teorico">Desarrollo teórico</a>
 <ol><li><a href="#hace-falta-intervalo">Por qué hace falta un intervalo</a></li><li><a href="#intervalo-wilson">El intervalo de Wilson</a></li><li><a href="#cuantas-ejecuciones-hacen-falta">Cuántas ejecuciones hacen falta</a></li><li><a href="#repeticiones-prompts">Repeticiones frente a prompts</a></li></ol>    </li><li><a href="#explicacion-tecnica-avanzada">Explicación técnica avanzada</a>
-<ol><li><a href="#comparar-dos-periodos">Comparar dos periodos</a></li><li><a href="#supuestos-pueden-fallar">Supuestos que pueden fallar</a></li><li><a href="#muestreo-estratificado">Muestreo estratificado</a></li></ol>    </li><li><a href="#diagramas-visualizaciones">Diagramas y visualizaciones</a>
+<ol><li><a href="#comparar-dos-periodos">Comparar dos periodos</a></li><li><a href="#supuestos-pueden-fallar">Supuestos que pueden fallar</a></li><li><a href="#cuando-repeticiones-comparten-prompt">Cuando las repeticiones comparten prompt</a></li><li><a href="#muestreo-estratificado">Muestreo estratificado</a></li></ol>    </li><li><a href="#diagramas-visualizaciones">Diagramas y visualizaciones</a>
     </li><li><a href="#ejemplos">Ejemplos</a>
     </li><li><a href="#aplicaciones-profesionales">Aplicaciones profesionales</a>
     </li><li><a href="#ejemplos-implementacion">Ejemplos de implementación</a>

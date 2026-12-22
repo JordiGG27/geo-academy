@@ -63,7 +63,7 @@
         <thead><tr><th scope="col">Afirmación</th><th scope="col">Nivel</th><th scope="col">Tipo</th><th scope="col">Fuentes</th></tr></thead>
         <tbody>
         {% for e in evidence %}
-          <tr><td>{{ e.claim|safe }}</td><td><span class="evidence-badge ev-{{ e.level }}">{{ e.level }}</span></td><td>{{ e.kind }}</td><td>{% for x in e.src %}<a href="#fuente-{{ x.id }}">{{ x.short or x.id }}</a>{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td></tr>
+          <tr><td>{{ e.claim|safe }}</td><td><span class="evidence-badge ev-{{ e.level }}">{{ e.level }}</span></td><td>{{ e.kind|cites(root) }}</td><td>{% for x in e.src %}<a href="#fuente-{{ x.id }}">{{ x.short or x.id }}</a>{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td></tr>
         {% endfor %}
         </tbody>
       </table>
@@ -76,8 +76,8 @@
       <li id="fuente-{{ x.id }}">
         <p class="src-title"><a href="{{ x.url }}" rel="noopener noreferrer" target="_blank">{{ x.title }}{{ icon('external-link', 'icon icon-xs')|safe }}</a></p>
         <p class="src-meta">{{ x.authors }} · {{ x.organization }} · {{ x.date }} · <span class="evidence-badge ev-{{ x.evidence }}">{{ x.evidence }}</span></p>
-        <p><strong>Respalda:</strong> {{ x.supports }}</p>
-        <p><strong>Limitaciones:</strong> {{ x.limitations }}</p>
+        <p><strong>Respalda:</strong> {{ x.supports|cites(root) }}</p>
+        <p><strong>Limitaciones:</strong> {{ x.limitations|cites(root) }}</p>
         <p class="muted">Consultada el {{ x.accessed }}.</p>
       </li>
       {% endfor %}

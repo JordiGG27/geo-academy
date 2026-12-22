@@ -158,7 +158,7 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Fecha:** 2025-11-04
 - **URL:** https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update
 - **Respalda:** En consultas con AI Overview el CTR orgánico cayó un 61 % (1,76 % → 0,61 %) y el de pago un 68 %. En el tercer trimestre de 2025 las marcas citadas en el AIO tuvieron un CTR orgánico mayor que las no citadas (0,70 % frente a 0,52 %).
-- **Limitaciones:** Agencia; muestra de sus clientes. Solo consultas informacionales. Los propios autores advierten que la citación no prueba causalidad. El artículo contiene alguna cifra inconsistente entre secciones.
+- **Limitaciones:** Agencia; muestra de sus clientes. Solo consultas informacionales. Los propios autores advierten que la citación no prueba causalidad. El artículo contiene alguna cifra inconsistente entre secciones. La caída del 61 % no coincide con el cálculo sobre los porcentajes redondeados que publica (1,76 % → 0,61 % equivale a −65 %).
 - **Nivel:** B (fuente con interés comercial). **Consulta:** 2026-12-21.
 
 ### S018 — 2024 Zero-Click Search Study: For every 1,000 US Google Searches, only 374 clicks go to the Open Web. In the EU, it's 360.

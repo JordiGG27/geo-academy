@@ -39,7 +39,7 @@
     {"id": "c", "text": "≈ 33 %", "correct": false, "why": "Sería si todos tuvieran el mismo logit."},
     {"id": "d", "text": "100 %", "correct": false, "why": "Solo con temperatura 0 (greedy)."}
    ],
-   "explanation": "Softmax: pᵢ = e^{zᵢ} / Σ e^{zⱼ}.",
+   "explanation": "Softmax eleva e a cada logit y divide entre la suma: 7,39 / (7,39 + 2,72 + 1) = 0,665. Un punto de diferencia multiplica la probabilidad por 2,7.",
    "concepts": [
     "temperatura"
    ],
@@ -59,7 +59,7 @@
     {"id": "c", "text": "No cambia.", "correct": false, "why": "La temperatura divide los logits."},
     {"id": "d", "text": "Pasa a 100 %.", "correct": false, "why": "Solo con T = 0."}
    ],
-   "explanation": "T < 1 concentra; T > 1 aplana.",
+   "explanation": "Los logits se dividen entre 0,5 y pasan a ser 4, 2 y 0. Una temperatura menor que 1 agranda las diferencias; mayor que 1, las reduce.",
    "concepts": [
     "temperatura"
    ],
@@ -78,7 +78,7 @@
     {"left": "Ouyang et al. (2022)", "right": "Un modelo pequeño ajustado con preferencias humanas fue preferido a uno base mucho mayor"},
     {"left": "Holtzman et al. (2020)", "right": "El muestreo de núcleo evita la repetición de la decodificación por máxima probabilidad"}
    ],
-   "explanation": "Cada estudio respalda una afirmación concreta, con sus limitaciones.",
+   "explanation": "Cuatro estudios sobre cuatro fases distintas: tokenización, uso del contexto, ajuste posterior y decodificación. Ninguno mide la visibilidad de marcas en motores generativos.",
    "concepts": [
     "tokenizacion",
     "ventana-contexto",
@@ -144,7 +144,7 @@
     {"id": "c", "text": "Las API cobran por token.", "correct": false, "why": "Nivel A."},
     {"id": "d", "text": "Publicar mucho contenido entrena a la IA a favor de la marca.", "correct": true, "why": "No verificable y contradicho por la evidencia de la cola larga."}
    ],
-   "explanation": "Clasificar la evidencia es la competencia transversal del curso.",
+   "explanation": "Las tres convierten un detalle técnico o una costumbre en una promesa de visibilidad. Que las API cobren por token, en cambio, está documentado por los proveedores (A).",
    "concepts": [
     "tokenizacion",
     "atencion",
@@ -227,7 +227,7 @@
     "Se obtienen los logits del siguiente token",
     "Se aplica la estrategia de decodificación y se elige el token"
    ],
-   "explanation": "Integra las lecciones 2.1 a 2.6.",
+   "explanation": "El texto se trocea, se convierte en vectores, pasa por las capas y produce puntuaciones; solo al final se elige una palabra. Todo se repite para la siguiente (2.1 a 2.6).",
    "concepts": [
     "token",
     "embedding",

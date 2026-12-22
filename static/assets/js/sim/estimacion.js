@@ -72,7 +72,7 @@
         res.rows.map(function (r) { return "<tr><td>" + r.label + "</td><td>" + (r.unit ? r.units + " " + (r.units === 1 ? SING[r.unit] : r.unit) : "—") + "</td><td>" + fmt(r.hours) + "</td></tr>"; }).join("") +
         "</tbody></table></div>" +
         '<div class="stat-row"><p><strong>' + fmt(res.subtotal) + " h</strong> subtotal</p><p><strong>" + fmt(res.total) + " h</strong> con " + x.p.contingencia + " % de contingencia</p><p><strong>" + eur(res.cost) + "</strong> ejemplo orientativo</p></div>" +
-        '<p class="small">' + res.executions + " ejecuciones de medición; margen de error por plataforma en el peor caso: ±" + fmt(res.margin) + " puntos (95 %).</p>";
+        '<p class="small">' + res.executions + " ejecuciones de medición; margen de error por plataforma en el peor caso: ±" + fmt(res.margin) + " puntos (95 %, si las ejecuciones fueran independientes; ver lección 15.3).</p>";
       return { res: res, p: x.p };
     }
     mount.addEventListener("input", draw);

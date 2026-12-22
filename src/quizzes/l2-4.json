@@ -32,7 +32,7 @@
     {"left": "v (valor)", "right": "La información que se aporta si se recibe peso"},
     {"left": "√d", "right": "Factor que escala las puntuaciones antes del softmax"}
    ],
-   "explanation": "Attention(Q, K, V) = softmax(QKᵀ/√d)·V.",
+   "explanation": "Se compara la consulta de un token con las claves de los demás, se escala, se convierte en pesos y con ellos se mezclan los valores: softmax(QKᵀ/√d)·V.",
    "concepts": [
     "atencion"
    ],
@@ -52,7 +52,7 @@
     {"id": "c", "text": "1,00", "correct": false, "why": "El softmax nunca da peso 0 a una puntuación finita."},
     {"id": "d", "text": "≈ 0,27", "correct": false, "why": "Es el peso de k₂."}
    ],
-   "explanation": "Softmax convierte puntuaciones en pesos que suman 1.",
+   "explanation": "Las puntuaciones son 1 y 0. Softmax las convierte en 2,718 / 3,718 = 0,73 y 1 / 3,718 = 0,27, que suman 1.",
    "concepts": [
     "atencion"
    ],
@@ -69,7 +69,7 @@
     {"id": "v", "text": "Verdadero", "correct": false, "why": "La máscara causal lo impide."},
     {"id": "f", "text": "Falso", "correct": true, "why": "Solo atiende a los anteriores (y a sí mismo)."}
    ],
-   "explanation": "Al generar, el futuro todavía no existe.",
+   "explanation": "La máscara causal oculta lo que viene después. Tiene sentido: al generar, esas palabras todavía no existen.",
    "concepts": [
     "transformer"
    ],
@@ -88,7 +88,7 @@
     {"id": "c", "text": "Para limitar la longitud de las respuestas.", "correct": false, "why": "No es su función."},
     {"id": "d", "text": "Porque los tokens no tienen embeddings.", "correct": false, "why": "Sí los tienen; la posición se añade a ellos."}
    ],
-   "explanation": "El original usaba codificación sinusoidal; hay muchas variantes posteriores.",
+   "explanation": "Sin ella, dos frases con las mismas palabras en distinto orden serían iguales. El artículo original sumaba una codificación sinusoidal; después han aparecido otras variantes.",
    "concepts": [
     "transformer"
    ],
@@ -107,7 +107,7 @@
     {"id": "c", "text": "Conexiones residuales y normalización.", "correct": true, "why": "Permiten entrenar redes profundas."},
     {"id": "d", "text": "Un índice invertido de la web.", "correct": false, "why": "Eso pertenece a los sistemas de búsqueda, no al modelo."}
    ],
-   "explanation": "Un LLM apila decenas de estas capas.",
+   "explanation": "La atención mezcla información entre tokens, la red feed-forward transforma cada uno y las conexiones residuales permiten apilar muchas capas. El índice de la web está fuera del modelo.",
    "concepts": [
     "transformer"
    ],
@@ -146,7 +146,7 @@
     {"id": "c", "text": "D: especulación", "correct": false, "why": "Tiene una base razonable en el funcionamiento del modelo y en la buena práctica editorial."},
     {"id": "d", "text": "B: evidencia empírica en motores generativos", "correct": false, "why": "No hay estudios que lo midan en motores comerciales."}
    ],
-   "explanation": "Buena práctica editorial + hipótesis GEO razonable.",
+   "explanation": "Encaja con el funcionamiento de la atención y ayuda al lector, pero no se ha medido en motores comerciales. Se recomienda como buena redacción, sin prometer citas.",
    "concepts": [
     "atencion"
    ],

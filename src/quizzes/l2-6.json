@@ -33,7 +33,7 @@
     {"id": "c", "text": "4", "correct": false, "why": "El núcleo se cierra en cuanto alcanza p."},
     {"id": "d", "text": "5", "correct": false, "why": "Solo con p = 1."}
    ],
-   "explanation": "Top-p conserva el menor conjunto que alcanza la probabilidad acumulada p.",
+   "explanation": "Se suma de mayor a menor hasta alcanzar p: 40, 65 y 80. Con el tercero se supera el 75 % y los demás quedan fuera del sorteo.",
    "concepts": [
     "top-p"
    ],
@@ -50,7 +50,7 @@
     {"id": "v", "text": "Verdadero", "correct": true, "why": "Es lo que indica la documentación (consulta 21-12-2026)."},
     {"id": "f", "text": "Falso", "correct": false, "why": "La documentación lo dice expresamente."}
    ],
-   "explanation": "Ni siquiera T = 0 garantiza identidad total.",
+   "explanation": "Reduce la variación del muestreo, no la elimina. En un producto real se añaden además la búsqueda, la memoria y los cambios de versión.",
    "concepts": [
     "temperatura"
    ],
@@ -69,7 +69,7 @@
     {"id": "c", "text": "La memoria o el contexto del usuario.", "correct": true, "why": "Influye en la respuesta."},
     {"id": "d", "text": "Las actualizaciones del modelo o del sistema.", "correct": true, "why": "Cambian sin aviso."}
    ],
-   "explanation": "El muestreo es solo una de varias causas.",
+   "explanation": "El sorteo de palabras es solo una de las causas. También cambian las páginas encontradas, lo que se sabe del usuario y el propio modelo.",
    "concepts": [
     "temperatura"
    ],
@@ -129,7 +129,7 @@
     {"left": "Top-p", "right": "Solo entre los más probables hasta sumar una probabilidad p"},
     {"left": "Temperatura alta", "right": "Aplana la distribución y aumenta la diversidad"}
    ],
-   "explanation": "Holtzman et al. propusieron top-p para evitar repetición e incoherencia.",
+   "explanation": "Las tres primeras limitan entre qué palabras se elige; la temperatura cambia cuánto pesa cada una. Holtzman et al. propusieron top-p para evitar textos repetitivos.",
    "concepts": [
     "top-p",
     "temperatura"

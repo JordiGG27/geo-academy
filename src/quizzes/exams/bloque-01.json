@@ -64,7 +64,7 @@
     {"left": "Temperatura", "right": "Controla cuán concentrada está la distribución de probabilidad del siguiente token"},
     {"left": "Cuota de citas (Bing)", "right": "Porcentaje de citas del sitio sobre todas las citas mostradas para la misma consulta de grounding"}
    ],
-   "explanation": "Un concepto por módulo: M01, M03, M02 y M04.",
+   "explanation": "Las dos primeras actúan antes de generar: el fan-out amplía la búsqueda y BM25 puntúa candidatos. La temperatura actúa al escribir y la cuota mide el resultado (M01 a M04).",
    "concepts": [
     "query-fan-out",
     "bm25",
@@ -91,7 +91,7 @@
     "Los pasajes elegidos entran en el contexto del modelo",
     "El modelo genera la respuesta y atribuye citas"
    ],
-   "explanation": "Une M04 (acceso), M03 (recuperación) y M02 (generación).",
+   "explanation": "Primero el acceso y la indexación (M04), después la recuperación y el orden (M03) y al final la generación (M02). Un fallo en cualquier paso impide la cita.",
    "concepts": [
     "rastreador-ia",
     "rag",
@@ -161,7 +161,7 @@
     {"id": "c", "text": "P1 y P3.", "correct": false, "why": "P3 solo aparece en una lista."},
     {"id": "d", "text": "P4 y P3.", "correct": false, "why": "P3 suma 1/62 ≈ 0,0161."}
    ],
-   "explanation": "RRF premia la presencia consistente en varias listas.",
+   "explanation": "P4 suma 0,03252 y P1, 0,03227. RRF premia aparecer bien colocado en las dos listas; P3 está segundo en una, pero ausente en la otra.",
    "concepts": [
     "rrf",
     "busqueda-hibrida"
@@ -245,7 +245,7 @@
     {"id": "c", "text": "Las páginas con datos estructurados FAQ son citadas con más frecuencia por los motores generativos.", "correct": false, "why": "No hay confirmación oficial; como mucho, hipótesis."},
     {"id": "d", "text": "Añadir estadísticas a un texto aumenta su visibilidad en todos los motores comerciales.", "correct": false, "why": "El estudio GEO lo midió en un motor experimental (nivel B con límites), no en todos los comerciales."}
    ],
-   "explanation": "Separa lo documentado de lo experimental y de lo especulativo.",
+   "explanation": "El nivel A exige que lo diga quien controla el sistema. Las otras dos frases extienden a todos los motores algo que no está confirmado o que solo se midió en un experimento.",
    "concepts": [
     "ai-overviews",
     "geo-bench"
@@ -330,7 +330,7 @@
     {"id": "c", "text": "1.200", "correct": false, "why": "Usa todas las impresiones."},
     {"id": "d", "text": "2.400", "correct": false, "why": "Son los clics totales."}
    ],
-   "explanation": "Es un escenario, no una predicción: se documentan los supuestos (1.4).",
+   "explanation": "Impresiones × proporción con resumen × CTR × reducción. Es un escenario y no una predicción, así que se entrega con sus supuestos a la vista (1.4).",
    "concepts": [
     "ctr",
     "ai-overviews"

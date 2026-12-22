@@ -840,6 +840,15 @@
 </table></div>
 <p>En la plantilla «Negocio local», pensada para un negocio con una sola sede, el propio nodo <code>#organizacion</code> lleva el subtipo (Dentist, LegalService…). Con varias sedes, usa el patrón de la lección 7.3: un nodo <code>#sede</code> por ubicación con <code>parentOrganization</code>.</p>
 <p>Lo importante es que <strong>el mismo nodo tenga siempre el mismo @id</strong> en todas las páginas y que la URL base coincida exactamente (con o sin barra final, con https).</p>
+<aside class="callout callout-pregunta">
+<p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pregunta para reflexionar</span></p>
+<p class="callout-title">Antes de seguir, piensa</p>
+<p>La ficha de producto de una web usa <code>https://ejemplo.example/#organizacion</code> y la página «Quiénes somos» usa <code>https://www.ejemplo.example/#organizacion</code>. ¿Qué ocurre?</p>
+<details class="reveal reveal-respuesta">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Ver respuesta razonada</span></summary>
+<p>Son dos identificadores distintos, porque cambia el subdominio. Un sistema que una los nodos por <code>@id</code> leería dos empresas. Se corrige eligiendo una única URL base, la canónica del sitio, y usándola en todas las plantillas.</p>
+</details>
+</aside>
 <h3 id="comprueba-generador">Qué comprueba el generador</h3>
 <p>Al generar, el bloque pasa por el validador local (lección 7.6): sintaxis, avisos de formato (fechas ISO, URL absolutas, moneda ISO 4217, coma decimal), referencias del grafo y requisitos de Google para Organization (<a class="cite" href="../../../biblioteca/#S119" title="Organization structured data">Google, 2026 (datos estructurados Organization)</a>), Article (<a class="cite" href="../../../biblioteca/#S120" title="Article structured data (author markup best practices)">Google, 2026 (datos estructurados Article: autoría)</a>), ficha de comerciante (<a class="cite" href="../../../biblioteca/#S137" title="Merchant listing (Product, Offer) structured data">Google: fichas de comerciante (merchant listing)</a>), LocalBusiness (<a class="cite" href="../../../biblioteca/#S139" title="Local Business (LocalBusiness) Structured Data">Google: LocalBusiness</a>) y WebSite (<a class="cite" href="../../../biblioteca/#S142" title="Provide a site name to Google Search">Google: nombres de sitio</a>). No comprueba que los datos sean ciertos ni que coincidan con la página (<a class="cite" href="../../../biblioteca/#S133" title="General Structured Data Guidelines">Google: directrices generales de datos estructurados</a>).</p>
 <h2 id="explicacion-tecnica-avanzada">Explicación técnica avanzada</h2>
@@ -1055,7 +1064,6 @@ Organizaciones distintas referenciadas: 1
         <tbody>
           <tr><td>Los requisitos que comprueba el generador (Organization, Article, ficha de comerciante, LocalBusiness y nombre del sitio) son los documentados por Google a fecha de consulta.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial (Google)</td><td><a href="#fuente-S119">Google, 2026 (datos estructurados Organization)</a>, <a href="#fuente-S120">Google, 2026 (datos estructurados Article: autoría)</a>, <a href="#fuente-S137">Google: fichas de comerciante (merchant listing)</a>, <a href="#fuente-S139">Google: LocalBusiness</a>, <a href="#fuente-S142">Google: nombres de sitio</a></td></tr>
           <tr><td>El marcado debe representar el contenido visible y Google no garantiza que se muestre.</td><td><span class="evidence-badge ev-A">A</span></td><td>Documentación oficial (Google)</td><td><a href="#fuente-S133">Google: directrices generales de datos estructurados</a></td></tr>
-          <tr><td>La convención de @id usada (dominio/#organizacion, página#producto…) es una elección de esta formación, no un requisito.</td><td><span class="evidence-badge ev-A">A</span></td><td>Nota metodológica</td><td>—</td></tr>
         </tbody>
       </table>
     </div>
