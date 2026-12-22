@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "_macros.html" as u with context %}
 {% block main %}
 <div class="page-wrap wide">
   <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li><a href="{{ root }}simuladores/">Simuladores</a></li><li aria-current="page">{{ sim.title }}</li></ol></nav>
@@ -6,7 +7,7 @@
   <div class="prose">{{ intro|safe }}</div>
   <div class="sim-mount" data-sim="{{ sim.id }}"><p class="noscript-note">Este simulador necesita JavaScript.</p></div>
   {{ sim_note|safe }}
-  {% if lessons_l %}<p>Lecciones relacionadas: {% for l in lessons_l %}{% if l.available %}<a href="{{ root }}{{ l.url }}">{{ l.code }} {{ l.title }}</a>{% else %}{{ l.code }} {{ l.title }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  {% if lessons_l %}<p>Lecciones relacionadas: {% for l in lessons_l %}{% if l.available %}<a href="{{ root }}{{ l.url }}">{{ l.code }} {{ l.title }}</a>{% else %}{{ l.code }} {{ l.title }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
 </div>
 {% endblock %}
-{% block scripts %}{% for dep in sim.deps or [] %}<script src="{{ root }}assets/{% if dep.startswith('vendor/') %}{{ dep }}{% else %}js/sim/{{ dep }}{% endif %}.js" defer></script>{% endfor %}<script src="{{ root }}assets/js/sim/{{ sim.id }}.js" defer></script>{% endblock %}
+{% block scripts %}{% for dep in sim.deps or [] %}<script src="{{ root }}assets/{% if dep.startswith('vendor/') %}{{ dep }}{% else %}js/sim/{{ dep }}{% endif %}.js?v={{ v }}" defer></script>{% endfor %}<script src="{{ root }}assets/js/sim/{{ sim.id }}.js?v={{ v }}" defer></script>{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% import "_macros.html" as u with context %}
+{% block main %}
+<div class="page-wrap ancho">
+  {{ u.migas([('Diplomas', 'diplomas/'), ('Tu diploma', '')]) }}
+  <h1 class="visually-hidden">Tu diploma</h1>
+  <p class="solo-invitado">Entra en tu cuenta para ver tus diplomas. <a href="{{ root }}cuenta/#entrar" data-guardar-vuelta>Entrar</a></p>
+  <p id="ver-estado" class="panel-estado solo-sesion" role="status">Cargando tu diploma…</p>
+  <div id="ver" class="solo-sesion" hidden>
+    <div class="ver-hoja"><figure class="dip-hoja" id="v-hoja"></figure></div>
+    <p class="hero-actions"><button type="button" class="btn btn-primary" id="v-pdf">{{ icon('download')|safe }}Descargar PDF</button><a class="btn btn-secondary" id="v-linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener">{{ icon('external-link')|safe }}Añadir a tu perfil de LinkedIn</a></p>
+    <section class="ver-redes" aria-labelledby="h-redes">
+      <figure class="dip-hoja redes" id="v-redes"></figure>
+      <div><h2 id="h-redes">Para compartir</h2>
+      <p>Una versión horizontal, con el tamaño que usan LinkedIn y otras redes en sus publicaciones.</p>
+      <button type="button" class="btn btn-secondary" id="v-png">{{ icon('download')|safe }}Descargar imagen</button></div>
+    </section>
+    <section aria-labelledby="h-verif">
+      <h2 id="h-verif">Verificación</h2>
+      <p id="v-publico"></p>
+      <p class="hero-actions"><button type="button" class="btn btn-secondary" id="v-copiar">{{ icon('copy')|safe }}Copiar enlace de verificación</button><button type="button" class="btn btn-secondary" id="v-editar">Cambiar nombre o visibilidad</button></p>
+    </section>
+  </div>
+</div>
+{% include "_dialogo_diploma.html" %}
+{% endblock %}
+{% block scripts %}<script src="{{ root }}assets/js/diploma-lienzo.js?v={{ v }}" defer></script><script src="{{ root }}assets/js/diplomas.js?v={{ v }}" defer></script>{% endblock %}

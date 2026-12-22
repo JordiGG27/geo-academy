@@ -1,8 +1,12 @@
 # SOURCES.md — Fuentes utilizadas
 
-> Registro de fuentes de GEO Academy. Cada fuente indica título, autor, organización, fecha, URL, afirmación que respalda, limitaciones y fecha de consulta.
+> Registro de fuentes de GEOmez Academy. Cada fuente indica título, autor, organización, fecha, URL, afirmación que respalda, limitaciones y fecha de consulta.
 > Los datos estructurados de las fuentes que usa la plataforma están en `data/sources.json` (la biblioteca se genera desde ahí).
 > **Regla:** una fuente solo se usa en una lección publicada si aparece en la sección «Verificadas».
+
+## Datos del autor (página «Sobre mí»)
+
+Consultados el 2026-12-22: web personal del autor (https://jordigomez.es) y captura de su perfil de LinkedIn facilitada por él. No son fuentes del curso ni respaldan afirmaciones sobre GEO. Solo se publica lo que aparece en ellas.
 
 ## Verificadas
 

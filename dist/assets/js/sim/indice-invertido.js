@@ -1,4 +1,4 @@
-/* Constructor de índice invertido — GEO Academy (simulación educativa).
+/* Constructor de índice invertido — GEOmez Academy (simulación educativa).
    Construye un índice invertido (término → lista de documentos con frecuencia) a partir de documentos editables,
    resuelve consultas booleanas AND/OR y calcula precisión y exhaustividad frente a juicios de relevancia marcados
    por el alumno. Usa el análisis de texto de ir-core.js. No guarda datos. */

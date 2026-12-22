@@ -1,5 +1,20 @@
 {% extends "base.html" %}
 {% block description %}Lección {{ lesson.code }}. {{ lesson.title }} — {{ site.name }}{% endblock %}
+{% import "_macros.html" as u with context %}
+{% block bodydata %} data-leccion="{{ lesson.id }}" data-eval="{{ lesson.id }}"{% endblock %}
+{% macro indice(toc) %}
+  <ol>
+    <li><a href="#objetivos">Objetivos y conocimientos previos</a></li>
+    {% for t in toc %}<li><a href="#{{ t.id }}">{{ t.name|striptags }}</a>
+      {% if t.children %}<ol>{% for c in t.children %}<li><a href="#{{ c.id }}">{{ c.name|striptags }}</a></li>{% endfor %}</ol>{% endif %}
+    </li>{% endfor %}
+    <li><a href="#evaluacion">Preguntas de evaluación</a></li>
+    <li><a href="#profundizar-ia">Profundizar con IA</a></li>
+    <li><a href="#conceptos-fundamentales">Conceptos fundamentales</a></li>
+    <li><a href="#nivel-evidencia">Nivel de evidencia</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+  </ol>
+{% endmacro %}
 {% block layoutclass %} has-toc{% endblock %}
 {% block main %}
 <article class="lesson">
@@ -7,20 +22,22 @@
     <ol>
       <li><a href="{{ root }}">Inicio</a></li>
       <li><a href="{{ root }}{{ lesson.block.url }}">Bloque {{ lesson.block.num }}</a></li>
-      <li><a href="{{ root }}{{ lesson.module.url }}">Módulo {{ lesson.module.id }}</a></li>
-      <li aria-current="page">Lección {{ lesson.code }}</li>
+      <li><a href="{{ root }}{{ lesson.module.url }}">Módulo {{ lesson.module.id }}. {{ lesson.module.title }}</a></li>
+      <li aria-current="page">{{ lesson.code }}</li>
     </ol>
   </nav>
   <header class="lesson-head">
-    <p class="eyebrow">Bloque {{ lesson.block.num }} · {{ lesson.block.title }} &nbsp;/&nbsp; Módulo {{ lesson.module.id }} · {{ lesson.module.title }}</p>
     <h1><span class="lesson-code">{{ lesson.code }}</span> {{ lesson.title }}</h1>
     <ul class="meta-chips" aria-label="Datos de la lección">
-      <li>{{ icon('clock')|safe }}<span><strong>{{ fmt_minutes(lesson.minutes) }}</strong> · teoría {{ lesson.theoryMinutes }} min, práctica {{ lesson.practiceMinutes }} min</span></li>
-      <li>{{ icon('gauge')|safe }}<span>Dificultad: <strong>{{ lesson.level }}</strong></span></li>
+      <li>{{ icon('clock')|safe }}<span>{{ fmt_minutes(lesson.minutes) }} ({{ lesson.theoryMinutes }} min de teoría y {{ lesson.practiceMinutes }} de práctica)</span></li>
+      <li>{{ icon('gauge')|safe }}<span>Nivel {{ lesson.level|lower }}</span></li>
       <li>{{ icon('rotate-ccw')|safe }}<span>Revisada el <time datetime="{{ fm.revision }}">{{ fm.revision }}</time></span></li>
     </ul>
     {% if intro %}<p class="lead">{{ intro|safe }}</p>{% endif %}
+    <div class="lesson-acc">{{ u.marcador(lesson.id, "lección " ~ lesson.code) }}</div>
   </header>
+
+  <details class="toc-movil"><summary>{{ icon('list')|safe }}En esta lección</summary>{{ indice(toc) }}</details>
 
   <section class="lesson-frame" aria-labelledby="objetivos">
     <div class="frame-col">
@@ -41,7 +58,7 @@
 
     <h2 id="evaluacion">Preguntas de evaluación</h2>
     {% if quiz %}
-    <p>Responde y comprueba cada pregunta. Verás por qué la respuesta correcta lo es y por qué fallan las alternativas. Nada de lo que respondas se guarda: al recargar la página, la evaluación empieza de cero.</p>
+    <p>Responde y comprueba cada pregunta. Verás por qué la respuesta correcta lo es y por qué fallan las alternativas. Tus respuestas no salen de esta página; si has iniciado sesión, al terminar se guarda solo la nota en tu historial.</p>
     <div class="quiz-mount" data-quiz="page"></div>
     {% else %}
     <p class="muted">Evaluación en preparación.</p>
@@ -68,14 +85,14 @@
         </tbody>
       </table>
     </div>
-    <p class="legend-evidence"><span class="evidence-badge ev-A">A</span> Confirmado oficialmente · <span class="evidence-badge ev-B">B</span> Respaldado por evidencia empírica · <span class="evidence-badge ev-C">C</span> Hipótesis razonable · <span class="evidence-badge ev-D">D</span> Especulación o evidencia insuficiente</p>
+    <p class="legend-evidence"><span class="evidence-badge ev-A">A</span> Confirmado oficialmente <span class="evidence-badge ev-B">B</span> Respaldado por evidencia empírica <span class="evidence-badge ev-C">C</span> Hipótesis razonable <span class="evidence-badge ev-D">D</span> Especulación o evidencia insuficiente</p>
 
     <h2 id="fuentes">Fuentes bibliográficas</h2>
     <ol class="source-list">
       {% for x in sources %}
       <li id="fuente-{{ x.id }}">
         <p class="src-title"><a href="{{ x.url }}" rel="noopener noreferrer" target="_blank">{{ x.title }}{{ icon('external-link', 'icon icon-xs')|safe }}</a></p>
-        <p class="src-meta">{{ x.authors }} · {{ x.organization }} · {{ x.date }} · <span class="evidence-badge ev-{{ x.evidence }}">{{ x.evidence }}</span></p>
+        <p class="src-meta">{{ x.authors }}. {{ x.organization }}, {{ x.date }}. <span class="evidence-badge ev-{{ x.evidence }}">{{ x.evidence }}</span></p>
         <p><strong>Respalda:</strong> {{ x.supports|cites(root) }}</p>
         <p><strong>Limitaciones:</strong> {{ x.limitations|cites(root) }}</p>
         <p class="muted">Consultada el {{ x.accessed }}.</p>
@@ -95,6 +112,11 @@
     {% endif %}
   </div>
 
+  <section class="fin-leccion" aria-label="Progreso de la lección">
+    <p class="fin-estado">¿Has terminado esta lección?</p>
+    <button type="button" class="btn btn-primary" data-completar="{{ lesson.id }}">Marcar como completada</button>
+  </section>
+
   <nav class="pager" aria-label="Lecciones anterior y siguiente">
     {% if lesson.prev %}<a class="pager-link prev" href="{{ root }}{{ lesson.prev.url }}" rel="prev">{{ icon('chevron-left')|safe }}<span><small>Anterior</small>{{ lesson.prev.code }} {{ lesson.prev.title }}</span></a>{% else %}<a class="pager-link prev" href="{{ root }}{{ lesson.module.url }}">{{ icon('chevron-left')|safe }}<span><small>Volver</small>Módulo {{ lesson.module.id }}</span></a>{% endif %}
     {% if lesson.next %}<a class="pager-link next" href="{{ root }}{{ lesson.next.url }}" rel="next"><span><small>Siguiente</small>{{ lesson.next.code }} {{ lesson.next.title }}</span>{{ icon('chevron-right')|safe }}</a>{% else %}<a class="pager-link next" href="{{ root }}programa/"><span><small>Siguiente</small>Programa formativo</span>{{ icon('chevron-right')|safe }}</a>{% endif %}
@@ -107,25 +129,15 @@
 
 {% block aside %}
 <aside class="toc" aria-labelledby="toc-title">
-  <p id="toc-title" class="toc-title">{{ icon('list')|safe }} En esta lección</p>
-  <ol>
-    <li><a href="#objetivos">Objetivos y conocimientos previos</a></li>
-    {% for t in toc %}<li><a href="#{{ t.id }}">{{ t.name|striptags }}</a>
-      {% if t.children %}<ol>{% for c in t.children %}<li><a href="#{{ c.id }}">{{ c.name|striptags }}</a></li>{% endfor %}</ol>{% endif %}
-    </li>{% endfor %}
-    <li><a href="#evaluacion">Preguntas de evaluación</a></li>
-    <li><a href="#profundizar-ia">Profundizar con IA</a></li>
-    <li><a href="#conceptos-fundamentales">Conceptos fundamentales</a></li>
-    <li><a href="#nivel-evidencia">Nivel de evidencia</a></li>
-    <li><a href="#fuentes">Fuentes</a></li>
-  </ol>
+  <p id="toc-title" class="toc-title">En esta lección</p>
+  {{ indice(toc) }}
 </aside>
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ root }}assets/js/glossary-tips.js" defer></script>
-{% if quiz %}<script src="{{ root }}assets/js/quiz.js" defer></script>{% endif %}
-<script src="{{ root }}assets/js/ai-prompt.js" defer></script>
-{% if 'widgets' in flags %}<script src="{{ root }}assets/js/widgets.js" defer></script>{% endif %}
-{% for js in sim_scripts %}<script src="{{ root }}assets/{% if js.startswith('vendor/') %}{{ js }}{% else %}js/sim/{{ js }}{% endif %}.js" defer></script>{% endfor %}
+<script src="{{ root }}assets/js/glossary-tips.js?v={{ v }}" defer></script>
+{% if quiz %}<script src="{{ root }}assets/js/quiz.js?v={{ v }}" defer></script>{% endif %}
+<script src="{{ root }}assets/js/ai-prompt.js?v={{ v }}" defer></script>
+{% if 'widgets' in flags %}<script src="{{ root }}assets/js/widgets.js?v={{ v }}" defer></script>{% endif %}
+{% for js in sim_scripts %}<script src="{{ root }}assets/{% if js.startswith('vendor/') %}{{ js }}{% else %}js/sim/{{ js }}{% endif %}.js?v={{ v }}" defer></script>{% endfor %}
 {% endblock %}

@@ -1,4 +1,4 @@
-/* Simulador de chunking — GEO Academy (simulación educativa).
+/* Simulador de chunking — GEOmez Academy (simulación educativa).
    Divide un documento ficticio en fragmentos con tres estrategias (tamaño fijo con solapamiento, por secciones,
    por frases agrupadas), opcionalmente antepone a cada fragmento el contexto del documento (idea inspirada en
    «Contextual Retrieval», Anthropic, 2024, aquí con un texto fijo en lugar de uno generado por un modelo) y

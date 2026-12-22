@@ -1,4 +1,4 @@
-# GEO_CURRICULUM.md — Programa formativo de GEO Academy
+# GEO_CURRICULUM.md — Programa formativo de GEOmez Academy
 
 > Documento maestro del programa. Las tablas de horas y lecciones se generan desde `data/curriculum.json` (fuente única); si cambias una lección, cambia el JSON y regenera este documento.
 >
@@ -12,14 +12,15 @@
 
 | Campo | Valor |
 |---|---|
-| Nombre | GEO Academy — Formación profesional avanzada en Generative Engine Optimization |
+| Nombre | GEOmez Academy — Formación avanzada en Generative Engine Optimization |
 | URL de publicación | https://geo.jordigomez.es |
 | Público | Profesionales de agencia con experiencia SEO (GSC, GA4, GTM, Looker Studio, Ahrefs, Semrush, Screaming Frog, CMS y e-commerce, datos estructurados, APIs, MCP) |
 | Nivel de entrada | Intermedio-avanzado en SEO. No se enseña marketing digital básico |
 | Duración estimada | **≈ 119 h** (teoría ≈ 53 h · práctica ≈ 52 h · evaluación ≈ 13 h). Dentro del rango objetivo de 80–120 h |
 | Estructura | 5 bloques · 20 módulos · 158 lecciones · 19 evaluaciones de módulo · 4 evaluaciones acumulativas · 1 examen final · 1 proyecto final |
 | Idioma | Castellano. Términos técnicos en inglés cuando son habituales en el sector, siempre explicados |
-| Formato | Web estática (HTML5, CSS, JavaScript, SVG, JSON locales). Sin backend, sin cuentas, sin persistencia de progreso ni resultados |
+| Formato | Contenido estático (HTML5, CSS, JavaScript, SVG, JSON locales), abierto y sin cuenta obligatoria. Cuenta opcional para guardar progreso, notas y diplomas (`docs/ARQUITECTURA.md`) |
+| Diplomas | Uno por bloque y otro por el curso completo, al terminar las lecciones y superar sus evaluaciones con un 7 (requisitos en `data/diplomas.json`). No son títulos oficiales |
 | Acceso | Abierto. Navegación libre entre módulos y evaluaciones repetibles sin límite |
 
 ### Cómo se calculan las horas

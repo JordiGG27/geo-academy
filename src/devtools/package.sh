@@ -7,6 +7,7 @@ case "$OUT" in /*) ;; *) OUT="$(pwd)/$OUT" ;; esac
 TMP="$(mktemp -d)"
 cp -R dist/. "$TMP/"
 cp publicacion/README.md "$TMP/README.md"
+cp server/geo-config.ejemplo.php "$TMP/geo-config.ejemplo.php"   # modelo sin credenciales
 rm -f "$OUT"
 (cd "$TMP" && zip -qrX "$OUT" . -x '*.DS_Store')
 rm -rf "$TMP"

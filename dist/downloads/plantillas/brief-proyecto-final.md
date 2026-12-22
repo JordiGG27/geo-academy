@@ -1,6 +1,6 @@
 # 00 · Brief del proyecto final
 
-> Plantilla de GEO Academy (lección 20.1). Estructura de carpetas recomendada:
+> Plantilla de GEOmez Academy (lección 20.1). Estructura de carpetas recomendada:
 > `00-brief.md`, `01-diagnostico/`, `02-auditoria/`, `03-estrategia/`, `04-medicion/`, `05-plan/`.
 
 - **Empresa y sector:**

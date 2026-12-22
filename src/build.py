@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generador estático de GEO Academy (solo se ejecuta en desarrollo).
+Generador estático de GEOmez Academy (solo se ejecuta en desarrollo).
 
 Uso:  python3 src/build.py            -> genera dist/
 Requisitos de desarrollo: Python 3.10+, Jinja2, Markdown, PyYAML, Pygments.
@@ -8,8 +8,10 @@ El resultado (dist/) es HTML/CSS/JS/JSON estático y no necesita nada en el serv
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
+import os
 import re
 import shutil
 import sys
@@ -26,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 DATA = ROOT / "data"
 STATIC = ROOT / "static"
-DIST = ROOT / "dist"
+DIST = Path(os.environ.get("GEO_DIST", ROOT / "dist"))   # GEO_DIST: salida alternativa (pruebas)
 
 WARNINGS: list[str] = []
 SIMS: list[dict] = json.loads((DATA / "simulators.json").read_text(encoding="utf-8"))
@@ -336,6 +338,7 @@ class Site:
         self.lessons: list[dict] = []        # lineal, en orden
         self.modules: list[dict] = []
         self.blocks = self.cur["blocks"]
+        self.marca = load_json("marca.json")   # piezas del símbolo: src/devtools/marca.py
         nav_labels = {"B1": "Fundamentos", "B2": "Optimización técnica y semántica", "B3": "Estrategia y aplicación sectorial",
                       "B4": "Medición e investigación", "B5": "Aplicación profesional"}
         for b in self.blocks:
@@ -359,6 +362,8 @@ class Site:
                     l["available"] = l["src"] is not None
                     self.lessons.append(l)
                 m["available_count"] = sum(1 for l in m["lessons"] if l["available"])
+        self.assign_ids()
+        self.project = load_json("project.json")
         avail = [l for l in self.lessons if l["available"]]
         for i, l in enumerate(avail):
             l["prev"] = avail[i - 1] if i > 0 else None
@@ -383,7 +388,38 @@ class Site:
         self.final_exam = self.exams.get("final")
 
 
+    def assign_ids(self) -> None:
+        """Asigna a cada lección el identificador estable de data/ids.json (clave del progreso de los alumnos)."""
+        reg = load_json("ids.json")
+        by_code = {r["code"]: r for r in reg["lessons"]}
+        all_ids = [r["id"] for r in reg["lessons"]] + [r["id"] for r in reg["retired"]]
+        if len(set(all_ids)) != len(all_ids) or len(by_code) != len(reg["lessons"]):
+            raise SystemExit("data/ids.json: hay identificadores o códigos repetidos")
+        for l in self.lessons:
+            r = by_code.pop(l["code"], None)
+            if not r:
+                raise SystemExit(f"data/ids.json: la lección {l['code']} no tiene id. Añade uno nuevo, sin reutilizar ninguno.")
+            if r["title"] != l["title"]:
+                warn(f"data/ids.json: la lección {l['code']} ha cambiado de título. Comprueba que {r['id']} sigue siendo la misma lección y actualiza su título.")
+            l["id"] = r["id"]
+        if by_code:
+            raise SystemExit(f"data/ids.json: códigos sin lección {sorted(by_code)}. Si se han retirado, pásalos a 'retired'.")
+
+
 # ----------------------------------------------------------------- render
+# Política de seguridad de todas las páginas: solo archivos y peticiones (API de cuentas) del propio sitio
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; "
+       "connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'")
+
+
+def assets_version() -> str:
+    """Huella de los CSS y JS: se añade a sus URL para que el navegador no mezcle versiones tras una publicación."""
+    h = hashlib.sha256()
+    for f in sorted([*(STATIC / "assets").rglob("*.css"), *(STATIC / "assets").rglob("*.js"), *DATA.glob("*.json"), *SRC.rglob("*.md"), *SRC.rglob("*.json")]):
+        h.update(f.read_bytes())
+    return h.hexdigest()[:10]
+
+
 def rel_root(url: str) -> str:
     depth = url.strip("/").count("/") + 1 if url.strip("/") else 0
     return "../" * depth
@@ -402,6 +438,8 @@ def main() -> int:
     env.filters["cites"] = lambda t, root: Markup(link_cites(html.escape(t or ""), s.sources, root))
     sprite = (STATIC / "assets" / "icons" / "sprite.svg").read_text(encoding="utf-8")
 
+    version = assets_version()
+
     # CSS de resaltado de código (claro + oscuro). Estilos elegidos por contraste ≥ 4,5:1 sobre el fondo de código
     light = HtmlFormatter(style="xcode").get_style_defs(":root .hl")
     dark = HtmlFormatter(style="lightbulb").get_style_defs('[data-theme="dark"] .hl')
@@ -410,7 +448,7 @@ def main() -> int:
     def render(url: str, template: str, title: str, section: str, search: dict | None = None, **ctx) -> None:
         root = rel_root(url)
         tpl = env.get_template(template)
-        page = tpl.render(site=s.site, S=s, root=root, url=url, title=title, section=section, sprite=sprite, **ctx)
+        page = tpl.render(site=s.site, S=s, root=root, url=url, title=title, section=section, sprite=sprite, csp=CSP, v=version, **ctx)
         out = DIST / url / "index.html" if url else DIST / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
@@ -495,6 +533,8 @@ def main() -> int:
         render(b["url"], "block.html", b["title"], "block", block=b,
                search={"t": f"Bloque {b['num']}. {b['title']}", "k": "Bloque", "x": " ".join(m["title"] for m in b["modules"])})
 
+    load_diplomas(s)
+
     # --- páginas generales
     render("", "home.html", s.site["name"], "home", search={"t": "Inicio", "k": "Página", "x": s.site["subtitle"]})
     render("programa/", "program.html", "Programa formativo", "program", search={"t": "Programa formativo", "k": "Página", "x": "programa horas módulos lecciones itinerario"})
@@ -527,6 +567,9 @@ def main() -> int:
     for ex in s.exams.values():
         rx = Renderer(s.glossary, rel_root(ex["url"]), s.sources)
         quiz = load_quiz_data(json.loads(json.dumps(ex)), rx, s)
+        dip = next((d for d in s.diplomas if ex["id"] in d["examenes"]), None)
+        if dip:   # el resultado indica si se alcanza la nota del diploma
+            quiz["dip"] = {"min": s.dip_minimo, "t": "el Diploma de Finalización" if dip["proyecto"] else "el diploma del " + dip["id"].replace("bloque-", "Bloque ")}
         mod = next((m for m in s.modules if m.get("exam") is ex), None)
         blk = next((b for b in s.blocks if b.get("exam") is ex), None)
         render(ex["url"], "exam.html", ex["title"], "evaluations", exam=ex, quiz=quiz, module=mod, exam_block=blk,
@@ -536,7 +579,42 @@ def main() -> int:
            search={"t": "Evaluaciones", "k": "Página", "x": "exámenes evaluación inicial módulo bloque acumulativa examen final"})
     render("plantillas/", "templates.html", "Plantillas", "templates", search={"t": "Plantillas", "k": "Página", "x": "plantillas descargables auditoría csv"})
     render("proyecto-final/", "project.html", "Proyecto final", "project", search={"t": "Proyecto final", "k": "Página", "x": "proyecto final rúbrica entregables"})
-    render("acerca/", "about.html", "Acerca de esta formación", "about", search={"t": "Acerca de esta formación", "k": "Página", "x": "privacidad noindex evidencia metodología"})
+    render("acerca/", "about.html", "Metodología y evidencia", "about", search={"t": "Metodología y evidencia", "k": "Página", "x": "privacidad noindex evidencia metodología"})
+
+    render("sobre-mi/", "author.html", "Sobre mí", "author", author=load_json("author.json"), search={"t": "Sobre mí: Jordi Gómez García", "k": "Página", "x": "autor Jordi Gómez García consultor SEO GEO contacto experiencia"})
+    render("diplomas/", "diplomas.html", "Diplomas", "diplomas", search={"t": "Diplomas", "k": "Página", "x": "diploma certificado requisitos verificar código"})
+    render("diplomas/ver/", "diploma.html", "Tu diploma", "diplomas")
+    render("diplomas/verificar/", "verify.html", "Verificar un diploma", "diplomas", search={"t": "Verificar un diploma", "k": "Página", "x": "comprobar código diploma certificado"})
+    render("mi-aprendizaje/", "dashboard.html", "Mi aprendizaje", "dashboard")
+    render("cuenta/", "account.html", "Cuenta y ajustes", "account")
+    render("privacidad/", "privacy.html", "Privacidad", "privacy", search={"t": "Privacidad", "k": "Página", "x": "privacidad datos personales cuenta borrar exportar cookies"})
+
+    # --- catálogo compacto del curso (lo usa el seguimiento del progreso)
+    course = {
+        "blocks": [{"n": b["num"], "t": b["title"], "u": b["url"]} for b in s.blocks],
+        "modules": [{"n": m["id"], "b": m["block"]["num"], "t": m["title"], "u": m["url"], "min": m["minutes"], "e": m["exam"]["id"] if m["exam"] else None} for m in s.modules],
+        "lessons": [{"id": l["id"], "c": l["code"], "t": l["title"], "u": l["url"], "m": l["module"]["id"], "min": l["minutes"]} for l in s.lessons if l["available"]],
+        "exams": [{"id": e["id"], "t": e["title"], "u": e["url"]} for e in s.exams.values()],
+        "terms": {g["id"]: g["term"] for g in s.glossary.values()},
+        "sources": {x["id"]: x["title"] for x in s.sources.values()},
+        "project": s.project,
+        "dipMinimo": s.dip_minimo,
+        "diplomas": [{k: d[k] for k in ("id", "nombre", "horas", "examenes", "lecciones", "proyecto")} for d in s.diplomas],
+    }
+    js = DIST / "assets" / "js"
+    (js / "course.js").write_text("window.GEO_CURSO=" + json.dumps(course, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+
+    # --- API de cuentas (PHP): se publica junto a la web; sus credenciales nunca pasan por aquí
+    shutil.copytree(ROOT / "server" / "api", DIST / "api")
+    req = {"minimo": s.dip_minimo, "diplomas": {d["id"]: {"titulo": d["nombre"], "horas": d["horas"], "lecciones": d["lecciones"], "examenes": d["examenes"],
+                                                           "proyecto": [x["id"] for x in s.project] if d["proyecto"] else []} for d in s.diplomas}}
+    def solucion(q):   # con esto corrige el servidor: ids correctos, número de elementos en orden o null si es abierta
+        if q["type"] == "open":
+            return None
+        return sorted(o["id"] for o in q["options"] if o.get("correct")) if q.get("options") else len(q.get("pairs") or q["items"])
+    soluciones = {e["id"]: [solucion(q) for q in e["questions"]] for e in s.exams.values()}
+    (DIST / "api" / "examenes.php").write_text("<?php\n// Generado por src/build.py a partir de src/quizzes/exams/\nreturn " + php(soluciones) + ";\n", encoding="utf-8")
+    (DIST / "api" / "diplomas.php").write_text("<?php\n// Generado por src/build.py a partir de data/diplomas.json\nreturn " + php(req) + ";\n", encoding="utf-8")
 
     # --- índice de búsqueda (JS, para que funcione también abriendo los archivos en local)
     for p in s.pages:
@@ -545,17 +623,46 @@ def main() -> int:
     (DIST / "assets" / "js" / "search-index.js").write_text("window.GEO_SEARCH_INDEX=" + idx + ";\n", encoding="utf-8")
 
     # robots.txt (permitir rastreo para que se vea el noindex)
-    robots = "# GEO Academy\n# El rastreo se permite para que los buscadores puedan leer la etiqueta noindex.\nUser-agent: *\nAllow: /\n"
+    robots = "# GEOmez Academy\n# El rastreo se permite para que los buscadores puedan leer la etiqueta noindex.\nUser-agent: *\nAllow: /\n"
     (DIST / "robots.txt").write_text(robots, encoding="utf-8")
     if not s.site.get("noindex"):
         ht = DIST / ".htaccess"
-        if ht.exists():
-            ht.unlink()
+        ht.write_text(re.sub(r"  # noindex:.*\n.*X-Robots-Tag.*\n", "", ht.read_text(encoding="utf-8")), encoding="utf-8")
 
     for w in WARNINGS:
         print("AVISO:", w)
     print(f"Construido: {len(s.pages)} entradas de búsqueda, {s.avail_count} lecciones disponibles, {len(WARNINGS)} avisos.")
     return 1 if WARNINGS and "--strict" in sys.argv else 0
+
+
+def php(v) -> str:
+    """Literal PHP de un valor JSON sencillo."""
+    if isinstance(v, dict):
+        return "[" + ", ".join(f"{php(k)} => {php(x)}" for k, x in v.items()) + "]"
+    if isinstance(v, list):
+        return "[" + ", ".join(php(x) for x in v) + "]"
+    if v is None:
+        return "null"
+    return str(v) if isinstance(v, int) else "'" + str(v).replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+
+def load_diplomas(s) -> None:
+    """Requisitos de cada diploma: lecciones, exámenes y, en el del curso, los entregables."""
+    data = load_json("diplomas.json")
+    s.dip_minimo = data["minimo"]
+    s.diplomas = []
+    for d in data["diplomas"]:
+        b = next((b for b in s.blocks if b["num"] == d.get("bloque")), None)
+        ls = [l for l in s.lessons if l["available"] and (b is None or l["block"] is b)]
+        for e in d["examenes"]:
+            if e not in s.exams:
+                warn(f"Diploma {d['id']}: no existe el examen {e}")
+            elif b and s.exams[e].get("kind") != "block" and not any(m["exam"] is s.exams[e] for m in b["modules"]):
+                warn(f"Diploma {d['id']}: el examen {e} es de otro bloque")
+        n = len(d["examenes"])
+        s.diplomas.append({"id": d["id"], "nombre": d.get("titulo") or b["title"], "lecciones": [l["id"] for l in ls], "examenes": d["examenes"],
+                           "horas": round((b["minutes"] if b else s.total_minutes) / 60), "proyecto": bool(d.get("proyecto")),
+                           "prueba": "el examen final" if "final" in d["examenes"] else "la evaluación del bloque" if n == 1 else f"los {n} exámenes de sus módulos"})
 
 
 def fm_required_sections() -> list[str]:

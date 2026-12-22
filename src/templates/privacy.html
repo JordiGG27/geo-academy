@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% import "_macros.html" as u with context %}
+{% block main %}
+<div class="page-wrap prose">
+  {{ u.migas([('Privacidad', '')]) }}
+  <h1>Privacidad</h1>
+  <p class="lead">Puedes usar todo el curso sin cuenta. Si creas una, guardamos solo lo necesario para recordar tu progreso.</p>
+  <h2>Quién es responsable</h2>
+  <p>Jordi Gómez García, Barcelona (España). Para cualquier cuestión sobre tus datos, escribe a <a href="mailto:hola@jordigomez.es">hola@jordigomez.es</a>.</p>
+  <h2>Qué se guarda y para qué</h2>
+  <div class="table-wrap" tabindex="0"><table>
+    <thead><tr><th scope="col">Dato</th><th scope="col">Para qué</th></tr></thead>
+    <tbody>
+      <tr><td>Correo electrónico</td><td>Entrar en la cuenta y recuperar el acceso</td></tr>
+      <tr><td>Nombre, solo si lo escribes</td><td>Mostrarlo en tu menú</td></tr>
+      <tr><td>Contraseña cifrada con un hash irreversible</td><td>Comprobar que eres tú. Nadie puede leer tu contraseña, tampoco el responsable</td></tr>
+      <tr><td>Lecciones completadas, última lección, notas, marcadores, estado de ejercicios y del proyecto, y preferencias de lectura</td><td>Mostrarte tu progreso en cualquier dispositivo</td></tr>
+      <tr><td>Diplomas que solicitas: nombre que escribes en ellos, título, nota, fecha, código y si autorizas a mostrar tu nombre</td><td>Volver a descargarlos y comprobar que son auténticos</td></tr>
+      <tr><td>Respuestas de un examen, al terminarlo con la sesión iniciada</td><td>Corregirlo en el servidor. No se guardan: solo queda la nota</td></tr>
+      <tr><td>Fecha de alta y último día de uso</td><td>Borrar las cuentas abandonadas</td></tr>
+      <tr><td>Contadores de intentos con una huella de tu dirección IP o tu correo</td><td>Frenar ataques. Caducan como máximo en 24 horas</td></tr>
+    </tbody>
+  </table></div>
+  <p>No se guardan tus respuestas a los exámenes, los textos que escribes ni lo que introduces en los simuladores.</p>
+  <p>Quien tenga el código de un diploma puede comprobar en <a href="{{ root }}diplomas/verificar/">la página de verificación</a> que es auténtico, con su título, las horas y la fecha. <strong>Tu nombre solo aparece si lo autorizas</strong>, y puedes cambiarlo cuando quieras en cada diploma. El PDF y la imagen se crean en tu navegador. El enlace para añadir el diploma a LinkedIn les envía el título, la fecha y el código cuando lo pulsas.</p>
+  <p>La base legal es la prestación del servicio que pides al crear la cuenta y, en los contadores de intentos, el interés legítimo en protegerla.</p>
+  <h2>Dónde y durante cuánto tiempo</h2>
+  <p>Los datos están en una base de datos del alojamiento de esta web, contratado con Hostinger, que actúa como encargado del tratamiento. No se venden, no se ceden a terceros y no se usan para publicidad.</p>
+  <p>Se conservan hasta que elimines la cuenta o hasta que pasen 36 meses sin que la uses. Las copias de seguridad del alojamiento pueden conservarlos unas semanas más. Como cualquier servidor, el del alojamiento mantiene registros técnicos de acceso con la dirección IP.</p>
+  <h2>Qué queda en tu navegador</h2>
+  <ul>
+    <li>Una cookie propia, <code>__Host-geo</code>, solo si inicias sesión. Es imprescindible para mantenerla y dura 180 días desde el último uso.</li>
+    <li>El alojamiento, Hostinger, puede añadir la cookie técnica <code>hcdn</code> cuando comprueba que la visita no es de un robot. Se borra al cerrar el navegador.</li>
+    <li>En el almacenamiento local: tus preferencias de lectura y, con la sesión iniciada, una copia de tu progreso para que funcione aunque falle la conexión. Se borra al cerrar sesión.</li>
+  </ul>
+  <p>No hay cookies de publicidad, analítica ni seguimiento, y la página no carga nada de otros dominios. Por eso no verás un aviso de cookies.</p>
+  <h2>Qué puedes hacer con tus datos</h2>
+  <p>En <a href="{{ root }}cuenta/">Cuenta y ajustes</a> puedes corregir tu nombre, descargar todos tus datos en un archivo y eliminar la cuenta al momento. También puedes ejercer por correo tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad. Si crees que no se han respetado, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener noreferrer" target="_blank">Agencia Española de Protección de Datos</a>.</p>
+  <h2>Otras funciones</h2>
+  <p>«Profundizar con IA» solo prepara un texto en tu pantalla para que lo copies; no envía nada. Los enlaces a fuentes externas se abren solo si los pulsas.</p>
+  <p class="muted">Última actualización: 22 de diciembre de 2026.</p>
+</div>
+{% endblock %}

@@ -1,4 +1,4 @@
-/* Plan off-page GEO — GEO Academy (simplificación educativa).
+/* Plan off-page GEO — GEOmez Academy (simplificación educativa).
    Prioriza fuentes externas según cuántas veces las citan los motores en la batería de prompts, si la marca
    ya está presente y si aparecen competidores, y según la viabilidad de conseguir presencia legítima.
    Agrupa por tipo de fuente, propone la acción legítima de cada tipo y exporta el plan a Markdown.
@@ -62,7 +62,7 @@
     return { rows: p.rows, errors: p.errors, byType: byType };
   }
   function toMarkdown(res, client) {
-    var out = ["# Plan off-page GEO" + (client ? ": " + client : ""), "", "Plan generado con el simulador de GEO Academy (simplificación educativa). Puntuación = relevancia (1 + citas en la batería, máx. 5) × viabilidad (1–5) × factor de hueco (2 si la marca no está y sí competidores; 1 si no está nadie; 0,5 si la marca ya está). Umbrales orientativos: Alta ≥ 20, Media ≥ 8.", "",
+    var out = ["# Plan off-page GEO" + (client ? ": " + client : ""), "", "Plan generado con el simulador de GEOmez Academy (simplificación educativa). Puntuación = relevancia (1 + citas en la batería, máx. 5) × viabilidad (1–5) × factor de hueco (2 si la marca no está y sí competidores; 1 si no está nadie; 0,5 si la marca ya está). Umbrales orientativos: Alta ≥ 20, Media ≥ 8.", "",
       "| # | Fuente | Tipo | Marca presente | Competidores | Citas | Viabilidad | Puntuación | Prioridad |", "|---|---|---|---|---|---|---|---|---|"];
     res.rows.forEach(function (r, i) { out.push("| " + (i + 1) + " | " + r.source + " | " + TYPES[r.type].label + " | " + (r.present ? "Sí" : "No") + " | " + r.competitors + " | " + r.cites + " | " + r.viability + " | " + String(r.score).replace(".", ",") + " | " + r.tier + " |"); });
     out.push("", "## Acciones");

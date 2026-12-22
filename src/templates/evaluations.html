@@ -1,33 +1,36 @@
 {% extends "base.html" %}
+{% import "_macros.html" as u with context %}
+{% macro fila(ex, nombre) %}<tr><td><a href="{{ root }}{{ ex.url }}">{{ nombre }}</a></td><td class="num">{{ ex.n }}</td><td class="num">{{ ex.minutes }} min</td><td class="num"><span data-e="{{ ex.id }}" data-def="–">–</span></td></tr>{% endmacro %}
+{% macro cabeza(t) %}<thead><tr><th scope="col">{{ t }}</th><th scope="col" class="num">Preguntas</th><th scope="col" class="num">Duración</th><th scope="col" class="num">Tu mejor nota</th></tr></thead>{% endmacro %}
 {% block main %}
 <div class="page-wrap">
-  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li aria-current="page">Evaluaciones</li></ol></nav>
+  {{ u.migas([('Evaluaciones', '')]) }}
   <h1>Evaluaciones</h1>
-  <p class="lead">Las evaluaciones comprueban comprensión, no memoria: la mayoría de preguntas plantean situaciones profesionales, datos que interpretar o errores que detectar.</p>
-  <aside class="callout callout-info"><p class="callout-label">{{ icon('info')|safe }}<span>Sin registro</span></p><p>Tus respuestas y tu nota existen solo mientras la página está abierta. No se guardan en el navegador ni se envían a ningún sitio. Puedes repetir cualquier evaluación sin límite; el orden de preguntas y opciones cambia en cada intento.</p></aside>
-  <h2>Tipos de evaluación</h2>
-  <div class="table-wrap" tabindex="0"><table>
-    <thead><tr><th scope="col">Evaluación</th><th scope="col">Duración</th><th scope="col">Estado</th></tr></thead>
-    <tbody>
-      <tr><td>{% if S.initial_exam %}<a href="{{ root }}{{ S.initial_exam.url }}">Evaluación inicial (diagnóstico de punto de partida)</a>{% else %}Evaluación inicial (diagnóstico de punto de partida){% endif %}</td><td>20 min</td><td>{% if S.initial_exam %}Disponible · {{ S.initial_exam.n }} preguntas{% else %}<span class="tag tag-muted">en preparación</span>{% endif %}</td></tr>
-      <tr><td>Preguntas intercaladas dentro de cada lección</td><td>—</td><td>Disponibles en las lecciones publicadas</td></tr>
-      <tr><td>Preguntas de evaluación al final de cada lección</td><td>—</td><td>Disponibles en las lecciones publicadas</td></tr>
-      {% for m in S.modules if m.evalMinutes %}<tr><td>{% if m.exam %}<a href="{{ root }}{{ m.exam.url }}">Examen del Módulo {{ m.id }}. {{ m.title }}</a>{% else %}Examen del Módulo {{ m.id }}. {{ m.title }}{% endif %}</td><td>{{ m.evalMinutes }} min</td><td>{% if m.exam %}Disponible · {{ m.exam.n }} preguntas{% else %}<span class="tag tag-muted">en preparación</span>{% endif %}</td></tr>{% endfor %}
-      {% for b in S.blocks if b.num < 5 %}<tr><td>{% if b.exam %}<a href="{{ root }}{{ b.exam.url }}">Evaluación acumulativa del Bloque {{ b.num }}</a>{% else %}Evaluación acumulativa del Bloque {{ b.num }}{% endif %}</td><td>30 min</td><td>{% if b.exam %}Disponible · {{ b.exam.n }} preguntas{% else %}<span class="tag tag-muted">en preparación</span>{% endif %}</td></tr>{% endfor %}
-      <tr><td>{% if S.final_exam %}<a href="{{ root }}{{ S.final_exam.url }}">Examen final</a>{% else %}Examen final{% endif %}</td><td>2 h</td><td>{% if S.final_exam %}Disponible · {{ S.final_exam.n }} preguntas{% else %}<span class="tag tag-muted">en preparación</span>{% endif %}</td></tr>
-    </tbody>
-  </table></div>
-  <h2>Evaluaciones disponibles ahora</h2>
-  <ul class="plain-list">
-    {% for ex in S.exams.values() %}<li><strong><a href="{{ root }}{{ ex.url }}">{{ ex.title }}</a></strong> ({{ ex.n }} preguntas)</li>{% endfor %}
-    {% for l in S.lessons if l.available %}<li><a href="{{ root }}{{ l.url }}#evaluacion">Lección {{ l.code }}. {{ l.title }}</a></li>{% endfor %}
-  </ul>
+  <p class="lead">Comprueban comprensión, no memoria: la mayoría de preguntas plantean situaciones profesionales, datos que interpretar o errores que detectar. Puedes repetirlas sin límite.</p>
+  <p class="solo-invitado">Puedes hacerlas sin cuenta. Si quieres conservar tus notas, <a href="{{ root }}cuenta/" data-guardar-vuelta>inicia sesión</a> antes de empezar o al terminar.</p>
+  <h2>Para situarte y para cerrar el curso</h2>
+  <div class="table-wrap" tabindex="0"><table>{{ cabeza('Evaluación') }}<tbody>
+    {{ fila(S.initial_exam, 'Evaluación inicial') }}
+    {% for b in S.blocks if b.exam %}{{ fila(b.exam, 'Bloque ' ~ b.num ~ '. ' ~ b.title) }}{% endfor %}
+    {{ fila(S.final_exam, 'Examen final') }}
+  </tbody></table></div>
+  <h2>Exámenes de módulo</h2>
+  <div class="table-wrap" tabindex="0"><table>{{ cabeza('Módulo') }}<tbody>
+    {% for m in S.modules if m.exam %}{{ fila(m.exam, m.id ~ '. ' ~ m.title) }}{% endfor %}
+  </tbody></table></div>
+  <h2>Preguntas de cada lección</h2>
+  {% for m in S.modules %}
+  <details class="program-module"><summary><span>{{ m.id }}. {{ m.title }}</span></summary>
+    <ul class="lista-notas">{% for l in m.lessons if l.available %}<li><a href="{{ root }}{{ l.url }}#evaluacion">{{ l.code }} {{ l.title }}</a><span class="nota solo-sesion" data-e="{{ l.id }}" data-def="–">–</span></li>{% endfor %}</ul>
+  </details>
+  {% endfor %}
   <h2>Cómo se corrige</h2>
   <ul class="plain-list">
-    <li>Respuesta única, múltiple, verdadero/falso, asociación, ordenación, interpretación de datos, identificación de errores y casos prácticos se corrigen automáticamente.</li>
+    <li>Las preguntas de respuesta única o múltiple, verdadero o falso, asociación, ordenación, interpretación de datos y casos se corrigen automáticamente.</li>
     <li>En las respuestas múltiples solo cuenta como correcta la selección exacta.</li>
-    <li>Las preguntas abiertas no se puntúan: se muestra una solución orientativa y una rúbrica para autoevaluarte.</li>
+    <li>Las preguntas abiertas no se puntúan: comparas tu respuesta con una solución orientativa y una rúbrica.</li>
     <li>La nota sobre 10 es la proporción de aciertos en las preguntas autocorregibles.</li>
+    <li>Tu historial conserva los 10 últimos intentos de cada evaluación y tu mejor nota. Guarda la nota, no tus respuestas.</li>
   </ul>
 </div>
 {% endblock %}

@@ -1,18 +1,17 @@
 {% extends "base.html" %}
+{% import "_macros.html" as u with context %}
 {% block main %}
-<div class="page-wrap">
+<div class="page-wrap ancho">
   <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li aria-current="page">Simuladores</li></ol></nav>
   <h1>Simuladores educativos</h1>
-  <p class="lead">Herramientas interactivas que funcionan íntegramente en tu navegador, sin conexión a servicios externos y sin guardar datos.</p>
+  <p class="lead">Funcionan en tu navegador: lo que introduces no se envía ni se guarda.</p>
   <aside class="callout callout-simulacion"><p class="callout-label">{{ icon('flask-conical')|safe }}<span>Simulaciones educativas</span></p><p>Cada simulador indica qué parte reproduce un mecanismo documentado (por ejemplo, la fórmula BM25) y qué parte es una simplificación pedagógica. Ninguno reproduce el funcionamiento exacto de un motor comercial, cuyos sistemas no son públicos.</p></aside>
-  <div class="card-grid">
-    {% for sim in sims %}
-    {% if sim.available %}
-    <a class="card card-link" href="{{ root }}simuladores/{{ sim.id }}/">{{ icon('flask-conical', 'icon card-icon')|safe }}<span class="card-title">{{ sim.title }}</span><span class="card-text">{{ sim.summary }}</span><span class="card-meta">Lecciones: {{ sim.lessons|join(', ') }}</span></a>
-    {% else %}
-    <div class="card is-pending"><span class="card-title">{{ sim.title }}</span><span class="card-text">{{ sim.summary }}</span><span class="card-meta"><span class="tag tag-muted">en preparación</span></span></div>
-    {% endif %}
+  {% for b in S.blocks %}{% set ns = namespace(xs=[]) %}{% for sim in sims %}{% if sim.lessons[0].split('.')[0]|int in b.modules|map(attribute='id')|list %}{% set ns.xs = ns.xs + [sim] %}{% endif %}{% endfor %}
+  {% if ns.xs %}<section><h2 class="con-pieza">{{ u.pieza(b.num) }}<span>{{ b.title }}</span></h2>
+  <ul class="sims">
+    {% for sim in ns.xs %}
+    <li>{% if sim.available %}<h3><a href="{{ root }}simuladores/{{ sim.id }}/">{{ sim.title }}</a></h3>{% else %}<h3>{{ sim.title }} <span class="tag tag-muted">en preparación</span></h3>{% endif %}<p>{{ sim.summary }}</p><p class="lc-meta"><span>{% if sim.lessons|length == 1 %}Lección{% else %}Lecciones{% endif %} {{ sim.lessons|join(', ') }}</span></p></li>
     {% endfor %}
-  </div>
+  </ul></section>{% endif %}{% endfor %}
 </div>
 {% endblock %}

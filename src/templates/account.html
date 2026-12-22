@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% macro campo(id, etiqueta, tipo, auto, ayuda='', extra='') %}<div class="campo"><label for="{{ id }}">{{ etiqueta }}</label><input class="input" id="{{ id }}" name="{{ id }}" type="{{ tipo }}" autocomplete="{{ auto }}" {{ extra|safe }}{% if ayuda %} aria-describedby="{{ id }}-ayuda"{% endif %}>{% if ayuda %}<p class="ayuda" id="{{ id }}-ayuda">{{ ayuda }}</p>{% endif %}</div>{% endmacro %}
+{% macro clave(id, etiqueta, auto, ayuda='') %}{{ campo(id, etiqueta, 'password', auto, ayuda, 'required maxlength="72"' ~ (' minlength="10"' if auto == 'new-password' else '')) }}{% endmacro %}
+{% block main %}
+<div class="page-wrap estrecha">
+  <h1>Cuenta y ajustes</h1>
+  <noscript><p>Para entrar en tu cuenta necesitas activar JavaScript.</p></noscript>
+
+  <div class="acceso solo-invitado" id="acceso">
+    <p class="acceso-aviso" id="acceso-aviso" hidden></p>
+    <section id="entrar" aria-labelledby="t-entrar">
+      <h2 id="t-entrar" tabindex="-1">Entrar</h2>
+      <form id="f-entrar" method="post" novalidate>
+        <p class="form-error" role="alert" hidden></p>
+        {{ campo('e-correo', 'Correo electrónico', 'email', 'username', '', 'required maxlength="254" inputmode="email"') }}
+        {{ clave('e-clave', 'Contraseña', 'current-password') }}
+        <label class="ver-clave"><input type="checkbox" data-ver="e-clave"> Mostrar la contraseña</label>
+        <div class="form-fin"><button class="btn btn-primary" type="submit">Entrar</button><a href="#recuperar">He olvidado mi contraseña</a></div>
+      </form>
+      <p>¿Aún no tienes cuenta? <a href="#crear">Crear una cuenta</a></p>
+    </section>
+    <section id="crear" aria-labelledby="t-crear" hidden>
+      <h2 id="t-crear" tabindex="-1">Crear una cuenta</h2>
+      <p>Es gratuita y solo sirve para guardar tu progreso. No recibirás publicidad.</p>
+      <form id="f-crear" method="post" novalidate>
+        <p class="form-error" role="alert" hidden></p>
+        {{ campo('c-nombre', 'Nombre (opcional)', 'text', 'name', 'Solo lo ves tú. En los diplomas podrás escribir otro.', 'maxlength="80"') }}
+        {{ campo('c-correo', 'Correo electrónico', 'email', 'username', 'Lo usarás para entrar y para recuperar el acceso. Compruébalo bien.', 'required maxlength="254" inputmode="email"') }}
+        {{ clave('c-clave', 'Contraseña', 'new-password', 'Al menos 10 caracteres. Funciona muy bien usar tres o cuatro palabras seguidas.') }}
+        <label class="ver-clave"><input type="checkbox" data-ver="c-clave"> Mostrar la contraseña</label>
+        <div class="form-fin"><button class="btn btn-primary" type="submit">Crear cuenta</button></div>
+        <p class="small muted">Al crearla guardamos tu correo y tu progreso como explica la <a href="{{ root }}privacidad/">página de privacidad</a>. Puedes borrarlo todo cuando quieras.</p>
+      </form>
+      <p>¿Ya tienes cuenta? <a href="#entrar">Entrar</a></p>
+    </section>
+    <section id="recuperar" aria-labelledby="t-recuperar" hidden>
+      <h2 id="t-recuperar" tabindex="-1">Recuperar el acceso</h2>
+      <form id="f-codigo" method="post" novalidate>
+        <p>Escribe el correo de tu cuenta y te enviaremos un código de 8 cifras.</p>
+        <p class="form-error" role="alert" hidden></p>
+        {{ campo('r-correo', 'Correo electrónico', 'email', 'username', '', 'required maxlength="254" inputmode="email"') }}
+        <div class="form-fin"><button class="btn btn-primary" type="submit">Enviar código</button><button class="btn btn-secondary" type="button" id="r-tengo">Ya tengo un código</button></div>
+      </form>
+      <form id="f-nueva" method="post" novalidate hidden>
+        <p id="r-enviado" role="status"></p>
+        <p class="form-error" role="alert" hidden></p>
+        {{ campo('r-codigo', 'Código de 8 cifras', 'text', 'one-time-code', '', 'required inputmode="numeric" maxlength="12"') }}
+        {{ clave('r-clave', 'Contraseña nueva', 'new-password', 'Al menos 10 caracteres.') }}
+        <label class="ver-clave"><input type="checkbox" data-ver="r-clave"> Mostrar la contraseña</label>
+        <div class="form-fin"><button class="btn btn-primary" type="submit">Guardar y entrar</button><button class="btn btn-secondary" type="button" id="r-otro">Pedir otro código</button></div>
+      </form>
+      <p><a href="#entrar">Volver a entrar</a></p>
+    </section>
+  </div>
+
+  <section class="solo-sesion" aria-labelledby="t-perfil">
+    <h2 id="t-perfil" tabindex="-1">Tu perfil</h2>
+    <form id="f-perfil" method="post" novalidate>
+      <p class="form-error" role="alert" hidden></p>
+      {{ campo('p-nombre', 'Nombre (opcional)', 'text', 'name', '', 'maxlength="80"') }}
+      <dl class="ficha"><div><dt>Correo electrónico</dt><dd id="p-correo"></dd></div></dl>
+      <div class="form-fin"><button class="btn btn-primary" type="submit">Guardar nombre</button></div>
+    </form>
+  </section>
+
+  <section aria-labelledby="t-lectura">
+    <h2 id="t-lectura">Lectura</h2>
+    <p class="muted solo-invitado">Estas preferencias se guardan solo en este navegador.</p>
+    <p class="muted solo-sesion">Estas preferencias te acompañan en todos tus dispositivos.</p>
+    <form id="f-ajustes" method="post">
+      {% for k, titulo, ops in [('tema', 'Tema', [('claro','Claro'),('oscuro','Oscuro'),('sistema','El del dispositivo')]), ('letra', 'Letra de las lecciones', [('serif','Con remates'),('sans','Sin remates')]), ('tam', 'Tamaño del texto', [('1','Normal'),('2','Grande'),('3','Muy grande')])] %}
+      <fieldset class="segmentado"><legend>{{ titulo }}</legend>{% for val, txt in ops %}<label><input type="radio" name="a-{{ k }}" data-ajuste="{{ k }}" value="{{ val }}"{% if loop.first %} checked{% endif %}><span>{{ txt }}</span></label>{% endfor %}</fieldset>
+      {% endfor %}
+      <label class="ver-clave"><input type="checkbox" id="a-atajos" checked> Abrir el buscador con la tecla «/»</label>
+    </form>
+  </section>
+
+  <section class="solo-sesion" aria-labelledby="t-seguridad">
+    <h2 id="t-seguridad">Contraseña y sesiones</h2>
+    <details class="plegable"><summary>Cambiar la contraseña</summary>
+      <form id="f-clave" method="post" novalidate>
+        <p class="form-error" role="alert" hidden></p>
+        <input type="text" name="username" autocomplete="username" id="k-correo" hidden>
+        {{ clave('k-actual', 'Contraseña actual', 'current-password') }}
+        {{ clave('k-nueva', 'Contraseña nueva', 'new-password', 'Al menos 10 caracteres. Se cerrará la sesión en tus otros dispositivos.') }}
+        <div class="form-fin"><button class="btn btn-primary" type="submit">Cambiar contraseña</button></div>
+      </form>
+    </details>
+    <p class="hero-actions"><button type="button" class="btn btn-secondary" data-salir>Cerrar sesión</button><button type="button" class="btn btn-secondary" id="b-todas">Cerrar sesión en todos los dispositivos</button></p>
+  </section>
+
+  <section class="solo-sesion" aria-labelledby="t-datos">
+    <h2 id="t-datos">Tus datos</h2>
+    <p>Guardamos tu correo, tu nombre si lo has escrito y tu progreso. <a href="{{ root }}privacidad/">Detalle de lo que se guarda</a>.</p>
+    <p><button type="button" class="btn btn-secondary" id="b-exportar">{{ icon('download')|safe }}Descargar mis datos (JSON)</button></p>
+    <details class="plegable peligro"><summary>Eliminar mi cuenta</summary>
+      <form id="f-eliminar" method="post" novalidate>
+        <p>Se borran al momento tu cuenta, tu progreso, tus notas, tus marcadores y tus diplomas, que dejarán de poder verificarse. No se puede deshacer.</p>
+        <p class="form-error" role="alert" hidden></p>
+        {{ clave('x-clave', 'Escribe tu contraseña para confirmar', 'current-password') }}
+        <div class="form-fin"><button class="btn btn-peligro" type="submit">Eliminar cuenta y datos</button></div>
+      </form>
+    </details>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}assets/js/cuenta.js?v={{ v }}" defer></script>{% endblock %}

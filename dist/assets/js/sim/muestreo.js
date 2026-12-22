@@ -1,4 +1,4 @@
-/* Simulador de muestreo con temperatura, top-k y top-p — GEO Academy (simulación educativa).
+/* Simulador de muestreo con temperatura, top-k y top-p — GEOmez Academy (simulación educativa).
    Los logits son inventados con fines didácticos. Orden aplicado: temperatura → softmax → top-k → top-p → renormalización
    (es el orden habitual en bibliotecas abiertas; cada proveedor puede implementarlo de otra forma).
    Usa Math.random() en el navegador. No guarda datos. */

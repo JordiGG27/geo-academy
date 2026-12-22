@@ -1,6 +1,6 @@
 # Ficha de preregistro de experimento GEO
 
-> Plantilla de GEO Academy (módulo 17). Rellénala y fecha antes de publicar ningún cambio.
+> Plantilla de GEOmez Academy (módulo 17). Rellénala y fecha antes de publicar ningún cambio.
 
 - **Fecha de preregistro:**
 - **Hipótesis:** [cambio] aumenta [métrica] en [población de prompts o páginas].

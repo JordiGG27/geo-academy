@@ -1,4 +1,4 @@
-/* Matriz de priorización — GEO Academy (simplificación educativa).
+/* Matriz de priorización — GEOmez Academy (simplificación educativa).
    Dos modos: grupos de prompts (valor comercial × probabilidad de influencia ÷ esfuerzo) y acciones de una auditoría
    (impacto × peso de la evidencia ÷ media de esfuerzo y coste). Las fórmulas son una convención de esta formación,
    no un estándar. Dibuja un gráfico de dispersión en SVG. Nada se envía ni se guarda. */

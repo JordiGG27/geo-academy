@@ -1,4 +1,4 @@
-/* Editor de tripletas y visualizador de Knowledge Graphs — GEO Academy (simplificación educativa).
+/* Editor de tripletas y visualizador de Knowledge Graphs — GEOmez Academy (simplificación educativa).
    Sintaxis: una tripleta por línea «Sujeto | predicado | Objeto». Un objeto entre comillas es un literal.
    El predicado «tipo» asigna la clase de la entidad. Nada se envía ni se guarda. Depende de graph-core.js. */
 (function () {

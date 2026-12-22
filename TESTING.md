@@ -1,5 +1,51 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-22: versión 2.2.0 (marca, rediseño y diplomas en PDF)
+
+Mismo entorno local que las anteriores.
+
+- `python3 src/build.py --strict`: 0 avisos. `tests/check_links.py`: 260 páginas y 77.245 enlaces internos correctos. `tests/sim_tests.cjs`: 46 de 46.
+- `sh tests/run_all.sh`: **1.933 de 1.933**. Después solo se añadió la palabra «(muestra)» al ejemplo de imagen para redes; se repitieron build y cuentas.
+- `sh tests/cuentas.sh`: API **106 de 106** y cuentas en el navegador **135 de 135**. Casos nuevos: nota escrita por el navegador, intento de marcarla como validada, respuestas con formato inesperado, corrección en el servidor, respuestas no guardadas, nota justo por encima y por debajo de 7, límite de tres correcciones, tres peticiones a la vez sin duplicado, nombre oculto sin permiso, mostrado con permiso y retirado, PDF descargado (una página A4, fuentes incluidas, tabla de referencias correcta), PNG de 2.400 × 1.254 y enlace de LinkedIn sin el nombre.
+- Error encontrado y corregido: en el resultado de un examen los títulos saltaban de nivel (axe).
+- PDF revisado con Poppler (`pdfinfo`, `pdffonts`, `pdftotext`) y visualmente: A4 apaisado, 54 KB, texto seleccionable.
+- La tabla `diplomas` creada por la 2.1.0 se amplía sola: comprobado en una base local con el esquema anterior.
+- Contenido comparado con la 1.1.0, sin contar el nombre de la academia: 158 lecciones y 25 exámenes sin diferencias; 187 términos, 237 fuentes y 17 plantillas.
+- Revisión visual en claro, oscuro y 390 px de portada, panel, bloque, simuladores, examen, resultado, diplomas y verificación.
+- **Publicación en https://geo.jordigomez.es** (por HTTP): 365 de 367 archivos idénticos a `dist/`; los otros dos son PNG que la red de Hostinger sirve recomprimidos, con los mismos píxeles. `geo-config.php`, `api/diplomas.php` y `api/examenes.php` no muestran nada. Con una cuenta de prueba ya eliminada: nota inventada rechazada, examen corregido, diploma emitido, verificado sin nombre y con nombre, y anulado al borrar la cuenta. La tabla se amplió sola. Copia de la 2.1.0 guardada antes de publicar.
+- No probado: Safari, Firefox, iPhone o Android reales, impresión en papel, Adobe Acrobat ni lectores de pantalla.
+
+## 2026-12-22: versión 2.1.0 (GEOmez Academy, marca y diplomas)
+
+Mismo entorno local que la 2.0.0.
+
+- `python3 src/build.py --strict`: 0 avisos, 158 lecciones, 679 entradas de búsqueda.
+- `python3 tests/check_links.py`: 260 páginas y 76.980 enlaces internos correctos.
+- `sh tests/run_all.sh`: **1.933 de 1.933** (axe en claro y oscuro con la paleta nueva, 360 px, claves de respuesta, simuladores y consola). Después solo cambió la altura mínima de los enlaces del índice lateral (25 px); se repitieron build, enlaces y cuentas.
+- `sh tests/cuentas.sh`: API **92 de 92** y cuentas en el navegador **120 de 120**. Casos nuevos de diplomas: nota de 69 y 70 %, una lección pendiente, un entregable pendiente, los dos exámenes del bloque 5, nombre vacío o con HTML, corrección del nombre, conservación tras desmarcar una lección, intento de escribirlo desde el cliente, acceso desde otra cuenta, código con otro formato, falso o malicioso, límite de consultas, borrado con la cuenta, impresión en una sola página A4 y axe en las tres páginas nuevas y el diálogo.
+- Error encontrado y corregido: un código pegado con un espacio delante no se reconocía.
+- `node tests/sim_tests.cjs`: 46 de 46.
+- Contenido comparado con la 1.1.0, sin contar el nombre de la academia: 158 lecciones, 25 exámenes, 187 términos, 237 fuentes y 17 plantillas sin diferencias.
+- Revisión visual de portada, panel, lección, cuenta, «Sobre mí», diplomas y PDF, en claro, oscuro y 390 px.
+- **Publicación en https://geo.jordigomez.es** (12 de 12 por HTTP): 349 archivos idénticos a `dist/`, `noindex` y cabeceras presentes, `geo-config.php` y `api/diplomas.php` no muestran nada, y con una cuenta de prueba ya eliminada: registro, diploma denegado sin requisitos, emitido al cumplirlos, verificado sin sesión, visible desde otra sesión y anulado al borrar la cuenta. Las cuentas anteriores no se han tocado. Copia de la 2.0.0 guardada antes de publicar.
+- No probado: el diploma en un navegador real contra la web publicada, Safari, Firefox, dispositivos reales, impresión en papel ni lectores de pantalla.
+
+## 2026-12-22: versión 2.0.0 (cuentas, progreso y rediseño)
+
+Entorno local: PHP con servidor integrado, MariaDB, Chromium con Playwright y axe-core.
+
+- `python3 src/build.py --strict`: 0 avisos, 158 lecciones, 677 entradas de búsqueda.
+- `python3 tests/check_links.py`: 257 páginas y 75.495 enlaces internos correctos.
+- `sh tests/run_all.sh` (todas las páginas): **1.933 de 1.933**. Incluye axe en claro y oscuro, 360 px, claves de respuesta de todos los bancos, simuladores y consola. Después de esta ejecución cambiaron las anclas de la página de cuenta, el número de versión y la ruta de `geo-config.php`; se repitieron el build, los enlaces y las pruebas de cuentas.
+- `sh tests/cuentas.sh`: API **67 de 67** y cuentas en el navegador **80 de 80**. Cubre registro, entrada, salida, recuperación con código, cambio de contraseña, sincronización entre dos dispositivos, trabajo sin conexión, aislamiento entre dos cuentas, notas e historial, uso sin cuenta, descarga y eliminación de datos, límites de uso y rechazo de otros orígenes.
+- `node tests/sim_tests.cjs`: 46 de 46.
+- Contenido comparado con la 1.1.0: 158 lecciones sin diferencias en cuerpo, preguntas ni términos; 25 exámenes, 187 términos, 237 fuentes, 17 plantillas y descargas iguales.
+- **Publicación en https://geo.jordigomez.es:** los 342 archivos estáticos servidos coinciden byte a byte con `dist/`; `geo-config.php` no es accesible desde internet; cabeceras de seguridad y `noindex` presentes; la API responde `no-store`.
+- **Cuentas en la web publicada:** en el navegador se comprobaron registro, persistencia al recargar, nota de examen, marcador, segundo dispositivo, sincronización de vuelta, aislamiento de lectura y escritura entre dos cuentas, rechazo de otros orígenes, cierre y nueva entrada, y ausencia de peticiones externas. Por HTTP, 10 de 10: cookie segura, contraseña errónea, cierre de una sola sesión y eliminación de la cuenta.
+- La red de Hostinger muestra a los navegadores automatizados una comprobación previa (403 y cookie `hcdn`) que hizo fallar tres comprobaciones del guion de navegador (primera carga, recuento de cookies y consola); no son errores de la aplicación. No se ha intentado evitar esa comprobación.
+- Sin probar en la web publicada: la recepción real del correo de recuperación.
+- No probado: Safari, Firefox, dispositivos móviles reales ni lectores de pantalla.
+
 ## 2026-12-22: versión 1.1.0 (auditoría independiente)
 
 - `python3 src/build.py --strict`: 0 avisos, 158 lecciones.

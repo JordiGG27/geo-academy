@@ -1,5 +1,47 @@
 # CHANGELOG.md
 
+## [2.2.0] — 2026-12-22 — Marca, rediseño y diplomas en PDF
+### Añadido
+- Logotipo propio: una «G» de cinco piezas, una por bloque, con el cursor de Jordi Gómez. Versiones horizontal, compacta y símbolo, en claro, oscuro, negro y blanco (`assets/marca/`), favicon, icono para iPhone e imagen al compartir. Guía en `docs/MARCA.md`.
+- Diploma de Finalización en Generative Engine Optimization (GEO) con sello propio, nombre y apellidos, fecha de finalización, duración, identificador y responsable. Descarga en PDF vectorial y en imagen para redes, y enlace para añadirlo a LinkedIn.
+- Permiso expreso para mostrar el nombre al verificar un diploma, desactivado de entrada y modificable.
+- Corrección de los exámenes en el servidor para quien tiene cuenta.
+### Cambiado
+- Portada, «Mi aprendizaje», programa, bloques, simuladores, diplomas y resultados de las evaluaciones. El símbolo indica el bloque y el progreso. Los resultados muestran la nota, los aciertos pregunta a pregunta y qué revisar.
+- Descriptor «Formación avanzada en Generative Engine Optimization» y autoría «Creado por Jordi Gómez» en portada, pie y metadatos.
+- Los diplomas solo cuentan notas corregidas por el servidor. Las anteriores siguen en el historial, pero hay que repetir ese examen. El nombre se puede corregir tres veces.
+- El diploma y su verificación ya no muestran la nota.
+### Sin cambios
+- Lecciones, preguntas, glosario, biblioteca, direcciones e identificadores. Las cuentas y el progreso se conservan. Sigue `noindex`.
+
+## [2.1.0] — 2026-12-22 — GEOmez Academy, marca propia y diplomas
+### Añadido
+- Diplomas por bloque y por el curso completo: requisitos con el estado de cada uno, emisión comprobada en el servidor, vista imprimible en A4 apaisado (PDF desde el navegador), corrección del nombre y página pública para verificarlos por código. Aparecen también en «Mi aprendizaje» y en la descarga de datos. Tabla `diplomas`, que se crea sola.
+- `data/diplomas.json` y las pruebas correspondientes de la API y del navegador.
+### Cambiado
+- La plataforma se llama **GEOmez Academy** en todas las páginas, correos, plantillas y documentos vigentes. Las entradas anteriores de este historial y los informes ya cerrados conservan el nombre de su momento.
+- Identidad alineada con jordigomez.es: azul marino y turquesa del logotipo, isotipo «G» con cursor, Outfit en titulares e Inter en la interfaz (sustituyen a Schibsted Grotesk), portada con líneas guía y modo oscuro azul marino.
+- «Privacidad» explica qué guarda un diploma y qué ve quien tiene su código.
+### Sin cambios
+- Lecciones, preguntas, glosario, biblioteca e identificadores, salvo el nombre de la academia donde aparecía. Las cuentas y el progreso de la 2.0.0 se conservan. Sigue `noindex`.
+
+## [2.0.0] — 2026-12-22 — Cuentas, progreso y rediseño
+### Añadido
+- Cuentas opcionales con correo y contraseña: crear, entrar, salir, recuperar el acceso por correo, cambiar la contraseña, cerrar sesión en todos los dispositivos, descargar los datos y eliminar la cuenta. API propia en PHP y MySQL (`server/api/index.php`), sin dependencias ni servicios externos.
+- Progreso sincronizado entre dispositivos: lecciones completadas, última lección y sección, notas con historial, marcadores, estado de ejercicios y entregables, y preferencias de lectura. Funciona sin conexión y combina los cambios de varios dispositivos.
+- «Mi aprendizaje», con el punto exacto para continuar, mapa del curso, historial de evaluaciones, marcadores, ejercicios y proyecto.
+- «Sobre mí» (autor, trayectoria, cómo se ha hecho el curso y contacto, con datos estructurados `ProfilePage` y `Person`) y «Privacidad».
+- Modo lectura, tipo y tamaño de letra, tema según el dispositivo y atajo de teclado desactivable.
+- `data/ids.json`: identificadores estables de las 158 lecciones.
+- Pruebas `tests/api_tests.mjs`, `tests/account_tests.mjs` y `tests/cuentas.sh`; `docs/ARQUITECTURA.md` y `docs/DISENO.md`.
+### Cambiado
+- Rediseño completo de todas las páginas: identidad, paleta, tipografías (Schibsted Grotesk y Literata sustituyen a Inter), menú con marcas de progreso, índice de lección también en móvil y tableta, evaluaciones, biblioteca, glosario y estados vacíos, de carga y de error.
+- Los textos que decían que no se guarda nada describen ahora el funcionamiento real. El tema elegido se recuerda.
+- `.htaccess` añade cabeceras de seguridad y evita que el navegador guarde páginas HTML antiguas. CSS y JS llevan huella de versión.
+- El menú móvil oculto ya no recibe el foco del teclado.
+### Sin cambios
+- El cuerpo de las 158 lecciones, las preguntas de los 183 bancos, el glosario, la biblioteca y las plantillas son idénticos a los de la 1.1.0 (comparación automática). Sigue `noindex`.
+
 ## [1.1.0] — 2026-12-22 — Auditoría independiente
 ### Corregido
 - Exámenes y bancos de preguntas: en 843 de 1.036 preguntas de opción única la respuesta correcta se distinguía por ser la más larga, y la mayoría de las explicaciones tenían cuatro palabras o menos. Reescritas 1.527 preguntas y ampliadas 82 explicaciones más.

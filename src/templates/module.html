@@ -1,31 +1,36 @@
 {% extends "base.html" %}
-{% block description %}Módulo {{ module.id }}. {{ module.title }} — {{ site.name }}{% endblock %}
+{% import "_macros.html" as u with context %}
+{% block description %}Módulo {{ module.id }}. {{ module.title }}: {{ module.goal }}{% endblock %}
 {% block main %}
 <div class="page-wrap">
-  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li><a href="{{ root }}{{ module.block.url }}">Bloque {{ module.block.num }}</a></li><li aria-current="page">Módulo {{ module.id }}</li></ol></nav>
-  <p class="eyebrow">Bloque {{ module.block.num }} · {{ module.block.title }}</p>
-  <h1><span class="lesson-code">M{{ '%02d' % module.id }}</span> {{ module.title }}</h1>
+  {{ u.migas([('Programa', 'programa/'), ('Bloque ' ~ module.block.num, module.block.url), ('Módulo ' ~ module.id, '')]) }}
+  <h1>{{ module.id }}. {{ module.title }}</h1>
   <p class="lead">{{ module.goal }}</p>
   <ul class="meta-chips">
-    <li>{{ icon('clock')|safe }}<span><strong>{{ hours(module.minutes) }} h</strong> · teoría {{ hours(module.theory) }} h · práctica {{ hours(module.practice) }} h · evaluación {{ hours(module.evalMinutes) }} h</span></li>
-    <li>{{ icon('file-text')|safe }}<span>{{ module.lessons|length }} lecciones · <strong>{{ module.available_count }}</strong> disponibles</span></li>
+    <li>{{ icon('clock')|safe }}<span>{{ hours(module.minutes) }} h ({{ hours(module.theory) }} de teoría, {{ hours(module.practice) }} de práctica y {{ hours(module.evalMinutes) }} de evaluación)</span></li>
+    <li>{{ icon('file-text')|safe }}<span>{{ module.lessons|length }} lecciones</span></li>
   </ul>
+  <p class="barra" data-barra="{{ u.ids(module.lessons) }}" hidden><progress value="0" max="{{ module.lessons|length }}" aria-label="Progreso del módulo"></progress><span></span></p>
   {% if module.available_count < module.lessons|length %}
-  <aside class="callout callout-info"><p class="callout-label">{{ icon('info')|safe }}<span>Estado del módulo</span></p><p>{% if module.available_count == 0 %}Este módulo está <strong>en preparación</strong>. Abajo tienes el temario planificado; las lecciones se activarán cuando estén completas y revisadas.{% else %}Este módulo está <strong>parcialmente disponible</strong>. Las lecciones marcadas como «en preparación» aún no tienen contenido.{% endif %}</p></aside>
+  <aside class="callout callout-info"><p class="callout-label">{{ icon('info')|safe }}<span>Estado del módulo</span></p><p>Las lecciones marcadas como «en preparación» aún no tienen contenido.</p></aside>
   {% endif %}
   <h2>Lecciones</h2>
   <ol class="lesson-cards">
     {% for l in module.lessons %}
-    <li class="lesson-card{% if not l.available %} is-pending{% endif %}">
-      <div class="lc-head"><span class="lesson-code">{{ l.code }}</span>
-        {% if l.available %}<h3><a href="{{ root }}{{ l.url }}">{{ l.title }}</a></h3>{% else %}<h3>{{ l.title }}</h3>{% endif %}
+    <li class="lesson-card{% if not l.available %} is-pending{% endif %}" data-l="{{ l.id }}">
+      <span class="marca" aria-hidden="true"></span>
+      <div>
+        <h3>{% if l.available %}<a href="{{ root }}{{ l.url }}"><span class="lesson-code">{{ l.code }}</span> {{ l.title }}</a>{% else %}<span class="lesson-code">{{ l.code }}</span> {{ l.title }} <span class="tag tag-muted">en preparación</span>{% endif %}</h3>
+        {% if l.topics %}<p class="lc-topics">{{ l.topics|join(', ') }}.</p>{% endif %}
+        <p class="lc-meta"><span>{{ fmt_minutes(l.minutes) }}</span><span>{{ l.level }}</span>{% if l.interactive %}<span>{{ icon('flask-conical', 'icon icon-xs')|safe }} {{ l.interactive }}</span>{% endif %}</p>
       </div>
-      <p class="lc-meta">{{ fmt_minutes(l.minutes) }} · {{ l.level }}{% if l.interactive %} · {{ icon('flask-conical', 'icon icon-xs')|safe }} {{ l.interactive }}{% endif %}{% if not l.available %} · <span class="tag tag-muted">en preparación</span>{% endif %}</p>
-      {% if l.topics %}<p class="lc-topics">{{ l.topics|join(' · ') }}</p>{% endif %}
     </li>
     {% endfor %}
   </ol>
   <h2>Evaluación del módulo</h2>
-  {% if module.evalMinutes %}<p>Examen de {{ module.evalMinutes }} minutos con preguntas situacionales, interpretación de datos e identificación de errores. {% if module.exam %}<a class="btn btn-primary btn-small" href="{{ root }}{{ module.exam.url }}">Hacer el examen del módulo</a>{% else %}<span class="tag tag-muted">en preparación</span>{% endif %}</p>{% else %}<p>Este módulo se evalúa mediante la rúbrica del proyecto final.</p>{% endif %}
+  {% if module.exam %}
+  <p>Examen de {{ module.evalMinutes }} minutos y {{ module.exam.n }} preguntas: situaciones profesionales, interpretación de datos e identificación de errores.</p>
+  <p class="eval-linea"><a class="btn btn-primary" href="{{ root }}{{ module.exam.url }}">Hacer el examen del módulo {{ module.id }}</a><span class="solo-sesion">Mejor nota: <strong data-e="{{ module.exam.id }}" data-def="sin hacer">sin hacer</strong></span></p>
+  {% else %}<p>Este módulo se evalúa con la <a href="{{ root }}simuladores/rubrica/">rúbrica del proyecto final</a>.</p>{% endif %}
 </div>
 {% endblock %}

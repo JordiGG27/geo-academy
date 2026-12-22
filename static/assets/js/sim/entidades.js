@@ -1,4 +1,4 @@
-/* Mapa de entidades y traslado a la arquitectura web — GEO Academy (simplificación educativa).
+/* Mapa de entidades y traslado a la arquitectura web — GEOmez Academy (simplificación educativa).
    Sintaxis: una entidad por línea «Nombre | Tipo | relación: Destino; relación: Destino».
    Propone una página principal por entidad, enlaces internos derivados de las relaciones y el tipo de schema.org.
    Es una ayuda para pensar la arquitectura, no una regla de posicionamiento. No se guarda nada. Depende de graph-core.js. */

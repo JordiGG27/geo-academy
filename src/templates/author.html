@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% import "_macros.html" as u with context %}
+{% block description %}Jordi Gómez García, consultor SEO y GEO en La Teva Web, es el autor de GEOmez Academy.{% endblock %}
+{% block main %}
+<div class="page-wrap prose autor">
+  {{ u.migas([('Sobre mí', '')]) }}
+  <header class="autor-cab">
+    <img src="{{ root }}assets/images/jordi-gomez.webp" width="144" height="144" alt="Retrato de Jordi Gómez García">
+    <div><h1>Jordi Gómez García</h1><p class="lead">{{ author.role }} en {{ author.org }}</p></div>
+  </header>
+  <p>Soy consultor SEO y GEO y el creador de GEOmez Academy. Trabajo en la agencia {{ author.org }} y tengo mi propia web en <a href="{{ author.url }}">jordigomez.es</a>, donde publico mis servicios y proyectos.</p>
+  <h2>Mi recorrido</h2>
+  <p>Empecé en 2020 creando webs con WordPress y Wix, y de ahí pasé al SEO. Desde entonces he trabajado en posicionamiento, campañas de búsqueda y diseño web para negocios de distintos sectores. Me he formado sobre todo por mi cuenta y estoy cursando el Grado en Marketing de la Universitat de Girona.</p>
+  <h2>En qué trabajo</h2>
+  <ul>
+    <li><strong>SEO:</strong> auditorías, SEO local, contenidos, enlaces, migraciones y comercio electrónico.</li>
+    <li><strong>GEO:</strong> visibilidad de marcas en buscadores y asistentes con IA generativa.</li>
+    <li><strong>Publicidad de búsqueda</strong> en Google Ads.</li>
+    <li><strong>Webs y tiendas</strong> con WordPress, Shopify y PrestaShop.</li>
+  </ul>
+  <p>Tengo las certificaciones de Google Analytics y Google Ads de Google Skillshop.</p>
+  <h2>Por qué existe este curso</h2>
+  <p>El GEO es una disciplina joven, con mucha afirmación comercial y poca prueba. Quería una formación que separase lo confirmado de lo probable y de lo inventado, y que sirviera para trabajar con clientes reales de agencia.</p>
+  <h2>Cómo se ha hecho</h2>
+  <ul>
+    <li>El contenido se ha elaborado con ayuda de inteligencia artificial, a partir de documentación oficial, estudios académicos y publicaciones técnicas.</li>
+    <li>Cada afirmación relevante lleva su <a href="{{ root }}acerca/">nivel de evidencia</a> y enlaza a una de las {{ S.sources|length }} fuentes de la <a href="{{ root }}biblioteca/">biblioteca</a>, con sus limitaciones y su fecha de consulta.</li>
+    <li>Los casos inventados se rotulan como hipotéticos o como simulación educativa.</li>
+  </ul>
+  <h2>Contacto</h2>
+  <p>¿Has encontrado un error o una fuente desactualizada? Escríbeme a <a href="mailto:{{ author.email }}">{{ author.email }}</a> e indica la lección.</p>
+  <ul>
+    <li><a href="{{ author.url }}">jordigomez.es</a></li>
+    <li><a href="{{ author.linkedin }}" rel="me noopener noreferrer" target="_blank">Perfil de LinkedIn</a></li>
+  </ul>
+</div>
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "ProfilePage", "url": site.url ~ "/sobre-mi/", "inLanguage": "es", "mainEntity": {"@type": "Person", "@id": author.url ~ "/#jordi-gomez", "name": author.name, "alternateName": "Jordi Gómez", "jobTitle": author.role, "worksFor": {"@type": "Organization", "name": author.org}, "url": author.url, "image": site.url ~ "/assets/images/jordi-gomez.webp", "email": author.email, "sameAs": [author.linkedin], "knowsAbout": ["SEO", "Generative Engine Optimization", "SEO técnico", "SEO local"]}}|tojson }}</script>
+{% endblock %}

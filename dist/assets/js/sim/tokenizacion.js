@@ -1,4 +1,4 @@
-/* Simulador de tokenización BPE — GEO Academy (simulación educativa).
+/* Simulador de tokenización BPE — GEOmez Academy (simulación educativa).
    Implementa el algoritmo Byte Pair Encoding de Sennrich et al. (2016) sobre caracteres,
    con un corpus pequeño y editable. No reproduce el tokenizador de ningún modelo comercial.
    No guarda datos. */

@@ -1,64 +1,94 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="light" data-sesion="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% if site.noindex %}<meta name="robots" content="noindex, nofollow">
 {% endif %}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
 <meta name="referrer" content="no-referrer">
-<title>{% if section == 'home' %}{{ site.name }} — {{ site.subtitle }}{% else %}{{ title }} · {{ site.name }}{% endif %}</title>
+<title>{% if section == 'home' %}{{ site.name }}: {{ site.subtitle }}{% else %}{{ title }} | {{ site.name }}{% endif %}</title>
 <meta name="description" content="{% block description %}{{ site.subtitle }}{% endblock %}">
 <link rel="icon" href="{{ root }}assets/images/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{{ root }}assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ root }}assets/css/main.css">
-<link rel="stylesheet" href="{{ root }}assets/css/highlight.css">
+<link rel="apple-touch-icon" href="{{ root }}assets/images/icono-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{% if section == 'home' %}{{ site.name }}{% else %}{{ title }}{% endif %}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:image" content="{{ site.url }}/assets/images/geomez-academy-social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GEOmez Academy, {{ site.subtitle|lower|replace('generative engine optimization', 'Generative Engine Optimization') }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="{{ root }}assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="{{ root }}assets/js/boot.js?v={{ v }}"></script>
+<link rel="stylesheet" href="{{ root }}assets/css/main.css?v={{ v }}">
+<link rel="stylesheet" href="{{ root }}assets/css/highlight.css?v={{ v }}">
 {% block head %}{% endblock %}
 </head>
-<body class="page-{{ section }}" data-root="{{ root }}">
+<body class="page-{{ section }}{% block bodyclass %}{% endblock %}" data-root="{{ root }}" data-v="{{ v }}"{% block bodydata %}{% endblock %}>
 {{ sprite|safe }}
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
-<header class="topbar">
-  <button type="button" class="icon-btn nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">{{ icon('menu')|safe }}</button>
-  <a class="brand" href="{{ root }}">
-    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="bm-bg"/><path d="M9 16a7 7 0 1 0 7-7" class="bm-line"/><circle cx="16" cy="16" r="2.6" class="bm-dot"/><path d="M16 9v4M23 16h-4" class="bm-line"/></svg>
-    <span class="brand-name">GEO Academy</span>
-  </a>
-  <button type="button" class="search-trigger" aria-haspopup="dialog" aria-controls="search-dialog">
-    {{ icon('search')|safe }}<span class="search-trigger-text">Buscar en la formación</span><kbd>/</kbd>
-  </button>
-  <button type="button" class="icon-btn theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro" title="Cambiar entre modo claro y oscuro">
-    <span class="theme-icon-dark">{{ icon('moon')|safe }}</span><span class="theme-icon-light">{{ icon('sun')|safe }}</span>
-  </button>
-</header>
-
-<div class="layout{% block layoutclass %}{% endblock %}">
+<div class="app{% block layoutclass %}{% endblock %}">
+  <header class="topbar">
+    <button type="button" class="icon-btn nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">{{ icon('menu')|safe }}</button>
+    <a class="brand brand-top" href="{{ root }}" aria-label="GEOmez Academy, inicio">{% include "_logo.html" %}<span class="brand-name"><b>GEO</b>mez Academy</span></a>
+    <button type="button" class="search-trigger" aria-haspopup="dialog" aria-controls="search-dialog">{{ icon('search')|safe }}<span class="search-trigger-text">Buscar en la formación</span><kbd aria-hidden="true">/</kbd></button>
+    <div class="topbar-fin">
+      {% if section == 'lesson' %}<button type="button" class="icon-btn foco-toggle" aria-pressed="false" aria-label="Activar modo lectura"><span class="foco-no">{{ icon('maximize-2')|safe }}</span><span class="foco-si">{{ icon('minimize-2')|safe }}</span></button>{% endif %}
+      <button type="button" class="icon-btn theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro"><span class="theme-icon-dark">{{ icon('moon')|safe }}</span><span class="theme-icon-light">{{ icon('sun')|safe }}</span></button>
+      <a class="btn btn-secondary btn-small solo-invitado" href="{{ root }}cuenta/" data-guardar-vuelta>Entrar</a>
+      <details class="cuenta solo-sesion">
+        <summary><span class="cuenta-inicial" aria-hidden="true"></span><span class="visually-hidden">Tu cuenta</span></summary>
+        <div class="cuenta-menu">
+          <p class="cuenta-nombre"></p>
+          <p class="sync" data-s="ok" role="status"><span>Progreso guardado</span></p>
+          <ul>
+            <li><a href="{{ root }}mi-aprendizaje/">{{ icon('layout-dashboard')|safe }}Mi aprendizaje</a></li>
+            <li><a href="{{ root }}diplomas/">{{ icon('award')|safe }}Diplomas</a></li>
+            <li><a href="{{ root }}cuenta/">{{ icon('settings')|safe }}Cuenta y ajustes</a></li>
+            <li><button type="button" data-salir>{{ icon('log-out')|safe }}Cerrar sesión</button></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </header>
   {% include "_sidebar.html" %}
   <div class="sidebar-backdrop" hidden></div>
   <main id="contenido" class="main" tabindex="-1">
     {% block main %}{% endblock %}
     <footer class="site-footer">
-      <p><strong>{{ site.name }}</strong> · {{ site.subtitle }}.</p>
-      <p>Formación abierta y gratuita. Sin cuentas, sin cookies, sin seguimiento: no se guarda ningún progreso ni resultado. <a href="{{ root }}acerca/">Metodología, evidencia y privacidad</a>.</p>
-      <p class="muted">Versión {{ site.version }}. Las afirmaciones sobre plataformas indican su fecha de consulta y pueden quedar desactualizadas.</p>
+      <p>GEOmez Academy, {{ site.subtitle|lower|replace('generative engine optimization', 'Generative Engine Optimization') }}. Creado por <a href="{{ root }}sobre-mi/">Jordi Gómez</a>, consultor SEO y GEO en <a href="https://jordigomez.es">jordigomez.es</a>. El contenido es abierto y gratuito; la cuenta es opcional y solo sirve para guardar tu progreso.</p>
+      <ul>
+        <li><a href="{{ root }}acerca/">Metodología y evidencia</a></li>
+        <li><a href="{{ root }}sobre-mi/">Sobre mí</a></li>
+        <li><a href="{{ root }}privacidad/">Privacidad</a></li>
+      </ul>
+      <p>Versión {{ site.version }}. Las afirmaciones sobre plataformas llevan su fecha de consulta y pueden quedar desactualizadas.</p>
     </footer>
   </main>
   {% block aside %}{% endblock %}
 </div>
+<div class="avisos" role="status" aria-live="polite"></div>
 
 <div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
   <div class="search-panel">
     <div class="search-head">
       <h2 id="search-title" class="visually-hidden">Buscar</h2>
       {{ icon('search')|safe }}
-      <input type="search" id="search-input" placeholder="Busca lecciones, conceptos, fuentes…" autocomplete="off" spellcheck="false" aria-describedby="search-help" aria-controls="search-results">
+      <input type="search" id="search-input" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-label="Buscar lecciones, conceptos y fuentes" placeholder="Lecciones, conceptos, fuentes…" autocomplete="off" spellcheck="false" aria-describedby="search-help" aria-controls="search-results">
       <button type="button" class="icon-btn search-close" aria-label="Cerrar búsqueda">{{ icon('x')|safe }}</button>
     </div>
-    <p id="search-help" class="search-help">La búsqueda funciona en tu navegador. Usa ↑ ↓ para moverte y Intro para abrir.</p>
+    <p id="search-help" class="search-help">Usa las flechas para moverte por los resultados e Intro para abrir.</p>
     <ul id="search-results" class="search-results" role="listbox" aria-label="Resultados"></ul>
   </div>
 </div>
-<script src="{{ root }}assets/js/core.js" defer></script>
+<script src="{{ root }}assets/js/core.js?v={{ v }}" defer></script>
+<script src="{{ root }}assets/js/cloud.js?v={{ v }}" defer></script>
+{% if section in ('home', 'dashboard', 'account', 'diplomas') %}<script src="{{ root }}assets/js/course.js?v={{ v }}" defer></script>{% endif %}
+<script src="{{ root }}assets/js/progress.js?v={{ v }}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

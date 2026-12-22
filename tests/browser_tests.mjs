@@ -18,7 +18,7 @@ const results = []; let failed = 0;
 function ok(name, cond, detail = "") { results.push(`${cond ? "PASA" : "FALLA"} · ${name}${detail ? " · " + detail : ""}`); if (!cond) failed++; }
 
 const LESSON = "modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/";
-const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "simuladores/jsonld/", "simuladores/jsonld-grafo/", "simuladores/jsonld-validador/", "simuladores/universo/", "simuladores/priorizacion/", "simuladores/fragmentos/", "simuladores/offpage/", "simuladores/metricas/", "simuladores/share-of-voice/", "simuladores/laboratorio/", "simuladores/referentes/", "simuladores/dashboard/", "simuladores/competidores/", "simuladores/experimentos/", "simuladores/extractor/", "simuladores/hallazgos/", "simuladores/estimacion/", "simuladores/rubrica/", "evaluaciones/final/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
+const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "simuladores/jsonld/", "simuladores/jsonld-grafo/", "simuladores/jsonld-validador/", "simuladores/universo/", "simuladores/priorizacion/", "simuladores/fragmentos/", "simuladores/offpage/", "simuladores/metricas/", "simuladores/share-of-voice/", "simuladores/laboratorio/", "simuladores/referentes/", "simuladores/dashboard/", "simuladores/competidores/", "simuladores/experimentos/", "simuladores/extractor/", "simuladores/hallazgos/", "simuladores/estimacion/", "simuladores/rubrica/", "evaluaciones/final/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/", "sobre-mi/", "privacidad/", "cuenta/", "mi-aprendizaje/"];
 // Descubrir lecciones y exámenes publicados
 const QUIZ_PAGES = [];
 if (DIST) {
@@ -37,14 +37,6 @@ const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome"
 const axeCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, bypassCSP: true });
 const axePage = await axeCtx.newPage();
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-// Instrumentación: registrar cualquier uso de almacenamiento o cookies
-await ctx.addInitScript(() => {
-  window.__storageWrites = [];
-  const orig = Storage.prototype.setItem;
-  Storage.prototype.setItem = function (k, v) { window.__storageWrites.push(k); return orig.call(this, k, v); };
-  const desc = Object.getOwnPropertyDescriptor(Document.prototype, "cookie");
-  Object.defineProperty(document, "cookie", { get() { return desc.get.call(document); }, set(v) { window.__storageWrites.push("cookie:" + v); return desc.set.call(document, v); } });
-});
 const external = []; const consoleErrors = [];
 ctx.on("request", r => { const u = new URL(r.url()); if (!["127.0.0.1", "localhost"].includes(u.hostname) && u.protocol !== "data:") external.push(r.url()); });
 
@@ -61,7 +53,7 @@ for (const p of mine(PAGES)) {
   const h1 = await page.$$eval("h1", hs => hs.length);
   ok(`Un único h1 en ${p || "inicio"}`, h1 === 1, `h1=${h1}`);
   const cur = await page.$$eval(".sidebar [aria-current='page']", e => e.length);
-  if (p !== "acerca/") ok(`Página actual marcada en el menú (${p || "inicio"})`, cur === 1, `marcas=${cur}`);
+  if (!["acerca/", "sobre-mi/", "privacidad/", "cuenta/"].includes(p)) ok(`Página actual marcada en el menú (${p || "inicio"})`, cur === 1, `marcas=${cur}`);
   await axePage.goto(BASE + p, { waitUntil: "load" });
   await axePage.setViewportSize({ width: 360, height: 780 });
   const over = await axePage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -86,7 +78,8 @@ await page.click(".theme-toggle");
 ok("Botón cambia a oscuro", (await page.getAttribute("html", "data-theme")) === "dark");
 await page.screenshot({ path: SHOTS + "/inicio-oscuro.png", fullPage: false });
 await page.reload();
-ok("La elección de tema no persiste al recargar", (await page.getAttribute("html", "data-theme")) === "light");
+ok("La elección de tema se recuerda al recargar", (await page.getAttribute("html", "data-theme")) === "dark");
+await page.click(".theme-toggle");
 await page.screenshot({ path: SHOTS + "/inicio-claro.png", fullPage: false });
 
 // 3. Buscador
@@ -131,7 +124,7 @@ await page.fill("#ia-question", "¿Por qué BM25 satura la frecuencia?");
 await page.click("#ia-generate");
 const prompt = await page.inputValue("#ia-output");
 ok("Profundizar con IA: el prompt incluye curso, módulo, lección, objetivos, conceptos y pregunta",
-  ["GEO Academy", "Módulo 3", "Lección 3.2", "Objetivos", "Conceptos estudiados", "¿Por qué BM25 satura", "fuentes"].every(s => prompt.includes(s)));
+  ["GEOmez Academy", "Módulo 3", "Lección 3.2", "Objetivos", "Conceptos estudiados", "¿Por qué BM25 satura", "fuentes"].every(s => prompt.includes(s)));
 
 }
 
@@ -435,11 +428,10 @@ let r20 = await m3("rubrica", () => { const R = window.GeoRubrica, mount = docum
   return [s.score, s.band, s.weak.length, R.CRITERIA.reduce((a, c) => a + c.w, 0), empty, shown, warn, after, mount.querySelector('div[id$="-out"]').textContent.includes("Puntúa")]; });
 ok("Rúbrica del proyecto final: puntuación, banda, aviso de nivel 0 y vaciado", JSON.stringify(r20) === '[75,"Notable",1,100,true,true,true,true,true]', JSON.stringify(r20));
 
-// 6. Sin almacenamiento ni cookies
-const writes = await page.evaluate(() => window.__storageWrites);
-const ls = await page.evaluate(() => localStorage.length + sessionStorage.length);
+// 6. Sin cuenta solo se guardan las preferencias y, en la pestaña, los cambios en espera. Ninguna cookie
+const ls = await page.evaluate(() => [Object.keys(localStorage).join(), Object.keys(sessionStorage).sort().join()]);
 const cookies = await ctx.cookies();
-ok("Sin escrituras en localStorage/sessionStorage/cookies", writes.length === 0 && ls === 0 && cookies.length === 0, JSON.stringify(writes));
+ok("Sin cuenta: solo preferencias en el navegador y ninguna cookie", ls[0] === "geo:ajustes" && ls[1].split(",").every(k => ["", "geo:espera", "geo:volver"].includes(k)) && cookies.length === 0, JSON.stringify(ls));
 
 // 7. Glosario y biblioteca: filtros
 await page.goto(BASE + "glosario/", { waitUntil: "load" });

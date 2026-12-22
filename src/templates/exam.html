@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% import "_macros.html" as u with context %}
+{% block bodydata %} data-eval="{{ exam.id }}"{% endblock %}
 {% block main %}
 <div class="page-wrap">
   <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li><a href="{{ root }}evaluaciones/">Evaluaciones</a></li><li aria-current="page">{{ exam.title }}</li></ol></nav>
@@ -6,14 +8,15 @@
   <ul class="meta-chips">
     <li>{{ icon('clock')|safe }}<span>{{ exam.minutes }} min orientativos</span></li>
     <li>{{ icon('list')|safe }}<span>{{ exam.n }} preguntas</span></li>
+    <li class="solo-sesion">{{ icon('gauge')|safe }}<span>Mejor nota: <span data-e="{{ exam.id }}" data-def="sin hacer">sin hacer</span></span></li>
     {% if exam_block %}<li>{{ icon('layers')|safe }}<span><a href="{{ root }}{{ exam_block.url }}">Bloque {{ exam_block.num }}. {{ exam_block.title }}</a></span></li>{% endif %}
     {% if module %}<li>{{ icon('book-open')|safe }}<span><a href="{{ root }}{{ module.url }}">Módulo {{ module.id }}. {{ module.title }}</a></span></li>{% endif %}
   </ul>
   <div class="prose">{{ intro|safe }}</div>
-  <aside class="callout callout-info"><p class="callout-label">{{ icon('info')|safe }}<span>Sin registro</span></p><p>Tus respuestas y tu nota existen solo mientras esta página está abierta. No se guardan ni se envían a ningún sitio. Puedes repetir el examen sin límite; el orden de preguntas y opciones cambia en cada intento.</p></aside>
+  <p class="small muted">Sin cuenta, las respuestas no salen de esta página. Con la sesión iniciada, al terminar se envían para corregirlas en el servidor y solo se guarda la nota. El orden de preguntas y opciones cambia en cada intento.</p>
   <div class="quiz-mount" data-quiz="page"></div>
 </div>
 <script type="application/json" id="page-terms">{}</script>
 <script type="application/json" id="quiz-data">{{ quiz|tojson }}</script>
 {% endblock %}
-{% block scripts %}<script src="{{ root }}assets/js/quiz.js" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ root }}assets/js/quiz.js?v={{ v }}" defer></script>{% endblock %}

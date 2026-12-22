@@ -1,4 +1,4 @@
-/* Simulador de pipeline RAG — GEO Academy (simulación educativa).
+/* Simulador de pipeline RAG — GEOmez Academy (simulación educativa).
    Recuperación híbrida real (BM25 + coseno + RRF) sobre el corpus ficticio de ir-core.js, reranking opcional
    (puntuaciones simuladas de reranking.js, aquí replicadas, con frescura 0,2), ensamblado del contexto con un
    presupuesto de tokens (estimación: 1 token ≈ 4 caracteres, aproximación de OpenAI para inglés; en español suele

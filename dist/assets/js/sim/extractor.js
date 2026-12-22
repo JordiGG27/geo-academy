@@ -1,4 +1,4 @@
-/* Extractor de menciones y citas — GEO Academy (simplificación educativa).
+/* Extractor de menciones y citas — GEOmez Academy (simplificación educativa).
    Convierte respuestas de texto en registros codificados: marcas mencionadas (con alias, sin tildes ni mayúsculas
    y con límites de palabra), marca recomendada (regla heurística por frase), dominios citados clasificados
    (propio, competidor, tercero) y marcas de revisión. Genera filas para la calculadora de métricas y JSON.

@@ -1,4 +1,4 @@
-/* Simulador de transformación de consultas — GEO Academy (simulación educativa).
+/* Simulador de transformación de consultas — GEOmez Academy (simulación educativa).
    Las transformaciones (reescritura, descomposición, fan-out y documento hipotético tipo HyDE) están escritas a
    mano por el autor: en un sistema real las genera un modelo de lenguaje y no son públicas. Cada consulta
    resultante se ejecuta con BM25 real sobre el corpus ficticio de ir-core.js (los 3 mejores resultados) y se mide

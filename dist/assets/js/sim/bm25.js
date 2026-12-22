@@ -1,4 +1,4 @@
-/* Simulador BM25 — GEO Academy (simulación educativa).
+/* Simulador BM25 — GEOmez Academy (simulación educativa).
    Fórmula: BM25 con la IDF de Lucene: idf = ln(1 + (N − n + 0,5) / (n + 0,5)).
    El análisis de texto está simplificado a propósito. No guarda datos. */
 (function () {
