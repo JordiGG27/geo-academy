@@ -12,7 +12,7 @@ const results = []; let failed = 0;
 function ok(name, cond, detail = "") { results.push(`${cond ? "PASA" : "FALLA"} · ${name}${detail ? " · " + detail : ""}`); if (!cond) failed++; }
 
 const LESSON = "modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/";
-const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "simuladores/jsonld/", "simuladores/jsonld-grafo/", "simuladores/jsonld-validador/", "simuladores/universo/", "simuladores/priorizacion/", "simuladores/fragmentos/", "simuladores/offpage/", "simuladores/metricas/", "simuladores/share-of-voice/", "simuladores/laboratorio/", "simuladores/referentes/", "simuladores/dashboard/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
+const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "simuladores/jsonld/", "simuladores/jsonld-grafo/", "simuladores/jsonld-validador/", "simuladores/universo/", "simuladores/priorizacion/", "simuladores/fragmentos/", "simuladores/offpage/", "simuladores/metricas/", "simuladores/share-of-voice/", "simuladores/laboratorio/", "simuladores/referentes/", "simuladores/dashboard/", "simuladores/competidores/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
 // Descubrir lecciones y exámenes publicados
 const QUIZ_PAGES = [];
 if (DIST) {
@@ -381,6 +381,11 @@ let r15e = await m3("dashboard", () => { const D = window.GeoDashboard, m = docu
   const sel = m.querySelector("select"); sel.value = "AI Mode"; sel.dispatchEvent(new Event("change"));
   return [typeof window.Chart, D.lastChange("ChatGPT").p.toFixed(3), D.sov("Perplexity")[0].brand, m.querySelectorAll("canvas").length, m.querySelector("#db-0-c3").parentNode.hidden, !!window.Chart.getChart(m.querySelector("#db-0-c1"))]; });
 ok("Cuadro de mando: Chart.js cargado, prueba de dos proporciones, SOV y bloque de GA4 oculto para AI Mode", JSON.stringify(r15e) === '["function","0.114","Ejemplo",3,true,true]', JSON.stringify(r15e));
+
+// 5m. Simulador del módulo 14
+let r14 = await m3("competidores", () => { const C = window.GeoCompetidores, m = C.matrix(C.parseMatrix(C.EXAMPLE_M).rows, C.DEFAULT_W, "Ejemplo"), o = C.opportunities(C.parseOpp(C.EXAMPLE_O).rows);
+  return [m.ranking.map(r => r.brand + ":" + r.index.toFixed(2)).join(), m.gaps.map(g => g.gap).join(), o.map(x => x.score + x.tag).join(), C.parseMatrix("A | 1 | 2").errors.length, document.querySelectorAll('.sim-mount[data-sim="competidores"] tbody tr').length]; });
+ok("Matriz competitiva: índice ponderado, distancias, oportunidades y lectura", JSON.stringify(r14) === '["Delta:53.00,Norte:35.25,Ejemplo:30.55","-15,-25,-15,-30,-34,-33","9Atacar,4.5Atacar,2.1Vigilar,0Defender",1,10]', JSON.stringify(r14));
 
 // 6. Sin almacenamiento ni cookies
 const writes = await page.evaluate(() => window.__storageWrites);

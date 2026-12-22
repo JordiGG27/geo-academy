@@ -2,6 +2,7 @@
 
 ## [Sin publicar] — Bloque 4 en curso
 ### Añadido
+- Módulo 14 completo: lecciones 14.1–14.4 (competidores generativos frente a los de negocio y de SERP, menciones, co-menciones y recomendaciones, análisis de fuentes en cinco capas, matriz competitiva y priorización de oportunidades) con las 26 secciones, fragmentos de código ejecutados y 4 bancos de preguntas; examen del módulo 14. Simulador «Matriz competitiva GEO». Cuatro diagramas (`diagrams_m14.py`) y 3 términos de glosario.
 - Módulo 15 completo: lecciones 15.1–15.8 (marco de métricas, desagregación con orden, sentimiento y precisión, intervalos de Wilson y tamaño de muestra, variables de contexto y sesgos, tráfico de asistentes en GA4 con grupos de canales y regex, Search Console, Bing y registros, herramientas de seguimiento, cuadros de mando en Looker Studio) con las 26 secciones, fragmentos de código ejecutados y 8 bancos de preguntas; examen del módulo 15.
 - Simuladores «Calculadora de métricas GEO», «Calculadora de Share of Voice», «Laboratorio GEO manual», «Probador de regex de referentes» (nuevo) y «Maqueta de cuadro de mando GEO» (nuevo, primer uso de Chart.js). Las dependencias de simuladores admiten ahora librerías de `assets/vendor/` (`deps: ["vendor/chart.umd.min"]`).
 - Siete diagramas SVG (`src/devtools/diagrams_m15.py`).

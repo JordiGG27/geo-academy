@@ -1996,6 +1996,35 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** No indica si el parámetro se añade en todos los clientes (apps, escritorio, integraciones) ni cómo se trata el tráfico sin referente; documentación cambiante.
 - **Nivel:** A. **Consulta:** 2026-12-21.
 
+### Añadidas para el módulo 17
+
+### S219 — Minimize A/B testing impact in Google Search
+- **Autores:** Google
+- **Organización:** Google Search Central
+- **Fecha:** 2025-12-10 (última actualización)
+- **URL:** https://developers.google.com/search/docs/crawling-indexing/website-testing
+- **Respalda:** En pruebas A/B o multivariantes: no mostrar a Googlebot contenido distinto del que ven los usuarios (cloaking, contrario a las políticas de spam); en URL alternativas, rel="canonical" hacia la original (preferible a noindex); redirecciones de prueba temporales (302) o con JavaScript; mantener la prueba solo el tiempo necesario y retirar después sus elementos.
+- **Limitaciones:** Orientado a la Búsqueda de Google; no trata pruebas en motores generativos ni su medición.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S220 — 7.4.7.3. Bonferroni's method (e-Handbook of Statistical Methods)
+- **Autores:** NIST/SEMATECH
+- **Organización:** National Institute of Standards and Technology
+- **Fecha:** Sin fecha visible (consulta 2026-12-21)
+- **URL:** https://itl.nist.gov/div898/handbook/prc/section4/prc473.htm
+- **Respalda:** Método sencillo para hacer muchas comparaciones manteniendo un nivel de confianza global: cada intervalo se construye con coeficiente 1 − α/g, siendo g el número de comparaciones, lo que asegura que el coeficiente de confianza conjunto sea al menos 1 − α.
+- **Limitaciones:** Manual general de estadística; no trata experimentos con motores generativos.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S221 — NLP Evaluation in trouble: On the Need to Measure LLM Data Contamination for each Benchmark
+- **Autores:** Oscar Sainz, Jon Campos, Iker García-Ferrero, Julen Etxaniz, Oier Lopez de Lacalle, Eneko Agirre
+- **Organización:** University of the Basque Country (HiTZ)
+- **Fecha:** 2023-12 (Findings of EMNLP 2023, pp. 10776–10787)
+- **URL:** https://aclanthology.org/2023.findings-emnlp.722
+- **Respalda:** Artículo de posición: cuando un modelo se ha entrenado con la partición de prueba de un benchmark y se evalúa en él, su rendimiento se infla frente a modelos no contaminados, lo que puede llevar a conclusiones científicas erróneas; el alcance del problema es desconocido porque es difícil de medir; proponen niveles de contaminación, métodos de detección y señalar los trabajos afectados.
+- **Limitaciones:** Artículo de posición, no un experimento cuantitativo amplio; trata benchmarks de PLN en general, no de GEO.
+- **Nivel:** B. **Consulta:** 2026-12-21.
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.

@@ -48,7 +48,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M11. GEO local | 6 | 6 | Publicada | Completo |
 | M12. GEO para comercio electrónico | 7 | 7 | Publicada | Completo |
 | M13. GEO para empresas B2B e industriales | 9 | 9 | Publicada | Completo |
-| M14. Análisis de competencia GEO | 4 | 0 | Planificada | Planificado |
+| M14. Análisis de competencia GEO | 4 | 4 | Publicada | Completo |
 | M15. Medición y analítica GEO | 8 | 8 | Publicada | Completo |
 | M16. Automatización, APIs y MCP | 7 | 0 | Planificada | Planificado |
 | M17. Investigación científica y experimentación | 6 | 0 | Planificada | Planificado |
@@ -199,11 +199,11 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 13.9 | Casos: empresas industriales españolas con distinta madurez digital | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
 | M13-EV | Evaluación del módulo 13 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M14** | **Análisis de competencia GEO** | | | | | | |
-| 14.1 | Competidores GEO frente a competidores SEO | 35 min | — | Planificada | No | 0/26 | — |
-| 14.2 | Análisis de menciones, citaciones y recomendaciones | 40 min | — | Planificada | No | 0/26 | — |
-| 14.3 | Dominios y URLs citados, fuentes externas, cobertura temática, entidades y reputación | 40 min | — | Planificada | No | 0/26 | — |
-| 14.4 | Matrices competitivas, oportunidades y priorización | 50 min | Sí | Planificada | No | 0/26 | — |
-| M14-EV | Evaluación del módulo 14 | 24 min | Sí | Planificada | No | — | — |
+| 14.1 | Competidores GEO frente a competidores SEO | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 14.2 | Análisis de menciones, citaciones y recomendaciones | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 14.3 | Dominios y URLs citados, fuentes externas, cobertura temática, entidades y reputación | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 14.4 | Matrices competitivas, oportunidades y priorización | 50 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| M14-EV | Evaluación del módulo 14 | 24 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M15** | **Medición y analítica GEO** | | | | | | |
 | 15.1 | Marco de métricas: AI Visibility, Mention Rate, Citation Rate, Recommendation Rate y Share of Voice | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | 15.2 | Presencia por plataforma, intención y temática; orden, sentimiento y precisión | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
