@@ -3,7 +3,7 @@
 {% block main %}
 <div class="page-wrap">
   {{ u.migas([('Programa', 'programa/'), ('Bloque ' ~ block.num, '')]) }}
-  <h1>Bloque {{ block.num }}. {{ block.title }}</h1>
+  <h1 class="con-pieza">{{ u.pieza(block.num) }}<span>Bloque {{ block.num }}. {{ block.title }}</span></h1>
   <ul class="meta-chips"><li>{{ icon('clock')|safe }}<span>{{ hours(block.minutes) }} h</span></li><li>{{ icon('layers')|safe }}<span>{{ block.modules|length }} módulos</span></li></ul>
   <ol class="modulos">
     {% for m in block.modules %}

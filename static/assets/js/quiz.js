@@ -8,6 +8,7 @@
   if (!dataEl || !mount) return;
   var QUIZ = JSON.parse(dataEl.textContent);
   var TYPE_LABEL = { single: "Respuesta única", multiple: "Respuesta múltiple", truefalse: "Verdadero o falso", match: "Asociación de conceptos", order: "Ordenación de procesos", open: "Pregunta abierta" };
+  var H1 = document.body.hasAttribute("data-eval") ? "h2" : "h3", H2 = H1 === "h2" ? "h3" : "h4";   // en un examen el resultado cuelga del título de la página
   var EVAL = document.body.getAttribute("data-eval") || QUIZ.id;
   var state;
 
@@ -21,7 +22,7 @@
     var wrap = el("div", "quiz");
     var gradable = QUIZ.questions.filter(function (q) { return q.type !== "open"; }).length;
     var bar = el("div", "quiz-bar");
-    bar.innerHTML = "<span><strong>" + esc(QUIZ.title) + "</strong><br>" + QUIZ.questions.length + " preguntas (" + gradable + " autocorregibles)</span><span class=\"quiz-progress\" aria-live=\"polite\">0 de " + gradable + " comprobadas</span>";
+    bar.innerHTML = "<span><strong>" + esc(QUIZ.title) + "</strong><br>" + QUIZ.questions.length + " preguntas (" + gradable + " autocorregibles)</span><span class=\"quiz-progress\" aria-live=\"polite\">0 de " + gradable + " comprobadas</span>" + tira();
     wrap.appendChild(bar);
     state.order.forEach(function (qi, n) { wrap.appendChild(renderQuestion(QUIZ.questions[qi], qi, n + 1)); });
     var fin = el("div", "q-actions");
@@ -33,6 +34,14 @@
     var sum = el("div", "q-summary-mount"); sum.setAttribute("aria-live", "polite");
     wrap.appendChild(sum);
     mount.appendChild(wrap);
+  }
+
+  /* Un tramo por pregunta, en el orden en que se ven: acierto lleno, fallo a media altura, abierta punteada */
+  function tira() {
+    return "<span class=\"q-tira\" aria-hidden=\"true\">" + state.order.map(function (qi) {
+      var r = state.results[qi], q = QUIZ.questions[qi];
+      return "<i class=\"" + (r ? (r.open ? "abierta" : r.correct ? "bien" : "mal") : q.type === "open" ? "abierta" : "") + "\"></i>";
+    }).join("") + "</span>";
   }
 
   function renderQuestion(q, qi, n) {
@@ -123,11 +132,12 @@
 
   function check(q, qi, card, btn) {
     var fbMount = card.querySelector(".q-feedback-mount");
-    var correct = null, answered = true;
+    var correct = null, answered = true, resp = null;
     if (q.type === "single" || q.type === "multiple" || q.type === "truefalse") {
       var chosen = Array.prototype.map.call(card.querySelectorAll("input:checked"), function (i) { return i.value; });
       if (!chosen.length) { answered = false; }
       else {
+        resp = chosen;
         var right = q.options.filter(function (o) { return o.correct; }).map(function (o) { return o.id; });
         correct = chosen.length === right.length && chosen.every(function (c) { return right.indexOf(c) >= 0; });
         card.querySelectorAll(".q-option").forEach(function (li) {
@@ -144,7 +154,7 @@
       var sels = card.querySelectorAll(".q-match select");
       if (Array.prototype.some.call(sels, function (s) { return !s.value; })) answered = false;
       else {
-        correct = true;
+        correct = true; resp = Array.prototype.map.call(sels, function (s) { return +s.value; });
         card.querySelectorAll(".q-match li").forEach(function (li) {
           var ok = li.querySelector("select").value === li.dataset.i;
           li.classList.add(ok ? "is-right" : "is-wrong");
@@ -152,7 +162,7 @@
         });
       }
     } else if (q.type === "order") {
-      correct = true;
+      correct = true; resp = Array.prototype.map.call(card.querySelectorAll(".q-order li"), function (li) { return +li.dataset.i; });
       card.querySelectorAll(".q-order li").forEach(function (li, k) {
         var ok = +li.dataset.i === k;
         li.classList.add(ok ? "is-right" : "is-wrong");
@@ -175,7 +185,7 @@
       fb = el("div", "q-feedback neutral");
       var html = "<p class=\"q-verdict\">Solución orientativa</p>" + (q.model || "");
       if (q.rubric && q.rubric.length) {
-        html += "<h4>Rúbrica de autoevaluación</h4><p class=\"small muted\">Marca lo que tu respuesta incluye. No se guarda ni cuenta para la nota.</p><ul class=\"q-rubric\">" +
+        html += "<p class=\"q-sub\">Rúbrica de autoevaluación</p><p class=\"small muted\">Marca lo que tu respuesta incluye. No se guarda ni cuenta para la nota.</p><ul class=\"q-rubric\">" +
           q.rubric.map(function (r, i) { return "<li><label><input type=\"checkbox\"> <span>" + r + "</span></label></li>"; }).join("") + "</ul>";
       }
       fb.innerHTML = html + extras(q);
@@ -185,10 +195,10 @@
       card.classList.add(correct ? "is-correct" : "is-incorrect");
       fb = el("div", "q-feedback " + (correct ? "ok" : "ko"));
       fb.innerHTML = "<p class=\"q-verdict\">" + (correct ? "✓ Correcto" : "✗ Incorrecto") + "</p>" +
-        (q.explanation ? "<h4>Por qué</h4>" + q.explanation : "") +
-        (q.type === "order" && !correct ? "<h4>Orden correcto</h4><ol>" + q.items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>" : "") +
+        (q.explanation ? "<p class=\"q-sub\">Por qué</p>" + q.explanation : "") +
+        (q.type === "order" && !correct ? "<p class=\"q-sub\">Orden correcto</p><ol>" + q.items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>" : "") +
         extras(q);
-      state.results[qi] = { correct: correct };
+      state.results[qi] = { correct: correct, r: resp };
     }
     fbMount.innerHTML = "";
     fbMount.appendChild(fb);
@@ -197,8 +207,8 @@
 
   function extras(q) {
     var h = "";
-    if (q.review && q.review.length) h += "<h4>Conceptos para repasar</h4><ul>" + q.review.map(function (r) { return "<li><a href=\"" + r.url + "\">" + esc(r.term) + "</a></li>"; }).join("") + "</ul>";
-    if (q.lessonLinks && q.lessonLinks.length) h += "<h4>Lecciones relacionadas</h4><ul>" + q.lessonLinks.map(function (l) { return "<li>" + (l.available ? "<a href=\"" + l.url + "\">" + esc(l.title) + "</a>" : esc(l.title) + " <span class=\"tag tag-muted\">en preparación</span>") + "</li>"; }).join("") + "</ul>";
+    if (q.review && q.review.length) h += "<p class=\"q-sub\">Conceptos para repasar</p><ul>" + q.review.map(function (r) { return "<li><a href=\"" + r.url + "\">" + esc(r.term) + "</a></li>"; }).join("") + "</ul>";
+    if (q.lessonLinks && q.lessonLinks.length) h += "<p class=\"q-sub\">Lecciones relacionadas</p><ul>" + q.lessonLinks.map(function (l) { return "<li>" + (l.available ? "<a href=\"" + l.url + "\">" + esc(l.title) + "</a>" : esc(l.title) + " <span class=\"tag tag-muted\">en preparación</span>") + "</li>"; }).join("") + "</ul>";
     return h;
   }
 
@@ -207,7 +217,10 @@
     var done = Object.keys(state.results).filter(function (k) { return !state.results[k].open; }).length;
     var p = mount.querySelector(".quiz-progress");
     if (p) p.textContent = done + " de " + gradable + " comprobadas";
+    var t = mount.querySelector(".quiz-bar .q-tira"); if (t) t.outerHTML = tira();
   }
+
+  function falta(total, ok) { var x = 0; while (Math.round((ok + x) / total * 100) < QUIZ.dip.min) x++; return x === 1 ? "falta 1 acierto" : "faltan " + x + " aciertos"; }
 
   function showSummary() {
     var gradable = [], ok = 0, ko = 0, pending = 0, review = {}, lessons = {};
@@ -231,25 +244,25 @@
     else if (pct >= 70) reco = "Buen nivel. Repasa los conceptos de las preguntas falladas antes de avanzar.";
     else if (pct >= 50) reco = "Comprensión parcial. Te recomendamos releer las secciones indicadas abajo y repetir la evaluación.";
     else reco = "Conviene repasar la lección antes de continuar. Empieza por la explicación sencilla de cada concepto y vuelve a intentarlo.";
-    var html = "<div class=\"q-summary\" tabindex=\"-1\"><h3>Resultado</h3><ul class=\"q-score\">" +
-      "<li><strong>" + total + "</strong><span>preguntas autocorregibles</span></li>" +
-      "<li><strong>" + ok + "</strong><span>respuestas correctas</span></li>" +
-      "<li><strong>" + (ko + pending) + "</strong><span>incorrectas" + (pending ? " (" + pending + " sin responder)" : "") + "</span></li>" +
-      "<li><strong>" + pct + " %</strong><span>de aciertos</span></li>" +
-      "<li><strong>" + grade + "</strong><span>nota sobre 10</span></li></ul>" +
-      "<h4>Recomendación de repaso</h4><p>" + reco + "</p>";
+    var fallos = state.order.map(function (qi, k) { return { qi: qi, n: k + 1 }; }).filter(function (x) { var r = state.results[x.qi]; return QUIZ.questions[x.qi].type !== "open" && (!r || !r.correct); });
+    var html = "<div class=\"q-summary\" tabindex=\"-1\"><div class=\"q-nota\"><" + H1 + ">Tu resultado</" + H1 + ">" +
+      "<p class=\"q-nota-n\"><strong>" + grade + "</strong> sobre 10</p>" + tira() +
+      "<p>" + ok + " de " + total + " preguntas correctas (" + pct + " %)" + (pending ? ", " + pending + " sin responder" : "") + ".</p>" +
+      (QUIZ.dip ? "<p class=\"q-dip\">" + (pct >= QUIZ.dip.min ? "Alcanza la nota que pide " + esc(QUIZ.dip.t) + "." : "Para " + esc(QUIZ.dip.t) + " necesitas un " + (QUIZ.dip.min / 10) + ": te " + falta(total, ok) + ".") + "</p>" : "") + "</div>" +
+      "<div class=\"q-repaso\"><" + H2 + ">Qué hacer ahora</" + H2 + "><p>" + reco + "</p>";
+    if (fallos.length) html += "<" + H2 + ">Preguntas que revisar</" + H2 + "><p class=\"q-saltos\">" + fallos.map(function (x) { return "<a href=\"#q" + x.qi + "-h\" aria-label=\"Ir a la pregunta " + x.n + "\">" + x.n + "</a>"; }).join("") + "</p>";
     var rk = Object.keys(review);
-    if (rk.length) html += "<p><strong>Conceptos:</strong> " + rk.map(function (u) { return "<a href=\"" + u + "\">" + esc(review[u]) + "</a>"; }).join(", ") + "</p>";
+    if (rk.length) html += "<" + H2 + ">Conceptos</" + H2 + "><ul class=\"q-enlaces\">" + rk.map(function (u) { return "<li><a href=\"" + u + "\">" + esc(review[u]) + "</a></li>"; }).join("") + "</ul>";
     var lk = Object.keys(lessons);
-    if (lk.length) html += "<p><strong>Lecciones:</strong> " + lk.map(function (u) { var l = lessons[u]; return l.available ? "<a href=\"" + u + "\">" + esc(l.title) + "</a>" : esc(l.title); }).join(", ") + "</p>";
+    if (lk.length) html += "<" + H2 + ">Lecciones</" + H2 + "><ul class=\"q-enlaces\">" + lk.map(function (u) { var l = lessons[u]; return "<li>" + (l.available ? "<a href=\"" + u + "\">" + esc(l.title) + "</a>" : esc(l.title)) + "</li>"; }).join("") + "</ul>";
     if (QUIZ.questions.some(function (q) { return q.type === "open"; })) html += "<p class=\"small\">Las preguntas abiertas no se puntúan: compáralas con su solución orientativa y su rúbrica.</p>";
     html += "<p class=\"q-guardado\">" + (pending ? "Comprueba todas las preguntas para que el resultado pueda guardarse en tu historial." : "") + "</p>" +
-      "<div class=\"q-actions\"><button type=\"button\" class=\"btn btn-primary repeat-btn\">Repetir la evaluación</button></div></div>";
+      "<div class=\"q-actions\"><button type=\"button\" class=\"btn btn-primary repeat-btn\">Repetir la evaluación</button></div></div></div>";
     var sm = mount.querySelector(".q-summary-mount");
     sm.innerHTML = html;
     sm.querySelector(".repeat-btn").addEventListener("click", function () { start(); mount.scrollIntoView({ behavior: "smooth", block: "start" }); });
     var box = sm.querySelector(".q-summary"); box.focus();
-    if (total && !pending) document.dispatchEvent(new CustomEvent("geo:resultado", { detail: { intento: state.intento, e: EVAL, n: ok, d: total } }));
+    if (total && !pending) document.dispatchEvent(new CustomEvent("geo:resultado", { detail: { intento: state.intento, e: EVAL, n: ok, d: total, r: document.body.hasAttribute("data-eval") ? QUIZ.questions.map(function (q, i) { return (state.results[i] || {}).r || null; }) : undefined } }));
   }
 
   start();

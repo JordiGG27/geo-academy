@@ -10,6 +10,17 @@
 <title>{% if section == 'home' %}{{ site.name }}: {{ site.subtitle }}{% else %}{{ title }} | {{ site.name }}{% endif %}</title>
 <meta name="description" content="{% block description %}{{ site.subtitle }}{% endblock %}">
 <link rel="icon" href="{{ root }}assets/images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}assets/images/icono-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{% if section == 'home' %}{{ site.name }}{% else %}{{ title }}{% endif %}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:image" content="{{ site.url }}/assets/images/geomez-academy-social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GEOmez Academy, {{ site.subtitle|lower|replace('generative engine optimization', 'Generative Engine Optimization') }}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{{ root }}assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ root }}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="{{ root }}assets/js/boot.js?v={{ v }}"></script>
@@ -23,7 +34,7 @@
 <div class="app{% block layoutclass %}{% endblock %}">
   <header class="topbar">
     <button type="button" class="icon-btn nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">{{ icon('menu')|safe }}</button>
-    <a class="brand brand-top" href="{{ root }}" aria-label="GEOmez Academy, inicio">{% include "_logo.html" %}<span class="brand-name">GEOmez Academy</span></a>
+    <a class="brand brand-top" href="{{ root }}" aria-label="GEOmez Academy, inicio">{% include "_logo.html" %}<span class="brand-name"><b>GEO</b>mez Academy</span></a>
     <button type="button" class="search-trigger" aria-haspopup="dialog" aria-controls="search-dialog">{{ icon('search')|safe }}<span class="search-trigger-text">Buscar en la formación</span><kbd aria-hidden="true">/</kbd></button>
     <div class="topbar-fin">
       {% if section == 'lesson' %}<button type="button" class="icon-btn foco-toggle" aria-pressed="false" aria-label="Activar modo lectura"><span class="foco-no">{{ icon('maximize-2')|safe }}</span><span class="foco-si">{{ icon('minimize-2')|safe }}</span></button>{% endif %}
@@ -49,7 +60,7 @@
   <main id="contenido" class="main" tabindex="-1">
     {% block main %}{% endblock %}
     <footer class="site-footer">
-      <p>GEOmez Academy, {{ site.subtitle|lower|replace('generative engine optimization', 'Generative Engine Optimization') }}. Un proyecto de <a href="{{ root }}sobre-mi/">Jordi Gómez</a>, consultor SEO y GEO en <a href="https://jordigomez.es">jordigomez.es</a>. El contenido es abierto y gratuito; la cuenta es opcional y solo sirve para guardar tu progreso.</p>
+      <p>GEOmez Academy, {{ site.subtitle|lower|replace('generative engine optimization', 'Generative Engine Optimization') }}. Creado por <a href="{{ root }}sobre-mi/">Jordi Gómez</a>, consultor SEO y GEO en <a href="https://jordigomez.es">jordigomez.es</a>. El contenido es abierto y gratuito; la cuenta es opcional y solo sirve para guardar tu progreso.</p>
       <ul>
         <li><a href="{{ root }}acerca/">Metodología y evidencia</a></li>
         <li><a href="{{ root }}sobre-mi/">Sobre mí</a></li>

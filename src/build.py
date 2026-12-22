@@ -338,6 +338,7 @@ class Site:
         self.lessons: list[dict] = []        # lineal, en orden
         self.modules: list[dict] = []
         self.blocks = self.cur["blocks"]
+        self.marca = load_json("marca.json")   # piezas del símbolo: src/devtools/marca.py
         nav_labels = {"B1": "Fundamentos", "B2": "Optimización técnica y semántica", "B3": "Estrategia y aplicación sectorial",
                       "B4": "Medición e investigación", "B5": "Aplicación profesional"}
         for b in self.blocks:
@@ -566,6 +567,9 @@ def main() -> int:
     for ex in s.exams.values():
         rx = Renderer(s.glossary, rel_root(ex["url"]), s.sources)
         quiz = load_quiz_data(json.loads(json.dumps(ex)), rx, s)
+        dip = next((d for d in s.diplomas if ex["id"] in d["examenes"]), None)
+        if dip:   # el resultado indica si se alcanza la nota del diploma
+            quiz["dip"] = {"min": s.dip_minimo, "t": "el Diploma de Finalización" if dip["proyecto"] else "el diploma del " + dip["id"].replace("bloque-", "Bloque ")}
         mod = next((m for m in s.modules if m.get("exam") is ex), None)
         blk = next((b for b in s.blocks if b.get("exam") is ex), None)
         render(ex["url"], "exam.html", ex["title"], "evaluations", exam=ex, quiz=quiz, module=mod, exam_block=blk,
@@ -595,7 +599,7 @@ def main() -> int:
         "sources": {x["id"]: x["title"] for x in s.sources.values()},
         "project": s.project,
         "dipMinimo": s.dip_minimo,
-        "diplomas": [{k: d[k] for k in ("id", "nombre", "examenes", "lecciones", "proyecto")} for d in s.diplomas],
+        "diplomas": [{k: d[k] for k in ("id", "nombre", "horas", "examenes", "lecciones", "proyecto")} for d in s.diplomas],
     }
     js = DIST / "assets" / "js"
     (js / "course.js").write_text("window.GEO_CURSO=" + json.dumps(course, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
@@ -604,6 +608,12 @@ def main() -> int:
     shutil.copytree(ROOT / "server" / "api", DIST / "api")
     req = {"minimo": s.dip_minimo, "diplomas": {d["id"]: {"titulo": d["nombre"], "horas": d["horas"], "lecciones": d["lecciones"], "examenes": d["examenes"],
                                                            "proyecto": [x["id"] for x in s.project] if d["proyecto"] else []} for d in s.diplomas}}
+    def solucion(q):   # con esto corrige el servidor: ids correctos, número de elementos en orden o null si es abierta
+        if q["type"] == "open":
+            return None
+        return sorted(o["id"] for o in q["options"] if o.get("correct")) if q.get("options") else len(q.get("pairs") or q["items"])
+    soluciones = {e["id"]: [solucion(q) for q in e["questions"]] for e in s.exams.values()}
+    (DIST / "api" / "examenes.php").write_text("<?php\n// Generado por src/build.py a partir de src/quizzes/exams/\nreturn " + php(soluciones) + ";\n", encoding="utf-8")
     (DIST / "api" / "diplomas.php").write_text("<?php\n// Generado por src/build.py a partir de data/diplomas.json\nreturn " + php(req) + ";\n", encoding="utf-8")
 
     # --- índice de búsqueda (JS, para que funcione también abriendo los archivos en local)
@@ -631,6 +641,8 @@ def php(v) -> str:
         return "[" + ", ".join(f"{php(k)} => {php(x)}" for k, x in v.items()) + "]"
     if isinstance(v, list):
         return "[" + ", ".join(php(x) for x in v) + "]"
+    if v is None:
+        return "null"
     return str(v) if isinstance(v, int) else "'" + str(v).replace("\\", "\\\\").replace("'", "\\'") + "'"
 
 

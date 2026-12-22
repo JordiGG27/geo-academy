@@ -1,8 +1,10 @@
 # PROJECT_STATUS.md: estado técnico
 
-**Última actualización:** 2026-12-22 · **Versión:** 2.1.0
+**Última actualización:** 2026-12-22 · **Versión:** 2.2.0
 
 ## Estado general
+**Versión 2.2.0:** logotipo propio, rediseño, diplomas en PDF e imagen, exámenes corregidos en el servidor y verificación con permiso del alumno.
+
 **Versión 2.1.0:** nombre GEOmez Academy, identidad alineada con jordigomez.es y diplomas verificables.
 
 **Versión 2.0.0:** cuentas opcionales con progreso sincronizado, rediseño completo y páginas «Sobre mí» y «Privacidad». El contenido es el de la 1.1.0, sin cambios.
@@ -13,7 +15,7 @@
 | Cliente, copia local, cola sin conexión y sincronización | Hechos y probados |
 | «Mi aprendizaje», «Cuenta y ajustes», «Sobre mí», «Privacidad» | Hechas y probadas |
 | Sistema de diseño y rediseño de todas las plantillas | Hechos y probados |
-| Diplomas: requisitos, emisión, impresión y verificación | Hechos y probados |
+| Diplomas: requisitos, emisión, PDF, imagen y verificación | Hechos y probados |
 | Publicación en geo.jordigomez.es | Publicada y probada el 2026-12-22 (detalle en `TESTING.md`) |
 | Acceso con Google | No incluido: necesita que Jordi cree una credencial en Google Cloud |
 
@@ -47,7 +49,7 @@
 data/            site.json, curriculum.json, glossary.json, sources.json, simulators.json
 data/ids.json    identificadores estables (no reutilizar)
 server/          API de cuentas y modelo de configuración
-docs/            arquitectura y sistema de diseño
+docs/            arquitectura, marca y sistema de diseño
 src/build.py     generador
 src/templates/   plantillas Jinja2
 src/content/     lecciones (lessons/mXX/*.md) y diagramas SVG

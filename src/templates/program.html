@@ -8,7 +8,7 @@
   <h2>Temario</h2>
   {% for b in S.blocks %}
   <section class="program-block">
-    <h3>Bloque {{ b.num }}. {{ b.title }}</h3>
+    <h3 class="con-pieza">{{ u.pieza(b.num) }}<span>Bloque {{ b.num }}. {{ b.title }}</span></h3>
     {% for m in b.modules %}
     <details class="program-module">
       <summary><span>{{ m.id }}. {{ m.title }}</span><span class="muted" data-ls="{{ u.ids(m.lessons) }}" data-def="{{ m.lessons|length }} lecciones, {{ hours(m.minutes) }} h">{{ m.lessons|length }} lecciones, {{ hours(m.minutes) }} h</span></summary>

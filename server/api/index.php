@@ -72,6 +72,9 @@ const ESQUEMA = [
         horas SMALLINT UNSIGNED NOT NULL,
         nota TINYINT UNSIGNED NOT NULL,
         emitido DATETIME NOT NULL,
+        finalizado DATETIME NULL,
+        publico TINYINT(1) NOT NULL DEFAULT 0,
+        correcciones TINYINT UNSIGNED NOT NULL DEFAULT 0,
         PRIMARY KEY (usuario_id, clave),
         CONSTRAINT d_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
@@ -81,6 +84,11 @@ const ESQUEMA = [
         caduca DATETIME NOT NULL,
         KEY caduca (caduca)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+];
+
+/* Columnas añadidas después de publicar la tabla. Se aplican solas la primera vez que hacen falta. */
+const AMPLIACIONES = [
+    'ALTER TABLE diplomas ADD COLUMN finalizado DATETIME NULL, ADD COLUMN publico TINYINT(1) NOT NULL DEFAULT 0, ADD COLUMN correcciones TINYINT UNSIGNED NOT NULL DEFAULT 0',
 ];
 
 function bd(): PDO
@@ -244,7 +252,7 @@ function valorValido(string $g, string $k, mixed $v): bool
     $T = 4102444800000;
     return match ($g) {
         'lecciones', 'marcadores' => claves($v, ['t']) && entero($v['t'], 0, $T),
-        'intentos' => claves($v, ['e', 'n', 'd', 't']) && clave($v['e'], 40) && entero($v['d'], 1, 500) && entero($v['n'], 0, $v['d']) && entero($v['t'], 0, $T),
+        'intentos' => (claves($v, ['e', 'n', 'd', 't']) || (claves($v, ['e', 'n', 'd', 't', 'r']) && is_array($v['r']) && array_is_list($v['r']) && count($v['r']) <= 100)) && clave($v['e'], 40) && entero($v['d'], 1, 500) && entero($v['n'], 0, $v['d']) && entero($v['t'], 0, $T),
         'evaluaciones' => claves($v, ['m']) && entero($v['m'], 0, 100),
         'ejercicios', 'proyecto' => claves($v, ['s', 't']) && in_array($v['s'], ['curso', 'hecho'], true) && entero($v['t'], 0, $T),
         'ultima' => claves($v, ['l', 's', 't']) && clave($v['l'], 20) && ($v['s'] === '' || clave($v['s'], 90)) && entero($v['t'], 0, $T),
@@ -273,6 +281,12 @@ function guardarProgreso(int $id, mixed $ops): void
     bd()->beginTransaction();
     // Bloquea la fila del alumno: dos dispositivos que guardan a la vez se atienden de uno en uno
     sql('SELECT id FROM usuarios WHERE id = ? FOR UPDATE', [$id]);
+    $leer = function (string $g, string $k) use ($id): ?array {
+        $a = sql('SELECT valor FROM progreso WHERE usuario_id = ? AND grupo = ? AND clave = ?', [$id, $g, $k])->fetchColumn();
+        return $a ? json_decode($a, true) : null;
+    };
+    $poner = fn(string $g, string $k, mixed $v) => sql('INSERT INTO progreso (usuario_id, grupo, clave, valor) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE valor = VALUES(valor)',
+        [$id, $g, $k, json_encode($v, JSON_UNESCAPED_SLASHES)]);
     foreach ($ops as $o) {
         $p = is_array($o) ? ($o['p'] ?? null) : null;
         $g = is_array($p) ? ($p[0] ?? null) : null;
@@ -288,14 +302,24 @@ function guardarProgreso(int $id, mixed $ops): void
         if (!valorValido($g, $k, $v)) {
             throw new Fallo(422, 'formato', 'Los cambios no tienen el formato esperado.');
         }
-        if ($g === 'evaluaciones' || $g === 'ultima') {   // conserva la mejor nota y la lectura más reciente
-            $a = sql('SELECT valor FROM progreso WHERE usuario_id = ? AND grupo = ? AND clave = ?', [$id, $g, $k])->fetchColumn();
-            $a = $a ? json_decode($a, true) : null;
-            $c = $g === 'ultima' ? 't' : 'm';
-            if ($a && $a[$c] > $v[$c]) { continue; }
+        if ($g === 'intentos' && isset($v['r'])) {        // con las respuestas, la nota la pone el servidor
+            $nota = corregir($v['e'], $v['r']);
+            unset($v['r']);                               // las respuestas no se guardan
+            if ($nota) {
+                [$v['n'], $v['d']] = $nota;
+                $pct = (int) round($nota[0] / $nota[1] * 100);
+                $a = $leer('evaluaciones', $v['e']) ?? ['m' => 0];
+                $mejora = $pct > ($a['v'] ?? -1);
+                $poner('evaluaciones', $v['e'], ['m' => max($a['m'], $pct), 'v' => $mejora ? $pct : $a['v'], 't' => $mejora ? time() * 1000 : $a['t']]);
+            }
         }
-        sql('INSERT INTO progreso (usuario_id, grupo, clave, valor) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE valor = VALUES(valor)',
-            [$id, $g, $k, json_encode($v, JSON_UNESCAPED_SLASHES)]);
+        if ($g === 'evaluaciones') {                      // el navegador nunca baja la mejor nota ni toca la validada
+            $a = $leer($g, $k);
+            $v = ['m' => max($a['m'] ?? 0, $v['m'])] + ($a ?? []);
+        } elseif ($g === 'ultima' && ($a = $leer($g, $k)) && $a['t'] > $v['t']) {
+            continue;                                     // conserva la lectura más reciente
+        }
+        $poner($g, $k, $v);
         $grupos[$g] = true;
     }
     foreach (array_keys($grupos) as $g) {
@@ -309,41 +333,79 @@ function guardarProgreso(int $id, mixed $ops): void
 /* ------------------------------------------------------------------ diplomas */
 const LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';   // sin caracteres que se confundan al copiarlos
 
+const MAX_CORRECCIONES = 3;   // del nombre, para que un diploma no pase de una persona a otra
+
+function requisitosDiplomas(): array { return require __DIR__ . '/diplomas.php'; }   // lo genera el build a partir de data/diplomas.json
+
 function fichaDiploma(array $f): array
 {
-    return ['n' => $f['nombre'], 't' => $f['titulo'], 'h' => (int) $f['horas'], 'm' => (int) $f['nota'],
-        'c' => 'GM-' . substr($f['codigo'], 0, 5) . '-' . substr($f['codigo'], 5), 'f' => strtotime($f['emitido'] . ' UTC') * 1000];
+    return ['n' => $f['nombre'], 't' => $f['titulo'], 'h' => (int) $f['horas'], 'c' => 'GM-' . substr($f['codigo'], 0, 5) . '-' . substr($f['codigo'], 5),
+        'f' => strtotime(($f['finalizado'] ?? $f['emitido']) . ' UTC') * 1000, 'p' => !empty($f['publico'])];
 }
 
-/** Emite el diploma si el progreso guardado cumple los requisitos, o corrige el nombre de uno ya emitido. */
-function emitirDiploma(int $id, mixed $clave, mixed $nombre): array
+/** Emite el diploma si el progreso guardado cumple los requisitos. Si ya existe, corrige el nombre o la visibilidad. */
+function emitirDiploma(array $u, array $d): array
 {
-    $req = require __DIR__ . '/diplomas.php';   // lo genera el build a partir de data/diplomas.json
+    $id = (int) $u['id'];
+    $req = requisitosDiplomas();
+    $clave = $d['id'] ?? null;
     if (!is_string($clave) || !isset($req['diplomas'][$clave])) {
         throw new Fallo(404, 'diploma', 'Ese diploma no existe.');
     }
-    $nombre = validarNombre($nombre);
+    $nombre = validarNombre($d['nombre'] ?? null);
     if (mb_strlen($nombre) < 2) {
-        throw new Fallo(422, 'nombre', 'Escribe el nombre que quieres que aparezca.');
+        throw new Fallo(422, 'nombre', 'Escribe el nombre y los apellidos que quieres que aparezcan.');
     }
+    $publico = ($d['publico'] ?? false) === true ? 1 : 0;   // sin consentimiento expreso, el nombre no se enseña al verificar
     $buscar = fn() => sql('SELECT * FROM diplomas WHERE usuario_id = ? AND clave = ?', [$id, $clave])->fetch();
-    if ($buscar()) {
-        sql('UPDATE diplomas SET nombre = ? WHERE usuario_id = ? AND clave = ?', [$nombre, $id, $clave]);
+    if ($f = $buscar()) {
+        $cambia = $f['nombre'] !== $nombre ? 1 : 0;
+        if ($cambia && ($f['correcciones'] ?? 0) >= MAX_CORRECCIONES) {
+            throw new Fallo(409, 'correcciones', 'Ya has corregido el nombre ' . MAX_CORRECCIONES . ' veces. Si sigue mal, escribe a hola@jordigomez.es.');
+        }
+        sql('UPDATE diplomas SET nombre = ?, publico = ?, correcciones = correcciones + ? WHERE usuario_id = ? AND clave = ?', [$nombre, $publico, $cambia, $id, $clave]);
         return fichaDiploma($buscar());
     }
     $q = $req['diplomas'][$clave];
     $p = leerProgreso($id);
     $faltan = array_diff($q['lecciones'], array_keys($p['lecciones'] ?? []));
-    $notas = array_map(fn($e) => $p['evaluaciones'][$e]['m'] ?? 0, $q['examenes']);
+    $notas = array_map(fn($e) => $p['evaluaciones'][$e]['v'] ?? 0, $q['examenes']);   // v: nota calculada por este servidor
     $entregables = array_filter($q['proyecto'], fn($e) => ($p['proyecto'][$e]['s'] ?? '') !== 'hecho');
     if ($faltan || min($notas) < $req['minimo'] || $entregables) {
         throw new Fallo(409, 'requisitos', 'Todavía no cumples todos los requisitos de este diploma.');
     }
+    // Finalizó con lo último que completó, nunca antes de crear la cuenta ni en el futuro
+    $t = [strtotime($u['creado'] . ' UTC') * 1000];
+    foreach (['lecciones' => $q['lecciones'], 'evaluaciones' => $q['examenes'], 'proyecto' => $q['proyecto']] as $g => $ks) {
+        foreach ($ks as $k) { $t[] = $p[$g][$k]['t'] ?? 0; }
+    }
+    $fin = gmdate('Y-m-d H:i:s', min(time(), intdiv(max($t), 1000)));
     $codigo = '';
     for ($i = 0; $i < 10; $i++) { $codigo .= LETRAS[random_int(0, strlen(LETRAS) - 1)]; }
-    sql('INSERT IGNORE INTO diplomas (usuario_id, clave, codigo, nombre, titulo, horas, nota, emitido) VALUES (?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())',
-        [$id, $clave, $codigo, $nombre, $q['titulo'], $q['horas'], (int) round(array_sum($notas) / count($notas))]);
+    // La clave primaria (alumno, diploma) impide duplicados aunque se pida a la vez desde dos dispositivos
+    sql('INSERT IGNORE INTO diplomas (usuario_id, clave, codigo, nombre, titulo, horas, nota, emitido, finalizado, publico) VALUES (?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP(), ?, ?)',
+        [$id, $clave, $codigo, $nombre, $q['titulo'], $q['horas'], (int) round(array_sum($notas) / count($notas)), $fin, $publico]);
     return fichaDiploma($buscar() ?: throw new Fallo(500, 'interno', 'No se ha podido emitir. Inténtalo de nuevo.'));
+}
+
+/* ------------------------------------------------------------------ corrección de exámenes */
+/** Corrige las respuestas con las soluciones del build. Devuelve [aciertos, preguntas] o null si no es un examen conocido. */
+function corregir(string $examen, array $r): ?array
+{
+    static $claves = null;
+    $claves ??= require __DIR__ . '/examenes.php';
+    if (!isset($claves[$examen])) { return null; }
+    $n = $d = 0;
+    foreach ($claves[$examen] as $i => $c) {
+        if ($c === null) { continue; }          // pregunta abierta: no puntúa
+        $d++;
+        $x = $r[$i] ?? null;
+        if (!is_array($x) || !array_is_list($x)) { continue; }
+        if (is_int($c)) { $n += $x === range(0, $c - 1) ? 1 : 0; continue; }   // asociar y ordenar
+        sort($x);
+        $n += $x === $c ? 1 : 0;
+    }
+    return [$n, $d];
 }
 
 /* ------------------------------------------------------------------ correo */
@@ -491,16 +553,18 @@ function atender(string $accion, array $d): array
         case 'diploma':
             $u = usuario(); mismoUsuario($u, $d);
             limitar('diploma', (string) $u['id'], 30, 3600);
-            return ['diploma' => emitirDiploma((int) $u['id'], $d['id'] ?? null, $d['nombre'] ?? null)];
+            return ['diploma' => emitirDiploma($u, $d)];
 
         case 'verificar':   // pública: solo responde a quien ya tiene el código
             limitar('verificar', ip(), 60, 3600);
             $c = preg_replace(['/[^A-Z0-9]/', '/^GM(?=.{10}$)/'], '', strtoupper(is_string($d['codigo'] ?? null) ? substr($d['codigo'], 0, 40) : ''));
             $f = strlen($c) === 10 ? sql('SELECT * FROM diplomas WHERE codigo = ?', [$c])->fetch() : false;
             if (!$f) {
-                throw new Fallo(404, 'codigo', 'No hay ningún diploma con ese código. Comprueba que lo has escrito igual que en el documento.');
+                throw new Fallo(404, 'codigo', 'No hay ningún diploma con ese identificador. Comprueba que lo has escrito igual que en el documento.');
             }
-            return ['diploma' => fichaDiploma($f)];
+            $x = fichaDiploma($f);
+            if (!$x['p']) { unset($x['n']); }   // el alumno no ha autorizado mostrar su nombre
+            return ['diploma' => $x];
     }
     throw new Fallo(404, 'accion', 'Acción desconocida.');
 }
@@ -525,8 +589,14 @@ try {
     try {
         $r = atender($accion, $d);
     } catch (PDOException $e) {
-        if ($e->getCode() !== '42S02') { throw $e; }        // faltan las tablas: primera ejecución
-        foreach (ESQUEMA as $q) { bd()->exec($q); }
+        if (bd()->inTransaction()) { bd()->rollBack(); }
+        if ($e->getCode() === '42S02') {                    // faltan las tablas: primera ejecución
+            foreach (ESQUEMA as $q) { bd()->exec($q); }
+        } elseif ($e->getCode() === '42S22') {              // falta una columna: versión anterior de las tablas
+            foreach (AMPLIACIONES as $q) {
+                try { bd()->exec($q); } catch (PDOException $x) { if ($x->getCode() !== '42S21') { throw $x; } }   // ya la añadió otra petición
+            }
+        } else { throw $e; }
         $r = atender($accion, $d);
     }
     if (random_int(1, 200) === 1) { limpiar(); }

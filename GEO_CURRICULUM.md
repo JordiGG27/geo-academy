@@ -12,7 +12,7 @@
 
 | Campo | Valor |
 |---|---|
-| Nombre | GEOmez Academy — Formación profesional avanzada en Generative Engine Optimization |
+| Nombre | GEOmez Academy — Formación avanzada en Generative Engine Optimization |
 | URL de publicación | https://geo.jordigomez.es |
 | Público | Profesionales de agencia con experiencia SEO (GSC, GA4, GTM, Looker Studio, Ahrefs, Semrush, Screaming Frog, CMS y e-commerce, datos estructurados, APIs, MCP) |
 | Nivel de entrada | Intermedio-avanzado en SEO. No se enseña marketing digital básico |

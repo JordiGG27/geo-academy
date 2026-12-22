@@ -2,12 +2,20 @@
 
 {% macro ids(lessons) %}{{ lessons|map(attribute='id')|join(' ') }}{% endmacro %}
 
+{# Símbolo de la marca con la pieza de un bloque destacada: indica en qué parte del programa estás #}
+{% macro pieza(n) %}<svg class="pieza" viewBox="2 2 60 60" aria-hidden="true" focusable="false">{% for d in S.marca.piezas %}<path{% if loop.index == n %} class="es-esta"{% endif %} d="{{ d }}"/>{% endfor %}</svg>{% endmacro %}
+
+{# Símbolo como indicador de progreso: cada pieza es un bloque y se rellena al completar sus lecciones #}
+{% macro medidor(blocks, enlaces=false) %}<svg class="medidor" viewBox="2 2 60 60" {% if enlaces %}role="group" aria-label="Los cinco bloques del programa"{% else %}aria-hidden="true" focusable="false"{% endif %}>
+  {% for d in S.marca.piezas %}{% set b = blocks[loop.index0] %}{% if enlaces %}<a href="{{ root }}{{ b.url }}" aria-label="Bloque {{ b.num }}. {{ b.title }}" data-pie="Bloque {{ b.num }}. {{ b.title }}">{% endif %}<clipPath id="md{{ loop.index }}"><path d="{{ d }}"/></clipPath><path class="md-base" d="{{ d }}"/><path class="md-lleno md-{{ loop.index }}" data-md="{% for m in b.modules %}{{ ids(m.lessons) }}{% if not loop.last %} {% endif %}{% endfor %}" clip-path="url(#md{{ loop.index }})" pathLength="100" stroke-dasharray="0 200" d="{{ S.marca.ejes[loop.index0] }}"/>{% if enlaces %}</a>{% endif %}
+  {% endfor %}</svg>{% endmacro %}
+
 {# Mapa del curso: una fila por módulo y un tramo por lección, de ancho proporcional a su duración #}
 {% macro mapa(blocks, modules) %}{% set maxi = modules|map(attribute='minutes')|max %}
 <ol class="mapa">
   {% for b in blocks %}
   <li class="mapa-bloque">
-    <p class="mapa-titulo"><a href="{{ root }}{{ b.url }}">Bloque {{ b.num }}. {{ b.title }}</a></p>
+    <p class="mapa-titulo">{{ pieza(b.num) }}<a href="{{ root }}{{ b.url }}">Bloque {{ b.num }}. {{ b.title }}</a></p>
     <ol>
       {% for m in b.modules %}
       <li><a class="mapa-fila" href="{{ root }}{{ m.url }}">

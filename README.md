@@ -2,7 +2,7 @@
 
 Plataforma educativa sobre Generative Engine Optimization. Destino: https://geo.jordigomez.es
 
-Estado: versión 2.1.0. Contenido abierto y completo, con cuentas opcionales que guardan el progreso y emiten diplomas verificables. Un proyecto de [Jordi Gómez](https://jordigomez.es). Arquitectura en `docs/ARQUITECTURA.md` y sistema de diseño en `docs/DISENO.md`. Los 20 módulos (158 lecciones) están publicados, cada uno con su evaluación, más la evaluación inicial, las de los Bloques 1 a 4, el examen final, 36 simuladores, 17 plantillas descargables y el proyecto final con rúbrica interactiva. Detalle en `PROJECT_STATUS.md` y `CONTENT_STATUS.md`. Paquete publicable: `sh src/devtools/package.sh` (instrucciones en `publicacion/README.md`).
+Estado: versión 2.2.0. Contenido abierto y completo, con cuentas opcionales que guardan el progreso y emiten diplomas verificables. Un proyecto de [Jordi Gómez](https://jordigomez.es). Arquitectura en `docs/ARQUITECTURA.md` sistema de diseño en `docs/DISENO.md` y marca en `docs/MARCA.md`. Los 20 módulos (158 lecciones) están publicados, cada uno con su evaluación, más la evaluación inicial, las de los Bloques 1 a 4, el examen final, 36 simuladores, 17 plantillas descargables y el proyecto final con rúbrica interactiva. Detalle en `PROJECT_STATUS.md` y `CONTENT_STATUS.md`. Paquete publicable: `sh src/devtools/package.sh` (instrucciones en `publicacion/README.md`).
 
 ## Ver la plataforma en local
 La carpeta `dist/` ya está generada en el repositorio.

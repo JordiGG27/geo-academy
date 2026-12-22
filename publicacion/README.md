@@ -1,6 +1,6 @@
 # GEOmez Academy: instrucciones de publicación
 
-Versión del paquete: **2.1.0** (2026-12-22).
+Versión del paquete: **2.2.0** (2026-12-22).
 
 El curso son archivos estáticos que se copian al directorio público del subdominio. Las cuentas de alumno usan un archivo PHP incluido (`api/index.php`) y una base de datos MySQL del mismo alojamiento. No hay servicios externos ni nada que pagar aparte.
 
@@ -85,7 +85,7 @@ Abre https://geo.jordigomez.es en el navegador. Si ves una versión antigua, rec
 - **Examen final**: Evaluaciones › Examen final.
 - **Móvil**: abre la web en el teléfono y comprueba el menú.
 - **Cuenta**: crea una, marca una lección como completada, entra desde otro dispositivo y comprueba que aparece en «Mi aprendizaje». Prueba «He olvidado mi contraseña».
-- **Diplomas**: con sesión iniciada, la página muestra los requisitos de cada uno. En Diplomas › Verificar, un código inventado debe dar error.
+- **Diplomas**: con sesión iniciada, la página muestra los requisitos de cada uno. En Diplomas › Verificar, un identificador inventado debe dar error. Las notas de exámenes anteriores a la 2.2.0 no cuentan para un diploma: hay que repetir ese examen.
 - **Consola del navegador** (F12): no debe haber errores.
 
 ## 9. Actualizar los contenidos posteriormente
@@ -129,4 +129,5 @@ Ten en cuenta que la siguiente versión generada con `"noindex": true` volverá 
 - Las descargas de los simuladores (CSV, Markdown) se generan en el navegador; algunos navegadores móviles antiguos pueden no admitirlas.
 - El tamaño del paquete descomprimido es de unos 33 MB.
 - Las respuestas de los exámenes abiertos no se corrigen automáticamente: se comparan con la respuesta modelo y la rúbrica.
+- El PDF del diploma se crea en el navegador. Si el nombre usa letras que la tipografía no incluye (por ejemplo, cirílico), se ofrece la impresión del navegador.
 - La cabecera noindex de `.htaccess` solo funciona en Apache con `mod_headers`. En Nginx o LiteSpeed sin soporte de `.htaccess`, las páginas HTML siguen teniendo su etiqueta `noindex`; solo los archivos no HTML quedan sin cabecera.

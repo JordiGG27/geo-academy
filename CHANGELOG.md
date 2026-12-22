@@ -1,5 +1,19 @@
 # CHANGELOG.md
 
+## [2.2.0] — 2026-12-22 — Marca, rediseño y diplomas en PDF
+### Añadido
+- Logotipo propio: una «G» de cinco piezas, una por bloque, con el cursor de Jordi Gómez. Versiones horizontal, compacta y símbolo, en claro, oscuro, negro y blanco (`assets/marca/`), favicon, icono para iPhone e imagen al compartir. Guía en `docs/MARCA.md`.
+- Diploma de Finalización en Generative Engine Optimization (GEO) con sello propio, nombre y apellidos, fecha de finalización, duración, identificador y responsable. Descarga en PDF vectorial y en imagen para redes, y enlace para añadirlo a LinkedIn.
+- Permiso expreso para mostrar el nombre al verificar un diploma, desactivado de entrada y modificable.
+- Corrección de los exámenes en el servidor para quien tiene cuenta.
+### Cambiado
+- Portada, «Mi aprendizaje», programa, bloques, simuladores, diplomas y resultados de las evaluaciones. El símbolo indica el bloque y el progreso. Los resultados muestran la nota, los aciertos pregunta a pregunta y qué revisar.
+- Descriptor «Formación avanzada en Generative Engine Optimization» y autoría «Creado por Jordi Gómez» en portada, pie y metadatos.
+- Los diplomas solo cuentan notas corregidas por el servidor. Las anteriores siguen en el historial, pero hay que repetir ese examen. El nombre se puede corregir tres veces.
+- El diploma y su verificación ya no muestran la nota.
+### Sin cambios
+- Lecciones, preguntas, glosario, biblioteca, direcciones e identificadores. Las cuentas y el progreso se conservan. Sigue `noindex`.
+
 ## [2.1.0] — 2026-12-22 — GEOmez Academy, marca propia y diplomas
 ### Añadido
 - Diplomas por bloque y por el curso completo: requisitos con el estado de cada uno, emisión comprobada en el servidor, vista imprimible en A4 apaisado (PDF desde el navegador), corrección del nombre y página pública para verificarlos por código. Aparecen también en «Mi aprendizaje» y en la descarga de datos. Tabla `diplomas`, que se crea sola.

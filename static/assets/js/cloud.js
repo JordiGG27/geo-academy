@@ -31,7 +31,7 @@
     eliminarCuenta: function (uid, actual) { return pedir("eliminar", { uid: uid, actual: actual }); },
     leer: function (uid) { return pedir("leer", { uid: uid }).then(function (j) { return j.datos; }); },
     guardar: function (uid, ops) { return pedir("guardar", { uid: uid, ops: ops }, true); },
-    emitirDiploma: function (uid, id, nombre) { return pedir("diploma", { uid: uid, id: id, nombre: nombre }); },
+    emitirDiploma: function (uid, id, nombre, publico) { return pedir("diploma", { uid: uid, id: id, nombre: nombre.normalize("NFC"), publico: !!publico }); },
     verificarDiploma: function (codigo) { return pedir("verificar", { codigo: codigo }).then(function (j) { return j.diploma; }); }
   };
 })();

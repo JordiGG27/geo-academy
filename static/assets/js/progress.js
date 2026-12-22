@@ -27,7 +27,10 @@
   function aplicar(d, op, borrar) {
     var o = d, p = op.p, i;
     for (i = 0; i < p.length - 1; i++) o = (o[p[i]] && typeof o[p[i]] === "object") ? o[p[i]] : (o[p[i]] = {});
-    if (op.x) { if (borrar) delete o[p[i]]; else o[p[i]] = undefined; } else o[p[i]] = JSON.parse(JSON.stringify(op.v));
+    if (op.x) { if (borrar) delete o[p[i]]; else o[p[i]] = undefined; } else {
+      var v = JSON.parse(JSON.stringify(op.v)); delete v.r;                                  // las respuestas solo viajan al servidor
+      o[p[i]] = p[0] === "evaluaciones" ? Object.assign({}, o[p[i]], v) : v;              // conserva la nota validada
+    }
   }
   function cola() { return leerLS(K.cola) || []; }
   function emitir() { document.dispatchEvent(new CustomEvent("geo:progreso")); }
@@ -191,7 +194,7 @@
   function marcar(clave, si) { return guardar([si ? { p: ["marcadores", clave], v: { t: Date.now() } } : { p: ["marcadores", clave], x: 1 }]); }
   function estadoDe(grupo, id, s) { return guardar([s ? { p: [grupo, id], v: { s: s, t: Date.now() } } : { p: [grupo, id], x: 1 }]); }
   function registrarIntento(r) {
-    var ops = [{ p: ["intentos", r.intento], v: { e: r.e, n: r.n, d: r.d, t: Date.now() } }];
+    var ops = [{ p: ["intentos", r.intento], v: r.r ? { e: r.e, n: r.n, d: r.d, t: Date.now(), r: r.r } : { e: r.e, n: r.n, d: r.d, t: Date.now() } }];
     var previos = intentosDe(r.e).filter(function (i) { return i.id !== r.intento; }), top = mejor(r.e), pct = Math.round(r.n / r.d * 100);
     if (!sesion || top == null || pct > top) ops.push({ p: ["evaluaciones", r.e], v: { m: pct } });
     previos.slice(MAX_INTENTOS - 1).forEach(function (i) { ops.push({ p: ["intentos", i.id], x: 1 }); });
@@ -241,6 +244,11 @@
       var id = e.getAttribute("data-ml");
       e.setAttribute("class", "mt" + (L[id] ? " is-done" : "") + (id === aqui ? " is-here" : ""));
     });
+    $$("[data-md]").forEach(function (e) {   // piezas del símbolo: cada bloque se rellena con sus lecciones
+      var ids = e.getAttribute("data-md").split(" "), k = sesion && doc ? ids.filter(function (i) { return L[i]; }).length : 0;
+      e.setAttribute("stroke-dasharray", k / ids.length * 100 + " 200");
+      e.ownerSVGElement.classList.toggle("con-datos", !!(sesion && doc));
+    });
     $$("[data-ls]").forEach(function (e) {   // recuentos: data-ls = ids separados por espacios
       var ids = e.getAttribute("data-ls").split(" "), k = ids.filter(function (i) { return L[i]; }).length;
       e.textContent = sesion && doc ? k + "/" + ids.length : e.getAttribute("data-def") || "";
@@ -284,6 +292,11 @@
     }
   }
   function fecha(t) { return t ? " el " + new Date(t).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }) : ""; }
+
+  ["pointerover", "pointerout", "focusin", "focusout"].forEach(function (t) {   // portada: el pie nombra la pieza señalada
+    var z = $(".hero-marca"); if (!z) return;
+    z.addEventListener(t, function (e) { var a = e.target.closest("[data-pie]"), pie = $(".hero-pie"); pie.textContent = a && /over|in$/.test(t) ? a.getAttribute("data-pie") : pie.getAttribute("data-def"); });
+  });
 
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-completar], [data-bm], [data-salir], [data-guardar-vuelta]");

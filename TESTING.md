@@ -1,5 +1,19 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-22: versión 2.2.0 (marca, rediseño y diplomas en PDF)
+
+Mismo entorno local que las anteriores.
+
+- `python3 src/build.py --strict`: 0 avisos. `tests/check_links.py`: 260 páginas y 77.245 enlaces internos correctos. `tests/sim_tests.cjs`: 46 de 46.
+- `sh tests/run_all.sh`: **1.933 de 1.933**. Después solo se añadió la palabra «(muestra)» al ejemplo de imagen para redes; se repitieron build y cuentas.
+- `sh tests/cuentas.sh`: API **106 de 106** y cuentas en el navegador **135 de 135**. Casos nuevos: nota escrita por el navegador, intento de marcarla como validada, respuestas con formato inesperado, corrección en el servidor, respuestas no guardadas, nota justo por encima y por debajo de 7, límite de tres correcciones, tres peticiones a la vez sin duplicado, nombre oculto sin permiso, mostrado con permiso y retirado, PDF descargado (una página A4, fuentes incluidas, tabla de referencias correcta), PNG de 2.400 × 1.254 y enlace de LinkedIn sin el nombre.
+- Error encontrado y corregido: en el resultado de un examen los títulos saltaban de nivel (axe).
+- PDF revisado con Poppler (`pdfinfo`, `pdffonts`, `pdftotext`) y visualmente: A4 apaisado, 54 KB, texto seleccionable.
+- La tabla `diplomas` creada por la 2.1.0 se amplía sola: comprobado en una base local con el esquema anterior.
+- Contenido comparado con la 1.1.0, sin contar el nombre de la academia: 158 lecciones y 25 exámenes sin diferencias; 187 términos, 237 fuentes y 17 plantillas.
+- Revisión visual en claro, oscuro y 390 px de portada, panel, bloque, simuladores, examen, resultado, diplomas y verificación.
+- No probado: Safari, Firefox, iPhone o Android reales, impresión en papel, Adobe Acrobat ni lectores de pantalla.
+
 ## 2026-12-22: versión 2.1.0 (GEOmez Academy, marca y diplomas)
 
 Mismo entorno local que la 2.0.0.

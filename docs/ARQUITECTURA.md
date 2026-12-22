@@ -1,4 +1,4 @@
-# Arquitectura de GEOmez Academy 2.1
+# Arquitectura de GEOmez Academy 2.2
 
 ## Visión general
 
@@ -24,7 +24,9 @@ El contenido no depende de la API: si el servidor de cuentas falla, el curso se 
 | `static/assets/js/cloud.js` | Único archivo que hace peticiones de red |
 | `static/assets/js/progress.js` | Copia local, cola, sincronización y marcas de progreso en todas las páginas |
 | `static/assets/js/panel.js`, `cuenta.js` | «Mi aprendizaje» y «Cuenta y ajustes» |
-| `static/assets/js/diplomas.js` | Lista de diplomas, vista imprimible y verificación |
+| `static/assets/js/diplomas.js` | Lista de diplomas, descarga y verificación |
+| `static/assets/js/diploma-lienzo.js` | Dibuja el diploma y lo exporta a SVG, PDF vectorial y PNG, sin librerías |
+| `dist/api/examenes.php` | Soluciones de los exámenes, generadas por el build. Con ellas corrige el servidor |
 | `data/diplomas.json` | Requisitos de cada diploma. El build genera con él `dist/api/diplomas.php`, que es lo que comprueba el servidor |
 | `data/ids.json` | Identificador estable de cada lección (`l001`…). **Nunca se reutiliza ni se cambia uno** |
 | `data/project.json` | Entregables del proyecto (`e01`…`e17`), también estables |
@@ -39,7 +41,7 @@ Las tablas se crean solas en la primera petición. Todas las que contienen datos
 | `sesiones` | SHA-256 del token de la cookie y caducidad (180 días, se renueva con el uso) |
 | `codigos` | HMAC del código de recuperación, 30 minutos y 5 intentos |
 | `progreso` | una fila por elemento: `(usuario_id, grupo, clave) → valor` JSON |
-| `diplomas` | `(usuario_id, clave)`, código único, nombre, título, horas, nota y fecha |
+| `diplomas` | `(usuario_id, clave)`, código único, nombre, título, horas, nota, fechas de emisión y finalización, permiso para mostrar el nombre y correcciones usadas. Las columnas nuevas se añaden solas la primera vez (`AMPLIACIONES`) |
 | `limites` | contadores de uso con huella HMAC de IP o correo |
 
 Grupos de `progreso`:
@@ -48,7 +50,7 @@ Grupos de `progreso`:
 |---|---|---|
 | `lecciones` | `l001` | `{t}` completada en el instante t |
 | `intentos` | id aleatorio | `{e, n, d, t}` evaluación, aciertos, preguntas, instante |
-| `evaluaciones` | `modulo-01`, `l001`… | `{m}` mejor nota en % (el servidor nunca la baja) |
+| `evaluaciones` | `modulo-01`, `l001`… | `{m, v, t}`: `m`, mejor nota en % (nunca baja); `v`, mejor nota corregida por el servidor, y `t`, cuándo. El navegador no puede escribir `v` ni `t` |
 | `ejercicios` | `l001` | `{s: "curso"\|"hecho", t}` |
 | `proyecto` | `e01` | igual que ejercicios |
 | `marcadores` | `l001`, `l001#seccion`, `g:termino`, `s:fuente` | `{t}` |
@@ -71,13 +73,16 @@ Acciones: `registrar`, `entrar`, `salir`, `salir-todas`, `pedir-codigo`, `usar-c
 | Bloque 5 | Todas sus lecciones y los exámenes de los módulos 18 y 19 con un 7 o más (el bloque no tiene evaluación propia) |
 | Curso completo | Las 158 lecciones, el examen final con un 7 o más y los 17 entregables del proyecto marcados como hechos |
 
-1. El alumno lo pide y escribe el nombre que debe figurar. El servidor comprueba los requisitos con el progreso guardado; el navegador no puede escribir diplomas.
-2. Se guarda con código aleatorio de 10 caracteres (unos 49 bits), título, horas, nota y fecha. Pedirlo otra vez solo corrige el nombre.
-3. Una vez emitido se conserva aunque el progreso cambie después. Se borra con la cuenta.
-4. El PDF lo crea el navegador al imprimir `diplomas/ver/`. No hay librerías ni archivos en el servidor.
-5. `diplomas/verificar/#CÓDIGO` muestra nombre, título, horas, nota y fecha. El código viaja en el fragmento y en el cuerpo de la petición, así que no queda en los registros del servidor. Límite: 60 consultas por hora e IP.
+1. Al terminar un examen con la sesión iniciada, el navegador envía las respuestas. El servidor las corrige con `api/examenes.php`, guarda la nota en `v` y descarta las respuestas.
+2. El alumno pide el diploma, escribe nombre y apellidos y decide si se muestran al verificarlo. El servidor comprueba lecciones, notas `v` y entregables; no acepta ninguna nota calculada en el navegador.
+3. Se guarda con un código aleatorio de 10 caracteres (unos 49 bits), título, horas y fecha de finalización (la del último requisito cumplido, nunca anterior al alta ni futura). La clave primaria `(usuario_id, clave)` impide duplicados. Pedirlo otra vez solo cambia el nombre, con un máximo de tres correcciones, o la visibilidad.
+4. Una vez emitido se conserva aunque el progreso cambie después. Se borra con la cuenta.
+5. El PDF (A4, vectorial, con las fuentes incluidas) y la imagen para redes (1200 × 627 al doble de resolución) se crean en el navegador a partir de los datos guardados, así que salen iguales en cualquier dispositivo y no ocupan espacio en el servidor.
+6. `diplomas/verificar/#CÓDIGO` muestra título, horas y fecha. El nombre solo aparece con el permiso del alumno. El código viaja en el fragmento y en el cuerpo de la petición, así que no queda en los registros del servidor. Límite: 60 consultas por hora e IP.
 
-**Qué no garantiza.** Los exámenes se corrigen en el navegador y no hay supervisión: alguien con conocimientos técnicos puede enviar a su cuenta un progreso que no ha hecho. Por eso el diploma y la página de verificación dicen que no es oficial. Corregir en el servidor obligaría a quitar las soluciones de las páginas, que hoy funcionan sin cuenta.
+**Qué no garantiza.** Las lecciones y los entregables los marca el propio alumno, los exámenes se hacen sin supervisión y sus soluciones están en la página, porque el curso funciona sin cuenta. El servidor impide inventarse la nota, no copiar. Por eso el diploma dice que es un reconocimiento privado.
+
+**Notas anteriores a la 2.2.0.** No tienen `v`: se conservan en el historial, pero hay que repetir el examen para que cuenten en un diploma. La página de diplomas lo explica.
 
 **Cambiar los requisitos:** edita `data/diplomas.json` y vuelve a generar. Los ya emitidos no cambian. No cambies los `id`.
 
