@@ -1,84 +1,337 @@
-{"id": "modulo-02", "title": "Examen del Módulo 2. Funcionamiento de los modelos de lenguaje", "kind": "module", "minutes": 36,
-"intro": "Quince preguntas que integran las nueve lecciones del módulo: cálculos, interpretación de estudios, diagnóstico de casos y una pregunta abierta integradora con rúbrica. No repite las preguntas de las lecciones. Hazlo sin apuntes y repasa después las lecciones que te indique el resumen.",
-"questions": [
-{"id": "e1", "type": "single", "label": "Caso práctico", "kind": "case", "prompt": "Un asistente, en modo sin búsqueda, dice que una clínica dental de Teruel ofrece ortodoncia invisible, cosa que no hace. En modo con búsqueda la describe bien. ¿Qué combinación de causas es más probable?", "options": [
- {"id": "a", "text": "Cola larga (poca presencia en los datos de entrenamiento) y tendencia del modelo a adivinar.", "correct": true, "why": "Mallen et al., Kandpal et al. y Kalai et al."},
- {"id": "b", "text": "Penalización de la web por falta de datos estructurados.", "correct": false, "why": "No hay evidencia de tal penalización; con búsqueda la describe bien."},
- {"id": "c", "text": "Temperatura demasiado baja.", "correct": false, "why": "Una temperatura baja no inventa servicios."},
- {"id": "d", "text": "La ventana de contexto es demasiado pequeña.", "correct": false, "why": "No explica la diferencia entre modos."}],
- "explanation": "Para entidades poco conocidas, la recuperación es la vía práctica.", "concepts": ["conocimiento-parametrico", "alucinacion"], "lessons": ["2.8", "2.9"]},
-{"id": "e2", "type": "single", "label": "Cálculo", "kind": "data", "prompt": "Logits de tres candidatos: 2, 1 y 0. Con temperatura 1, ¿qué probabilidad aproximada tiene el primero?", "options": [
- {"id": "a", "text": "≈ 67 %", "correct": true, "why": "e² / (e² + e¹ + e⁰) = 7,39 / 11,1 ≈ 0,665."},
- {"id": "b", "text": "≈ 50 %", "correct": false, "why": "Infraestima el efecto de la exponencial."},
- {"id": "c", "text": "≈ 33 %", "correct": false, "why": "Sería si todos tuvieran el mismo logit."},
- {"id": "d", "text": "100 %", "correct": false, "why": "Solo con temperatura 0 (greedy)."}],
- "explanation": "Softmax: pᵢ = e^{zᵢ} / Σ e^{zⱼ}.", "concepts": ["temperatura"], "lessons": ["2.6"]},
-{"id": "e3", "type": "single", "label": "Cálculo", "kind": "data", "prompt": "Con los mismos logits (2, 1, 0) y temperatura 0,5, ¿qué ocurre con la probabilidad del primer candidato?", "options": [
- {"id": "a", "text": "Sube hasta ≈ 87 %.", "correct": true, "why": "Logits efectivos 4, 2, 0: e⁴ / (e⁴ + e² + 1) ≈ 54,6 / 63,0 ≈ 0,867."},
- {"id": "b", "text": "Baja hasta ≈ 50 %.", "correct": false, "why": "Bajar la temperatura concentra la probabilidad."},
- {"id": "c", "text": "No cambia.", "correct": false, "why": "La temperatura divide los logits."},
- {"id": "d", "text": "Pasa a 100 %.", "correct": false, "why": "Solo con T = 0."}],
- "explanation": "T < 1 concentra; T > 1 aplana.", "concepts": ["temperatura"], "lessons": ["2.6"]},
-{"id": "e4", "type": "match", "label": "Asociación de conceptos", "prompt": "Asocia cada estudio con su hallazgo principal.", "pairs": [
- {"left": "Petrov et al. (2023)", "right": "El mismo contenido puede necesitar hasta 15 veces más tokens según el idioma"},
- {"left": "Liu et al. (2024)", "right": "Rendimiento peor cuando la información relevante está en medio de un contexto largo"},
- {"left": "Ouyang et al. (2022)", "right": "Un modelo pequeño ajustado con preferencias humanas fue preferido a uno base mucho mayor"},
- {"left": "Holtzman et al. (2020)", "right": "El muestreo de núcleo evita la repetición de la decodificación por máxima probabilidad"}],
- "explanation": "Cada estudio respalda una afirmación concreta, con sus limitaciones.", "concepts": ["tokenizacion", "ventana-contexto", "rlhf", "top-p"], "lessons": ["2.2", "2.5", "2.6", "2.7"]},
-{"id": "e5", "type": "single", "label": "Identificación de errores", "kind": "error", "prompt": "Un informe de auditoría afirma: «Hemos bloqueado ClaudeBot, así que su web ya no aparecerá en las respuestas de Claude con búsqueda». ¿Qué está mal?", "options": [
- {"id": "a", "text": "ClaudeBot es el agente de entrenamiento; la búsqueda usa Claude-SearchBot, que se controla por separado.", "correct": true, "why": "Documentación de Anthropic."},
- {"id": "b", "text": "Claude no tiene búsqueda.", "correct": false, "why": "Sí tiene; y el error es otro."},
- {"id": "c", "text": "Habría que bloquear Google-Extended.", "correct": false, "why": "Es un token de Google."},
- {"id": "d", "text": "Nada.", "correct": false, "why": "Confunde agentes."}],
- "explanation": "Separa entrenamiento, búsqueda y petición del usuario.", "concepts": ["preentrenamiento"], "lessons": ["2.9", "2.5"]},
-{"id": "e6", "type": "single", "label": "Cálculo", "kind": "data", "prompt": "Un sistema tiene un límite de 24.000 tokens. Instrucciones 4.000, pregunta 200, reserva de respuesta 2.000. Los pasajes ocupan 600 tokens. ¿Cuántos pasajes caben?", "options": [
- {"id": "a", "text": "29", "correct": true, "why": "17.800 / 600 = 29,7 → 29."},
- {"id": "b", "text": "30", "correct": false, "why": "No caben pasajes parciales."},
- {"id": "c", "text": "40", "correct": false, "why": "No descuenta lo ya ocupado."},
- {"id": "d", "text": "36", "correct": false, "why": "Error de cálculo."}],
- "explanation": "Los pasajes recuperados compiten por espacio.", "concepts": ["ventana-contexto"], "lessons": ["2.7"]},
-{"id": "e7", "type": "multiple", "label": "Respuesta múltiple", "prompt": "¿Cuáles de estas afirmaciones tienen nivel D (especulación) según el módulo? Marca todas las correctas.", "options": [
- {"id": "a", "text": "Que un nombre de marca ocupe un solo token aumenta sus menciones.", "correct": true, "why": "Sin evidencia."},
- {"id": "b", "text": "Repetir la marca aumenta la atención del modelo y su recomendación.", "correct": true, "why": "Confunde mecanismo interno y decisión del sistema."},
- {"id": "c", "text": "Las API cobran por token.", "correct": false, "why": "Nivel A."},
- {"id": "d", "text": "Publicar mucho contenido entrena a la IA a favor de la marca.", "correct": true, "why": "No verificable y contradicho por la evidencia de la cola larga."}],
- "explanation": "Clasificar la evidencia es la competencia transversal del curso.", "concepts": ["tokenizacion", "atencion", "preentrenamiento"], "lessons": ["2.2", "2.4", "2.9"]},
-{"id": "e8", "type": "truefalse", "label": "Verdadero o falso", "prompt": "«En un modelo decoder-only, el texto que aparece antes en el contexto (instrucciones, documentos) puede influir en todo lo que se genera después, pero no al revés.»", "options": [
- {"id": "v", "text": "Verdadero", "correct": true, "why": "Es la consecuencia de la máscara causal."},
- {"id": "f", "text": "Falso", "correct": false, "why": "Cada token solo atiende a los anteriores."}],
- "explanation": "Máscara causal.", "concepts": ["transformer", "atencion"], "lessons": ["2.4"]},
-{"id": "e9", "type": "single", "label": "Concepto", "prompt": "¿Qué distingue a un producto con búsqueda de un asistente sin búsqueda?", "options": [
- {"id": "a", "text": "Recupera páginas en el momento, puede usar información posterior a la fecha de corte y citarla.", "correct": true, "why": "Capa de producto."},
- {"id": "b", "text": "Usa un modelo que no es un Transformer.", "correct": false, "why": "El modelo puede ser el mismo."},
- {"id": "c", "text": "No tiene postentrenamiento.", "correct": false, "why": "Los asistentes de producto están postentrenados."},
- {"id": "d", "text": "Siempre usa temperatura 0.", "correct": false, "why": "No se publica y no es lo que los distingue."}],
- "explanation": "El GEO actúa sobre todo en esta capa.", "concepts": ["grounding", "llm"], "lessons": ["2.1", "2.8"]},
-{"id": "e10", "type": "single", "label": "Interpretación de datos", "kind": "data", "prompt": "Mides 40 respuestas a un prompt y la marca aparece en 12. ¿Qué conclusión es más correcta?", "options": [
- {"id": "a", "text": "Tasa observada del 30 %, con un margen de unos ±14 puntos al 95 %; hacen falta más observaciones o agrupar prompts para afinar.", "correct": true, "why": "1,96 × √(0,3 × 0,7 / 40) ≈ 0,142."},
- {"id": "b", "text": "La marca aparece exactamente en el 30 % de las respuestas de todos los usuarios.", "correct": false, "why": "Es una estimación con incertidumbre."},
- {"id": "c", "text": "La marca ocupa la posición 12.", "correct": false, "why": "Confunde recuento con posición."},
- {"id": "d", "text": "Con 40 respuestas no se puede calcular nada.", "correct": false, "why": "Se puede, con su margen."}],
- "explanation": "Visibilidad = probabilidad estimada con margen.", "concepts": ["temperatura"], "lessons": ["2.6"]},
-{"id": "e11", "type": "order", "label": "Ordenación de procesos", "prompt": "Ordena lo que ocurre desde que un usuario envía una pregunta a un asistente sin búsqueda hasta que ve la primera palabra.", "items": ["El texto se divide en tokens", "Cada token se convierte en un vector (embedding)", "Las capas de atención y feed-forward procesan la secuencia", "Se obtienen los logits del siguiente token", "Se aplica la estrategia de decodificación y se elige el token"],
- "explanation": "Integra las lecciones 2.1 a 2.6.", "concepts": ["token", "embedding", "atencion", "temperatura"], "lessons": ["2.1", "2.2", "2.3", "2.4", "2.6"]},
-{"id": "e12", "type": "single", "label": "Caso práctico", "kind": "case", "prompt": "Un ecommerce internacional quiere automatizar resúmenes de 10.000 fichas en castellano, alemán e inglés con una API. ¿Cuál es el riesgo de presupuesto más relevante del módulo?", "options": [
- {"id": "a", "text": "El número de tokens por palabra varía por idioma y tokenizador; hay que medirlo por idioma con el tokenizador oficial.", "correct": true, "why": "Lección 2.2."},
- {"id": "b", "text": "Los resúmenes en alemán no se pueden generar.", "correct": false, "why": "Falso."},
- {"id": "c", "text": "El coste es fijo por ficha.", "correct": false, "why": "Se cobra por tokens."},
- {"id": "d", "text": "La temperatura encarece las fichas en inglés.", "correct": false, "why": "La temperatura no cambia el coste por token."}],
- "explanation": "Mide, no supongas.", "concepts": ["tokenizacion", "token"], "lessons": ["2.2"]},
-{"id": "e13", "type": "single", "label": "Concepto", "prompt": "¿Por qué la similitud coseno alta entre una consulta y un pasaje no garantiza que el pasaje sea citado?", "options": [
- {"id": "a", "text": "Porque la similitud es solo una etapa: después hay reordenación, límites de contexto y la decisión del modelo; además, similitud no es relevancia ni verdad.", "correct": true, "why": "Lecciones 2.3 y 2.7."},
- {"id": "b", "text": "Porque el coseno solo funciona en inglés.", "correct": false, "why": "Falso."},
- {"id": "c", "text": "Porque los motores usan siempre BM25 y nunca embeddings.", "correct": false, "why": "No se puede afirmar."},
- {"id": "d", "text": "Porque el coseno mide la longitud de los textos.", "correct": false, "why": "Mide dirección, no longitud."}],
- "explanation": "Recuperar candidatos no es lo mismo que ser usado.", "concepts": ["similitud-coseno", "ventana-contexto"], "lessons": ["2.3", "2.7"]},
-{"id": "e14", "type": "single", "label": "Evidencia", "prompt": "«Con temperatura 0, un modelo da siempre exactamente la misma respuesta.» ¿Cómo la clasificas?", "options": [
- {"id": "a", "text": "Incorrecta según la documentación de Google: mayoritariamente determinista, pero puede haber pequeñas variaciones.", "correct": true, "why": "S042."},
- {"id": "b", "text": "Confirmada oficialmente (A).", "correct": false, "why": "La documentación dice lo contrario."},
- {"id": "c", "text": "Hipótesis razonable (C).", "correct": false, "why": "Hay documentación que la matiza."},
- {"id": "d", "text": "Irrelevante para el GEO.", "correct": false, "why": "Afecta al diseño de mediciones."}],
- "explanation": "Ni siquiera T = 0 elimina toda la variabilidad.", "concepts": ["temperatura"], "lessons": ["2.6"]},
-{"id": "e15", "type": "open", "label": "Pregunta abierta integradora", "prompt": "Un director de marketing te dice: «Quiero que ChatGPT recomiende nuestra empresa de software de facturación. ¿Qué vais a hacer?». Responde en 10 a 15 líneas usando al menos cuatro conceptos del módulo, sin prometer resultados.", "model": "Respuesta orientativa: «ChatGPT genera cada respuesta token a token a partir de probabilidades, de lo que su modelo aprendió hasta su fecha de corte y, cuando busca, de las páginas que recupera. No hay posiciones fijas: la misma pregunta puede dar respuestas distintas, así que mediremos la tasa de mención con muchas repeticiones y un margen de error. Si su empresa es poco conocida en los datos de entrenamiento, el conocimiento del modelo será débil, y la vía práctica es la búsqueda: comprobaremos que OAI-SearchBot puede acceder, que sus páginas responden con claridad a las preguntas que hacen sus clientes (por ejemplo, facturación electrónica obligatoria) y que su información es coherente en comparadores y medios del sector. Decidiremos por separado si permitir el entrenamiento con GPTBot. No podemos garantizar que ChatGPT les recomiende, pero sí medir cómo evoluciona su presencia y qué acciones la acompañan.»", "rubric": ["Explica la generación probabilística y la variabilidad.", "Distingue conocimiento paramétrico y recuperado.", "Menciona la fecha de corte o la cola larga.", "Distingue agentes de búsqueda y de entrenamiento.", "Propone acciones concretas sobre la recuperación.", "Incluye un método de medición con repeticiones.", "No promete resultados."],
- "explanation": "Síntesis del módulo aplicada a una conversación real con un cliente.", "concepts": ["llm", "conocimiento-parametrico", "temperatura", "fecha-corte"], "lessons": ["2.1", "2.5", "2.6", "2.8", "2.9"]}
-]}
+{
+ "id": "modulo-02",
+ "title": "Examen del Módulo 2. Funcionamiento de los modelos de lenguaje",
+ "kind": "module",
+ "minutes": 36,
+ "intro": "Quince preguntas que integran las nueve lecciones del módulo: cálculos, interpretación de estudios, diagnóstico de casos y una pregunta abierta integradora con rúbrica. No repite las preguntas de las lecciones. Hazlo sin apuntes y repasa después las lecciones que te indique el resumen.",
+ "questions": [
+  {
+   "id": "e1",
+   "type": "single",
+   "label": "Caso práctico",
+   "kind": "case",
+   "prompt": "Un asistente, en modo sin búsqueda, dice que una clínica dental de Teruel ofrece ortodoncia invisible, cosa que no hace. En modo con búsqueda la describe bien. ¿Qué combinación de causas es más probable?",
+   "options": [
+    {"id": "a", "text": "Poca presencia en el entrenamiento, y adivina.", "correct": true},
+    {"id": "b", "text": "Penalización de la web por falta de datos estructurados.", "correct": false, "why": "No hay evidencia de tal penalización; con búsqueda la describe bien."},
+    {"id": "c", "text": "Temperatura demasiado baja.", "correct": false, "why": "Una temperatura baja no inventa servicios."},
+    {"id": "d", "text": "La ventana de contexto es demasiado pequeña.", "correct": false, "why": "No explica la diferencia entre modos."}
+   ],
+   "explanation": "Es cola larga: sin datos suficientes, el modelo completa con lo que suele ofrecer una clínica. Con búsqueda lee la web y acierta.",
+   "concepts": [
+    "conocimiento-parametrico",
+    "alucinacion"
+   ],
+   "lessons": [
+    "2.8",
+    "2.9"
+   ]
+  },
+  {
+   "id": "e2",
+   "type": "single",
+   "label": "Cálculo",
+   "kind": "data",
+   "prompt": "Logits de tres candidatos: 2, 1 y 0. Con temperatura 1, ¿qué probabilidad aproximada tiene el primero?",
+   "options": [
+    {"id": "a", "text": "≈ 67 %", "correct": true, "why": "e² / (e² + e¹ + e⁰) = 7,39 / 11,1 ≈ 0,665."},
+    {"id": "b", "text": "≈ 50 %", "correct": false, "why": "Infraestima el efecto de la exponencial."},
+    {"id": "c", "text": "≈ 33 %", "correct": false, "why": "Sería si todos tuvieran el mismo logit."},
+    {"id": "d", "text": "100 %", "correct": false, "why": "Solo con temperatura 0 (greedy)."}
+   ],
+   "explanation": "Softmax eleva e a cada logit y divide entre la suma: 7,39 / (7,39 + 2,72 + 1) = 0,665. Un punto de diferencia multiplica la probabilidad por 2,7.",
+   "concepts": [
+    "temperatura"
+   ],
+   "lessons": [
+    "2.6"
+   ]
+  },
+  {
+   "id": "e3",
+   "type": "single",
+   "label": "Cálculo",
+   "kind": "data",
+   "prompt": "Con los mismos logits (2, 1, 0) y temperatura 0,5, ¿qué ocurre con la probabilidad del primer candidato?",
+   "options": [
+    {"id": "a", "text": "Sube hasta ≈ 87 %.", "correct": true, "why": "Logits efectivos 4, 2, 0: e⁴ / (e⁴ + e² + 1) ≈ 54,6 / 63,0 ≈ 0,867."},
+    {"id": "b", "text": "Baja hasta ≈ 50 %.", "correct": false, "why": "Bajar la temperatura concentra la probabilidad."},
+    {"id": "c", "text": "No cambia.", "correct": false, "why": "La temperatura divide los logits."},
+    {"id": "d", "text": "Pasa a 100 %.", "correct": false, "why": "Solo con T = 0."}
+   ],
+   "explanation": "Los logits se dividen entre 0,5 y pasan a ser 4, 2 y 0. Una temperatura menor que 1 agranda las diferencias; mayor que 1, las reduce.",
+   "concepts": [
+    "temperatura"
+   ],
+   "lessons": [
+    "2.6"
+   ]
+  },
+  {
+   "id": "e4",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada estudio con su hallazgo principal.",
+   "pairs": [
+    {"left": "Petrov et al. (2023)", "right": "El mismo contenido puede necesitar hasta 15 veces más tokens según el idioma"},
+    {"left": "Liu et al. (2024)", "right": "Rendimiento peor cuando la información relevante está en medio de un contexto largo"},
+    {"left": "Ouyang et al. (2022)", "right": "Un modelo pequeño ajustado con preferencias humanas fue preferido a uno base mucho mayor"},
+    {"left": "Holtzman et al. (2020)", "right": "El muestreo de núcleo evita la repetición de la decodificación por máxima probabilidad"}
+   ],
+   "explanation": "Cuatro estudios sobre cuatro fases distintas: tokenización, uso del contexto, ajuste posterior y decodificación. Ninguno mide la visibilidad de marcas en motores generativos.",
+   "concepts": [
+    "tokenizacion",
+    "ventana-contexto",
+    "rlhf",
+    "top-p"
+   ],
+   "lessons": [
+    "2.2",
+    "2.5",
+    "2.6",
+    "2.7"
+   ]
+  },
+  {
+   "id": "e5",
+   "type": "single",
+   "label": "Identificación de errores",
+   "kind": "error",
+   "prompt": "Un informe de auditoría afirma: «Hemos bloqueado ClaudeBot, así que su web ya no aparecerá en las respuestas de Claude con búsqueda». ¿Qué está mal?",
+   "options": [
+    {"id": "a", "text": "ClaudeBot solo sirve para el entrenamiento.", "correct": true},
+    {"id": "b", "text": "Claude no tiene búsqueda.", "correct": false, "why": "Sí tiene; y el error es otro."},
+    {"id": "c", "text": "Habría que bloquear Google-Extended.", "correct": false, "why": "Es un token de Google."},
+    {"id": "d", "text": "Nada: la afirmación es correcta.", "correct": false, "why": "Confunde dos agentes."}
+   ],
+   "explanation": "La búsqueda usa Claude-SearchBot, que se controla aparte. El informe da al cliente una idea falsa de lo que ha conseguido.",
+   "concepts": [
+    "preentrenamiento"
+   ],
+   "lessons": [
+    "2.9",
+    "2.5"
+   ]
+  },
+  {
+   "id": "e6",
+   "type": "single",
+   "label": "Cálculo",
+   "kind": "data",
+   "prompt": "Un sistema tiene un límite de 24.000 tokens. Instrucciones 4.000, pregunta 200, reserva de respuesta 2.000. Los pasajes ocupan 600 tokens. ¿Cuántos pasajes caben?",
+   "options": [
+    {"id": "a", "text": "29", "correct": true},
+    {"id": "b", "text": "30", "correct": false, "why": "No caben pasajes parciales."},
+    {"id": "c", "text": "40", "correct": false, "why": "No descuenta lo ya ocupado."},
+    {"id": "d", "text": "36", "correct": false, "why": "No descuenta la reserva y las instrucciones completas."}
+   ],
+   "explanation": "Quedan 24.000 − 4.000 − 200 − 2.000 = 17.800 tokens. 17.800 / 600 = 29,7, y solo cuentan los pasajes completos.",
+   "concepts": [
+    "ventana-contexto"
+   ],
+   "lessons": [
+    "2.7"
+   ]
+  },
+  {
+   "id": "e7",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Cuáles de estas afirmaciones tienen nivel D (especulación) según el módulo? Marca todas las correctas.",
+   "options": [
+    {"id": "a", "text": "Que un nombre de marca ocupe un solo token aumenta sus menciones.", "correct": true, "why": "Sin evidencia."},
+    {"id": "b", "text": "Repetir la marca aumenta la atención del modelo y su recomendación.", "correct": true, "why": "Confunde mecanismo interno y decisión del sistema."},
+    {"id": "c", "text": "Las API cobran por token.", "correct": false, "why": "Nivel A."},
+    {"id": "d", "text": "Publicar mucho contenido entrena a la IA a favor de la marca.", "correct": true, "why": "No verificable y contradicho por la evidencia de la cola larga."}
+   ],
+   "explanation": "Las tres convierten un detalle técnico o una costumbre en una promesa de visibilidad. Que las API cobren por token, en cambio, está documentado por los proveedores (A).",
+   "concepts": [
+    "tokenizacion",
+    "atencion",
+    "preentrenamiento"
+   ],
+   "lessons": [
+    "2.2",
+    "2.4",
+    "2.9"
+   ]
+  },
+  {
+   "id": "e8",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "«En un modelo decoder-only, el texto que aparece antes en el contexto (instrucciones, documentos) puede influir en todo lo que se genera después, pero no al revés.»",
+   "options": [
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Es la consecuencia de la máscara causal."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Cada token solo atiende a los anteriores."}
+   ],
+   "explanation": "Cada token solo atiende a los anteriores. Por eso las instrucciones del principio condicionan la respuesta y no al contrario.",
+   "concepts": [
+    "transformer",
+    "atencion"
+   ],
+   "lessons": [
+    "2.4"
+   ]
+  },
+  {
+   "id": "e9",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué distingue a un producto con búsqueda de un asistente sin búsqueda?",
+   "options": [
+    {"id": "a", "text": "Puede consultar y citar páginas actuales.", "correct": true},
+    {"id": "b", "text": "Usa un modelo que no es un Transformer.", "correct": false, "why": "El modelo puede ser el mismo."},
+    {"id": "c", "text": "No tiene postentrenamiento.", "correct": false, "why": "Los asistentes de producto están postentrenados."},
+    {"id": "d", "text": "Siempre usa temperatura 0.", "correct": false, "why": "No se publica y no es lo que los distingue."}
+   ],
+   "explanation": "Recupera información en el momento, también posterior a la fecha de corte. El GEO actúa sobre todo en esa capa.",
+   "concepts": [
+    "grounding",
+    "llm"
+   ],
+   "lessons": [
+    "2.1",
+    "2.8"
+   ]
+  },
+  {
+   "id": "e10",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "kind": "data",
+   "prompt": "Mides 40 respuestas a un prompt y la marca aparece en 12. ¿Qué conclusión es más correcta?",
+   "options": [
+    {"id": "a", "text": "Es del 30 %, con unos 14 puntos de margen.", "correct": true},
+    {"id": "b", "text": "La marca aparece exactamente en el 30 % de los casos.", "correct": false, "why": "Es una estimación con incertidumbre."},
+    {"id": "c", "text": "La marca ocupa la posición 12.", "correct": false, "why": "Confunde recuento con posición."},
+    {"id": "d", "text": "Con 40 respuestas no se puede calcular nada.", "correct": false, "why": "Se puede, con su margen."}
+   ],
+   "explanation": "1,96 × √(0,3 × 0,7 / 40) ≈ 0,142. La tasa real podría ser del 16 % o del 44 %; para afinar hacen falta más respuestas.",
+   "concepts": [
+    "temperatura"
+   ],
+   "lessons": [
+    "2.6"
+   ]
+  },
+  {
+   "id": "e11",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena lo que ocurre desde que un usuario envía una pregunta a un asistente sin búsqueda hasta que ve la primera palabra.",
+   "items": [
+    "El texto se divide en tokens",
+    "Cada token se convierte en un vector (embedding)",
+    "Las capas de atención y feed-forward procesan la secuencia",
+    "Se obtienen los logits del siguiente token",
+    "Se aplica la estrategia de decodificación y se elige el token"
+   ],
+   "explanation": "El texto se trocea, se convierte en vectores, pasa por las capas y produce puntuaciones; solo al final se elige una palabra. Todo se repite para la siguiente (2.1 a 2.6).",
+   "concepts": [
+    "token",
+    "embedding",
+    "atencion",
+    "temperatura"
+   ],
+   "lessons": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.6"
+   ]
+  },
+  {
+   "id": "e12",
+   "type": "single",
+   "label": "Caso práctico",
+   "kind": "case",
+   "prompt": "Un ecommerce internacional quiere automatizar resúmenes de 10.000 fichas en castellano, alemán e inglés con una API. ¿Cuál es el riesgo de presupuesto más relevante del módulo?",
+   "options": [
+    {"id": "a", "text": "Cada idioma gasta un número distinto de tokens.", "correct": true},
+    {"id": "b", "text": "Los resúmenes en alemán no se pueden generar.", "correct": false, "why": "Sí se pueden."},
+    {"id": "c", "text": "El coste es fijo por ficha.", "correct": false, "why": "Se cobra por tokens."},
+    {"id": "d", "text": "La temperatura encarece las fichas en inglés.", "correct": false, "why": "La temperatura no cambia el coste por token."}
+   ],
+   "explanation": "El mismo contenido puede ocupar mucho más en un idioma que en otro. Se mide una muestra de cada uno con el tokenizador oficial y se añade margen.",
+   "concepts": [
+    "tokenizacion",
+    "token"
+   ],
+   "lessons": [
+    "2.2"
+   ]
+  },
+  {
+   "id": "e13",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Por qué la similitud coseno alta entre una consulta y un pasaje no garantiza que el pasaje sea citado?",
+   "options": [
+    {"id": "a", "text": "Porque después quedan más filtros por superar.", "correct": true},
+    {"id": "b", "text": "Porque el coseno solo funciona con textos en inglés.", "correct": false, "why": "Funciona en cualquier idioma del modelo."},
+    {"id": "c", "text": "Porque los motores usan siempre BM25 y nunca embeddings.", "correct": false, "why": "No se puede afirmar."},
+    {"id": "d", "text": "Porque el coseno mide la longitud de los textos.", "correct": false, "why": "Mide dirección, no longitud."}
+   ],
+   "explanation": "Vienen la reordenación, el límite de contexto y la decisión del modelo. Además, parecerse a la pregunta no significa responderla ni ser cierto.",
+   "concepts": [
+    "similitud-coseno",
+    "ventana-contexto"
+   ],
+   "lessons": [
+    "2.3",
+    "2.7"
+   ]
+  },
+  {
+   "id": "e14",
+   "type": "single",
+   "label": "Evidencia",
+   "prompt": "«Con temperatura 0, un modelo da siempre exactamente la misma respuesta.» ¿Cómo la clasificas?",
+   "options": [
+    {"id": "a", "text": "Incorrecta: puede haber pequeñas variaciones.", "correct": true},
+    {"id": "b", "text": "Confirmada oficialmente por el proveedor (A).", "correct": false, "why": "La documentación dice lo contrario."},
+    {"id": "c", "text": "Hipótesis razonable (C).", "correct": false, "why": "Hay documentación que la matiza."},
+    {"id": "d", "text": "Irrelevante para el GEO.", "correct": false, "why": "Afecta al diseño de mediciones."}
+   ],
+   "explanation": "La documentación de Google dice que es mayoritariamente determinista. En un producto real se suman búsqueda, memoria y cambios de versión.",
+   "concepts": [
+    "temperatura"
+   ],
+   "lessons": [
+    "2.6"
+   ]
+  },
+  {
+   "id": "e15",
+   "type": "open",
+   "label": "Pregunta abierta integradora",
+   "prompt": "Un director de marketing te dice: «Quiero que ChatGPT recomiende nuestra empresa de software de facturación. ¿Qué vais a hacer?». Responde en 10 a 15 líneas usando al menos cuatro conceptos del módulo, sin prometer resultados.",
+   "model": "Respuesta orientativa: «ChatGPT genera cada respuesta token a token a partir de probabilidades, de lo que su modelo aprendió hasta su fecha de corte y, cuando busca, de las páginas que recupera. No hay posiciones fijas: la misma pregunta puede dar respuestas distintas, así que mediremos la tasa de mención con muchas repeticiones y un margen de error. Si su empresa es poco conocida en los datos de entrenamiento, el conocimiento del modelo será débil, y la vía práctica es la búsqueda: comprobaremos que OAI-SearchBot puede acceder, que sus páginas responden con claridad a las preguntas que hacen sus clientes (por ejemplo, facturación electrónica obligatoria) y que su información es coherente en comparadores y medios del sector. Decidiremos por separado si permitir el entrenamiento con GPTBot. No podemos garantizar que ChatGPT les recomiende, pero sí medir cómo evoluciona su presencia y qué acciones la acompañan.»",
+   "rubric": [
+    "Explica la generación probabilística y la variabilidad.",
+    "Distingue conocimiento paramétrico y recuperado.",
+    "Menciona la fecha de corte o la cola larga.",
+    "Distingue agentes de búsqueda y de entrenamiento.",
+    "Propone acciones concretas sobre la recuperación.",
+    "Incluye un método de medición con repeticiones.",
+    "No promete resultados."
+   ],
+   "explanation": "Síntesis del módulo aplicada a una conversación real con un cliente.",
+   "concepts": [
+    "llm",
+    "conocimiento-parametrico",
+    "temperatura",
+    "fecha-corte"
+   ],
+   "lessons": [
+    "2.1",
+    "2.5",
+    "2.6",
+    "2.8",
+    "2.9"
+   ]
+  }
+ ]
+}

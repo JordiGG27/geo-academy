@@ -48,9 +48,10 @@
         lastWasUA = true;
         return;
       }
-      lastWasUA = false;
+      /* Solo allow y disallow cierran la lista de agentes: los demás campos se ignoran y no separan grupos (S092). */
       if (k === "sitemap") { sitemaps.push(v); return; }
       if (k === "allow" || k === "disallow") {
+        lastWasUA = false;
         if (!cur) { warnings.push({ line: n + 1, msg: "Regla fuera de un grupo (no hay User-agent antes): se ignora." }); return; }
         if (k === "disallow" && v === "") { cur.rules.push({ type: "disallow", path: "", line: n + 1, empty: true }); return; }
         if (v.charAt(0) !== "/" && v.charAt(0) !== "*") warnings.push({ line: n + 1, msg: "La ruta «" + v + "» no empieza por «/»." });
@@ -62,7 +63,17 @@
     return { groups: groups, sitemaps: sitemaps, warnings: warnings };
   }
 
+  /* RFC 9309 §2.2.2: las rutas se comparan con los caracteres no ASCII codificados en porcentaje. */
+  function normPath(p) {
+    return String(p).replace(/[^\x00-\x7F]+/g, function (c) { try { return encodeURIComponent(c); } catch (e) { return c; } })
+      .replace(/%[0-9a-f]{2}/gi, function (h) {
+        var c = String.fromCharCode(parseInt(h.slice(1), 16));
+        return /[A-Za-z0-9\-._~]/.test(c) ? c : h.toUpperCase();
+      });
+  }
+
   function patToRe(p) {
+    p = normPath(p);
     var end = p.charAt(p.length - 1) === "$";
     if (end) p = p.slice(0, -1);
     var s = p.split("*").map(function (x) { return x.replace(/[.+?^${}()|[\]\\]/g, "\\$&"); }).join(".*");
@@ -84,6 +95,7 @@
 
   function decide(parsed, token, path) {
     if (!path || path.charAt(0) !== "/") path = "/" + (path || "");
+    path = normPath(path);
     var sel = groupsFor(parsed, token);
     if (path === "/robots.txt") return { allowed: true, rule: null, via: sel.via, reason: "robots.txt siempre es accesible." };
     var best = null;
@@ -91,7 +103,7 @@
       g.rules.forEach(function (r) {
         if (r.empty) return;
         if (!patToRe(r.path).test(path)) return;
-        var len = r.path.length;
+        var len = normPath(r.path).length;
         if (!best || len > best.len || (len === best.len && r.type === "allow" && best.r.type === "disallow")) best = { r: r, len: len };
       });
     });

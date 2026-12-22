@@ -15,7 +15,7 @@
     "Definir páginas principales",
     "Enlaces internos y marcado"
    ],
-   "explanation": "Seis pasos del taller.",
+   "explanation": "Primero se sabe qué hay, después cómo se relaciona y solo entonces se decide qué página lo cuenta. El marcado llega al final porque describe lo ya decidido.",
    "concepts": [
     "entidad"
    ],
@@ -29,32 +29,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el simulador, «Certificación ISO 9001» aparece como entidad suelta. ¿Qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Decidir si existe una relación real (p. ej., la empresa está certificada) y escribirla, o mencionarla solo en la Entity Home.",
-     "correct": true,
-     "why": "Una entidad suelta exige una decisión."
-    },
-    {
-     "id": "b",
-     "text": "Crear una página propia para ella.",
-     "correct": false,
-     "why": "No sin contenido útil."
-    },
-    {
-     "id": "c",
-     "text": "Ignorarla.",
-     "correct": false,
-     "why": "Hay que decidir."
-    },
-    {
-     "id": "d",
-     "text": "Marcarla en JSON-LD aunque la página no la muestre.",
-     "correct": false,
-     "why": "Contra S133."
-    }
+    {"id": "a", "text": "Decidir si tiene una relación real y escribirla.", "correct": true},
+    {"id": "b", "text": "Crear una página propia para la certificación.", "correct": false, "why": "Sin contenido útil no hace falta."},
+    {"id": "c", "text": "Ignorar el aviso y seguir con el marcado.", "correct": false, "why": "Queda sin conectar."},
+    {"id": "d", "text": "Marcarla en JSON-LD aunque no se vea.", "correct": false, "why": "Debe ser visible."}
    ],
-   "explanation": "Resolver huecos.",
+   "explanation": "Lo lógico es «Válvulas Ejemplo — está certificada — ISO 9001». Si no aporta nada al mapa, basta con mencionarla en la página de empresa.",
    "concepts": [
     "entidad"
    ],
@@ -69,32 +49,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué deben usarse los mismos @id para la misma entidad en todas las plantillas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque el @id identifica el nodo y permite unir la misma entidad entre páginas (S129).",
-     "correct": true,
-     "why": "Es la base del grafo."
-    },
-    {
-     "id": "b",
-     "text": "Porque Google penaliza los @id distintos.",
-     "correct": false,
-     "why": "No documentado."
-    },
-    {
-     "id": "c",
-     "text": "Porque el @id es el título de la página.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Porque es obligatorio en Organization.",
-     "correct": false,
-     "why": "Organization no tiene obligatorias."
-    }
+    {"id": "a", "text": "Porque permiten unir la misma entidad entre páginas.", "correct": true},
+    {"id": "b", "text": "Porque Google penaliza los identificadores distintos.", "correct": false, "why": "No está documentado."},
+    {"id": "c", "text": "Porque el identificador es el título de la página.", "correct": false, "why": "Es otra cosa."},
+    {"id": "d", "text": "Porque es una propiedad obligatoria en Organization.", "correct": false, "why": "No tiene obligatorias."}
    ],
-   "explanation": "Identificadores estables.",
+   "explanation": "El @id es el nombre interno del nodo (S129). Si cambia, un sistema puede leer dos empresas donde solo hay una.",
    "concepts": [
     "tripleta"
    ],
@@ -108,24 +68,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada relación del mapa con la propiedad de schema.org y su sentido.",
    "pairs": [
-    {
-     "left": "Válvulas Ejemplo fabrica VB-50",
-     "right": "VB-50 → manufacturer → Válvulas Ejemplo"
-    },
-    {
-     "left": "Válvulas Ejemplo ofrece mantenimiento",
-     "right": "Mantenimiento → provider → Válvulas Ejemplo"
-    },
-    {
-     "left": "Marta trabaja para Válvulas Ejemplo",
-     "right": "Marta → worksFor → Válvulas Ejemplo"
-    },
-    {
-     "left": "La guía trata sobre la VB-50",
-     "right": "Guía → about → VB-50"
-    }
+    {"left": "Válvulas Ejemplo fabrica VB-50", "right": "VB-50 → manufacturer → Válvulas Ejemplo"},
+    {"left": "Válvulas Ejemplo ofrece mantenimiento", "right": "Mantenimiento → provider → Válvulas Ejemplo"},
+    {"left": "Marta trabaja para Válvulas Ejemplo", "right": "Marta → worksFor → Válvulas Ejemplo"},
+    {"left": "La guía trata sobre la VB-50", "right": "Guía → about → VB-50"}
    ],
-   "explanation": "Dominio y rango (S131).",
+   "explanation": "El sentido lo marca el tipo que tiene la propiedad (S131). En lenguaje normal la empresa fabrica el producto; en schema.org, es el producto quien señala a su fabricante.",
    "concepts": [
     "tripleta"
    ],
@@ -139,32 +87,12 @@
    "label": "Interpretación de datos",
    "prompt": "El código genera 6 enlaces internos a partir de 3 relaciones. ¿Por qué?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque cada relación se convierte en un enlace en ambos sentidos.",
-     "correct": true,
-     "why": "3 × 2."
-    },
-    {
-     "id": "b",
-     "text": "Porque cuenta también los enlaces externos.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Porque hay 6 entidades.",
-     "correct": false,
-     "why": "Hay 4."
-    },
-    {
-     "id": "d",
-     "text": "Por un error del código.",
-     "correct": false,
-     "why": "Es intencionado."
-    }
+    {"id": "a", "text": "Cada relación crea un enlace en los dos sentidos.", "correct": true},
+    {"id": "b", "text": "Suma también los enlaces hacia otras webs.", "correct": false, "why": "Solo genera internos."},
+    {"id": "c", "text": "En el mapa hay seis entidades declaradas.", "correct": false, "why": "No es el cálculo."},
+    {"id": "d", "text": "El código contiene un error de duplicado.", "correct": false, "why": "Es el resultado esperado."}
    ],
-   "explanation": "Lee el código.",
+   "explanation": "3 × 2 = 6. El producto enlaza a la guía y la guía al producto, con un anclaje distinto en cada sentido.",
    "concepts": [
     "entidad"
    ],
@@ -179,32 +107,12 @@
    "label": "Identificación de errores",
    "prompt": "¿Qué errores detectas en este plan? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "Una página para «válvula esférica 2 pulgadas» y otra para «válvula de bola DN50».",
-     "correct": true,
-     "why": "Variantes de la misma entidad."
-    },
-    {
-     "id": "b",
-     "text": "@id distinto para la organización en la ficha de producto y en la de empresa.",
-     "correct": true,
-     "why": "Rompe la unión."
-    },
-    {
-     "id": "c",
-     "text": "Anclaje «ver más» en todos los enlaces relacionados.",
-     "correct": true,
-     "why": "No expresa la relación."
-    },
-    {
-     "id": "d",
-     "text": "Ficha de la directora técnica enlazada desde sus guías.",
-     "correct": false,
-     "why": "Es correcto."
-    }
+    {"id": "a", "text": "Una página para «válvula esférica 2 pulgadas» y otra para «válvula de bola DN50».", "correct": true, "why": "Variantes de la misma entidad."},
+    {"id": "b", "text": "@id distinto para la organización en la ficha de producto y en la de empresa.", "correct": true, "why": "Rompe la unión."},
+    {"id": "c", "text": "Anclaje «ver más» en todos los enlaces relacionados.", "correct": true, "why": "No expresa la relación."},
+    {"id": "d", "text": "Ficha de la directora técnica enlazada desde sus guías.", "correct": false, "why": "Es correcto."}
    ],
-   "explanation": "Errores típicos.",
+   "explanation": "Dos páginas compiten por la misma entidad, la empresa aparece como dos y el enlace no dice adónde lleva. Enlazar a la autora es correcto.",
    "concepts": [
     "entidad",
     "topic-cluster"
@@ -220,20 +128,10 @@
    "label": "Verdadero o falso",
    "prompt": "Un mapa de entidades bien implementado garantiza que el cliente aparezca en AI Overviews.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "Ninguna técnica lo garantiza."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "Ninguna técnica lo garantiza."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto."}
    ],
-   "explanation": "El beneficio esperado es orden y menos ambigüedad (C).",
+   "explanation": "Ninguna técnica lo garantiza. Lo que aporta el mapa es una web más ordenada y menos ambigüedad, que son beneficios razonables (C) y comprobables.",
    "concepts": [
     "entidad"
    ],
@@ -247,32 +145,12 @@
    "label": "Caso práctico",
    "prompt": "Una relación «usada en: Industria química» no tiene propiedad específica en schema.org. ¿Cómo se trata?",
    "options": [
-    {
-     "id": "a",
-     "text": "Se expresa en el contenido y en los enlaces; en el marcado solo si existe una propiedad adecuada.",
-     "correct": true,
-     "why": "No inventar propiedades."
-    },
-    {
-     "id": "b",
-     "text": "Se inventa la propiedad usedIn.",
-     "correct": false,
-     "why": "Nadie la entendería."
-    },
-    {
-     "id": "c",
-     "text": "Se elimina del mapa.",
-     "correct": false,
-     "why": "Es útil para la arquitectura."
-    },
-    {
-     "id": "d",
-     "text": "Se pone en el meta keywords.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Se cuenta en el texto y en los enlaces.", "correct": true},
+    {"id": "b", "text": "Se inventa una propiedad llamada usedIn.", "correct": false, "why": "El vocabulario no se inventa."},
+    {"id": "c", "text": "Se elimina del mapa de entidades.", "correct": false, "why": "Es útil para planificar."},
+    {"id": "d", "text": "Se añade a la etiqueta meta keywords.", "correct": false, "why": "No tiene utilidad."}
    ],
-   "explanation": "El mapa es más rico que el marcado.",
+   "explanation": "El mapa puede ser más rico que el marcado. Solo se marca lo que tiene una propiedad adecuada; el resto lo explica el contenido.",
    "concepts": [
     "tripleta"
    ],

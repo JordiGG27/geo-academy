@@ -1,50 +1,183 @@
-{"id": "l2-3", "title": "Evaluación de la lección 2.3", "questions": [
-{"id": "q1", "type": "single", "label": "Concepto", "prompt": "¿Qué es un embedding?", "options": [
- {"id": "a", "text": "Un vector de números que representa un texto o token de forma que significados parecidos quedan cerca.", "correct": true, "why": "Es la definición operativa."},
- {"id": "b", "text": "Una etiqueta HTML que incrusta contenido en una página.", "correct": false, "why": "Confusión con el término «embed»."},
- {"id": "c", "text": "La lista de palabras clave de una página.", "correct": false, "why": "Eso es una representación léxica, no un vector aprendido."},
- {"id": "d", "text": "La fecha de corte del modelo.", "correct": false, "why": "No guarda relación."}],
- "explanation": "Los embeddings son la base de la búsqueda semántica.", "concepts": ["embedding"], "lessons": ["2.3"]},
-{"id": "q2", "type": "single", "label": "Cálculo", "kind": "data", "prompt": "¿Cuál es la similitud coseno entre los vectores [1, 0] y [1, 1]?", "options": [
- {"id": "a", "text": "0,5", "correct": false, "why": "Falta dividir correctamente por las longitudes."},
- {"id": "b", "text": "≈ 0,707", "correct": true, "why": "1 / (1 × √2)."},
- {"id": "c", "text": "1", "correct": false, "why": "Solo si tuvieran la misma dirección."},
- {"id": "d", "text": "0", "correct": false, "why": "Solo si fueran perpendiculares."}],
- "explanation": "cos(a, b) = a·b / (‖a‖‖b‖).", "concepts": ["similitud-coseno"], "lessons": ["2.3"]},
-{"id": "q3", "type": "truefalse", "label": "Verdadero o falso", "prompt": "«Los vectores [1, 2, 0] y [2, 4, 0] tienen similitud coseno 1.»", "options": [
- {"id": "v", "text": "Verdadero", "correct": true, "why": "Tienen la misma dirección; uno es el doble del otro."},
- {"id": "f", "text": "Falso", "correct": false, "why": "El coseno no depende de la longitud."}],
- "explanation": "El coseno mide dirección, no magnitud.", "concepts": ["similitud-coseno"], "lessons": ["2.3"]},
-{"id": "q4", "type": "match", "label": "Asociación de conceptos", "prompt": "Asocia cada tipo de representación con su característica.", "pairs": [
- {"left": "word2vec", "right": "Un vector fijo por palabra, sin contexto"},
- {"left": "Embedding contextual de un LLM", "right": "El vector de un token cambia según el resto del texto"},
- {"left": "Sentence-BERT", "right": "Un vector para una frase entera, comparable con coseno"},
- {"left": "BM25", "right": "Puntuación basada en términos exactos, no en vectores densos"}],
- "explanation": "Cada representación tiene usos y límites distintos.", "concepts": ["embedding", "bm25"], "lessons": ["2.3"]},
-{"id": "q5", "type": "multiple", "label": "Respuesta múltiple", "prompt": "¿Qué limitaciones tienen los mapas 2D de embeddings? Marca todas las correctas.", "options": [
- {"id": "a", "text": "Pierden parte de la información (varianza) del espacio original.", "correct": true, "why": "Proyectar muchas dimensiones en dos obliga a descartar."},
- {"id": "b", "text": "Dos puntos cercanos en el plano pueden no ser similares en el espacio completo.", "correct": true, "why": "Las distancias proyectadas no son las reales."},
- {"id": "c", "text": "Muestran exactamente qué texto citará un motor generativo.", "correct": false, "why": "Ni el mapa ni la similitud determinan la cita."},
- {"id": "d", "text": "Sus ejes no suelen tener un significado con nombre.", "correct": true, "why": "Son combinaciones de dimensiones aprendidas."}],
- "explanation": "Usa los mapas para explorar, no para decidir.", "concepts": ["embedding"], "lessons": ["2.3"]},
-{"id": "q6", "type": "single", "label": "Identificación de errores", "kind": "error", "prompt": "Un analista compara el coseno 0,82 de un pasaje en el modelo de embeddings X con el 0,74 de otro pasaje en el modelo Y y concluye que el primero es más relevante. ¿Qué falla?", "options": [
- {"id": "a", "text": "Las similitudes de modelos distintos no son comparables.", "correct": true, "why": "Cada modelo tiene su propio espacio y distribución de valores."},
- {"id": "b", "text": "Debería haber usado distancia euclídea.", "correct": false, "why": "No resuelve el problema de comparar espacios distintos."},
- {"id": "c", "text": "0,82 y 0,74 son prácticamente iguales.", "correct": false, "why": "El problema no es la diferencia, sino la comparación entre modelos."},
- {"id": "d", "text": "El coseno solo sirve para palabras sueltas.", "correct": false, "why": "Se usa con embeddings de frase y pasaje."}],
- "explanation": "Compara siempre dentro del mismo modelo.", "concepts": ["similitud-coseno"], "lessons": ["2.3"]},
-{"id": "q7", "type": "single", "label": "Caso práctico", "kind": "case", "prompt": "Un ecommerce de recambios vende la referencia «KX-4471-B». ¿Qué afirmación es más prudente?", "options": [
- {"id": "a", "text": "Con la búsqueda semántica ya no hace falta que la referencia aparezca literalmente.", "correct": false, "why": "Los códigos son el terreno donde la búsqueda léxica funciona mejor."},
- {"id": "b", "text": "La referencia debe aparecer literalmente, porque los sistemas suelen combinar búsqueda léxica y semántica y los embeddings manejan mal los códigos.", "correct": true, "why": "Búsqueda híbrida y limitaciones de los embeddings con identificadores."},
- {"id": "c", "text": "Basta con describir el producto con sinónimos.", "correct": false, "why": "Los sinónimos no sustituyen a un identificador exacto."},
- {"id": "d", "text": "Hay que repetir la referencia 50 veces.", "correct": false, "why": "La repetición no aporta y BM25 satura la frecuencia."}],
- "explanation": "Léxico y semántica se complementan.", "concepts": ["busqueda-hibrida", "busqueda-lexica"], "lessons": ["2.3"]},
-{"id": "q8", "type": "single", "label": "Evidencia", "prompt": "¿Qué nivel de evidencia corresponde a la afirmación «existe un umbral universal de similitud a partir del cual un pasaje es recuperado por los motores generativos»?", "options": [
- {"id": "a", "text": "A", "correct": false, "why": "Ningún proveedor lo documenta."},
- {"id": "b", "text": "B", "correct": false, "why": "No hay estudios que lo respalden."},
- {"id": "c", "text": "C", "correct": false, "why": "Ni siquiera es una hipótesis razonable: los umbrales dependen del modelo y el sistema."},
- {"id": "d", "text": "D", "correct": true, "why": "Especulación sin base."}],
- "explanation": "Desconfía de cifras mágicas.", "concepts": ["similitud-coseno"], "lessons": ["2.3"]},
-{"id": "q9", "type": "open", "label": "Pregunta abierta", "prompt": "Explica a un cliente en 5 a 8 líneas por qué su página puede aparecer para preguntas que no contienen sus palabras exactas, y por qué aun así conviene usar el vocabulario de sus clientes.", "model": "Respuesta orientativa: «Muchos sistemas de búsqueda comparan el significado mediante vectores, de modo que una página sobre “programa de gestión para clínicas odontológicas” puede encontrarse con “software para dentistas”. Pero casi siempre se combina con búsqueda por palabras, que funciona mejor con nombres, referencias y términos técnicos. Además, no sabemos qué modelo usa cada motor. Usar el vocabulario real de los clientes y los términos técnicos hace la página encontrable por los dos caminos.»", "rubric": ["Explica la búsqueda semántica con un ejemplo.", "Menciona la combinación con búsqueda léxica.", "Reconoce que no se conoce el sistema de cada motor.", "Da una recomendación concreta sobre vocabulario.", "Evita promesas."],
- "explanation": "La recomendación práctica sirve para cualquier método de recuperación.", "concepts": ["embedding", "busqueda-hibrida"], "lessons": ["2.3"]}
-]}
+{
+ "id": "l2-3",
+ "title": "Evaluación de la lección 2.3",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué es un embedding?",
+   "options": [
+    {"id": "a", "text": "Un vector que sitúa cerca los textos parecidos.", "correct": true},
+    {"id": "b", "text": "Una etiqueta HTML que inserta contenido en la página.", "correct": false, "why": "Confusión con «embed»."},
+    {"id": "c", "text": "La lista de palabras clave de una página.", "correct": false, "why": "Eso es una representación léxica, no un vector aprendido."},
+    {"id": "d", "text": "La fecha de corte del conocimiento del modelo.", "correct": false, "why": "No tiene relación."}
+   ],
+   "explanation": "Convierte el significado en números que se pueden comparar. Es la base de la búsqueda semántica, que encuentra textos sin palabras en común.",
+   "concepts": [
+    "embedding"
+   ],
+   "lessons": [
+    "2.3"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Cálculo",
+   "kind": "data",
+   "prompt": "¿Cuál es la similitud coseno entre los vectores [1, 0] y [1, 1]?",
+   "options": [
+    {"id": "a", "text": "0,5", "correct": false, "why": "Falta dividir correctamente por las longitudes."},
+    {"id": "b", "text": "≈ 0,707", "correct": true, "why": "1 / (1 × √2)."},
+    {"id": "c", "text": "1", "correct": false, "why": "Solo si tuvieran la misma dirección."},
+    {"id": "d", "text": "0", "correct": false, "why": "Solo si fueran perpendiculares."}
+   ],
+   "explanation": "Producto escalar: 1 × 1 + 0 × 1 = 1. Longitudes: 1 y √2. El cociente es 1 / 1,414 ≈ 0,707, que corresponde a un ángulo de 45 grados.",
+   "concepts": [
+    "similitud-coseno"
+   ],
+   "lessons": [
+    "2.3"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "«Los vectores [1, 2, 0] y [2, 4, 0] tienen similitud coseno 1.»",
+   "options": [
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Tienen la misma dirección; uno es el doble del otro."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "El coseno no depende de la longitud."}
+   ],
+   "explanation": "El segundo es el doble del primero, así que apunta en la misma dirección. El coseno mira la dirección y no la longitud.",
+   "concepts": [
+    "similitud-coseno"
+   ],
+   "lessons": [
+    "2.3"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada tipo de representación con su característica.",
+   "pairs": [
+    {"left": "word2vec", "right": "Un vector fijo por palabra, sin contexto"},
+    {"left": "Embedding contextual de un LLM", "right": "El vector de un token cambia según el resto del texto"},
+    {"left": "Sentence-BERT", "right": "Un vector para una frase entera, comparable con coseno"},
+    {"left": "BM25", "right": "Puntuación basada en términos exactos, no en vectores densos"}
+   ],
+   "explanation": "word2vec da el mismo vector a «banco» en cualquier frase; un LLM lo ajusta al contexto; Sentence-BERT resume la frase entera, y BM25 cuenta términos.",
+   "concepts": [
+    "embedding",
+    "bm25"
+   ],
+   "lessons": [
+    "2.3"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué limitaciones tienen los mapas 2D de embeddings? Marca todas las correctas.",
+   "options": [
+    {"id": "a", "text": "Pierden parte de la información (varianza) del espacio original.", "correct": true, "why": "Proyectar muchas dimensiones en dos obliga a descartar."},
+    {"id": "b", "text": "Dos puntos cercanos en el plano pueden no ser similares en el espacio completo.", "correct": true, "why": "Las distancias proyectadas no son las reales."},
+    {"id": "c", "text": "Muestran exactamente qué texto citará un motor generativo.", "correct": false, "why": "Ni el mapa ni la similitud determinan la cita."},
+    {"id": "d", "text": "Sus ejes no suelen tener un significado con nombre.", "correct": true, "why": "Son combinaciones de dimensiones aprendidas."}
+   ],
+   "explanation": "Pasar de cientos de dimensiones a dos obliga a perder información. Sirven para explorar y encontrar grupos, no para decidir qué página se citará.",
+   "concepts": [
+    "embedding"
+   ],
+   "lessons": [
+    "2.3"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Identificación de errores",
+   "kind": "error",
+   "prompt": "Un analista compara el coseno 0,82 de un pasaje en el modelo de embeddings X con el 0,74 de otro pasaje en el modelo Y y concluye que el primero es más relevante. ¿Qué falla?",
+   "options": [
+    {"id": "a", "text": "No se pueden comparar similitudes de dos modelos.", "correct": true},
+    {"id": "b", "text": "Debería haber usado distancia euclídea.", "correct": false, "why": "No resuelve el problema de comparar espacios distintos."},
+    {"id": "c", "text": "0,82 y 0,74 son prácticamente iguales.", "correct": false, "why": "El problema no es la diferencia, sino la comparación entre modelos."},
+    {"id": "d", "text": "El coseno solo sirve para palabras sueltas.", "correct": false, "why": "Se usa con embeddings de frase y pasaje."}
+   ],
+   "explanation": "Cada modelo tiene su propio espacio y su propia escala. Para comparar los dos pasajes hay que calcular ambos cosenos con el mismo modelo.",
+   "concepts": [
+    "similitud-coseno"
+   ],
+   "lessons": [
+    "2.3"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Caso práctico",
+   "kind": "case",
+   "prompt": "Un ecommerce de recambios vende la referencia «KX-4471-B». ¿Qué afirmación es más prudente?",
+   "options": [
+    {"id": "a", "text": "Con búsqueda semántica ya no hace falta escribirla.", "correct": false, "why": "Los embeddings manejan mal los códigos."},
+    {"id": "b", "text": "Debe aparecer literalmente en el texto.", "correct": true},
+    {"id": "c", "text": "Basta con describir el producto con sinónimos.", "correct": false, "why": "Los sinónimos no sustituyen a un identificador exacto."},
+    {"id": "d", "text": "Hay que repetir la referencia 50 veces.", "correct": false, "why": "La repetición no aporta y BM25 satura la frecuencia."}
+   ],
+   "explanation": "Los sistemas suelen combinar búsqueda léxica y semántica. El código exacto sirve a la primera y una buena descripción, a la segunda.",
+   "concepts": [
+    "busqueda-hibrida",
+    "busqueda-lexica"
+   ],
+   "lessons": [
+    "2.3"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Evidencia",
+   "prompt": "¿Qué nivel de evidencia corresponde a la afirmación «existe un umbral universal de similitud a partir del cual un pasaje es recuperado por los motores generativos»?",
+   "options": [
+    {"id": "a", "text": "A", "correct": false, "why": "Ningún proveedor lo documenta."},
+    {"id": "b", "text": "B", "correct": false, "why": "No hay estudios que lo respalden."},
+    {"id": "c", "text": "C", "correct": false, "why": "Ni siquiera es una hipótesis razonable: los umbrales dependen del modelo y el sistema."},
+    {"id": "d", "text": "D", "correct": true}
+   ],
+   "explanation": "Es especulación (D). Los valores dependen del modelo y del sistema, y ningún proveedor publica un umbral. Desconfía de las herramientas que ofrecen uno.",
+   "concepts": [
+    "similitud-coseno"
+   ],
+   "lessons": [
+    "2.3"
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Explica a un cliente en 5 a 8 líneas por qué su página puede aparecer para preguntas que no contienen sus palabras exactas, y por qué aun así conviene usar el vocabulario de sus clientes.",
+   "model": "Respuesta orientativa: «Muchos sistemas de búsqueda comparan el significado mediante vectores, de modo que una página sobre “programa de gestión para clínicas odontológicas” puede encontrarse con “software para dentistas”. Pero casi siempre se combina con búsqueda por palabras, que funciona mejor con nombres, referencias y términos técnicos. Además, no sabemos qué modelo usa cada motor. Usar el vocabulario real de los clientes y los términos técnicos hace la página encontrable por los dos caminos.»",
+   "rubric": [
+    "Explica la búsqueda semántica con un ejemplo.",
+    "Menciona la combinación con búsqueda léxica.",
+    "Reconoce que no se conoce el sistema de cada motor.",
+    "Da una recomendación concreta sobre vocabulario.",
+    "Evita promesas."
+   ],
+   "explanation": "La recomendación práctica sirve para cualquier método de recuperación.",
+   "concepts": [
+    "embedding",
+    "busqueda-hibrida"
+   ],
+   "lessons": [
+    "2.3"
+   ]
+  }
+ ]
+}

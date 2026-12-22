@@ -22,12 +22,18 @@
     var num = Math.pow(za * Math.sqrt(2 * pm * (1 - pm)) + zb * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2)), 2);
     return Math.ceil(num / Math.pow(p2 - p1, 2));
   }
+  /* Ejecuciones por grupo y periodo (cuatro celdas) si el análisis será por diferencia en diferencias:
+     tres celdas con la tasa base y una con la tasa esperada tras el cambio. */
+  function nPerCellDid(p1, p2, alpha, power, comparisons) {
+    var a = alpha / (comparisons || 1), z = qnorm(1 - a / 2) + qnorm(power);
+    return Math.ceil(z * z * (3 * p1 * (1 - p1) + p2 * (1 - p2)) / Math.pow(p2 - p1, 2));
+  }
   function plan(o) {
     var p1 = o.base / 100, p2 = (o.base + o.mde) / 100;
     if (!(p1 > 0 && p2 < 1 && o.mde > 0)) return { error: "La tasa base y el efecto deben dar proporciones entre 0 y 100 %." };
     var n = nPerGroup(p1, p2, o.alpha, o.power, o.comparisons), total = 2 * n;
     var weeks = Math.ceil(total / o.capacity);
-    return { error: "", n: n, total: total, weeks: weeks, alphaEach: o.alpha / (o.comparisons || 1), totalWeeks: weeks + o.baseWeeks };
+    return { error: "", n: n, nDid: nPerCellDid(p1, p2, o.alpha, o.power, o.comparisons), total: total, weeks: weeks, alphaEach: o.alpha / (o.comparisons || 1), totalWeeks: weeks + o.baseWeeks };
   }
   function did(t0, t1, c0, c1) {
     function p(x) { return x[0] / x[1]; }
@@ -46,7 +52,7 @@
       "", "Ningún resultado garantiza la aparición en motores generativos."].join("\n") + "\n";
   }
 
-  window.GeoExperimentos = { qnorm: qnorm, nPerGroup: nPerGroup, plan: plan, did: did, toMarkdown: toMarkdown };
+  window.GeoExperimentos = { qnorm: qnorm, nPerGroup: nPerGroup, nPerCellDid: nPerCellDid, plan: plan, did: did, toMarkdown: toMarkdown };
 
   var mounts = document.querySelectorAll('.sim-mount[data-sim="experimentos"]');
   if (!mounts.length) return;
@@ -84,7 +90,8 @@
       var o = opts(), r = plan(o);
       if (r.error) { $("#" + id + "-plan").innerHTML = '<div class="callout callout-advertencia"><p>' + esc(r.error) + "</p></div>"; return null; }
       $("#" + id + "-plan").innerHTML = '<ul class="stat-row"><li><strong>' + r.n + "</strong><span>ejecuciones por grupo</span></li><li><strong>" + r.total + "</strong><span>ejecuciones en total</span></li><li><strong>" + r.weeks + "</strong><span>semanas de medición</span></li><li><strong>" + r.totalWeeks + "</strong><span>semanas con la base</span></li></ul>" +
-        '<p class="small">' + o.base + " % → " + (o.base + o.mde) + " %; significación " + (o.alpha * 100) + " %" + (o.comparisons > 1 ? " corregida a " + (r.alphaEach * 100).toFixed(2).replace(".", ",") + " % por comparación" : "") + "; potencia " + Math.round(o.power * 100) + " %. Añade el tiempo necesario para que los bots vuelvan a pedir las páginas cambiadas.</p>";
+        '<p class="small">' + o.base + " % → " + (o.base + o.mde) + " %; significación " + (o.alpha * 100) + " %" + (o.comparisons > 1 ? " corregida a " + (r.alphaEach * 100).toFixed(2).replace(".", ",") + " % por comparación" : "") + "; potencia " + Math.round(o.power * 100) + " %. Añade el tiempo necesario para que los bots vuelvan a pedir las páginas cambiadas.</p>" +
+        '<p class="small">Estas cifras sirven para comparar tratamiento y control en el periodo de prueba. Si vas a analizar con diferencia en diferencias, necesitas unas <strong>' + r.nDid + "</strong> ejecuciones por grupo en cada periodo (antes y después); lo explica la lección 17.6.</p>";
       return r;
     }
     function drawDid() {

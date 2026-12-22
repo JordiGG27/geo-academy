@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "Según RDF 1.1 (S116), ¿qué puede ser el objeto de una tripleta?",
    "options": [
-    {
-     "id": "a",
-     "text": "Un IRI, un literal o un nodo en blanco.",
-     "correct": true,
-     "why": "S116."
-    },
-    {
-     "id": "b",
-     "text": "Solo un IRI.",
-     "correct": false,
-     "why": "También literales y nodos en blanco."
-    },
-    {
-     "id": "c",
-     "text": "Solo un literal.",
-     "correct": false,
-     "why": "También IRIs."
-    },
-    {
-     "id": "d",
-     "text": "Cualquier cosa salvo un nodo en blanco.",
-     "correct": false,
-     "why": "Los nodos en blanco son válidos."
-    }
+    {"id": "a", "text": "Un IRI, un literal o un nodo en blanco.", "correct": true},
+    {"id": "b", "text": "Solo un IRI que identifique otro nodo.", "correct": false, "why": "También admite literales."},
+    {"id": "c", "text": "Solo un literal, como un texto o una fecha.", "correct": false, "why": "También admite IRI."},
+    {"id": "d", "text": "Un IRI o un literal, nunca un nodo en blanco.", "correct": false, "why": "Los nodos en blanco son válidos."}
    ],
-   "explanation": "El sujeto no puede ser literal; el objeto sí.",
+   "explanation": "El objeto es la posición más flexible. El sujeto, en cambio, no puede ser un literal: no se pueden hacer afirmaciones sobre una cadena de texto (S116).",
    "concepts": [
     "tripleta"
    ],
@@ -47,20 +27,10 @@
    "label": "Verdadero o falso",
    "prompt": "Un grafo RDF que contiene dos veces la misma tripleta tiene dos afirmaciones distintas.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: un grafo RDF es un conjunto; la repetición cuenta una vez (S116)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: un grafo RDF es un conjunto; la repetición cuenta una vez (S116)."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto."}
    ],
-   "explanation": "Es la razón del aviso de duplicado en el simulador.",
+   "explanation": "Un grafo RDF es un conjunto, así que la repetición cuenta una sola vez (S116). Por eso el simulador avisa del duplicado sin sumarlo.",
    "concepts": [
     "tripleta"
    ],
@@ -74,20 +44,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada parte de la tripleta «VB-50 — material — acero inoxidable 316» con su papel.",
    "pairs": [
-    {
-     "left": "Sujeto",
-     "right": "VB-50"
-    },
-    {
-     "left": "Predicado",
-     "right": "material"
-    },
-    {
-     "left": "Objeto literal",
-     "right": "acero inoxidable 316"
-    }
+    {"left": "Sujeto", "right": "VB-50"},
+    {"left": "Predicado", "right": "material"},
+    {"left": "Objeto literal", "right": "acero inoxidable 316"}
    ],
-   "explanation": "El objeto es un valor, no otra entidad.",
+   "explanation": "El objeto es aquí un valor literal, no otra entidad. Si el acero tuviera su propia ficha, podría ser un IRI y enlazarse con otros datos.",
    "concepts": [
     "tripleta"
    ],
@@ -101,32 +62,12 @@
    "label": "Concepto",
    "prompt": "¿Qué significa que una propiedad de schema.org tenga un rango?",
    "options": [
-    {
-     "id": "a",
-     "text": "Indica qué tipos se esperan como valor de la propiedad.",
-     "correct": true,
-     "why": "S131 (rangeIncludes)."
-    },
-    {
-     "id": "b",
-     "text": "Indica en qué páginas se puede usar.",
-     "correct": false,
-     "why": "Eso no lo define el rango."
-    },
-    {
-     "id": "c",
-     "text": "Es la puntuación que da Google a la propiedad.",
-     "correct": false,
-     "why": "No existe tal cosa."
-    },
-    {
-     "id": "d",
-     "text": "Indica cuántas veces puede repetirse.",
-     "correct": false,
-     "why": "No es eso."
-    }
+    {"id": "a", "text": "Qué tipos se esperan como valor de la propiedad.", "correct": true},
+    {"id": "b", "text": "En qué páginas de la web se puede utilizar.", "correct": false, "why": "No lo define el rango."},
+    {"id": "c", "text": "Qué puntuación asigna Google a la propiedad.", "correct": false, "why": "No existe tal puntuación."},
+    {"id": "d", "text": "Cuántas veces se puede repetir en un nodo.", "correct": false, "why": "No es su función."}
    ],
-   "explanation": "Dominio: dónde se usa; rango: qué valor espera.",
+   "explanation": "El dominio dice en qué tipos se usa; el rango, qué valor espera. Consultarlo evita errores como poner un texto donde va una organización.",
    "concepts": [
     "ontologia"
    ],
@@ -140,32 +81,12 @@
    "label": "Caso práctico",
    "prompt": "Un cliente quiere usar la Knowledge Graph Search API para corregir la descripción de su panel de conocimiento. ¿Qué le dices?",
    "options": [
-    {
-     "id": "a",
-     "text": "La API es de solo lectura: sirve para comprobar si existe una entidad y con qué tipo, no para editarla.",
-     "correct": true,
-     "why": "S114."
-    },
-    {
-     "id": "b",
-     "text": "Puede enviar la corrección con una petición POST.",
-     "correct": false,
-     "why": "No hay escritura."
-    },
-    {
-     "id": "c",
-     "text": "La API sustituye a Search Console para estas tareas.",
-     "correct": false,
-     "why": "No tiene relación."
-    },
-    {
-     "id": "d",
-     "text": "La API solo funciona con Wikidata.",
-     "correct": false,
-     "why": "Consulta el Knowledge Graph de Google."
-    }
+    {"id": "a", "text": "Que solo consulta: no permite editar nada.", "correct": true},
+    {"id": "b", "text": "Que envíe la corrección con una petición POST.", "correct": false, "why": "No admite cambios."},
+    {"id": "c", "text": "Que sustituye a Search Console para estas tareas.", "correct": false, "why": "Tienen funciones distintas."},
+    {"id": "d", "text": "Que solo funciona con entidades de Wikidata.", "correct": false, "why": "Consulta el grafo de Google."}
    ],
-   "explanation": "Diagnóstico sí, gestión no.",
+   "explanation": "Sirve para comprobar si existe la entidad y con qué tipo. Los cambios se proponen reclamando el panel de conocimiento.",
    "concepts": [
     "knowledge-graph"
    ],
@@ -180,32 +101,12 @@
    "label": "Identificación de errores",
    "prompt": "El ejemplo con errores del simulador muestra cuatro avisos. ¿Cuáles son errores reales del modelo RDF o del formato? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "Un sujeto escrito como literal entre comillas.",
-     "correct": true,
-     "why": "El sujeto debe ser IRI o nodo en blanco."
-    },
-    {
-     "id": "b",
-     "text": "Una tripleta duplicada.",
-     "correct": true,
-     "why": "Se cuenta una vez."
-    },
-    {
-     "id": "c",
-     "text": "Líneas sin sujeto, predicado y objeto.",
-     "correct": true,
-     "why": "No son tripletas."
-    },
-    {
-     "id": "d",
-     "text": "Una entidad con dos relaciones distintas.",
-     "correct": false,
-     "why": "Es perfectamente válido."
-    }
+    {"id": "a", "text": "Un sujeto escrito como literal entre comillas.", "correct": true, "why": "El sujeto debe ser IRI o nodo en blanco."},
+    {"id": "b", "text": "Una tripleta duplicada.", "correct": true, "why": "Se cuenta una vez."},
+    {"id": "c", "text": "Líneas sin sujeto, predicado y objeto.", "correct": true, "why": "No son tripletas."},
+    {"id": "d", "text": "Una entidad con dos relaciones distintas.", "correct": false, "why": "Es perfectamente válido."}
    ],
-   "explanation": "Los tres primeros son los avisos del simulador.",
+   "explanation": "Sujeto literal, duplicado y línea incompleta incumplen el modelo o el formato. Que una entidad tenga varias relaciones es lo normal y lo deseable.",
    "concepts": [
     "tripleta"
    ],
@@ -220,32 +121,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento de código de la lección, ¿por qué `schema:manufacturer` va del producto a la empresa?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque la propiedad está definida en el producto y su valor es el fabricante.",
-     "correct": true,
-     "why": "Dominio Product, rango Organization."
-    },
-    {
-     "id": "b",
-     "text": "Por convención arbitraria del ejemplo.",
-     "correct": false,
-     "why": "Sigue la definición de schema.org."
-    },
-    {
-     "id": "c",
-     "text": "Porque las empresas no pueden ser sujeto.",
-     "correct": false,
-     "why": "Pueden serlo en otras tripletas."
-    },
-    {
-     "id": "d",
-     "text": "Porque así ocupa menos.",
-     "correct": false,
-     "why": "No es el motivo."
-    }
+    {"id": "a", "text": "La propiedad se define en el producto.", "correct": true},
+    {"id": "b", "text": "Es una convención arbitraria del ejemplo.", "correct": false, "why": "Sigue la definición de schema.org."},
+    {"id": "c", "text": "Las empresas no pueden ser sujeto.", "correct": false, "why": "Pueden serlo."},
+    {"id": "d", "text": "Escrito así, ocupa menos espacio.", "correct": false, "why": "No es el motivo."}
    ],
-   "explanation": "Comprueba siempre el sentido de una propiedad.",
+   "explanation": "Su dominio es Product y su valor, la organización que lo fabrica. Al revés se leería que el producto fabrica a la empresa.",
    "concepts": [
     "ontologia"
    ],
@@ -260,20 +141,10 @@
    "label": "Verdadero o falso",
    "prompt": "Google documenta que los motores generativos consultan su Knowledge Graph para decidir qué fuentes citar.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No hay tal documentación (D)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No hay tal documentación (D)."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto."}
    ],
-   "explanation": "Mantén separadas la evidencia A sobre el Knowledge Graph y la especulación sobre su uso.",
+   "explanation": "Google documenta qué es su Knowledge Graph, no que se use para elegir qué citar. Conviene mantener separadas ambas cosas en un informe.",
    "concepts": [
     "knowledge-graph"
    ],

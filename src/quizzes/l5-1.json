@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué elementos usa Google para descubrir enlaces según su documentación?",
    "options": [
-    {
-     "id": "a",
-     "text": "Elementos `<a>` con atributo href.",
-     "correct": true,
-     "why": "S098 y S099."
-    },
-    {
-     "id": "b",
-     "text": "Cualquier elemento con onclick.",
-     "correct": false,
-     "why": "Google no hace clic en botones ni ejecuta acciones de usuario."
-    },
-    {
-     "id": "c",
-     "text": "Botones «Cargar más».",
-     "correct": false,
-     "why": "No generan URL rastreables por sí mismos."
-    },
-    {
-     "id": "d",
-     "text": "Campos de formulario.",
-     "correct": false,
-     "why": "Los rastreadores no rellenan formularios."
-    }
+    {"id": "a", "text": "Elementos `<a>` con el atributo href.", "correct": true},
+    {"id": "b", "text": "Cualquier elemento que tenga onclick.", "correct": false, "why": "Google no ejecuta esas acciones."},
+    {"id": "c", "text": "Botones del tipo «Cargar más».", "correct": false, "why": "No generan una URL rastreable."},
+    {"id": "d", "text": "Campos de formulario y buscadores.", "correct": false, "why": "Los rastreadores no los rellenan."}
    ],
-   "explanation": "Un enlace rastreable es un `<a href>`.",
+   "explanation": "El enlace tiene que estar en el HTML con su dirección. Si un menú funciona solo con JavaScript, el usuario navega, pero el rastreador puede quedarse fuera.",
    "concepts": [
     "rastreador-ia"
    ],
@@ -47,32 +27,12 @@
    "label": "Caso práctico",
    "prompt": "Un sitio corporativo de 600 URL tiene páginas sin indexar. El cliente culpa al presupuesto de rastreo. ¿Qué es más correcto?",
    "options": [
-    {
-     "id": "a",
-     "text": "Es poco probable: la guía de Google apunta a sitios mucho mayores; hay que revisar enlaces, códigos, bloqueos y canonicals.",
-     "correct": true,
-     "why": "S096: estimaciones de ~1 M o ~10 k páginas cambiantes."
-    },
-    {
-     "id": "b",
-     "text": "Tiene razón: todos los sitios tienen problemas de presupuesto.",
-     "correct": false,
-     "why": "Google dice que la guía es para casos avanzados."
-    },
-    {
-     "id": "c",
-     "text": "Hay que pedir más presupuesto en Search Console.",
-     "correct": false,
-     "why": "No existe tal opción."
-    },
-    {
-     "id": "d",
-     "text": "Hay que borrar la mitad de las páginas.",
-     "correct": false,
-     "why": "Sin diagnóstico no tiene sentido."
-    }
+    {"id": "a", "text": "Es improbable en un sitio de ese tamaño.", "correct": true},
+    {"id": "b", "text": "Tiene razón: afecta a todos los sitios web.", "correct": false, "why": "Google lo limita a casos avanzados."},
+    {"id": "c", "text": "Hay que solicitar más en Search Console.", "correct": false, "why": "No existe esa opción."},
+    {"id": "d", "text": "Hay que borrar la mitad de las páginas.", "correct": false, "why": "Falta el diagnóstico."}
    ],
-   "explanation": "Diagnóstico antes que etiqueta.",
+   "explanation": "La guía de Google habla de sitios mucho mayores (S096). Antes se revisan enlaces internos, códigos de respuesta, bloqueos, canonicals y calidad.",
    "concepts": [
     "presupuesto-rastreo"
    ],
@@ -87,24 +47,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Relaciona cada concepto con su definición.",
    "pairs": [
-    {
-     "left": "Profundidad de clics",
-     "right": "Distancia mínima en enlaces desde la portada"
-    },
-    {
-     "left": "Página huérfana",
-     "right": "No se alcanza desde la portada siguiendo enlaces"
-    },
-    {
-     "left": "Inventario percibido",
-     "right": "Todas las URL que el buscador conoce, incluidos duplicados"
-    },
-    {
-     "left": "Límite de capacidad de rastreo",
-     "right": "Cuánto puede pedir el buscador sin sobrecargar el servidor"
-    }
+    {"left": "Profundidad de clics", "right": "Distancia mínima en enlaces desde la portada"},
+    {"left": "Página huérfana", "right": "No se alcanza desde la portada siguiendo enlaces"},
+    {"left": "Inventario percibido", "right": "Todas las URL que el buscador conoce, incluidos duplicados"},
+    {"left": "Límite de capacidad de rastreo", "right": "Cuánto puede pedir el buscador sin sobrecargar el servidor"}
    ],
-   "explanation": "S096 y lección 5.1.",
+   "explanation": "La profundidad y las huérfanas describen tus enlaces; el inventario, lo que el buscador cree que existe, y la capacidad, lo que tu servidor aguanta (S096).",
    "concepts": [
     "presupuesto-rastreo"
    ],
@@ -118,32 +66,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el análisis de Vercel (2024), ¿qué tasa de 404 tenía el rastreador de ChatGPT frente a Googlebot?",
    "options": [
-    {
-     "id": "a",
-     "text": "34,82 % frente a 8,22 %",
-     "correct": true,
-     "why": "S100."
-    },
-    {
-     "id": "b",
-     "text": "8,22 % frente a 34,82 %",
-     "correct": false,
-     "why": "Al revés."
-    },
-    {
-     "id": "c",
-     "text": "14,36 % frente a 1,49 %",
-     "correct": false,
-     "why": "Son las redirecciones."
-    },
-    {
-     "id": "d",
-     "text": "Igual en ambos",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "34,82 % frente a 8,22 %", "correct": true},
+    {"id": "b", "text": "8,22 % frente a 34,82 %", "correct": false, "why": "Está invertido."},
+    {"id": "c", "text": "14,36 % frente a 1,49 %", "correct": false, "why": "Son las redirecciones."},
+    {"id": "d", "text": "Prácticamente la misma en ambos", "correct": false, "why": "La diferencia es grande."}
    ],
-   "explanation": "Dato de una red concreta en 2024 (nivel B).",
+   "explanation": "Una de cada tres peticiones acababa en una página inexistente. Es un dato de una red en 2024 (B), útil para justificar la limpieza de URL antiguas.",
    "concepts": [
     "rastreador-ia"
    ],
@@ -158,20 +86,10 @@
    "label": "Verdadero o falso",
    "prompt": "Que una página esté en el sitemap garantiza que Google la rastree.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: Google trata el sitemap como una indicación."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto (S095)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: Google trata el sitemap como una indicación."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto (S095)."}
    ],
-   "explanation": "Los enlaces internos siguen siendo necesarios.",
+   "explanation": "Google trata el sitemap como una sugerencia. Sirve para que descubra las URL y sepa cuándo cambian; los enlaces internos siguen siendo necesarios.",
    "concepts": [
     "presupuesto-rastreo"
    ],
@@ -185,32 +103,12 @@
    "label": "Interpretación de datos",
    "prompt": "Un grafo: / → A, / → B, A → C, C → D, B → D. ¿Qué profundidad tiene D?",
    "options": [
-    {
-     "id": "a",
-     "text": "2",
-     "correct": true,
-     "why": "/ → B → D."
-    },
-    {
-     "id": "b",
-     "text": "3",
-     "correct": false,
-     "why": "Ese es el camino por A y C, no el mínimo."
-    },
-    {
-     "id": "c",
-     "text": "1",
-     "correct": false,
-     "why": "No hay enlace directo."
-    },
-    {
-     "id": "d",
-     "text": "4",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "2", "correct": true},
+    {"id": "b", "text": "3", "correct": false, "why": "Es el camino largo, por A y C."},
+    {"id": "c", "text": "1", "correct": false, "why": "No hay enlace directo."},
+    {"id": "d", "text": "4", "correct": false, "why": "Suma nodos de más."}
    ],
-   "explanation": "La profundidad es la distancia mínima (BFS).",
+   "explanation": "Cuenta el camino más corto: portada, B y D son dos clics. Añadir un enlace desde B ha acercado una página que por A quedaba a tres.",
    "concepts": [
     "presupuesto-rastreo"
    ],
@@ -225,32 +123,12 @@
    "label": "Identificación de errores",
    "prompt": "Un menú de categorías se genera con `<span onclick=\"ir('/x')\">`. ¿Cuál es el principal riesgo?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que ni Google ni los rastreadores sin JavaScript descubran esas URL por ese menú.",
-     "correct": true,
-     "why": "S099."
-    },
-    {
-     "id": "b",
-     "text": "Que la página cargue más lento.",
-     "correct": false,
-     "why": "No es el principal riesgo."
-    },
-    {
-     "id": "c",
-     "text": "Ninguno: los buscadores entienden onclick.",
-     "correct": false,
-     "why": "Google solo sigue `<a href>`."
-    },
-    {
-     "id": "d",
-     "text": "Que se dupliquen las URL.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Los rastreadores pueden no descubrir esas páginas.", "correct": true},
+    {"id": "b", "text": "La página tardará más tiempo en cargarse.", "correct": false, "why": "No es el riesgo principal."},
+    {"id": "c", "text": "Ninguno: los buscadores interpretan onclick.", "correct": false, "why": "Google sigue enlaces con href."},
+    {"id": "d", "text": "Las direcciones de las categorías se duplicarán.", "correct": false, "why": "No es la consecuencia."}
    ],
-   "explanation": "Usa enlaces reales.",
+   "explanation": "Se cambia el span por un enlace con href; la acción de JavaScript puede mantenerse encima. Así funciona para usuarios, teclado y rastreadores.",
    "concepts": [
     "rastreador-ia"
    ],
@@ -265,32 +143,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué acciones reducen el inventario percibido según Google? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Consolidar duplicados.",
-     "correct": true,
-     "why": "S096."
-    },
-    {
-     "id": "b",
-     "text": "Devolver 404 o 410 a lo eliminado.",
-     "correct": true,
-     "why": "S096."
-    },
-    {
-     "id": "c",
-     "text": "Eliminar soft 404.",
-     "correct": true,
-     "why": "S096."
-    },
-    {
-     "id": "d",
-     "text": "Añadir más parámetros de seguimiento a los enlaces internos.",
-     "correct": false,
-     "why": "Aumenta el inventario."
-    }
+    {"id": "a", "text": "Consolidar duplicados.", "correct": true, "why": "S096."},
+    {"id": "b", "text": "Devolver 404 o 410 a lo eliminado.", "correct": true, "why": "S096."},
+    {"id": "c", "text": "Eliminar soft 404.", "correct": true, "why": "S096."},
+    {"id": "d", "text": "Añadir más parámetros de seguimiento a los enlaces internos.", "correct": false, "why": "Aumenta el inventario."}
    ],
-   "explanation": "Menos URL basura, más rastreo útil.",
+   "explanation": "Las tres primeras reducen URL sin valor que el buscador tiene que visitar. Los parámetros en enlaces internos hacen justo lo contrario: crean copias.",
    "concepts": [
     "soft-404",
     "presupuesto-rastreo"

@@ -10,32 +10,12 @@
    "label": "Identificación de errores",
    "prompt": "Un informe trimestral dice: «Visibilidad en ChatGPT: 0 %. Prueba realizada el 3 de octubre con la consulta “mejor empresa de reformas de Zaragoza”». ¿Cuál es el principal error?",
    "options": [
-    {
-     "id": "a",
-     "text": "Una sola consulta en una sola fecha no es una medición; faltan conjunto de consultas, repeticiones y modo (con o sin búsqueda).",
-     "correct": true,
-     "why": "Las respuestas varían; se mide con muestras."
-    },
-    {
-     "id": "b",
-     "text": "Debería haberse hecho en Google.",
-     "correct": false,
-     "why": "El problema no es el motor elegido."
-    },
-    {
-     "id": "c",
-     "text": "La consulta debería incluir el nombre de la marca.",
-     "correct": false,
-     "why": "Las consultas de marca miden otra cosa."
-    },
-    {
-     "id": "d",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "El método no permite sacar conclusiones."
-    }
+    {"id": "a", "text": "Una consulta en un solo día no es una medición.", "correct": true},
+    {"id": "b", "text": "Debería haberse hecho en Google.", "correct": false, "why": "El problema no es el motor elegido."},
+    {"id": "c", "text": "La consulta debería incluir el nombre de la marca.", "correct": false, "why": "Las consultas de marca miden otra cosa."},
+    {"id": "d", "text": "Ninguno.", "correct": false, "why": "El método no permite sacar conclusiones."}
    ],
-   "explanation": "Una consulta no es una medición.",
+   "explanation": "Faltan un conjunto de consultas, repeticiones y el modo, con o sin búsqueda. Un 0 % de una prueba es compatible con aparecer muchas veces.",
    "concepts": [
     "citacion"
    ],
@@ -50,28 +30,13 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada término con su definición.",
    "pairs": [
-    {
-     "left": "Conocimiento paramétrico",
-     "right": "Lo que el modelo sabe por su entrenamiento"
-    },
-    {
-     "left": "Query fan-out",
-     "right": "División de la pregunta en muchas subconsultas"
-    },
-    {
-     "left": "Earned media",
-     "right": "Menciones en fuentes de terceros no controladas por la marca"
-    },
-    {
-     "left": "Búsqueda sin clic",
-     "right": "Búsqueda que termina sin clic en ningún resultado"
-    },
-    {
-     "left": "Consideración asistida",
-     "right": "Comparación de opciones delegada en un asistente"
-    }
+    {"left": "Conocimiento paramétrico", "right": "Lo que el modelo sabe por su entrenamiento"},
+    {"left": "Query fan-out", "right": "División de la pregunta en muchas subconsultas"},
+    {"left": "Earned media", "right": "Menciones en fuentes de terceros no controladas por la marca"},
+    {"left": "Búsqueda sin clic", "right": "Búsqueda que termina sin clic en ningún resultado"},
+    {"left": "Consideración asistida", "right": "Comparación de opciones delegada en un asistente"}
    ],
-   "explanation": "Vocabulario base del módulo.",
+   "explanation": "Son los cinco términos que más se confunden en una reunión. Usarlos con precisión evita prometer algo que no se controla.",
    "concepts": [
     "query-fan-out",
     "earned-media",
@@ -91,24 +56,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada estudio con su hallazgo principal.",
    "pairs": [
-    {
-     "left": "Petrov et al. (2023)",
-     "right": "El mismo contenido puede necesitar hasta 15 veces más tokens según el idioma"
-    },
-    {
-     "left": "Liu et al. (2024)",
-     "right": "Rendimiento peor cuando la información relevante está en medio de un contexto largo"
-    },
-    {
-     "left": "Ouyang et al. (2022)",
-     "right": "Un modelo pequeño ajustado con preferencias humanas fue preferido a uno base mucho mayor"
-    },
-    {
-     "left": "Holtzman et al. (2020)",
-     "right": "El muestreo de núcleo evita la repetición de la decodificación por máxima probabilidad"
-    }
+    {"left": "Petrov et al. (2023)", "right": "El mismo contenido puede necesitar hasta 15 veces más tokens según el idioma"},
+    {"left": "Liu et al. (2024)", "right": "Rendimiento peor cuando la información relevante está en medio de un contexto largo"},
+    {"left": "Ouyang et al. (2022)", "right": "Un modelo pequeño ajustado con preferencias humanas fue preferido a uno base mucho mayor"},
+    {"left": "Holtzman et al. (2020)", "right": "El muestreo de núcleo evita la repetición de la decodificación por máxima probabilidad"}
    ],
-   "explanation": "Cada estudio respalda una afirmación concreta, con sus limitaciones.",
+   "explanation": "Cuatro estudios sobre cuatro fases distintas: tokenización, uso del contexto, ajuste posterior y decodificación. Ninguno mide la visibilidad de marcas en motores generativos.",
    "concepts": [
     "tokenizacion",
     "ventana-contexto",
@@ -128,20 +81,10 @@
    "label": "Verdadero o falso",
    "prompt": "«En un modelo decoder-only, el texto que aparece antes en el contexto (instrucciones, documentos) puede influir en todo lo que se genera después, pero no al revés.»",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Es la consecuencia de la máscara causal."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "Cada token solo atiende a los anteriores."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Es la consecuencia de la máscara causal."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Cada token solo atiende a los anteriores."}
    ],
-   "explanation": "Máscara causal.",
+   "explanation": "Cada token solo atiende a los anteriores. Por eso las instrucciones del principio condicionan la respuesta y no al contrario.",
    "concepts": [
     "transformer",
     "atencion"
@@ -156,24 +99,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada técnica con la fase en la que actúa.",
    "pairs": [
-    {
-     "left": "HyDE",
-     "right": "Transformación de la consulta"
-    },
-    {
-     "left": "HNSW",
-     "right": "Recuperación densa"
-    },
-    {
-     "left": "Cross-encoder",
-     "right": "Reranking"
-    },
-    {
-     "left": "Contextual Retrieval",
-     "right": "Indexación de fragmentos"
-    }
+    {"left": "HyDE", "right": "Transformación de la consulta"},
+    {"left": "HNSW", "right": "Recuperación densa"},
+    {"left": "Cross-encoder", "right": "Reranking"},
+    {"left": "Contextual Retrieval", "right": "Indexación de fragmentos"}
    ],
-   "explanation": "Mapa del pipeline.",
+   "explanation": "HyDE actúa antes de buscar, HNSW al buscar, el cross-encoder después, y Contextual Retrieval mucho antes, cuando se preparan los fragmentos.",
    "concepts": [
     "hyde",
     "ann",
@@ -193,32 +124,12 @@
    "label": "Caso práctico",
    "prompt": "Un sistema recupera 6 candidatos y un reranker sin señal temporal coloca primero una tarifa de 2023 frente a la de 2026. ¿Cuál es la acción más útil para quien publica?",
    "options": [
-    {
-     "id": "a",
-     "text": "Retirar, redirigir o marcar como histórica la tarifa antigua y publicar la vigente con fecha y precios en texto.",
-     "correct": true,
-     "why": "Gestiona lo controlable."
-    },
-    {
-     "id": "b",
-     "text": "Cambiar la fecha de la antigua.",
-     "correct": false,
-     "why": "Engañoso."
-    },
-    {
-     "id": "c",
-     "text": "Duplicar la tarifa nueva.",
-     "correct": false,
-     "why": "No resuelve la competencia."
-    },
-    {
-     "id": "d",
-     "text": "Bloquear los rastreadores.",
-     "correct": false,
-     "why": "Elimina la visibilidad."
-    }
+    {"id": "a", "text": "Retirar o marcar la antigua y fechar la vigente.", "correct": true},
+    {"id": "b", "text": "Cambiar la fecha de la tarifa antigua.", "correct": false, "why": "Es engañoso."},
+    {"id": "c", "text": "Duplicar la tarifa nueva en otra URL.", "correct": false, "why": "No resuelve la competencia."},
+    {"id": "d", "text": "Bloquear a todos los rastreadores.", "correct": false, "why": "Elimina también la vigente."}
    ],
-   "explanation": "Integra 3.7 y 3.8.",
+   "explanation": "No puedes cambiar el reranker, pero sí qué documentos compiten. Si solo queda una tarifa actual, con fecha y precios en texto, no hay confusión posible.",
    "concepts": [
     "reranking"
    ],
@@ -234,20 +145,10 @@
    "label": "Verdadero o falso",
    "prompt": "Google-Extended gestiona el uso del contenido para entrenar Gemini y para grounding en productos de IA de Google fuera de la Búsqueda.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto (S005)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "No: es lo que dice Google."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto (S005)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Es lo que indica Google."}
    ],
-   "explanation": "No afecta a la Búsqueda.",
+   "explanation": "No cambia nada en la Búsqueda ni en AI Overviews, que tienen su propio control. Tampoco es un rastreador: es una señal en robots.txt.",
    "concepts": [
     "google-extended"
    ],
@@ -262,32 +163,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué afirmaciones son de nivel A? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Bloquear OAI-SearchBot excluye de las respuestas de ChatGPT search.",
-     "correct": true,
-     "why": "S002."
-    },
-    {
-     "id": "b",
-     "text": "nosnippet impide el uso como entrada directa de AI Overviews.",
-     "correct": true,
-     "why": "S083."
-    },
-    {
-     "id": "c",
-     "text": "El grounding de Microsoft sirve a casi todos los asistentes.",
-     "correct": false,
-     "why": "D (S081)."
-    },
-    {
-     "id": "d",
-     "text": "Los bots de Anthropic respetan robots.txt.",
-     "correct": true,
-     "why": "S003."
-    }
+    {"id": "a", "text": "Bloquear OAI-SearchBot excluye de las respuestas de ChatGPT search.", "correct": true, "why": "S002."},
+    {"id": "b", "text": "nosnippet impide el uso como entrada directa de AI Overviews.", "correct": true, "why": "S083."},
+    {"id": "c", "text": "El grounding de Microsoft sirve a casi todos los asistentes.", "correct": false, "why": "D (S081)."},
+    {"id": "d", "text": "Los bots de Anthropic respetan robots.txt.", "correct": true, "why": "S003."}
    ],
-   "explanation": "Distinguir documentación de afirmación corporativa.",
+   "explanation": "Tres están en la documentación de cada proveedor. La cuarta es una afirmación comercial de Microsoft sin datos que permitan comprobarla.",
    "concepts": [
     "rastreador-ia"
    ],
@@ -304,32 +185,12 @@
    "label": "Cálculo",
    "prompt": "Una categoría tiene tres filtros: material (5 valores), diámetro (8) y presión (3). Si cada filtro admite un valor o ninguno, ¿cuántas URL filtradas genera cada categoría y cuántas con 20 categorías?",
    "options": [
-    {
-     "id": "a",
-     "text": "215 por categoría; 4.300 en total",
-     "correct": true,
-     "why": "(5+1)(8+1)(3+1) − 1 = 215; × 20 = 4.300."
-    },
-    {
-     "id": "b",
-     "text": "120; 2.400",
-     "correct": false,
-     "why": "Es 5×8×3, sin contar los filtros sin seleccionar."
-    },
-    {
-     "id": "c",
-     "text": "216; 4.320",
-     "correct": false,
-     "why": "Incluye la página sin filtros."
-    },
-    {
-     "id": "d",
-     "text": "16; 320",
-     "correct": false,
-     "why": "Suma de valores."
-    }
+    {"id": "a", "text": "215 por categoría y 4.300 en total", "correct": true},
+    {"id": "b", "text": "120 por categoría y 2.400 en total", "correct": false, "why": "Olvida la opción sin filtrar."},
+    {"id": "c", "text": "216 por categoría y 4.320 en total", "correct": false, "why": "Incluye la página sin filtros."},
+    {"id": "d", "text": "16 por categoría y 320 en total", "correct": false, "why": "Suma en lugar de multiplicar."}
    ],
-   "explanation": "Lección 5.4.",
+   "explanation": "(5+1)(8+1)(3+1) = 216; se resta la página sin filtros y quedan 215. Con 20 categorías, 4.300 URL que casi nadie busca.",
    "concepts": [
     "navegacion-facetada"
    ],
@@ -350,7 +211,7 @@
     "DNS directo del nombre",
     "Comprobar que devuelve la misma IP"
    ],
-   "explanation": "S106.",
+   "explanation": "Se va de la IP al nombre y se vuelve del nombre a la IP. Comprobar solo el dominio no basta, porque el DNS inverso se puede falsear.",
    "concepts": [
     "dns-inverso"
    ],
@@ -365,32 +226,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el simulador de desambiguación, con pesos por defecto, «Atlas, fabricante de válvulas, presenta su nuevo catálogo.» enlaza con la empresa (0,35). ¿Qué ocurre si eliminas «fabricante de válvulas»?",
    "options": [
-    {
-     "id": "a",
-     "text": "Queda NIL: la empresa baja a 0,13 y la cordillera gana con 0,15, ambas por debajo de 0,30.",
-     "correct": true,
-     "why": "Comprobado en el simulador."
-    },
-    {
-     "id": "b",
-     "text": "Sigue enlazando con la empresa.",
-     "correct": false,
-     "why": "Pierde el contexto."
-    },
-    {
-     "id": "c",
-     "text": "Enlaza con el titán.",
-     "correct": false,
-     "why": "Su popularidad es menor que la de la cordillera."
-    },
-    {
-     "id": "d",
-     "text": "El NER deja de detectar «Atlas».",
-     "correct": false,
-     "why": "La detección no depende del contexto."
-    }
+    {"id": "a", "text": "Queda en NIL: nadie alcanza el umbral de 0,30.", "correct": true},
+    {"id": "b", "text": "Sigue enlazando con la empresa de válvulas.", "correct": false, "why": "Baja a 0,13."},
+    {"id": "c", "text": "Enlaza con el titán de la mitología.", "correct": false, "why": "Es menos popular que la cordillera."},
+    {"id": "d", "text": "El NER deja de detectar la palabra «Atlas».", "correct": false, "why": "Detectar no depende del contexto."}
    ],
-   "explanation": "Lección 6.2.",
+   "explanation": "La empresa baja a 0,13 y la cordillera gana con 0,15, insuficiente. Tres palabras de contexto cambian el resultado por completo.",
    "concepts": [
     "entity-linking"
    ],
@@ -405,20 +246,10 @@
    "label": "Verdadero o falso",
    "prompt": "Una agencia que edita Wikipedia para su cliente debe declarar la relación porque los Términos de Uso de Wikimedia lo exigen para las contribuciones remuneradas.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto (S118)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "Sí lo exigen (S118)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto (S118)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Sí lo exigen (S118)."}
    ],
-   "explanation": "Lección 6.4.",
+   "explanation": "Es una condición de los Términos de Uso (S118), no una cortesía. No declararlo puede acabar en bloqueo y en mala prensa para el cliente.",
    "concepts": [
     "wikidata"
    ],
@@ -432,32 +263,12 @@
    "label": "Caso práctico",
    "prompt": "¿Qué tipo usar para la oficina de una gestoría abierta al público?",
    "options": [
-    {
-     "id": "a",
-     "text": "AccountingService, con una entrada por oficina.",
-     "correct": true,
-     "why": "S139, S152."
-    },
-    {
-     "id": "b",
-     "text": "ProfessionalService.",
-     "correct": false,
-     "why": "Obsoleto."
-    },
-    {
-     "id": "c",
-     "text": "Service.",
-     "correct": false,
-     "why": "No describe el lugar."
-    },
-    {
-     "id": "d",
-     "text": "Organization en todas las páginas.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "AccountingService, uno por cada oficina.", "correct": true},
+    {"id": "b", "text": "ProfessionalService, uno por cada oficina.", "correct": false, "why": "Está obsoleto."},
+    {"id": "c", "text": "Service, en la página de contacto.", "correct": false, "why": "Describe un servicio."},
+    {"id": "d", "text": "Organization, en todas las páginas.", "correct": false, "why": "No describe el lugar."}
    ],
-   "explanation": "Lección 7.3.",
+   "explanation": "Es el subtipo de LocalBusiness que mejor encaja. Cada oficina lleva su dirección y se enlaza a la gestoría.",
    "concepts": [
     "schema-org"
    ],
@@ -477,7 +288,7 @@
     "Elegibilidad en Google",
     "Beneficio"
    ],
-   "explanation": "Lección 7.6.",
+   "explanation": "Un JSON mal cerrado no llega a la comprobación de tipos, y sin tipos correctos no hay elegibilidad. El beneficio solo se ve en datos reales, al final.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -491,24 +302,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada prompt con su intención dominante.",
    "pairs": [
-    {
-     "left": "MantenApp vs PlantSoft: funciones y precio",
-     "right": "Marca"
-    },
-    {
-     "left": "Fontanero urgente en Zaragoza",
-     "right": "Local"
-    },
-    {
-     "left": "Merece la pena gastar más de 150 euros en botas",
-     "right": "Validación"
-    },
-    {
-     "left": "Tenemos 3 plantas y SAP, qué GMAO escala",
-     "right": "Compleja"
-    }
+    {"left": "MantenApp vs PlantSoft: funciones y precio", "right": "Marca"},
+    {"left": "Fontanero urgente en Zaragoza", "right": "Local"},
+    {"left": "Merece la pena gastar más de 150 euros en botas", "right": "Validación"},
+    {"left": "Tenemos 3 plantas y SAP, qué GMAO escala", "right": "Compleja"}
    ],
-   "explanation": "Lección 8.2.",
+   "explanation": "La comparación entre productos con nombre propio se considera de marca. En las demás decide lo que se pide: cercanía, confirmar una duda o resolver varias condiciones.",
    "concepts": [
     "intencion-conversacional"
    ],
@@ -528,7 +327,7 @@
     "Ampliar con plantillas revisadas",
     "Comprobar cobertura y versionar"
    ],
-   "explanation": "Lección 8.4.",
+   "explanation": "Se reúne, se limpia, se etiqueta y luego se amplía. Usar plantillas antes de etiquetar impide ver qué huecos había que llenar.",
    "concepts": [
     "universo-prompts"
    ],
@@ -542,24 +341,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada contenido con su formato.",
    "pairs": [
-    {
-     "left": "Procedimiento con orden obligatorio",
-     "right": "Lista numerada"
-    },
-    {
-     "left": "Varios productos en los mismos atributos",
-     "right": "Tabla"
-    },
-    {
-     "left": "Explicación causal con excepciones",
-     "right": "Párrafo"
-    },
-    {
-     "left": "Elementos paralelos sin orden",
-     "right": "Viñetas"
-    }
+    {"left": "Procedimiento con orden obligatorio", "right": "Lista numerada"},
+    {"left": "Varios productos en los mismos atributos", "right": "Tabla"},
+    {"left": "Explicación causal con excepciones", "right": "Párrafo"},
+    {"left": "Elementos paralelos sin orden", "right": "Viñetas"}
    ],
-   "explanation": "Lección 9.2.",
+   "explanation": "Orden, comparación, razonamiento o enumeración: cada relación pide un formato. No hay evidencia de que los motores prefieran uno en concreto.",
    "concepts": [
     "html-semantico"
    ],
@@ -573,32 +360,12 @@
    "label": "Interpretación de datos",
    "prompt": "Una clínica tuvo 42 injertos en 150 implantes. ¿Qué intervalo de Wilson al 95 % publicarías junto al 28 %?",
    "options": [
-    {
-     "id": "a",
-     "text": "Aproximadamente 21,4–35,7 %.",
-     "correct": true,
-     "why": "Wilson (S082)."
-    },
-    {
-     "id": "b",
-     "text": "27–29 %.",
-     "correct": false,
-     "why": "Demasiado estrecho."
-    },
-    {
-     "id": "c",
-     "text": "0–56 %.",
-     "correct": false,
-     "why": "Demasiado ancho."
-    },
-    {
-     "id": "d",
-     "text": "No hace falta intervalo.",
-     "correct": false,
-     "why": "Con 150 casos sí conviene."
-    }
+    {"id": "a", "text": "21,4–35,7 %, aproximadamente.", "correct": true},
+    {"id": "b", "text": "27,0–29,0 %, aproximadamente.", "correct": false, "why": "Demasiado estrecho."},
+    {"id": "c", "text": "0,0–56,0 %, aproximadamente.", "correct": false, "why": "Demasiado amplio."},
+    {"id": "d", "text": "Ninguno: es un dato exacto.", "correct": false, "why": "Es una estimación con 150 casos."}
    ],
-   "explanation": "Lección 9.4.",
+   "explanation": "El 28 % describe a esos pacientes; el intervalo, lo que cabría esperar en casos similares. Publicarlo distingue un estudio serio de una cifra comercial.",
    "concepts": [
     "information-gain"
    ],
@@ -613,32 +380,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el estudio de Ahrefs sobre 75.000 marcas, ¿cómo se comparan menciones de marca y backlinks?",
    "options": [
-    {
-     "id": "a",
-     "text": "Las menciones (0,664) se correlacionan más con las apariciones en AI Overviews que los backlinks (0,218); es correlación.",
-     "correct": true,
-     "why": "S174."
-    },
-    {
-     "id": "b",
-     "text": "Los backlinks se correlacionan más.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Ambos causan apariciones.",
-     "correct": false,
-     "why": "Correlación."
-    },
-    {
-     "id": "d",
-     "text": "No hubo diferencias.",
-     "correct": false,
-     "why": "Sí las hubo."
-    }
+    {"id": "a", "text": "Las menciones se correlacionaron más (0,664 y 0,218).", "correct": true},
+    {"id": "b", "text": "Los backlinks se correlacionaron más (0,664 y 0,218).", "correct": false, "why": "Es al revés."},
+    {"id": "c", "text": "Ambos causaron un aumento de las apariciones.", "correct": false, "why": "No demuestra causa."},
+    {"id": "d", "text": "No hubo diferencias apreciables entre ambos.", "correct": false, "why": "Son claras."}
    ],
-   "explanation": "Lección 10.2.",
+   "explanation": "Es un estudio observacional de un proveedor sobre AI Overviews. Orienta hipótesis; no demuestra que fabricar menciones funcione.",
    "concepts": [
     "mencion-marca"
    ],
@@ -654,32 +401,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué prácticas de reseñas están prohibidas por Google Maps o la normativa citada? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Descuento a cambio de reseñas.",
-     "correct": true,
-     "why": "S177, S178."
-    },
-    {
-     "id": "b",
-     "text": "Pedir reseña solo a clientes satisfechos.",
-     "correct": true,
-     "why": "S177."
-    },
-    {
-     "id": "c",
-     "text": "Reseñas de empleados sin revelar la relación.",
-     "correct": true,
-     "why": "S177, S178."
-    },
-    {
-     "id": "d",
-     "text": "Responder a todas las reseñas.",
-     "correct": false,
-     "why": "Recomendado."
-    }
+    {"id": "a", "text": "Descuento a cambio de reseñas.", "correct": true, "why": "S177, S178."},
+    {"id": "b", "text": "Pedir reseña solo a clientes satisfechos.", "correct": true, "why": "S177."},
+    {"id": "c", "text": "Reseñas de empleados sin revelar la relación.", "correct": true, "why": "S177, S178."},
+    {"id": "d", "text": "Responder a todas las reseñas.", "correct": false, "why": "Recomendado."}
    ],
-   "explanation": "Lección 10.5.",
+   "explanation": "Las tres primeras distorsionan la opinión que lee el usuario. Responder a todas es una buena práctica y no altera la valoración.",
    "concepts": [
     "conflicto-interes"
    ],
@@ -693,32 +420,12 @@
    "label": "Detección de errores",
    "prompt": "¿Qué nombre de perfil cumple las directrices de Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "«Clínica Dental Turia».",
-     "correct": true,
-     "why": "Nombre real."
-    },
-    {
-     "id": "b",
-     "text": "«Clínica Dental Turia | Implantes baratos».",
-     "correct": false,
-     "why": "Información innecesaria."
-    },
-    {
-     "id": "c",
-     "text": "«Dentista Valencia 24 h».",
-     "correct": false,
-     "why": "Palabras clave y horario."
-    },
-    {
-     "id": "d",
-     "text": "«Clínica Turia - 960 000 123».",
-     "correct": false,
-     "why": "Teléfono en el nombre."
-    }
+    {"id": "a", "text": "«Clínica Dental Turia»", "correct": true},
+    {"id": "b", "text": "«Clínica Dental Turia | Implantes baratos»", "correct": false, "why": "Añade un reclamo."},
+    {"id": "c", "text": "«Dentista Valencia 24 h»", "correct": false, "why": "Son palabras clave y horario."},
+    {"id": "d", "text": "«Clínica Turia - 960 000 123»", "correct": false, "why": "Incluye el teléfono."}
    ],
-   "explanation": "Lección 11.2.",
+   "explanation": "El nombre debe ser el que usa el negocio en su rótulo y sus documentos. Servicios, ciudad, horario y teléfono tienen sus propios campos.",
    "concepts": [
     "perfil-empresa"
    ],
@@ -733,32 +440,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué está prohibido? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Descuento a cambio de reseña.",
-     "correct": true,
-     "why": "S193."
-    },
-    {
-     "id": "b",
-     "text": "Pedir reseña solo a satisfechos.",
-     "correct": true,
-     "why": "S177."
-    },
-    {
-     "id": "c",
-     "text": "Reseñas de empleados.",
-     "correct": true,
-     "why": "S177."
-    },
-    {
-     "id": "d",
-     "text": "QR al perfil en el ticket para todos.",
-     "correct": false,
-     "why": "Permitido."
-    }
+    {"id": "a", "text": "Descuento a cambio de reseña.", "correct": true, "why": "S193."},
+    {"id": "b", "text": "Pedir reseña solo a satisfechos.", "correct": true, "why": "S177."},
+    {"id": "c", "text": "Reseñas de empleados.", "correct": true, "why": "S177."},
+    {"id": "d", "text": "QR al perfil en el ticket para todos.", "correct": false, "why": "Permitido."}
    ],
-   "explanation": "Lección 11.4.",
+   "explanation": "Las tres primeras falsean la valoración. Un QR visible para todos es una petición neutral y está permitido.",
    "concepts": [
     "solicitud-selectiva-resenas"
    ],
@@ -772,20 +459,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada identificador con quien lo asigna.",
    "pairs": [
-    {
-     "left": "GTIN",
-     "right": "Fabricante (códigos de GS1)"
-    },
-    {
-     "left": "MPN",
-     "right": "Fabricante"
-    },
-    {
-     "left": "SKU",
-     "right": "Comercio"
-    }
+    {"left": "GTIN", "right": "Fabricante (códigos de GS1)"},
+    {"left": "MPN", "right": "Fabricante"},
+    {"left": "SKU", "right": "Comercio"}
    ],
-   "explanation": "Lección 12.2.",
+   "explanation": "GTIN y MPN vienen del fabricante y permiten reconocer el producto entre tiendas; el SKU lo pone cada comercio para su gestión.",
    "concepts": [
     "gtin"
    ],
@@ -799,32 +477,12 @@
    "label": "Concepto",
    "prompt": "¿Qué fuente tiene más prioridad para Google en devoluciones?",
    "options": [
-    {
-     "id": "a",
-     "text": "La configuración de Search Console o Merchant Center frente al marcado.",
-     "correct": true,
-     "why": "S208."
-    },
-    {
-     "id": "b",
-     "text": "El marcado de organización.",
-     "correct": false,
-     "why": "Es la de menor prioridad."
-    },
-    {
-     "id": "c",
-     "text": "La página de política.",
-     "correct": false,
-     "why": "No figura así."
-    },
-    {
-     "id": "d",
-     "text": "Ninguna.",
-     "correct": false,
-     "why": "Hay orden."
-    }
+    {"id": "a", "text": "La configuración en sus propias herramientas.", "correct": true},
+    {"id": "b", "text": "El marcado de la organización en la web.", "correct": false, "why": "Tiene menos prioridad."},
+    {"id": "c", "text": "El texto de la página de devoluciones.", "correct": false, "why": "No prevalece."},
+    {"id": "d", "text": "Ninguna: las combina todas por igual.", "correct": false, "why": "Hay un orden."}
    ],
-   "explanation": "Lección 12.3.",
+   "explanation": "Lo configurado en Search Console o Merchant Center manda sobre el marcado. Hay que revisar ambos para que no se contradigan.",
    "concepts": [
     "ficha-comerciante"
    ],
@@ -838,32 +496,12 @@
    "label": "Caso práctico",
    "prompt": "Un motor describe al fabricante como «distribuidor». ¿Primer paso?",
    "options": [
-    {
-     "id": "a",
-     "text": "Localizar la fuente que lo dice y corregirla; reforzar el dato en la web.",
-     "correct": true,
-     "why": "13.2, 10.7."
-    },
-    {
-     "id": "b",
-     "text": "Ignorarlo.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Comprar anuncios.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Cambiar de nombre.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Localizar y corregir la fuente que lo dice.", "correct": true},
+    {"id": "b", "text": "Esperar a que el motor lo corrija solo.", "correct": false, "why": "La fuente seguiría igual."},
+    {"id": "c", "text": "Comprar anuncios con la palabra «fabricante».", "correct": false, "why": "No corrige el dato."},
+    {"id": "d", "text": "Cambiar el nombre comercial de la empresa.", "correct": false, "why": "Es desproporcionado."}
    ],
-   "explanation": "Lección 13.2.",
+   "explanation": "Los motores repiten lo que encuentran. Además de corregir la fuente, conviene declarar en la web con claridad qué se fabrica y dónde.",
    "concepts": [
     "corroboracion"
    ],
@@ -878,32 +516,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué elementos tiene un caso verificable? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Situación inicial cuantificada.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "b",
-     "text": "Resultado con periodo de medición.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Fuente del dato.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "d",
-     "text": "Frase «somos líderes».",
-     "correct": false,
-     "why": "Promocional."
-    }
+    {"id": "a", "text": "Situación inicial cuantificada.", "correct": true, "why": "Sí."},
+    {"id": "b", "text": "Resultado con periodo de medición.", "correct": true, "why": "Sí."},
+    {"id": "c", "text": "Fuente del dato.", "correct": true, "why": "Sí."},
+    {"id": "d", "text": "Frase «somos líderes».", "correct": false, "why": "Promocional."}
    ],
-   "explanation": "Lección 13.5.",
+   "explanation": "Un caso se comprueba con datos de partida, periodo y fuente. «Somos líderes» no añade ninguna prueba.",
    "concepts": [
     "fuente-primaria"
    ],
@@ -917,32 +535,12 @@
    "label": "Interpretación de datos",
    "prompt": "Jaccard entre {A,B,C} y {B,C,D}:",
    "options": [
-    {
-     "id": "a",
-     "text": "0,5",
-     "correct": true,
-     "why": "2 / 4."
-    },
-    {
-     "id": "b",
-     "text": "0,67",
-     "correct": false,
-     "why": "2/3."
-    },
-    {
-     "id": "c",
-     "text": "1",
-     "correct": false,
-     "why": "No son iguales."
-    },
-    {
-     "id": "d",
-     "text": "0,25",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "0,50", "correct": true},
+    {"id": "b", "text": "0,67", "correct": false, "why": "Divide 2 entre 3."},
+    {"id": "c", "text": "1,00", "correct": false, "why": "Exigiría conjuntos iguales."},
+    {"id": "d", "text": "0,25", "correct": false, "why": "Hay dos elementos comunes, no uno."}
    ],
-   "explanation": "Lección 14.1.",
+   "explanation": "Comunes: B y C (2). Distintos en total: A, B, C y D (4). 2/4 = 0,5.",
    "concepts": [
     "competidor-generativo"
    ],
@@ -957,24 +555,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada capa con su fuente de datos.",
    "pairs": [
-    {
-     "left": "Citas",
-     "right": "Batería de prompts"
-    },
-    {
-     "left": "Cobertura temática",
-     "right": "Revisión de los sitios"
-    },
-    {
-     "left": "Entidad",
-     "right": "Wikidata, Wikipedia y búsqueda de marca"
-    },
-    {
-     "left": "Reputación",
-     "right": "Plataformas de reseñas y foros"
-    }
+    {"left": "Citas", "right": "Batería de prompts"},
+    {"left": "Cobertura temática", "right": "Revisión de los sitios"},
+    {"left": "Entidad", "right": "Wikidata, Wikipedia y búsqueda de marca"},
+    {"left": "Reputación", "right": "Plataformas de reseñas y foros"}
    ],
-   "explanation": "Lección 14.3.",
+   "explanation": "Cada capa se investiga donde deja rastro. Usar la fuente adecuada evita, por ejemplo, deducir la reputación a partir de la cobertura temática.",
    "concepts": [
     "citacion"
    ],
@@ -988,32 +574,12 @@
    "label": "Concepto",
    "prompt": "¿Qué métrica es la menos estable entre ejecuciones según SparkToro y Gumshoe?",
    "options": [
-    {
-     "id": "a",
-     "text": "La posición de la marca en la lista.",
-     "correct": true,
-     "why": "S080."
-    },
-    {
-     "id": "b",
-     "text": "El porcentaje de apariciones.",
-     "correct": false,
-     "why": "Es la más estable."
-    },
-    {
-     "id": "c",
-     "text": "El número de prompts.",
-     "correct": false,
-     "why": "Lo fija quien mide."
-    },
-    {
-     "id": "d",
-     "text": "El dominio citado.",
-     "correct": false,
-     "why": "No es lo que comparan."
-    }
+    {"id": "a", "text": "La posición de la marca en la lista.", "correct": true},
+    {"id": "b", "text": "El porcentaje de apariciones.", "correct": false, "why": "Es la más estable."},
+    {"id": "c", "text": "El número de prompts.", "correct": false, "why": "Lo fija quien mide."},
+    {"id": "d", "text": "El dominio citado.", "correct": false, "why": "No es lo que comparan."}
    ],
-   "explanation": "Lección 15.2.",
+   "explanation": "El orden cambia mucho entre ejecuciones, mientras que la frecuencia de aparición se mantiene más (S080). Comunicar «somos los segundos» con una prueba no tiene base.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -1027,20 +593,10 @@
    "label": "Verdadero o falso",
    "prompt": "Si los intervalos de dos meses se solapan mucho y la prueba de dos proporciones da p = 0,11, se puede anunciar una mejora significativa.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: es una tendencia no concluyente al 5 %."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: es una tendencia no concluyente al 5 %."}
    ],
-   "explanation": "Lección 15.3.",
+   "explanation": "Con p = 0,11, una diferencia así puede aparecer por azar. Se informa como tendencia no concluyente y se decide si merece la pena ampliar la muestra.",
    "concepts": [
     "intervalo-confianza"
    ],
@@ -1054,32 +610,12 @@
    "label": "Concepto",
    "prompt": "Al medir visibilidad por API, los filtros de dominio…",
    "options": [
-    {
-     "id": "a",
-     "text": "No se usan: alteran lo que se quiere observar.",
-     "correct": true,
-     "why": "16.2."
-    },
-    {
-     "id": "b",
-     "text": "Son obligatorios.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Mejoran la precisión.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Reducen la variabilidad sin efectos.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "No se usan: alteran lo que se quiere observar.", "correct": true},
+    {"id": "b", "text": "Son obligatorios para obtener citas.", "correct": false, "why": "Las citas se devuelven sin ellos."},
+    {"id": "c", "text": "Mejoran la precisión de la tasa.", "correct": false, "why": "Sesgan lo que se mide."},
+    {"id": "d", "text": "Reducen la variabilidad sin efectos.", "correct": false, "why": "El efecto es cambiar las fuentes."}
    ],
-   "explanation": "Lección 16.2.",
+   "explanation": "Al restringir dominios decides de antemano qué puede aparecer. La medición debe dejar que el sistema elija.",
    "concepts": [
     "api"
    ],
@@ -1093,20 +629,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada primitiva de MCP con su descripción.",
    "pairs": [
-    {
-     "left": "Herramientas",
-     "right": "Funciones que el modelo invoca"
-    },
-    {
-     "left": "Recursos",
-     "right": "Datos que el servidor ofrece para leer"
-    },
-    {
-     "left": "Prompts",
-     "right": "Plantillas de instrucciones predefinidas"
-    }
+    {"left": "Herramientas", "right": "Funciones que el modelo invoca"},
+    {"left": "Recursos", "right": "Datos que el servidor ofrece para leer"},
+    {"left": "Prompts", "right": "Plantillas de instrucciones predefinidas"}
    ],
-   "explanation": "Lección 16.4.",
+   "explanation": "Las herramientas hacen, los recursos informan y los prompts guían. La aprobación humana se concentra en las herramientas que modifican algo.",
    "concepts": [
     "mcp"
    ],
@@ -1120,32 +647,12 @@
    "label": "Concepto",
    "prompt": "¿Para qué sirve la asignación aleatoria estratificada?",
    "options": [
-    {
-     "id": "a",
-     "text": "Para formar grupos comparables y evitar elegir a mano las páginas del tratamiento.",
-     "correct": true,
-     "why": "17.2."
-    },
-    {
-     "id": "b",
-     "text": "Para garantizar un resultado positivo.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Para reducir el número de páginas.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Para evitar medir el control.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Para formar grupos comparables sin elegir a mano.", "correct": true},
+    {"id": "b", "text": "Para garantizar que el resultado sea positivo.", "correct": false, "why": "No influye en el signo."},
+    {"id": "c", "text": "Para reducir el número de páginas necesarias.", "correct": false, "why": "Mejora el equilibrio, no elimina muestra."},
+    {"id": "d", "text": "Para no tener que medir el grupo de control.", "correct": false, "why": "Hay que medir ambos."}
    ],
-   "explanation": "Lección 17.2.",
+   "explanation": "El sorteo evita que las preferencias del equipo decidan los grupos y la estratificación asegura que cada uno tenga páginas de todos los niveles de tráfico.",
    "concepts": [
     "asignacion-aleatoria"
    ],
@@ -1159,20 +666,10 @@
    "label": "Verdadero o falso",
    "prompt": "p = 0,04 significa un 96 % de probabilidad de que el cambio funcione.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: es la probabilidad de observar esa diferencia si no hubiera efecto."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: es la probabilidad de observar esa diferencia si no hubiera efecto."}
    ],
-   "explanation": "Lección 17.3.",
+   "explanation": "Es una lectura muy extendida e incorrecta. La probabilidad de que funcione depende también de lo plausible que fuera antes y de la potencia del estudio.",
    "concepts": [
     "valor-p"
    ],
@@ -1186,32 +683,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué se separan prompts de marca y genéricos en la línea base?",
    "options": [
-    {
-     "id": "a",
-     "text": "Los de marca inflan la presencia.",
-     "correct": true,
-     "why": "18.2."
-    },
-    {
-     "id": "b",
-     "text": "Por estética.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Porque son más caros.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "No se separan.",
-     "correct": false,
-     "why": "Sí."
-    }
+    {"id": "a", "text": "Los de marca inflan la presencia.", "correct": true},
+    {"id": "b", "text": "Porque así el informe queda visualmente más ordenado.", "correct": false, "why": "El motivo es metodológico."},
+    {"id": "c", "text": "Porque los de marca cuestan más por ejecución.", "correct": false, "why": "El coste es el mismo."},
+    {"id": "d", "text": "Porque los asistentes no responden prompts de marca.", "correct": false, "why": "Sí los responden."}
    ],
-   "explanation": "Lección 18.2.",
+   "explanation": "Quien pregunta por la marca ya la conoce y casi siempre la verá mencionada. Esos prompts miden precisión; los genéricos miden descubrimiento.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -1225,20 +702,10 @@
    "label": "Verdadero o falso",
    "prompt": "Según Google, los datos estructurados son necesarios para sus funciones de IA.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto (S004)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto (S004)."}
    ],
-   "explanation": "Lección 18.4.",
+   "explanation": "La guía de Google (S004) indica que no se requieren datos estructurados para la búsqueda generativa. Siguen siendo útiles para resultados enriquecidos y para mantener datos coherentes.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -1252,32 +719,12 @@
    "label": "Concepto",
    "prompt": "¿Qué modalidad encaja con un cliente con SEO sano que quiere mejorar y medir?",
    "options": [
-    {
-     "id": "a",
-     "text": "Servicio recurrente GEO.",
-     "correct": true,
-     "why": "19.2."
-    },
-    {
-     "id": "b",
-     "text": "SEO + GEO avanzado.",
-     "correct": false,
-     "why": "No hace falta."
-    },
-    {
-     "id": "c",
-     "text": "Ninguna.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Solo formación.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Servicio recurrente GEO.", "correct": true},
+    {"id": "b", "text": "SEO + GEO avanzado.", "correct": false, "why": "Incluye trabajo técnico que no necesita."},
+    {"id": "c", "text": "Ninguna de las tres.", "correct": false, "why": "Encaja con la recurrente."},
+    {"id": "d", "text": "Solo formación.", "correct": false, "why": "No ejecuta ni mide."}
    ],
-   "explanation": "Lección 19.2.",
+   "explanation": "Con la base SEO resuelta, el valor está en ejecutar mejoras, medir y experimentar de forma continua, que es el objetivo de la modalidad recurrente.",
    "concepts": [
     "geo"
    ],
@@ -1291,32 +738,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué no debe aparecer en una propuesta GEO? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "«Garantizamos aparecer en ChatGPT».",
-     "correct": true,
-     "why": "19.5."
-    },
-    {
-     "id": "b",
-     "text": "«Tenemos acuerdos con Google».",
-     "correct": true,
-     "why": "19.5."
-    },
-    {
-     "id": "c",
-     "text": "«+30 % de menciones en 90 días».",
-     "correct": true,
-     "why": "19.5."
-    },
-    {
-     "id": "d",
-     "text": "«Mediremos con margen de error».",
-     "correct": false,
-     "why": "Es correcto."
-    }
+    {"id": "a", "text": "«Garantizamos aparecer en ChatGPT».", "correct": true, "why": "19.5."},
+    {"id": "b", "text": "«Tenemos acuerdos con Google».", "correct": true, "why": "19.5."},
+    {"id": "c", "text": "«+30 % de menciones en 90 días».", "correct": true, "why": "19.5."},
+    {"id": "d", "text": "«Mediremos con margen de error».", "correct": false, "why": "Es correcto."}
    ],
-   "explanation": "Lección 19.5.",
+   "explanation": "Las tres primeras prometen aparición, relaciones o cifras fuera de control. Medir con margen es un compromiso de método que se puede cumplir y comprobar.",
    "concepts": [
     "geo"
    ],
@@ -1330,32 +757,12 @@
    "label": "Concepto",
    "prompt": "¿Qué es «Climatización Ejemplo»?",
    "options": [
-    {
-     "id": "a",
-     "text": "Una empresa ficticia para la solución orientativa.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Un cliente real.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Una herramienta.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Un competidor.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Una empresa ficticia usada como ejemplo.", "correct": true},
+    {"id": "b", "text": "Un cliente real de la formación.", "correct": false, "why": "Sus datos son inventados."},
+    {"id": "c", "text": "Una herramienta de medición.", "correct": false, "why": "Es un caso, no un programa."},
+    {"id": "d", "text": "Un competidor de la agencia.", "correct": false, "why": "No existe."}
    ],
-   "explanation": "Lección 20.1.",
+   "explanation": "Permite mostrar una solución completa sin exponer datos de nadie. Sus cifras sirven para comparar el método, nunca como referencia de resultados.",
    "concepts": [
     "hallazgo-auditoria"
    ],
@@ -1369,32 +776,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué incluye la estrategia de entidades? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Entity Home.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "sameAs a perfiles verificables.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "c",
-     "text": "Coherencia en directorios.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "d",
-     "text": "Inventar premios para reforzar la entidad.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Entity Home.", "correct": true, "why": "Lección."},
+    {"id": "b", "text": "sameAs a perfiles verificables.", "correct": true, "why": "Lección."},
+    {"id": "c", "text": "Coherencia en directorios.", "correct": true, "why": "Lección."},
+    {"id": "d", "text": "Inventar premios para reforzar la entidad.", "correct": false, "why": "No."}
    ],
-   "explanation": "Lección 20.3.",
+   "explanation": "Página de referencia, enlaces a perfiles verificables y datos coherentes permiten identificar a la empresa sin ambigüedad. Inventar premios introduce información falsa que luego hay que corregir.",
    "concepts": [
     "entity-home"
    ],

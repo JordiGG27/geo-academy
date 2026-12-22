@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué excluye el canal AI Assistant de GA4?",
    "options": [
-    {
-     "id": "a",
-     "text": "AI Overviews y AI Mode.",
-     "correct": true,
-     "why": "S190."
-    },
-    {
-     "id": "b",
-     "text": "ChatGPT.",
-     "correct": false,
-     "why": "Lo incluye."
-    },
-    {
-     "id": "c",
-     "text": "Copilot.",
-     "correct": false,
-     "why": "Lo incluye."
-    },
-    {
-     "id": "d",
-     "text": "Nada.",
-     "correct": false,
-     "why": "Excluye esos."
-    }
+    {"id": "a", "text": "AI Overviews y AI Mode de Google.", "correct": true},
+    {"id": "b", "text": "Las sesiones que llegan desde ChatGPT.", "correct": false, "why": "Las incluye."},
+    {"id": "c", "text": "Las sesiones que llegan desde Copilot.", "correct": false, "why": "Las incluye."},
+    {"id": "d", "text": "Nada: incluye todo el tráfico de IA.", "correct": false, "why": "Excluye las funciones del buscador."}
    ],
-   "explanation": "S190.",
+   "explanation": "Los clics de esas funciones se cuentan como orgánico. Un informe de ecommerce debe indicarlo para que nadie interprete el canal como el total.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -47,32 +27,12 @@
    "label": "Interpretación de datos",
    "prompt": "Canal AI Assistant: 1.200 sesiones y 30 compras (IC95 1,76–3,55 %); orgánico 2,0 % (1,88–2,13 %). ¿Conclusión?",
    "options": [
-    {
-     "id": "a",
-     "text": "No se puede afirmar que convierta mejor: los intervalos se solapan.",
-     "correct": true,
-     "why": "Fragmento."
-    },
-    {
-     "id": "b",
-     "text": "Convierte un 25 % mejor.",
-     "correct": false,
-     "why": "No concluyente."
-    },
-    {
-     "id": "c",
-     "text": "Convierte peor.",
-     "correct": false,
-     "why": "Tampoco."
-    },
-    {
-     "id": "d",
-     "text": "Hay que borrar el canal.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "No se puede afirmar que convierta mejor.", "correct": true},
+    {"id": "b", "text": "Convierte un 25 % mejor que el orgánico.", "correct": false, "why": "Ignora la incertidumbre."},
+    {"id": "c", "text": "Convierte peor que el canal orgánico.", "correct": false, "why": "La tasa observada es mayor."},
+    {"id": "d", "text": "Hay que eliminar el canal del informe.", "correct": false, "why": "El dato es útil."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "La tasa observada es mayor (2,5 % frente a 2,0 %), pero 30 compras dan un intervalo amplio que incluye el 2,0 %. Hacen falta más datos.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -87,32 +47,12 @@
    "label": "Interpretación de datos",
    "prompt": "Calcula la tasa de conversión de 90 compras en 3.000 sesiones.",
    "options": [
-    {
-     "id": "a",
-     "text": "3,0 %.",
-     "correct": true,
-     "why": "90 / 3.000."
-    },
-    {
-     "id": "b",
-     "text": "0,3 %.",
-     "correct": false,
-     "why": "Revisa."
-    },
-    {
-     "id": "c",
-     "text": "30 %.",
-     "correct": false,
-     "why": "Revisa."
-    },
-    {
-     "id": "d",
-     "text": "2,5 %.",
-     "correct": false,
-     "why": "Es la del trimestre anterior."
-    }
+    {"id": "a", "text": "3,0 %.", "correct": true},
+    {"id": "b", "text": "0,3 %.", "correct": false, "why": "Error de una posición decimal."},
+    {"id": "c", "text": "30 %.", "correct": false, "why": "Error de una posición decimal."},
+    {"id": "d", "text": "2,5 %.", "correct": false, "why": "Es la del trimestre anterior."}
    ],
-   "explanation": "Ejercicio.",
+   "explanation": "90 / 3.000 = 0,03. Acompáñala de su intervalo antes de compararla con el trimestre anterior.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -127,32 +67,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué el último clic infravalora a los asistentes?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque asigna la compra al último canal aunque el asistente interviniera antes.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Porque GA4 no funciona.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Porque los asistentes no envían tráfico.",
-     "correct": false,
-     "why": "Sí envían."
-    },
-    {
-     "id": "d",
-     "text": "No los infravalora.",
-     "correct": false,
-     "why": "Sí."
-    }
+    {"id": "a", "text": "Asigna la compra entera al último canal.", "correct": true},
+    {"id": "b", "text": "Google Analytics 4 no registra las compras.", "correct": false, "why": "Sí las registra."},
+    {"id": "c", "text": "Los asistentes no envían visitas a tiendas.", "correct": false, "why": "Sí las envían."},
+    {"id": "d", "text": "No los infravalora en ninguna situación.", "correct": false, "why": "Sí lo hace si intervienen antes."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Alguien puede descubrir el producto con un asistente y volver después por búsqueda de marca. El último clic no deja rastro de la primera visita.",
    "concepts": [
     "atribucion-autodeclarada"
    ],
@@ -166,32 +86,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué fuentes combinas en el cuadro de mando? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Batería de consultas de compra.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "b",
-     "text": "Canal AI Assistant con intervalos.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Pregunta de origen al cliente.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "d",
-     "text": "Número de seguidores en redes.",
-     "correct": false,
-     "why": "No mide esto."
-    }
+    {"id": "a", "text": "Batería de consultas de compra.", "correct": true, "why": "Sí."},
+    {"id": "b", "text": "Canal AI Assistant con intervalos.", "correct": true, "why": "Sí."},
+    {"id": "c", "text": "Pregunta de origen al cliente.", "correct": true, "why": "Sí."},
+    {"id": "d", "text": "Número de seguidores en redes.", "correct": false, "why": "No mide esto."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Cada una ve una parte: aparición, visita e influencia declarada. Los seguidores no dicen nada sobre la visibilidad en asistentes.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -205,20 +105,10 @@
    "label": "Verdadero o falso",
    "prompt": "Si las ventas suben tras mejorar el feed, queda demostrado que el feed causó la subida.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: sin grupo de control puede ser estacionalidad, campañas o precios (17.2)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: sin grupo de control puede ser estacionalidad, campañas o precios (17.2)."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Pudo influir la temporada, una campaña o un cambio de precios. Se necesita un grupo de productos sin cambio con el que comparar (lección 17.2).",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -232,32 +122,12 @@
    "label": "Caso práctico",
    "prompt": "El ticket medio del canal AI Assistant es mayor con 30 compras. ¿Qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Mirar la distribución y repetir en otro periodo antes de concluir; no atribuir causalidad.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Anunciar que la IA hace gastar más.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Ignorarlo.",
-     "correct": false,
-     "why": "Merece seguimiento."
-    },
-    {
-     "id": "d",
-     "text": "Subir precios.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Mirar la distribución y repetir en otro periodo.", "correct": true},
+    {"id": "b", "text": "Anunciar que la IA hace que se gaste más.", "correct": false, "why": "No hay base para afirmarlo."},
+    {"id": "c", "text": "Ignorarlo, porque son muy pocas compras.", "correct": false, "why": "Merece seguimiento."},
+    {"id": "d", "text": "Subir los precios para ese canal.", "correct": false, "why": "Es desproporcionado."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Con 30 pedidos, uno muy grande puede mover la media. La mediana y un segundo periodo indican si el patrón se mantiene.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -272,32 +142,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿cuántas compras tuvieron un asistente en el recorrido frente a las de último clic?",
    "options": [
-    {
-     "id": "a",
-     "text": "74 frente a 30.",
-     "correct": true,
-     "why": "Fragmento."
-    },
-    {
-     "id": "b",
-     "text": "30 frente a 74.",
-     "correct": false,
-     "why": "Al revés."
-    },
-    {
-     "id": "c",
-     "text": "74 frente a 74.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "30 frente a 30.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "74 frente a 30.", "correct": true},
+    {"id": "b", "text": "30 frente a 74.", "correct": false, "why": "Están intercambiadas."},
+    {"id": "c", "text": "74 frente a 74.", "correct": false, "why": "Las dos cifras son distintas."},
+    {"id": "d", "text": "30 frente a 30.", "correct": false, "why": "Las dos cifras son distintas."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "En 44 compras el asistente participó sin ser el último paso. Se muestran las dos cifras: ni la primera es atribución completa ni la segunda cuenta todo.",
    "concepts": [
     "atribucion-autodeclarada"
    ],

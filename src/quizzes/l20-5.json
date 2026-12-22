@@ -8,32 +8,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿cuántas ejecuciones por grupo necesita el experimento?",
    "options": [
-    {
-     "id": "a",
-     "text": "100.",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "36.",
-     "correct": false,
-     "why": "Son las semanales."
-    },
-    {
-     "id": "c",
-     "text": "3.",
-     "correct": false,
-     "why": "Son las semanas."
-    },
-    {
-     "id": "d",
-     "text": "1.000.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "100.", "correct": true},
+    {"id": "b", "text": "36.", "correct": false, "why": "No alcanza la potencia pedida."},
+    {"id": "c", "text": "3.", "correct": false, "why": "Son las repeticiones habituales, no la muestra."},
+    {"id": "d", "text": "1.000.", "correct": false, "why": "Supera con mucho lo necesario."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "El cálculo combina la tasa de partida, la diferencia que se quiere detectar, el nivel de significación y la potencia. Con efectos más pequeños, la cifra crecería con rapidez.",
    "concepts": [
     "potencia-estadistica"
    ],
@@ -48,20 +28,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada KPI con su capa.",
    "pairs": [
-    {
-     "left": "Tasa de mención por grupo",
-     "right": "Resultado"
-    },
-    {
-     "left": "Peticiones de agentes a delegaciones",
-     "right": "Salud"
-    },
-    {
-     "left": "Hallazgos corregidos",
-     "right": "Actividad"
-    }
+    {"left": "Tasa de mención por grupo", "right": "Resultado"},
+    {"left": "Peticiones de agentes a delegaciones", "right": "Salud"},
+    {"left": "Hallazgos corregidos", "right": "Actividad"}
    ],
-   "explanation": "Lección 20.5.",
+   "explanation": "La tasa mide el efecto, las peticiones de agentes confirman que el acceso funciona y las correcciones miden trabajo hecho. El dashboard debe distinguirlas.",
    "concepts": [
     "kpi"
    ],
@@ -75,32 +46,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué varios prompts por grupo y no solo muchas repeticiones de uno?",
    "options": [
-    {
-     "id": "a",
-     "text": "Las ejecuciones del mismo prompt no son independientes; el efecto podría ser particular de ese prompt.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Por coste.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Porque la API lo exige.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "No importa.",
-     "correct": false,
-     "why": "Sí."
-    }
+    {"id": "a", "text": "Las ejecuciones de un mismo prompt se parecen.", "correct": true},
+    {"id": "b", "text": "Repetir un prompt cuesta más que probar otros.", "correct": false, "why": "Cuesta lo mismo."},
+    {"id": "c", "text": "La API impide repetir una misma consulta.", "correct": false, "why": "No hay tal límite."},
+    {"id": "d", "text": "Así el resultado será siempre positivo.", "correct": false, "why": "El diseño no asegura el signo."}
    ],
-   "explanation": "Lección 20.5.",
+   "explanation": "Las respuestas a un mismo prompt están correlacionadas y aportan menos información que prompts distintos. Además, un efecto visto en uno solo podría ser particular de él.",
    "concepts": [
     "grupo-control"
    ],
@@ -114,20 +65,10 @@
    "label": "Verdadero o falso",
    "prompt": "Google permite mostrar a Googlebot una variante distinta de la que ven los usuarios durante un experimento.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: sería cloaking (S219)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: sería cloaking (S219)."}
    ],
-   "explanation": "S219.",
+   "explanation": "Mostrar a Googlebot algo distinto que a los usuarios es encubrimiento. Google permite pruebas A/B si no se diferencia al robot, se usan redirecciones temporales y se retiran al acabar (S219).",
    "concepts": [
     "grupo-control"
    ],
@@ -141,32 +82,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué incluye el plan de automatización? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Claves en secretos, fuera del código.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Revisión manual de una muestra.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "c",
-     "text": "Tratar las respuestas como datos no fiables.",
-     "correct": true,
-     "why": "S228."
-    },
-    {
-     "id": "d",
-     "text": "Permisos de administrador para todo.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Claves en secretos, fuera del código.", "correct": true, "why": "Lección."},
+    {"id": "b", "text": "Revisión manual de una muestra.", "correct": true, "why": "Lección."},
+    {"id": "c", "text": "Tratar las respuestas como datos no fiables.", "correct": true, "why": "S228."},
+    {"id": "d", "text": "Permisos de administrador para todo.", "correct": false, "why": "No."}
    ],
-   "explanation": "Lección 20.5.",
+   "explanation": "Secretos fuera del código, muestra revisada y respuestas tratadas como no fiables reducen fugas, errores de extracción e inyecciones. Dar permisos de administrador amplía el daño de cualquier fallo.",
    "concepts": [
     "inyeccion-indirecta"
    ],
@@ -180,32 +101,12 @@
    "label": "Concepto",
    "prompt": "¿Qué debe mostrar siempre el dashboard?",
    "options": [
-    {
-     "id": "a",
-     "text": "El intervalo y la versión de la batería.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Solo la cifra puntual.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Capturas.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "El logo.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "El intervalo y la versión de la batería.", "correct": true},
+    {"id": "b", "text": "Solo la cifra puntual más reciente.", "correct": false, "why": "Oculta la incertidumbre."},
+    {"id": "c", "text": "Capturas de las mejores respuestas.", "correct": false, "why": "Son casos seleccionados."},
+    {"id": "d", "text": "Una puntuación única sin desglose.", "correct": false, "why": "Impide saber qué cambia."}
    ],
-   "explanation": "Lección 20.5.",
+   "explanation": "Con el intervalo se ve si una variación es relevante y con la versión, si dos periodos son comparables. Sin ellos el gráfico invita a conclusiones erróneas.",
    "concepts": [
     "kpi"
    ],
@@ -219,32 +120,12 @@
    "label": "Caso práctico",
    "prompt": "El cliente quiere medir el efecto de las preguntas frecuentes antes y después, sin control. ¿Qué propones?",
    "options": [
-    {
-     "id": "a",
-     "text": "Grupos de tratamiento y control aleatorios con muestra calculada y preregistro.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Antes y después basta.",
-     "correct": false,
-     "why": "No separa la tendencia."
-    },
-    {
-     "id": "c",
-     "text": "No medir.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Cambiar todo el sitio.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Tratamiento y control aleatorios, con preregistro.", "correct": true},
+    {"id": "b", "text": "Comparar antes y después, que es suficiente.", "correct": false, "why": "No separa la tendencia general."},
+    {"id": "c", "text": "No medirlo, porque el efecto es evidente.", "correct": false, "why": "No lo es."},
+    {"id": "d", "text": "Cambiar todo el sitio para ver más efecto.", "correct": false, "why": "Elimina la comparación."}
    ],
-   "explanation": "Lección 20.5.",
+   "explanation": "Durante esas semanas también cambian modelos, competidores y demanda. El grupo de control sufre los mismos cambios, y la diferencia entre ambos es lo atribuible a las preguntas frecuentes.",
    "concepts": [
     "preregistro"
    ],
@@ -259,32 +140,12 @@
    "label": "Detecta el error",
    "prompt": "Un KPI sin criterio de cambio. ¿Problema?",
    "options": [
-    {
-     "id": "a",
-     "text": "Cualquier oscilación parece un resultado.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Es demasiado estricto.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "No se puede calcular.",
-     "correct": false,
-     "why": "Sí se puede."
-    }
+    {"id": "a", "text": "Cualquier oscilación parece un resultado.", "correct": true},
+    {"id": "b", "text": "Ninguno: el criterio se decide al final.", "correct": false, "why": "Permite elegir a conveniencia."},
+    {"id": "c", "text": "Que resulta demasiado estricto.", "correct": false, "why": "Sin criterio ocurre lo contrario."},
+    {"id": "d", "text": "Que no se puede calcular su valor.", "correct": false, "why": "Se calcula, pero no se interpreta."}
    ],
-   "explanation": "Lección 20.5.",
+   "explanation": "El criterio fija de antemano qué diferencia se tomará en serio. Sin él, una subida de dos puntos se celebra y una bajada igual se ignora.",
    "concepts": [
     "kpi"
    ],

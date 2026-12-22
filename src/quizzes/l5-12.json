@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "Según su especificación, ¿qué es MCP?",
    "options": [
-    {
-     "id": "a",
-     "text": "Un protocolo abierto basado en JSON-RPC 2.0 para conectar aplicaciones de IA con herramientas y datos, con consentimiento del usuario.",
-     "correct": true,
-     "why": "S108."
-    },
-    {
-     "id": "b",
-     "text": "Un archivo que los buscadores de IA leen para indexar la web.",
-     "correct": false,
-     "why": "Eso se parece más a llms.txt, y tampoco está documentado."
-    },
-    {
-     "id": "c",
-     "text": "Un factor de posicionamiento de ChatGPT.",
-     "correct": false,
-     "why": "No hay documentación."
-    },
-    {
-     "id": "d",
-     "text": "Un formato de feed de productos.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Un protocolo abierto para conectar IA con herramientas.", "correct": true},
+    {"id": "b", "text": "Un archivo que leen los buscadores para indexar la web.", "correct": false, "why": "No tiene esa función."},
+    {"id": "c", "text": "Un factor de posicionamiento documentado de ChatGPT.", "correct": false, "why": "No está documentado."},
+    {"id": "d", "text": "Un formato de feed para catálogos de productos.", "correct": false, "why": "Es otra cosa."}
    ],
-   "explanation": "Canal de integración, no de visibilidad.",
+   "explanation": "Usa JSON-RPC 2.0 y pide el consentimiento del usuario. Es un canal de integración: sirve a quien se conecta, no a quien busca.",
    "concepts": [
     "mcp"
    ],
@@ -47,24 +27,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada canal con su destinatario principal.",
    "pairs": [
-    {
-     "left": "Web HTML indexable",
-     "right": "Buscadores y motores de respuesta"
-    },
-    {
-     "left": "Feed de productos",
-     "right": "Plataformas de compra que lo admiten"
-    },
-    {
-     "left": "IndexNow",
-     "right": "Buscadores participantes"
-    },
-    {
-     "left": "Servidor MCP",
-     "right": "Aplicaciones de IA conectadas por el usuario"
-    }
+    {"left": "Web HTML indexable", "right": "Buscadores y motores de respuesta"},
+    {"left": "Feed de productos", "right": "Plataformas de compra que lo admiten"},
+    {"left": "IndexNow", "right": "Buscadores participantes"},
+    {"left": "Servidor MCP", "right": "Aplicaciones de IA conectadas por el usuario"}
    ],
-   "explanation": "Mapa de canales de la lección.",
+   "explanation": "Cada canal llega a alguien distinto. La web pública es la única que sirve a todos, y por eso va antes que los demás.",
    "concepts": [
     "mcp",
     "indexnow"
@@ -79,32 +47,12 @@
    "label": "Concepto",
    "prompt": "¿Cuáles son los umbrales «buenos» de las Core Web Vitals y en qué percentil se evalúan?",
    "options": [
-    {
-     "id": "a",
-     "text": "LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1; percentil 75",
-     "correct": true,
-     "why": "S109."
-    },
-    {
-     "id": "b",
-     "text": "LCP ≤ 4 s, INP ≤ 500 ms, CLS ≤ 0,25; percentil 50",
-     "correct": false,
-     "why": "Esos son los límites de «malo» y otro percentil."
-    },
-    {
-     "id": "c",
-     "text": "LCP ≤ 1 s, FID ≤ 100 ms, CLS ≤ 0,1; percentil 90",
-     "correct": false,
-     "why": "FID ya no es Core Web Vital."
-    },
-    {
-     "id": "d",
-     "text": "No hay umbrales publicados",
-     "correct": false,
-     "why": "Sí los hay."
-    }
+    {"id": "a", "text": "LCP 2,5 s, INP 200 ms y CLS 0,1; percentil 75", "correct": true},
+    {"id": "b", "text": "LCP 4 s, INP 500 ms y CLS 0,25; percentil 50", "correct": false, "why": "Son los límites de «malo»."},
+    {"id": "c", "text": "LCP 1 s, FID 100 ms y CLS 0,1; percentil 90", "correct": false, "why": "FID ya no es una Core Web Vital."},
+    {"id": "d", "text": "Google no ha publicado umbrales concretos", "correct": false, "why": "Los publica."}
    ],
-   "explanation": "Móvil y escritorio por separado.",
+   "explanation": "El percentil 75 significa que tres de cada cuatro visitas deben cumplirlo. Se evalúan móvil y escritorio por separado.",
    "concepts": [
     "core-web-vitals"
    ],
@@ -118,32 +66,12 @@
    "label": "Interpretación de datos",
    "prompt": "Un p75 de LCP de 2,9 s en móvil se clasifica como…",
    "options": [
-    {
-     "id": "a",
-     "text": "Necesita mejorar",
-     "correct": true,
-     "why": "Entre 2,5 y 4 s."
-    },
-    {
-     "id": "b",
-     "text": "Bueno",
-     "correct": false,
-     "why": "Supera 2,5 s."
-    },
-    {
-     "id": "c",
-     "text": "Malo",
-     "correct": false,
-     "why": "No supera 4 s."
-    },
-    {
-     "id": "d",
-     "text": "No evaluable",
-     "correct": false,
-     "why": "Sí lo es."
-    }
+    {"id": "a", "text": "Necesita mejorar", "correct": true},
+    {"id": "b", "text": "Bueno", "correct": false, "why": "Supera 2,5 s."},
+    {"id": "c", "text": "Malo", "correct": false, "why": "No supera 4 s."},
+    {"id": "d", "text": "No evaluable", "correct": false, "why": "Sí lo es."}
    ],
-   "explanation": "Umbrales de S109.",
+   "explanation": "El rango intermedio va de 2,5 a 4 segundos. Bajar 0,4 s suele ser posible optimizando la imagen principal o la respuesta del servidor.",
    "concepts": [
     "core-web-vitals"
    ],
@@ -158,20 +86,10 @@
    "label": "Verdadero o falso",
    "prompt": "Google documenta que unas buenas Core Web Vitals garantizan posiciones altas.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "Dice que las usa, pero que no garantizan posiciones (S110)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "Dice que las usa, pero que no garantizan posiciones (S110)."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto."}
    ],
-   "explanation": "Sin garantías, y sin evidencia en motores generativos.",
+   "explanation": "Google las usa entre sus señales, pero aclara que no garantizan posiciones (S110). En motores generativos no hay evidencia de que influyan.",
    "concepts": [
     "core-web-vitals"
    ],
@@ -185,32 +103,12 @@
    "label": "Caso práctico",
    "prompt": "Un fabricante pide un servidor MCP «para salir en ChatGPT». ¿Qué respondes?",
    "options": [
-    {
-     "id": "a",
-     "text": "MCP solo se usa si alguien lo conecta; tiene sentido como servicio (distribuidores, clientes), no como acción de visibilidad.",
-     "correct": true,
-     "why": "S108; nivel D para el efecto en visibilidad."
-    },
-    {
-     "id": "b",
-     "text": "Sí: es el nuevo factor de posicionamiento.",
-     "correct": false,
-     "why": "No documentado."
-    },
-    {
-     "id": "c",
-     "text": "No: MCP está obsoleto.",
-     "correct": false,
-     "why": "Es una especificación vigente."
-    },
-    {
-     "id": "d",
-     "text": "Sí, pero solo con llms.txt.",
-     "correct": false,
-     "why": "Sin relación."
-    }
+    {"id": "a", "text": "Que solo sirve si alguien lo conecta.", "correct": true},
+    {"id": "b", "text": "Que sí, porque es un nuevo factor de posición.", "correct": false, "why": "No hay evidencia."},
+    {"id": "c", "text": "Que no, porque el protocolo está obsoleto.", "correct": false, "why": "Sigue vigente."},
+    {"id": "d", "text": "Que sí, siempre que se añada un llms.txt.", "correct": false, "why": "No guardan relación."}
    ],
-   "explanation": "Separa producto y posicionamiento.",
+   "explanation": "Tiene sentido como servicio: un distribuidor que consulta stock desde su asistente, por ejemplo. Para visibilidad, la web pública va primero (S108).",
    "concepts": [
     "mcp"
    ],
@@ -225,32 +123,12 @@
    "label": "Identificación de errores",
    "prompt": "El feed dice 189 € y la ficha 179 €. ¿Cuál es la solución estructural?",
    "options": [
-    {
-     "id": "a",
-     "text": "Generar web, datos estructurados y feeds desde una única fuente de verdad (PIM o ERP).",
-     "correct": true,
-     "why": "Coherencia entre canales."
-    },
-    {
-     "id": "b",
-     "text": "Eliminar el precio del feed.",
-     "correct": false,
-     "why": "Suele ser obligatorio."
-    },
-    {
-     "id": "c",
-     "text": "Bloquear el feed.",
-     "correct": false,
-     "why": "Pierdes el canal."
-    },
-    {
-     "id": "d",
-     "text": "Nada: la plataforma lo corrige.",
-     "correct": false,
-     "why": "No hay garantía."
-    }
+    {"id": "a", "text": "Generar web, marcado y feed desde el mismo origen.", "correct": true},
+    {"id": "b", "text": "Quitar el precio del feed de productos.", "correct": false, "why": "Pierde un dato obligatorio."},
+    {"id": "c", "text": "Dejar de enviar el feed a la plataforma.", "correct": false, "why": "Pierde el canal."},
+    {"id": "d", "text": "Nada: la plataforma lo corrige sola.", "correct": false, "why": "Puede rechazar el producto."}
    ],
-   "explanation": "S113: la web comprueba la oferta cuando el cliente actúa.",
+   "explanation": "Corregir a mano dura hasta el próximo cambio de precio. Con un PIM o ERP como fuente única, los tres se actualizan a la vez.",
    "concepts": [
     "mcp"
    ],
@@ -265,32 +143,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué aspectos de rendimiento afectan con más probabilidad a un rastreador de IA? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "Tiempo de respuesta del servidor",
-     "correct": true,
-     "why": "Hipótesis C para sistemas en tiempo real; documentado para Google."
-    },
-    {
-     "id": "b",
-     "text": "Contenido presente en el HTML inicial",
-     "correct": true,
-     "why": "S100, S099."
-    },
-    {
-     "id": "c",
-     "text": "Errores 5xx",
-     "correct": true,
-     "why": "Reducen el rastreo (lección 5.3)."
-    },
-    {
-     "id": "d",
-     "text": "CLS",
-     "correct": false,
-     "why": "El rastreador no pinta la página."
-    }
+    {"id": "a", "text": "Tiempo de respuesta del servidor", "correct": true, "why": "Hipótesis C para sistemas en tiempo real; documentado para Google."},
+    {"id": "b", "text": "Contenido presente en el HTML inicial", "correct": true, "why": "S100, S099."},
+    {"id": "c", "text": "Errores 5xx", "correct": true, "why": "Reducen el rastreo (lección 5.3)."},
+    {"id": "d", "text": "CLS", "correct": false, "why": "El rastreador no pinta la página."}
    ],
-   "explanation": "Rendimiento para rastreadores frente a CWV.",
+   "explanation": "Un servidor lento, contenido ausente y errores 5xx impiden leer la página. CLS mide saltos visuales, que a un rastreador no le afectan.",
    "concepts": [
     "core-web-vitals",
     "renderizado-js"

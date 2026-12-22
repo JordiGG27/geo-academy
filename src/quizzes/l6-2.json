@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué hace el entity linking que no hace el NER?",
    "options": [
-    {
-     "id": "a",
-     "text": "Asigna cada mención a una entidad concreta de una base de conocimiento, o a NIL.",
-     "correct": true,
-     "why": "S124."
-    },
-    {
-     "id": "b",
-     "text": "Detecta qué fragmentos del texto son nombres.",
-     "correct": false,
-     "why": "Eso es NER."
-    },
-    {
-     "id": "c",
-     "text": "Clasifica el sentimiento del texto.",
-     "correct": false,
-     "why": "No es su tarea."
-    },
-    {
-     "id": "d",
-     "text": "Traduce el nombre a otros idiomas.",
-     "correct": false,
-     "why": "No es su tarea."
-    }
+    {"id": "a", "text": "Asigna cada mención a una entidad concreta.", "correct": true},
+    {"id": "b", "text": "Detecta qué partes del texto son nombres.", "correct": false, "why": "Eso lo hace el NER."},
+    {"id": "c", "text": "Clasifica si el texto es positivo o negativo.", "correct": false, "why": "Es análisis de sentimiento."},
+    {"id": "d", "text": "Traduce el nombre a otros idiomas.", "correct": false, "why": "No es su tarea."}
    ],
-   "explanation": "NER encuentra; el entity linking identifica.",
+   "explanation": "El NER encuentra «Atlas»; el entity linking decide si es la cordillera, el titán o tu empresa. Si ninguna candidata convence, devuelve NIL.",
    "concepts": [
     "ner",
     "entity-linking"
@@ -67,24 +47,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada rasgo con lo que mide.",
    "pairs": [
-    {
-     "left": "Popularidad previa",
-     "right": "Frecuencia con la que un nombre se refiere a cada entidad"
-    },
-    {
-     "left": "Similitud de contexto",
-     "right": "Parecido entre las palabras de alrededor y la candidata"
-    },
-    {
-     "left": "Coherencia",
-     "right": "Encaje con las demás entidades del texto"
-    },
-    {
-     "left": "NIL",
-     "right": "Ninguna candidata es suficientemente buena"
-    }
+    {"left": "Popularidad previa", "right": "Frecuencia con la que un nombre se refiere a cada entidad"},
+    {"left": "Similitud de contexto", "right": "Parecido entre las palabras de alrededor y la candidata"},
+    {"left": "Coherencia", "right": "Encaje con las demás entidades del texto"},
+    {"left": "NIL", "right": "Ninguna candidata es suficientemente buena"}
    ],
-   "explanation": "S124.",
+   "explanation": "Los tres primeros puntúan a cada candidata y NIL es la salida cuando ninguna convence (S124). La popularidad juega en contra de las marcas pequeñas.",
    "concepts": [
     "entity-linking"
    ],
@@ -98,32 +66,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el simulador, «Atlas presenta su nuevo catálogo.» da NIL. ¿Por qué?",
    "options": [
-    {
-     "id": "a",
-     "text": "La empresa solo tiene una palabra de contexto y la cordillera, que gana por popularidad, no llega al umbral.",
-     "correct": true,
-     "why": "0,13 frente a 0,15, ambos por debajo de 0,30."
-    },
-    {
-     "id": "b",
-     "text": "Atlas no está en la base de conocimiento.",
-     "correct": false,
-     "why": "Hay cuatro candidatas."
-    },
-    {
-     "id": "c",
-     "text": "El NER no detecta «Atlas».",
-     "correct": false,
-     "why": "Sí lo detecta."
-    },
-    {
-     "id": "d",
-     "text": "Porque falta el marcado Organization.",
-     "correct": false,
-     "why": "El simulador no usa marcado."
-    }
+    {"id": "a", "text": "Falta contexto y ninguna candidata llega al umbral.", "correct": true},
+    {"id": "b", "text": "«Atlas» no figura en la base de conocimiento.", "correct": false, "why": "Hay varias candidatas."},
+    {"id": "c", "text": "El NER no reconoce «Atlas» como un nombre.", "correct": false, "why": "Lo detecta."},
+    {"id": "d", "text": "La página no tiene marcado Organization.", "correct": false, "why": "El simulador no lo usa."}
    ],
-   "explanation": "Contexto pobre: gana la popularidad, y ni siquiera con margen suficiente.",
+   "explanation": "La empresa obtiene 0,13 y la cordillera 0,15; el mínimo es 0,30. Con «fabricante de válvulas» en la frase, la empresa sube y se enlaza.",
    "concepts": [
     "entity-linking"
    ],
@@ -138,38 +86,13 @@
    "label": "Caso práctico",
    "prompt": "Una pyme se llama igual que una montaña famosa. ¿Qué medidas aportan contexto distintivo? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Usar el nombre completo con sector y ciudad en la primera mención de cada página.",
-     "correct": true,
-     "why": "Mejora contexto."
-    },
-    {
-     "id": "b",
-     "text": "Mencionar entidades relacionadas (ciudad, productos, clientes) cerca de la marca.",
-     "correct": true,
-     "why": "Mejora coherencia."
-    },
-    {
-     "id": "c",
-     "text": "Repetir el nombre corto en todos los titulares.",
-     "correct": false,
-     "why": "Sin contexto, gana la montaña."
-    },
-    {
-     "id": "d",
-     "text": "Mantener la misma frase de identidad en perfiles externos.",
-     "correct": true,
-     "why": "Coherencia entre fuentes (lección 6.5)."
-    },
-    {
-     "id": "e",
-     "text": "Comprar enlaces con el nombre de la marca como ancla.",
-     "correct": false,
-     "why": "Riesgo de spam; no aporta contexto."
-    }
+    {"id": "a", "text": "Usar el nombre completo con sector y ciudad en la primera mención de cada página.", "correct": true, "why": "Mejora contexto."},
+    {"id": "b", "text": "Mencionar entidades relacionadas (ciudad, productos, clientes) cerca de la marca.", "correct": true, "why": "Mejora coherencia."},
+    {"id": "c", "text": "Repetir el nombre corto en todos los titulares.", "correct": false, "why": "Sin contexto, gana la montaña."},
+    {"id": "d", "text": "Mantener la misma frase de identidad en perfiles externos.", "correct": true, "why": "Coherencia entre fuentes (lección 6.5)."},
+    {"id": "e", "text": "Comprar enlaces con el nombre de la marca como ancla.", "correct": false, "why": "Riesgo de spam; no aporta contexto."}
    ],
-   "explanation": "Contexto y coherencia son los rasgos que la marca controla.",
+   "explanation": "No puedes cambiar lo famosa que es la montaña, pero sí lo que rodea a tu nombre. Sector, ciudad y producto en la misma frase deshacen la confusión.",
    "concepts": [
     "entity-linking",
     "coocurrencia"
@@ -185,20 +108,10 @@
    "label": "Verdadero o falso",
    "prompt": "OpenAI, Google, Perplexity y Anthropic documentan que sus motores generativos aplican entity linking explícito a las páginas que recuperan.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No hay documentación pública de ello (nivel D)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No hay documentación pública de ello (nivel D)."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto."}
    ],
-   "explanation": "La lógica es comparable; el procedimiento no está documentado.",
+   "explanation": "Ningún proveedor lo ha documentado, así que afirmarlo es especulación (D). La lógica del contexto sigue siendo útil para que cualquier sistema, o persona, te distinga.",
    "concepts": [
     "entity-linking"
    ],
@@ -212,32 +125,12 @@
    "label": "Concepto",
    "prompt": "¿Para qué sirve analizar las páginas de un cliente con la API de entidades de Google Cloud Natural Language?",
    "options": [
-    {
-     "id": "a",
-     "text": "Para auditar qué entidades detecta un sistema de Google en el texto, con qué tipo, prominencia y, si puede, a qué entidad las enlaza.",
-     "correct": true,
-     "why": "S127."
-    },
-    {
-     "id": "b",
-     "text": "Para saber exactamente cómo interpreta la página Google AI Overviews.",
-     "correct": false,
-     "why": "Es otra herramienta; no hay equivalencia documentada."
-    },
-    {
-     "id": "c",
-     "text": "Para dar de alta la empresa en el Knowledge Graph.",
-     "correct": false,
-     "why": "La API solo analiza."
-    },
-    {
-     "id": "d",
-     "text": "Para medir el posicionamiento.",
-     "correct": false,
-     "why": "No mide posiciones."
-    }
+    {"id": "a", "text": "Para ver qué entidades detecta y con qué tipo.", "correct": true},
+    {"id": "b", "text": "Para saber cómo lee la página AI Overviews.", "correct": false, "why": "No hay equivalencia documentada."},
+    {"id": "c", "text": "Para dar de alta la empresa en el Knowledge Graph.", "correct": false, "why": "Solo analiza textos."},
+    {"id": "d", "text": "Para medir la posición de la página en Google.", "correct": false, "why": "No mide posiciones."}
    ],
-   "explanation": "Diagnóstico, no simulación del motor.",
+   "explanation": "También indica su prominencia y, a veces, el enlace a una entidad conocida. Es un diagnóstico del texto, no una simulación del buscador.",
    "concepts": [
     "ner"
    ],
@@ -251,32 +144,12 @@
    "label": "Identificación de errores",
    "prompt": "Un consultor afirma: «Con un elemento en Wikidata, ningún sistema confundirá la marca». ¿Qué respondes?",
    "options": [
-    {
-     "id": "a",
-     "text": "Añade la marca a los candidatos de muchos sistemas, pero sin contexto en el texto puede seguir ganando el homónimo popular.",
-     "correct": true,
-     "why": "La ordenación sigue dependiendo de popularidad y contexto."
-    },
-    {
-     "id": "b",
-     "text": "Es cierto: Wikidata tiene prioridad sobre el contexto.",
-     "correct": false,
-     "why": "No hay tal prioridad."
-    },
-    {
-     "id": "c",
-     "text": "Wikidata no tiene relación con el entity linking.",
-     "correct": false,
-     "why": "Las bases abiertas alimentan diccionarios de candidatos."
-    },
-    {
-     "id": "d",
-     "text": "Solo funciona si se paga una cuota.",
-     "correct": false,
-     "why": "Wikidata es abierta."
-    }
+    {"id": "a", "text": "Ayuda a ser candidata, pero el contexto decide.", "correct": true},
+    {"id": "b", "text": "Es cierto: Wikidata tiene prioridad sobre el texto.", "correct": false, "why": "No existe esa prioridad."},
+    {"id": "c", "text": "Wikidata no guarda relación con el entity linking.", "correct": false, "why": "Alimenta listas de candidatos."},
+    {"id": "d", "text": "Solo es cierto si se paga una cuota anual.", "correct": false, "why": "Wikidata es gratuito."}
    ],
-   "explanation": "Estar en la base es necesario para enlazar, no suficiente para ganar.",
+   "explanation": "Estar en la base es necesario para que te enlacen, no suficiente. Si el texto no aporta contexto, puede seguir ganando el homónimo más conocido.",
    "concepts": [
     "entity-linking",
     "wikidata"

@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué fórmula usa el modelo de estimación?",
    "options": [
-    {
-     "id": "a",
-     "text": "Σ (base + horas por unidad × unidades) × (1 + contingencia).",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Horas = precio / tarifa.",
-     "correct": false,
-     "why": "Al revés."
-    },
-    {
-     "id": "c",
-     "text": "Un precio fijo de mercado.",
-     "correct": false,
-     "why": "No existe fiable."
-    },
-    {
-     "id": "d",
-     "text": "Horas = prompts.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Σ (base + horas por unidad × unidades) × (1 + contingencia).", "correct": true},
+    {"id": "b", "text": "Horas = precio total / tarifa por hora de la agencia.", "correct": false, "why": "Parte del precio, que es lo que se quiere calcular."},
+    {"id": "c", "text": "Un precio fijo de mercado ajustado por sector.", "correct": false, "why": "El modelo no usa precios de mercado."},
+    {"id": "d", "text": "Horas = número de prompts × número de reuniones.", "correct": false, "why": "No describe las tareas."}
    ],
-   "explanation": "Lección 19.3.",
+   "explanation": "Cada tarea tiene una parte fija y otra proporcional a su unidad (prompts, plantillas, temas). La contingencia cubre imprevistos sobre el total.",
    "concepts": [
     "kpi"
    ],
@@ -47,32 +27,12 @@
    "label": "Interpretación de datos",
    "prompt": "60 prompts, 3 plataformas y 3 repeticiones. ¿Cuántas ejecuciones?",
    "options": [
-    {
-     "id": "a",
-     "text": "540.",
-     "correct": true,
-     "why": "60 × 3 × 3."
-    },
-    {
-     "id": "b",
-     "text": "180.",
-     "correct": false,
-     "why": "Por plataforma."
-    },
-    {
-     "id": "c",
-     "text": "66.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "60.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "540.", "correct": true},
+    {"id": "b", "text": "180.", "correct": false, "why": "Es una sola plataforma."},
+    {"id": "c", "text": "66.", "correct": false, "why": "Suma en lugar de multiplicar."},
+    {"id": "d", "text": "60.", "correct": false, "why": "Son los prompts, sin repeticiones ni plataformas."}
    ],
-   "explanation": "Lección 19.3.",
+   "explanation": "60 × 3 × 3 = 540. Son 180 por plataforma, y es esa cifra, no la total, la que determina el margen de cada plataforma.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -87,32 +47,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿cuántas horas tiene la estimación con contingencia?",
    "options": [
-    {
-     "id": "a",
-     "text": "85,4 h.",
-     "correct": true,
-     "why": "74,3 × 1,15."
-    },
-    {
-     "id": "b",
-     "text": "74,3 h.",
-     "correct": false,
-     "why": "Es el subtotal."
-    },
-    {
-     "id": "c",
-     "text": "60 h.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "100 h.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "85,4 h.", "correct": true},
+    {"id": "b", "text": "74,3 h.", "correct": false, "why": "Es el subtotal sin contingencia."},
+    {"id": "c", "text": "60 h.", "correct": false, "why": "Es el número de prompts, no de horas."},
+    {"id": "d", "text": "100 h.", "correct": false, "why": "No sale del modelo."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "El subtotal de 74,3 horas multiplicado por 1,15 da 85,4. Conviene presentar ambas cifras internamente para saber cuánto colchón queda.",
    "concepts": [
     "kpi"
    ],
@@ -127,20 +67,10 @@
    "label": "Verdadero o falso",
    "prompt": "Las horas por tarea de la lección son referencias de mercado.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: son un ejemplo orientativo."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: son un ejemplo orientativo."}
    ],
-   "explanation": "Lección 19.3.",
+   "explanation": "Son supuestos didácticos para mostrar el cálculo. Cada agencia debe sustituirlos por sus registros de tiempo; usarlos como referencia de mercado sería inventar un dato.",
    "concepts": [
     "kpi"
    ],
@@ -154,32 +84,12 @@
    "label": "Concepto",
    "prompt": "¿Qué ocurre con las ejecuciones si el cliente añade un segundo mercado con la misma batería?",
    "options": [
-    {
-     "id": "a",
-     "text": "Se duplican.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "No cambian.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Bajan.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Suben un 10 %.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Se duplican.", "correct": true},
+    {"id": "b", "text": "No cambian.", "correct": false, "why": "No."},
+    {"id": "c", "text": "Se reducen a la mitad.", "correct": false, "why": "No."},
+    {"id": "d", "text": "Suben un 10 %.", "correct": false, "why": "No."}
    ],
-   "explanation": "Lección 19.3.",
+   "explanation": "El mercado es otro factor multiplicador: la misma batería se ejecuta completa en cada uno. Por eso ampliar mercados encarece más que añadir unos pocos prompts.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -193,32 +103,12 @@
    "label": "Concepto",
    "prompt": "Para pasar de ±7 a ±5 puntos de margen en el peor caso, ¿cuántas ejecuciones hacen falta aproximadamente?",
    "options": [
-    {
-     "id": "a",
-     "text": "De unas 180–200 a unas 385.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "El doble del margen.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "10 más.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "No cambia.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "De unas 190 a unas 385 por plataforma.", "correct": true},
+    {"id": "b", "text": "De unas 190 a unas 200 por plataforma.", "correct": false, "why": "Apenas movería el margen."},
+    {"id": "c", "text": "Las mismas, cambiando la fórmula del margen.", "correct": false, "why": "La fórmula no crea información."},
+    {"id": "d", "text": "Ninguna: el margen depende solo de la tasa.", "correct": false, "why": "Depende también del tamaño de la muestra."}
    ],
-   "explanation": "Lección 19.3.",
+   "explanation": "El margen se reduce con la raíz cuadrada de la muestra. Pasar de 7 a 5 puntos exige multiplicar por (7/5)² ≈ 2 las ejecuciones.",
    "concepts": [
     "intervalo-wilson"
    ],
@@ -232,32 +122,12 @@
    "label": "Concepto",
    "prompt": "¿Cómo se mejora el modelo con el tiempo?",
    "options": [
-    {
-     "id": "a",
-     "text": "Registrando horas reales por tarea y ajustando horas por unidad y contingencia.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Subiendo la tarifa.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Ignorando desviaciones.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Copiando precios de la competencia.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Registrando horas reales y ajustando las estimaciones.", "correct": true},
+    {"id": "b", "text": "Subiendo la tarifa cada vez que haya desviaciones.", "correct": false, "why": "No corrige la estimación."},
+    {"id": "c", "text": "Ignorando las desviaciones, porque se compensan solas.", "correct": false, "why": "Suelen repetirse en las mismas tareas."},
+    {"id": "d", "text": "Copiando los precios publicados por la competencia.", "correct": false, "why": "No reflejan tus costes."}
    ],
-   "explanation": "Lección 19.3.",
+   "explanation": "Comparar horas previstas y reales por tarea muestra dónde falla el modelo. Tras varios proyectos, las horas por unidad y la contingencia dejan de ser intuición.",
    "concepts": [
     "kpi"
    ],
@@ -271,32 +141,12 @@
    "label": "Detecta el error",
    "prompt": "Un presupuesto con contingencia del 0 %. ¿Problema?",
    "options": [
-    {
-     "id": "a",
-     "text": "Cualquier imprevisto sale del margen de la agencia.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Es demasiado caro.",
-     "correct": false,
-     "why": "Al revés."
-    },
-    {
-     "id": "d",
-     "text": "Lo prohíbe la ley.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Cualquier imprevisto sale del margen de la agencia.", "correct": true},
+    {"id": "b", "text": "Ninguno, si la estimación está bien hecha.", "correct": false, "why": "Siempre hay incertidumbre."},
+    {"id": "c", "text": "Resulta demasiado caro para el cliente.", "correct": false, "why": "Quitar la contingencia abarata."},
+    {"id": "d", "text": "Incumple la normativa de contratación.", "correct": false, "why": "No es una obligación legal."}
    ],
-   "explanation": "Lección 19.3.",
+   "explanation": "Accesos que tardan, plataformas que cambian o respuestas difíciles de codificar son habituales. Sin contingencia, ese tiempo no se factura.",
    "concepts": [
     "kpi"
    ],

@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "En el formato combined, ¿qué campo permite verificar que una petición de «Googlebot» procede realmente de Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "La IP, comparándola con los rangos publicados o con DNS inverso y directo.",
-     "correct": true,
-     "why": "S091."
-    },
-    {
-     "id": "b",
-     "text": "El user-agent.",
-     "correct": false,
-     "why": "Se puede falsificar."
-    },
-    {
-     "id": "c",
-     "text": "El referer.",
-     "correct": false,
-     "why": "Suele estar vacío."
-    },
-    {
-     "id": "d",
-     "text": "Los bytes enviados.",
-     "correct": false,
-     "why": "No identifica al cliente."
-    }
+    {"id": "a", "text": "La IP, contrastada con los rangos publicados.", "correct": true},
+    {"id": "b", "text": "El user-agent que declara la petición.", "correct": false, "why": "Se puede falsificar."},
+    {"id": "c", "text": "El referer que acompaña a la petición.", "correct": false, "why": "No identifica al cliente."},
+    {"id": "d", "text": "El número de bytes que se han enviado.", "correct": false, "why": "No identifica al cliente."}
    ],
-   "explanation": "Identificar por token, verificar por IP.",
+   "explanation": "El agente dice quién afirma ser; la IP permite comprobarlo, con la lista oficial o con DNS inverso y directo.",
    "concepts": [
     "registro-acceso",
     "dns-inverso"
@@ -48,32 +28,12 @@
    "label": "Caso práctico",
    "prompt": "En 30 días, el registro del origen no muestra ninguna petición de OAI-SearchBot, aunque robots.txt lo permite. ¿Cuál es la siguiente comprobación más útil?",
    "options": [
-    {
-     "id": "a",
-     "text": "Los registros o eventos de la CDN filtrados por ese agente.",
-     "correct": true,
-     "why": "Si la CDN bloquea, el origen no registra nada."
-    },
-    {
-     "id": "b",
-     "text": "Concluir que OpenAI no está interesado en el sitio.",
-     "correct": false,
-     "why": "Falta descartar el bloqueo."
-    },
-    {
-     "id": "c",
-     "text": "Añadir un llms.txt.",
-     "correct": false,
-     "why": "No resuelve un bloqueo."
-    },
-    {
-     "id": "d",
-     "text": "Revisar Search Console.",
-     "correct": false,
-     "why": "Solo ve Google."
-    }
+    {"id": "a", "text": "Los eventos de la CDN para ese agente.", "correct": true},
+    {"id": "b", "text": "Concluir que OpenAI no está interesado.", "correct": false, "why": "Falta descartar un bloqueo."},
+    {"id": "c", "text": "Añadir un archivo llms.txt al sitio.", "correct": false, "why": "No resuelve un bloqueo."},
+    {"id": "d", "text": "Revisar los informes de Search Console.", "correct": false, "why": "Solo hablan de Google."}
    ],
-   "explanation": "La ausencia en el origen no es prueba de desinterés.",
+   "explanation": "Si la CDN lo frena, el servidor no llega a enterarse. Que no haya registro en el origen no prueba falta de interés.",
    "concepts": [
     "registro-acceso",
     "waf"
@@ -89,20 +49,10 @@
    "label": "Verdadero o falso",
    "prompt": "Si ChatGPT-User pide 300 veces una página en un mes, ChatGPT la ha citado 300 veces.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: es una prueba de recuperación, no de citación ni de exposición (C)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: es una prueba de recuperación, no de citación ni de exposición (C)."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto."}
    ],
-   "explanation": "Las citaciones se miden en las respuestas.",
+   "explanation": "Demuestra que la página se pidió, no que se mostrara o se citara (C). Las citas se comprueban en las respuestas, con una batería de prompts.",
    "concepts": [
     "fetcher-usuario"
    ],
@@ -116,32 +66,12 @@
    "label": "Interpretación de datos",
    "prompt": "El análisis muestra muchas peticiones de GPTBot y ninguna de OAI-SearchBot. ¿Qué conclusión es correcta?",
    "options": [
-    {
-     "id": "a",
-     "text": "El sitio interesa para entrenamiento, pero no hay evidencia de rastreo para ChatGPT search: revisar el acceso de OAI-SearchBot.",
-     "correct": true,
-     "why": "Funciones distintas (S002)."
-    },
-    {
-     "id": "b",
-     "text": "El sitio está bien posicionado en ChatGPT.",
-     "correct": false,
-     "why": "GPTBot no alimenta la búsqueda."
-    },
-    {
-     "id": "c",
-     "text": "Hay que bloquear GPTBot para que venga OAI-SearchBot.",
-     "correct": false,
-     "why": "No hay relación documentada."
-    },
-    {
-     "id": "d",
-     "text": "Es normal: son el mismo agente.",
-     "correct": false,
-     "why": "Son agentes distintos."
-    }
+    {"id": "a", "text": "Que falta comprobar el acceso de OAI-SearchBot.", "correct": true},
+    {"id": "b", "text": "Que el sitio está bien posicionado en ChatGPT.", "correct": false, "why": "GPTBot no alimenta la búsqueda."},
+    {"id": "c", "text": "Que hay que bloquear GPTBot para que venga el otro.", "correct": false, "why": "No hay relación documentada."},
+    {"id": "d", "text": "Que es normal, porque son el mismo agente.", "correct": false, "why": "Tienen funciones distintas."}
    ],
-   "explanation": "No mezcles entrenamiento y búsqueda.",
+   "explanation": "GPTBot recoge datos para entrenar. Mucho interés en eso no dice nada sobre la búsqueda, que es donde se decide si puedes ser citado hoy.",
    "concepts": [
     "rastreador-ia"
    ],
@@ -156,32 +86,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué indicios en un registro apuntan a un problema que merece revisión? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "Muchas respuestas 404 de rastreadores de IA a URL antiguas.",
-     "correct": true,
-     "why": "Coincide con lo observado en S100."
-    },
-    {
-     "id": "b",
-     "text": "Respuestas 200 con muy pocos bytes en fichas de producto.",
-     "correct": true,
-     "why": "Página vacía, desafío o soft 404."
-    },
-    {
-     "id": "c",
-     "text": "403 a Claude-SearchBot cuando el cliente quiere aparecer en Claude.",
-     "correct": true,
-     "why": "Bloqueo involuntario."
-    },
-    {
-     "id": "d",
-     "text": "Peticiones periódicas de Googlebot verificado a /robots.txt.",
-     "correct": false,
-     "why": "Es comportamiento normal."
-    }
+    {"id": "a", "text": "Muchas respuestas 404 de rastreadores de IA a URL antiguas.", "correct": true, "why": "Coincide con lo observado en S100."},
+    {"id": "b", "text": "Respuestas 200 con muy pocos bytes en fichas de producto.", "correct": true, "why": "Página vacía, desafío o soft 404."},
+    {"id": "c", "text": "403 a Claude-SearchBot cuando el cliente quiere aparecer en Claude.", "correct": true, "why": "Bloqueo involuntario."},
+    {"id": "d", "text": "Peticiones periódicas de Googlebot verificado a /robots.txt.", "correct": false, "why": "Es comportamiento normal."}
    ],
-   "explanation": "Los códigos cuentan una historia.",
+   "explanation": "Errores en URL antiguas, páginas casi vacías y accesos denegados a un bot deseado merecen acción. Que Googlebot pida robots.txt es su rutina.",
    "concepts": [
     "registro-acceso",
     "soft-404"
@@ -196,32 +106,12 @@
    "label": "Concepto",
    "prompt": "Según el estudio de Vercel (2024), ¿qué proporción de respuestas 404 recibieron los rastreadores de OpenAI frente a Googlebot?",
    "options": [
-    {
-     "id": "a",
-     "text": "34,82 % frente a 8,22 %",
-     "correct": true,
-     "why": "S100, nivel B, datos de una red concreta."
-    },
-    {
-     "id": "b",
-     "text": "8,22 % frente a 34,82 %",
-     "correct": false,
-     "why": "Al revés."
-    },
-    {
-     "id": "c",
-     "text": "Similar en ambos",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "El estudio no midió códigos",
-     "correct": false,
-     "why": "Sí los midió."
-    }
+    {"id": "a", "text": "34,82 % frente a 8,22 %", "correct": true},
+    {"id": "b", "text": "8,22 % frente a 34,82 %", "correct": false, "why": "Está invertido."},
+    {"id": "c", "text": "Una proporción similar en ambos", "correct": false, "why": "La diferencia es grande."},
+    {"id": "d", "text": "El estudio no midió esos códigos", "correct": false, "why": "Sí los midió."}
    ],
-   "explanation": "Limitación: un proveedor, unos meses de 2024.",
+   "explanation": "Los bots de IA seguían muchas direcciones antiguas. El dato es de una red y unos meses de 2024 (S100): mide el tuyo antes de sacar conclusiones.",
    "concepts": [
     "rastreador-ia"
    ],
@@ -242,7 +132,7 @@
     "Cruzar con la política del cliente y proponer acciones",
     "Repetir el análisis tras los cambios"
    ],
-   "explanation": "Lección 5.10, aplicación profesional.",
+   "explanation": "Sin verificar IP, las métricas mezclan bots reales y falsos. Y sin repetir el análisis no se sabe si las acciones funcionaron.",
    "concepts": [
     "registro-acceso"
    ],
@@ -256,32 +146,12 @@
    "label": "Concepto",
    "prompt": "¿Qué nivel de evidencia tiene «cuanto más rastrea OAI-SearchBot una página, más la cita ChatGPT»?",
    "options": [
-    {
-     "id": "a",
-     "text": "D: no está documentado ni demostrado.",
-     "correct": true,
-     "why": "Puede haber una tercera variable."
-    },
-    {
-     "id": "b",
-     "text": "A",
-     "correct": false,
-     "why": "OpenAI no lo documenta."
-    },
-    {
-     "id": "c",
-     "text": "B",
-     "correct": false,
-     "why": "No hay estudios verificados."
-    },
-    {
-     "id": "d",
-     "text": "C con datos de Vercel",
-     "correct": false,
-     "why": "S100 no mide citaciones."
-    }
+    {"id": "a", "text": "D: ni documentado ni demostrado.", "correct": true},
+    {"id": "b", "text": "A: OpenAI lo documenta.", "correct": false, "why": "No lo documenta."},
+    {"id": "c", "text": "B: lo prueban varios estudios.", "correct": false, "why": "No se ha verificado ninguno."},
+    {"id": "d", "text": "C: se deduce de los datos de Vercel.", "correct": false, "why": "No miden citas (S100)."}
    ],
-   "explanation": "Correlación no es causa.",
+   "explanation": "Una página popular puede rastrearse más y citarse más por la misma razón: interesa. Sería otra vez una tercera variable.",
    "concepts": [
     "rastreador-ia"
    ],

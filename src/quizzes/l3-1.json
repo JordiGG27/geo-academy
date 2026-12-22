@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué guarda un índice invertido?",
    "options": [
-    {
-     "id": "a",
-     "text": "Para cada término, la lista de documentos en los que aparece (con frecuencia y, a veces, posiciones).",
-     "correct": true,
-     "why": "Diccionario + listas de apariciones."
-    },
-    {
-     "id": "b",
-     "text": "Para cada documento, la lista de documentos que lo enlazan.",
-     "correct": false,
-     "why": "Eso es un grafo de enlaces."
-    },
-    {
-     "id": "c",
-     "text": "Los documentos ordenados de más a menos relevantes.",
-     "correct": false,
-     "why": "El orden depende de la consulta; el índice no está ordenado por relevancia."
-    },
-    {
-     "id": "d",
-     "text": "Una copia comprimida de cada página para mostrar fragmentos.",
-     "correct": false,
-     "why": "Puede existir, pero no es el índice invertido."
-    }
+    {"id": "a", "text": "Para cada término, los documentos donde aparece.", "correct": true},
+    {"id": "b", "text": "Para cada documento, los documentos que lo enlazan.", "correct": false, "why": "Eso es un grafo de enlaces."},
+    {"id": "c", "text": "Los documentos ordenados de más a menos relevantes.", "correct": false, "why": "El orden depende de la consulta."},
+    {"id": "d", "text": "Una copia comprimida de cada página web.", "correct": false, "why": "Puede existir, pero es otra cosa."}
    ],
-   "explanation": "Invierte la relación documento → palabras.",
+   "explanation": "Invierte la relación habitual: en lugar de ir del documento a sus palabras, va de la palabra a los documentos. Así una consulta no obliga a leer toda la colección.",
    "concepts": [
     "indice-invertido"
    ],
@@ -47,32 +27,12 @@
    "label": "Cálculo",
    "prompt": "Devuelves 8 documentos, 6 son relevantes y en la colección había 12 relevantes. ¿Precisión y exhaustividad?",
    "options": [
-    {
-     "id": "a",
-     "text": "Precisión 75 %, exhaustividad 50 %.",
-     "correct": true,
-     "why": "6/8 = 75 %; 6/12 = 50 %."
-    },
-    {
-     "id": "b",
-     "text": "Precisión 50 %, exhaustividad 75 %.",
-     "correct": false,
-     "why": "Están intercambiadas."
-    },
-    {
-     "id": "c",
-     "text": "Precisión 67 %, exhaustividad 75 %.",
-     "correct": false,
-     "why": "8/12 no es ninguna de las dos medidas."
-    },
-    {
-     "id": "d",
-     "text": "Precisión 75 %, exhaustividad 67 %.",
-     "correct": false,
-     "why": "La exhaustividad es 6/12."
-    }
+    {"id": "a", "text": "Precisión 75 %, exhaustividad 50 %.", "correct": true},
+    {"id": "b", "text": "Precisión 50 %, exhaustividad 75 %.", "correct": false, "why": "Están intercambiadas."},
+    {"id": "c", "text": "Precisión 67 %, exhaustividad 75 %.", "correct": false, "why": "8/12 no es ninguna de las dos medidas."},
+    {"id": "d", "text": "Precisión 75 %, exhaustividad 67 %.", "correct": false, "why": "La exhaustividad es 6/12."}
    ],
-   "explanation": "Precisión = relevantes recuperados / recuperados; exhaustividad = relevantes recuperados / relevantes totales.",
+   "explanation": "Precisión: de lo que he devuelto, cuánto sirve. Exhaustividad: de lo que servía, cuánto he devuelto. El numerador es el mismo (6); cambia el denominador, 8 o 12.",
    "concepts": [
     "precision-exhaustividad"
    ],
@@ -94,7 +54,7 @@
     "Ranking",
     "Presentación"
    ],
-   "explanation": "Las tres primeras ocurren antes de la consulta.",
+   "explanation": "Las tres primeras se hacen antes de que nadie pregunte; las tres últimas, con cada consulta. Un cambio en la página no se nota hasta que vuelve a pasar por las primeras.",
    "concepts": [
     "recuperacion-informacion"
    ],
@@ -108,20 +68,10 @@
    "label": "Verdadero o falso",
    "prompt": "«Al pasar de AND a OR en una consulta booleana, la exhaustividad suele subir y la precisión suele bajar.»",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "OR recupera más documentos, relevantes y no relevantes."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "Es el comportamiento típico."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "OR recupera más documentos, relevantes y no relevantes."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Es el comportamiento típico."}
    ],
-   "explanation": "Las dos medidas compiten.",
+   "explanation": "OR acepta más documentos: aparecen más de los buenos y también más de los malos. Es el equilibrio habitual entre las dos medidas.",
    "concepts": [
     "precision-exhaustividad"
    ],
@@ -135,32 +85,12 @@
    "label": "Documentación oficial",
    "prompt": "Según Google Search Central, ¿qué necesita una página para poder aparecer como enlace en AI Overviews o AI Mode?",
    "options": [
-    {
-     "id": "a",
-     "text": "Estar indexada y ser apta para mostrarse con fragmento en la Búsqueda.",
-     "correct": true,
-     "why": "Requisito documentado (A)."
-    },
-    {
-     "id": "b",
-     "text": "Tener un archivo llms.txt.",
-     "correct": false,
-     "why": "Google indica que no es necesario."
-    },
-    {
-     "id": "c",
-     "text": "Usar un marcado específico para IA.",
-     "correct": false,
-     "why": "No existe ese requisito."
-    },
-    {
-     "id": "d",
-     "text": "Estar entre los tres primeros resultados orgánicos.",
-     "correct": false,
-     "why": "No es un requisito documentado."
-    }
+    {"id": "a", "text": "Estar indexada y poder mostrarse con fragmento.", "correct": true},
+    {"id": "b", "text": "Tener un archivo llms.txt en la raíz.", "correct": false, "why": "Google indica que no es necesario."},
+    {"id": "c", "text": "Usar un marcado específico para IA.", "correct": false, "why": "No existe ese requisito."},
+    {"id": "d", "text": "Estar entre los tres primeros resultados.", "correct": false, "why": "No es un requisito documentado."}
    ],
-   "explanation": "No hay requisitos técnicos adicionales para las funciones de IA de Google.",
+   "explanation": "Google no exige nada técnico adicional para sus funciones de IA. Cumplirlo hace que la página sea apta, no asegura que se elija.",
    "concepts": [
     "recuperacion-informacion"
    ],
@@ -174,32 +104,12 @@
    "label": "Caso práctico",
    "prompt": "Una guía excelente sobre «revisión periódica de equipos de aire» no aparece para «mantenimiento de compresores» en un buscador léxico. ¿Cuál es la causa más probable?",
    "options": [
-    {
-     "id": "a",
-     "text": "Desajuste de vocabulario: no contiene los términos de la consulta y no entra en sus listas de apariciones.",
-     "correct": true,
-     "why": "Sin términos comunes no es candidata."
-    },
-    {
-     "id": "b",
-     "text": "Una penalización por contenido de baja calidad.",
-     "correct": false,
-     "why": "Nada lo indica."
-    },
-    {
-     "id": "c",
-     "text": "Que el ranking la coloca en la página 2.",
-     "correct": false,
-     "why": "Ni siquiera es candidata para el ranking."
-    },
-    {
-     "id": "d",
-     "text": "Que el rastreador no puede acceder.",
-     "correct": false,
-     "why": "El enunciado no sugiere problemas de acceso."
-    }
+    {"id": "a", "text": "No contiene los términos que se buscan.", "correct": true},
+    {"id": "b", "text": "Una penalización por contenido de baja calidad.", "correct": false, "why": "Nada en el enunciado lo indica."},
+    {"id": "c", "text": "El ranking la ha colocado en la segunda página.", "correct": false, "why": "Ni siquiera llega al ranking."},
+    {"id": "d", "text": "El rastreador no puede acceder a la guía.", "correct": false, "why": "El enunciado no sugiere ese problema."}
    ],
-   "explanation": "Primero hay que ser candidato; después, ordenarse.",
+   "explanation": "Es un desajuste de vocabulario: un buscador léxico solo considera documentos que comparten términos con la consulta. Se resuelve usando también las palabras del cliente.",
    "concepts": [
     "busqueda-lexica",
     "indice-invertido"
@@ -215,32 +125,12 @@
    "label": "Identificación de errores",
    "prompt": "Un informe afirma: «La página está indexada, así que el problema de visibilidad en la IA es de contenido». ¿Qué error contiene?",
    "options": [
-    {
-     "id": "a",
-     "text": "Salta etapas: estar indexada no implica ser recuperada para las consultas y subconsultas relevantes; hay que diagnosticar recuperación, ranking y selección por separado.",
-     "correct": true,
-     "why": "Indexación es necesaria, no suficiente."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno: si está indexada, el resto es contenido.",
-     "correct": false,
-     "why": "La recuperación depende de la consulta."
-    },
-    {
-     "id": "c",
-     "text": "Que la indexación no influye en la IA.",
-     "correct": false,
-     "why": "Sí influye: es un prerrequisito documentado."
-    },
-    {
-     "id": "d",
-     "text": "Que debería enviarse la página a un índice especial de IA.",
-     "correct": false,
-     "why": "No existe ese envío en Google."
-    }
+    {"id": "a", "text": "Indexada no significa recuperada ni seleccionada.", "correct": true},
+    {"id": "b", "text": "Ninguno: si está indexada, el resto es contenido.", "correct": false, "why": "La recuperación depende de cada consulta."},
+    {"id": "c", "text": "Que la indexación no influye en las respuestas.", "correct": false, "why": "Es un prerrequisito documentado."},
+    {"id": "d", "text": "Que falta enviarla a un índice especial de IA.", "correct": false, "why": "No existe ese envío en Google."}
    ],
-   "explanation": "Diagnóstico por etapas.",
+   "explanation": "Entre el índice y la cita hay recuperación, ranking y selección, y cada etapa se diagnostica por separado. El problema puede ser de vocabulario, de competencia o de presupuesto.",
    "concepts": [
     "recuperacion-informacion"
    ],
@@ -255,24 +145,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada componente del análisis de texto con su efecto.",
    "pairs": [
-    {
-     "left": "Stemming",
-     "right": "Unifica «compresor» y «compresores» (si está bien hecho)"
-    },
-    {
-     "left": "Palabras vacías",
-     "right": "Descarta «de», «la», «y»"
-    },
-    {
-     "left": "Normalización",
-     "right": "Minúsculas y tildes"
-    },
-    {
-     "left": "Índice posicional",
-     "right": "Permite consultas de frase exacta"
-    }
+    {"left": "Stemming", "right": "Unifica «compresor» y «compresores» (si está bien hecho)"},
+    {"left": "Palabras vacías", "right": "Descarta «de», «la», «y»"},
+    {"left": "Normalización", "right": "Minúsculas y tildes"},
+    {"left": "Índice posicional", "right": "Permite consultas de frase exacta"}
    ],
-   "explanation": "El analizador decide qué cuenta como el mismo término.",
+   "explanation": "Cada componente cambia qué cuenta como «el mismo término». Un stemming mal ajustado al español puede unir palabras distintas o dejar separadas las que son iguales.",
    "concepts": [
     "stemming",
     "stopwords"

@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué mide la citation precision de Liu et al. (2023)?",
    "options": [
-    {
-     "id": "a",
-     "text": "La proporción de citas que respaldan la frase a la que acompañan.",
-     "correct": true,
-     "why": "Definición."
-    },
-    {
-     "id": "b",
-     "text": "La proporción de frases respaldadas por sus citas.",
-     "correct": false,
-     "why": "Eso es citation recall."
-    },
-    {
-     "id": "c",
-     "text": "El número de citas por respuesta.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "La proporción de URL que funcionan.",
-     "correct": false,
-     "why": "No es la definición."
-    }
+    {"id": "a", "text": "Qué parte de las citas respalda su frase.", "correct": true},
+    {"id": "b", "text": "Qué parte de las frases tiene respaldo.", "correct": false, "why": "Es citation recall."},
+    {"id": "c", "text": "Cuántas citas hay en cada respuesta.", "correct": false, "why": "Es un recuento."},
+    {"id": "d", "text": "Qué parte de las URL funciona.", "correct": false, "why": "No es la definición."}
    ],
-   "explanation": "Dos medidas complementarias.",
+   "explanation": "Se parte de las citas y se mira si cada una sirve. El recall hace lo contrario: parte de las frases y mira si están respaldadas.",
    "concepts": [
     "verificabilidad"
    ],
@@ -47,32 +27,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Qué cifras obtuvieron Liu et al. (2023) de media en cuatro buscadores generativos?",
    "options": [
-    {
-     "id": "a",
-     "text": "51,5 % de frases plenamente respaldadas y 74,5 % de citas que respaldaban su frase.",
-     "correct": true,
-     "why": "Cifras del artículo."
-    },
-    {
-     "id": "b",
-     "text": "Más del 60 % de atribuciones incorrectas.",
-     "correct": false,
-     "why": "Es del Tow Center (2025), con otra tarea."
-    },
-    {
-     "id": "c",
-     "text": "Sin respaldo completo la mitad de las veces en ELI5.",
-     "correct": false,
-     "why": "Es de ALCE."
-    },
-    {
-     "id": "d",
-     "text": "94 % de errores.",
-     "correct": false,
-     "why": "Es la cifra de Grok 3 en el Tow Center."
-    }
+    {"id": "a", "text": "51,5 % de frases respaldadas y 74,5 % de citas correctas.", "correct": true},
+    {"id": "b", "text": "Más del 60 % de atribuciones incorrectas en noticias.", "correct": false, "why": "Es del Tow Center (2025)."},
+    {"id": "c", "text": "Sin respaldo completo la mitad de las veces en ELI5.", "correct": false, "why": "Es de otro estudio, ALCE."},
+    {"id": "d", "text": "Un 94 % de errores al identificar los artículos.", "correct": false, "why": "Es Grok 3 en el Tow Center."}
    ],
-   "explanation": "No confundir estudios.",
+   "explanation": "Es un promedio de cuatro buscadores de 2023. Muestra que el problema existe, no cómo están los productos hoy.",
    "concepts": [
     "verificabilidad"
    ],
@@ -87,32 +47,12 @@
    "label": "Cálculo",
    "prompt": "Una respuesta tiene 4 frases verificables: 3 respaldadas y 1 sin respaldo. Lleva 5 citas, de las cuales 3 respaldan su frase. ¿Citation recall y precision (con la simplificación de la lección)?",
    "options": [
-    {
-     "id": "a",
-     "text": "Recall 75 %, precision 60 %.",
-     "correct": true,
-     "why": "3/4 y 3/5."
-    },
-    {
-     "id": "b",
-     "text": "Recall 60 %, precision 75 %.",
-     "correct": false,
-     "why": "Intercambiadas."
-    },
-    {
-     "id": "c",
-     "text": "Recall 75 %, precision 75 %.",
-     "correct": false,
-     "why": "La precisión es 3/5."
-    },
-    {
-     "id": "d",
-     "text": "Recall 100 %, precision 60 %.",
-     "correct": false,
-     "why": "Una frase no está respaldada."
-    }
+    {"id": "a", "text": "Recall 75 %, precision 60 %.", "correct": true},
+    {"id": "b", "text": "Recall 60 %, precision 75 %.", "correct": false, "why": "Están intercambiados."},
+    {"id": "c", "text": "Recall 75 %, precision 75 %.", "correct": false, "why": "La precisión es 3/5."},
+    {"id": "d", "text": "Recall 100 %, precision 60 %.", "correct": false, "why": "Una frase no está respaldada."}
    ],
-   "explanation": "Cálculo a nivel de frase y de cita.",
+   "explanation": "Recall: 3 de 4 frases tienen respaldo. Precision: 3 de 5 citas respaldan la suya. El recall mira las frases y la precisión, las citas.",
    "concepts": [
     "verificabilidad"
    ],
@@ -134,7 +74,7 @@
     "Citada",
     "Bien atribuida"
    ],
-   "explanation": "Cada nivel es un subconjunto del anterior.",
+   "explanation": "Cada nivel es una parte del anterior. Desde fuera solo se ven los dos últimos, por eso nunca se puede afirmar que una página «no se usó».",
    "concepts": [
     "citacion"
    ],
@@ -148,20 +88,10 @@
    "label": "Verdadero o falso",
    "prompt": "«Si una página no aparece citada, podemos concluir que el motor no la usó.»",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No se puede concluir."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "La cita visible es una selección del producto; el uso no es observable."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No se puede concluir."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "La cita visible es una selección del producto; el uso no es observable."}
    ],
-   "explanation": "Concluye «no citada», no «no usada».",
+   "explanation": "Lo que se muestra es una selección del producto. En el informe se escribe «no citada», porque «no usada» no se puede comprobar.",
    "concepts": [
     "citacion"
    ],
@@ -175,24 +105,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada caso con su tipo de error de citación.",
    "pairs": [
-    {
-     "left": "Precio de 2026 citado a la tarifa de 2023",
-     "right": "Fuente equivocada"
-    },
-    {
-     "left": "«Cada 1.000 ciclos» sin la condición de temperatura",
-     "right": "Respaldo parcial"
-    },
-    {
-     "left": "Antigüedad de la empresa citada a una noticia de feria",
-     "right": "Cita que no respalda"
-    },
-    {
-     "left": "Enlace que lleva a una página de error",
-     "right": "URL inventada o rota"
-    }
+    {"left": "Precio de 2026 citado a la tarifa de 2023", "right": "Fuente equivocada"},
+    {"left": "«Cada 1.000 ciclos» sin la condición de temperatura", "right": "Respaldo parcial"},
+    {"left": "Antigüedad de la empresa citada a una noticia de feria", "right": "Cita que no respalda"},
+    {"left": "Enlace que lleva a una página de error", "right": "URL inventada o rota"}
    ],
-   "explanation": "Tipología para auditorías.",
+   "explanation": "Distinguir el tipo de error indica qué hacer: retirar una tarifa antigua, juntar un dato con su condición o corregir una URL.",
    "concepts": [
     "citacion",
     "verificabilidad"
@@ -207,32 +125,12 @@
    "label": "Identificación de errores",
    "prompt": "¿Qué limitación tiene usar las cifras del Tow Center (2025) en un informe de 2026 para un cliente de ecommerce?",
    "options": [
-    {
-     "id": "a",
-     "text": "Midió una tarea concreta (identificar el artículo original de extractos de noticias) en productos de marzo de 2025; ilustra tipos de fallo, no tasas actuales para ecommerce.",
-     "correct": true,
-     "why": "Validez externa limitada."
-    },
-    {
-     "id": "b",
-     "text": "Ninguna: es un estudio académico revisado.",
-     "correct": false,
-     "why": "Es un estudio periodístico y la tarea es específica."
-    },
-    {
-     "id": "c",
-     "text": "Que solo estudió un buscador.",
-     "correct": false,
-     "why": "Estudió ocho."
-    },
-    {
-     "id": "d",
-     "text": "Que no publicó metodología.",
-     "correct": false,
-     "why": "Sí la publicó."
-    }
+    {"id": "a", "text": "Midió otra tarea, con noticias y productos de 2025.", "correct": true},
+    {"id": "b", "text": "Ninguna: es un estudio académico revisado.", "correct": false, "why": "Es un estudio periodístico."},
+    {"id": "c", "text": "Que solo estudió un buscador de los disponibles.", "correct": false, "why": "Estudió ocho."},
+    {"id": "d", "text": "Que no publicó nada de su metodología.", "correct": false, "why": "La explicó."}
    ],
-   "explanation": "Rigor al citar estudios.",
+   "explanation": "Pedía identificar el artículo original de un extracto. Sirve para ilustrar cómo fallan las citas, no como tasa de error de una tienda online.",
    "concepts": [
     "verificabilidad"
    ],
@@ -247,32 +145,12 @@
    "label": "Caso práctico",
    "prompt": "Un cliente está feliz porque una respuesta lo cita, pero la frase le atribuye un servicio que no ofrece. ¿Qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Lo registro como visibilidad con riesgo de exactitud, compruebo si su página o terceros pueden leerse así y aclaro el texto propio y las fuentes corregibles.",
-     "correct": true,
-     "why": "Visibilidad y exactitud por separado."
-    },
-    {
-     "id": "b",
-     "text": "Lo celebro: cualquier cita es positiva.",
-     "correct": false,
-     "why": "Ignora el riesgo reputacional."
-    },
-    {
-     "id": "c",
-     "text": "Pido al motor que borre la respuesta.",
-     "correct": false,
-     "why": "No hay un mecanismo general para ello."
-    },
-    {
-     "id": "d",
-     "text": "Elimino la página citada.",
-     "correct": false,
-     "why": "Desproporcionado y sin diagnóstico."
-    }
+    {"id": "a", "text": "Registrarlo como riesgo y aclarar las fuentes.", "correct": true},
+    {"id": "b", "text": "Celebrarlo: cualquier cita es positiva.", "correct": false, "why": "Ignora el riesgo reputacional."},
+    {"id": "c", "text": "Pedir al motor que borre la respuesta.", "correct": false, "why": "No existe un mecanismo general."},
+    {"id": "d", "text": "Eliminar la página que ha sido citada.", "correct": false, "why": "Es desproporcionado."}
    ],
-   "explanation": "Aplicación.",
+   "explanation": "Visibilidad y exactitud se miden por separado. Se revisa si el texto propio o el de terceros se puede leer así, y se corrige lo que lo provoca.",
    "concepts": [
     "citacion"
    ],

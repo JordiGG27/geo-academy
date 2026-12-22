@@ -15,7 +15,7 @@
     "Marcar casos para revisión",
     "Escribir la salida"
    ],
-   "explanation": "Lección 16.5.",
+   "explanation": "Se normaliza para que los alias coincidan, se detectan marcas y luego su papel en la frase. Los casos dudosos se marcan antes de escribir la salida para que no entren en la tasa sin revisar.",
    "concepts": [
     "pipeline-monitorizacion"
    ],
@@ -29,32 +29,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué se normaliza el texto quitando tildes y mayúsculas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Para que «Válvulas» y «valvulas» coincidan con el mismo alias.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Para acortar el texto.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Para ocultar datos.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Lo exige la API.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Para que «Válvulas» y «valvulas» coincidan.", "correct": true},
+    {"id": "b", "text": "Para que el texto ocupe menos espacio.", "correct": false, "why": "El ahorro es irrelevante."},
+    {"id": "c", "text": "Para ocultar los datos personales.", "correct": false, "why": "No anonimiza nada."},
+    {"id": "d", "text": "Porque lo exigen las API de búsqueda.", "correct": false, "why": "Es una decisión propia."}
    ],
-   "explanation": "Lección 16.5.",
+   "explanation": "Sin normalizar harían falta alias para cada variante. Se conserva siempre el original, porque la normalización pierde información como la mayúscula de un nombre propio.",
    "concepts": [
     "pipeline-monitorizacion"
    ],
@@ -68,32 +48,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿por qué la tercera respuesta detecta la marca Ejemplo?",
    "options": [
-    {
-     "id": "a",
-     "text": "Falso positivo: «un ejemplo de válvula» usa la palabra común.",
-     "correct": true,
-     "why": "Fragmento."
-    },
-    {
-     "id": "b",
-     "text": "Porque la respuesta recomienda la marca.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Porque cita ejemplo.example.",
-     "correct": false,
-     "why": "No cita nada."
-    },
-    {
-     "id": "d",
-     "text": "Es correcto.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Falso positivo: usa «ejemplo» como palabra común.", "correct": true},
+    {"id": "b", "text": "Acierto: la respuesta recomienda la marca Ejemplo.", "correct": false, "why": "No se refiere a la marca."},
+    {"id": "c", "text": "Acierto: la respuesta cita el dominio ejemplo.example.", "correct": false, "why": "No es lo que activa la detección."},
+    {"id": "d", "text": "Falso negativo: debería haber detectado a Delta.", "correct": false, "why": "El error es detectar de más."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Las marcas con nombre corriente necesitan contexto: mayúscula, sector o dominio cercano. Por eso el diccionario las envía a revisión.",
    "concepts": [
     "pipeline-monitorizacion"
    ],
@@ -108,32 +68,12 @@
    "label": "Detecta el error",
    "prompt": "«La mejor opción no es Delta, sino Norte.» ¿Qué error puede cometer la regla de recomendación?",
    "options": [
-    {
-     "id": "a",
-     "text": "Atribuir la recomendación a Delta por aparecer primero en la frase.",
-     "correct": true,
-     "why": "Negación."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "No detectar Norte como marca.",
-     "correct": false,
-     "why": "La detecta."
-    },
-    {
-     "id": "d",
-     "text": "Clasificar mal un dominio.",
-     "correct": false,
-     "why": "No hay dominios."
-    }
+    {"id": "a", "text": "Atribuir a Delta la recomendación que es de Norte.", "correct": true},
+    {"id": "b", "text": "Ninguno: la regla entiende bien las negaciones.", "correct": false, "why": "Una regla de proximidad no las interpreta."},
+    {"id": "c", "text": "No detectar Norte, porque aparece al final.", "correct": false, "why": "La mención sí se detecta."},
+    {"id": "d", "text": "Clasificar mal el dominio de la fuente citada.", "correct": false, "why": "La frase no cita fuentes."}
    ],
-   "explanation": "Lección 16.5.",
+   "explanation": "La regla busca «mejor opción» cerca de una marca y encuentra primero Delta. La negación invierte el sentido, y es un caso típico para revisión manual.",
    "concepts": [
     "tasa-recomendacion"
    ],
@@ -148,20 +88,10 @@
    "label": "Verdadero o falso",
    "prompt": "Conviene extraer las URL citadas del texto aunque la API las devuelva en campos estructurados.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: los campos estructurados son más fiables."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: los campos estructurados son más fiables."}
    ],
-   "explanation": "Lección 16.5.",
+   "explanation": "Un campo estructurado dice qué URL respalda cada parte. Una expresión regular puede cortar la dirección, repetirla o confundir un enlace mencionado con una cita.",
    "concepts": [
     "api"
    ],
@@ -175,32 +105,12 @@
    "label": "Concepto",
    "prompt": "¿Cómo se valida la extracción automática?",
    "options": [
-    {
-     "id": "a",
-     "text": "Codificando a mano una muestra aleatoria sin ver el resultado automático y midiendo el acuerdo por campo.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Confiando en el código.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Preguntando al modelo si acertó.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Comparando con el mes anterior.",
-     "correct": false,
-     "why": "No es validación."
-    }
+    {"id": "a", "text": "Codificando a ciegas una muestra y midiendo el acuerdo.", "correct": true},
+    {"id": "b", "text": "Confiando en el código si no da errores al ejecutarse.", "correct": false, "why": "Puede ejecutarse y equivocarse."},
+    {"id": "c", "text": "Preguntando al modelo si cree haber acertado.", "correct": false, "why": "No es una comprobación independiente."},
+    {"id": "d", "text": "Comparando las tasas con las del mes anterior.", "correct": false, "why": "Pueden repetir el mismo error."}
    ],
-   "explanation": "Lección 16.5.",
+   "explanation": "Codificar sin ver el resultado automático evita dejarse influir. El acuerdo por campo indica qué parte del sistema necesita mejoras.",
    "concepts": [
     "pipeline-monitorizacion"
    ],
@@ -214,32 +124,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué inconvenientes tiene usar un modelo de lenguaje como clasificador? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "Coste por llamada.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Menor reproducibilidad.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "c",
-     "text": "Riesgo de inyección.",
-     "correct": true,
-     "why": "Las respuestas son contenido externo."
-    },
-    {
-     "id": "d",
-     "text": "No necesita validación.",
-     "correct": false,
-     "why": "Necesita la misma validación."
-    }
+    {"id": "a", "text": "Coste por llamada.", "correct": true, "why": "Lección."},
+    {"id": "b", "text": "Menor reproducibilidad.", "correct": true, "why": "Lección."},
+    {"id": "c", "text": "Riesgo de inyección.", "correct": true, "why": "Las respuestas son contenido externo."},
+    {"id": "d", "text": "No necesita validación.", "correct": false, "why": "Necesita la misma validación."}
    ],
-   "explanation": "Lección 16.5.",
+   "explanation": "Cuesta por llamada, puede cambiar con cada versión y lee texto externo que podría contener instrucciones. Precisamente por eso necesita más validación, no menos.",
    "concepts": [
     "inyeccion-indirecta"
    ],
@@ -253,32 +143,12 @@
    "label": "Caso práctico",
    "prompt": "Tras cambiar los alias, la tasa de mención de una marca sube. ¿Qué haces primero?",
    "options": [
-    {
-     "id": "a",
-     "text": "Reprocesar el histórico con las reglas nuevas para comparar con el mismo criterio.",
-     "correct": true,
-     "why": "Versionado de reglas."
-    },
-    {
-     "id": "b",
-     "text": "Informar de la mejora al cliente.",
-     "correct": false,
-     "why": "Puede ser un artefacto."
-    },
-    {
-     "id": "c",
-     "text": "Volver a los alias antiguos.",
-     "correct": false,
-     "why": "No necesariamente."
-    },
-    {
-     "id": "d",
-     "text": "Nada.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Reprocesar el histórico con las reglas nuevas.", "correct": true},
+    {"id": "b", "text": "Informar al cliente de que su visibilidad mejora.", "correct": false, "why": "Puede ser un efecto de las reglas."},
+    {"id": "c", "text": "Volver a los alias antiguos para no romper la serie.", "correct": false, "why": "Conserva el error conocido."},
+    {"id": "d", "text": "Nada: la serie se corregirá sola con el tiempo.", "correct": false, "why": "El salto quedaría en los datos."}
    ],
-   "explanation": "Lección 16.5.",
+   "explanation": "Un criterio nuevo aplicado solo hacia delante crea un escalón artificial. Con las respuestas brutas guardadas se recalcula todo y se compara igual con igual.",
    "concepts": [
     "pipeline-monitorizacion"
    ],

@@ -8,24 +8,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada identificador con su descripción.",
    "pairs": [
-    {
-     "left": "GTIN",
-     "right": "Código global del artículo (código de barras)"
-    },
-    {
-     "left": "MPN",
-     "right": "Referencia del fabricante"
-    },
-    {
-     "left": "SKU",
-     "right": "Referencia interna de la tienda"
-    },
-    {
-     "left": "Marca",
-     "right": "Nombre de la marca del producto"
-    }
+    {"left": "GTIN", "right": "Código global del artículo (código de barras)"},
+    {"left": "MPN", "right": "Referencia del fabricante"},
+    {"left": "SKU", "right": "Referencia interna de la tienda"},
+    {"left": "Marca", "right": "Nombre de la marca del producto"}
    ],
-   "explanation": "Lección.",
+   "explanation": "GTIN identifica el artículo en todo el mundo; MPN, dentro de la marca, y SKU, solo en tu tienda. Por eso el SKU no sirve para que otros reconozcan el producto.",
    "concepts": [
     "gtin"
    ],
@@ -39,32 +27,12 @@
    "label": "Concepto",
    "prompt": "¿Qué dice Google sobre los GTIN?",
    "options": [
-    {
-     "id": "a",
-     "text": "Recomienda uno válido por producto y prohíbe inventarlos o copiarlos de productos similares.",
-     "correct": true,
-     "why": "S207."
-    },
-    {
-     "id": "b",
-     "text": "Que son opcionales e irrelevantes.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Que se pueden inventar si el producto no tiene.",
-     "correct": false,
-     "why": "Prohibido."
-    },
-    {
-     "id": "d",
-     "text": "Que solo sirven en EE. UU.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Hay que usar uno válido y no inventarlo.", "correct": true},
+    {"id": "b", "text": "Son opcionales y no tienen ningún efecto.", "correct": false, "why": "Google recomienda usarlos."},
+    {"id": "c", "text": "Se pueden inventar si el producto no tiene.", "correct": false, "why": "Está expresamente prohibido."},
+    {"id": "d", "text": "Solo sirven para vender en Estados Unidos.", "correct": false, "why": "Son globales."}
    ],
-   "explanation": "S207.",
+   "explanation": "También prohíbe copiar el de un producto parecido. Un código ajeno puede asociar tu oferta con otro artículo o provocar su rechazo.",
    "concepts": [
     "gtin"
    ],
@@ -78,32 +46,12 @@
    "label": "Concepto",
    "prompt": "¿Qué es obligatorio en una ficha de comerciante según Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "name, image y offers con precio mayor que cero y priceCurrency.",
-     "correct": true,
-     "why": "S137."
-    },
-    {
-     "id": "b",
-     "text": "Solo name.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "aggregateRating.",
-     "correct": false,
-     "why": "Recomendado."
-    },
-    {
-     "id": "d",
-     "text": "gtin.",
-     "correct": false,
-     "why": "Recomendado."
-    }
+    {"id": "a", "text": "name, image y offers con precio y moneda.", "correct": true},
+    {"id": "b", "text": "Solo name, porque el resto es recomendable.", "correct": false, "why": "Faltan imagen y oferta."},
+    {"id": "c", "text": "aggregateRating con la nota de los clientes.", "correct": false, "why": "Es recomendable, no obligatorio."},
+    {"id": "d", "text": "gtin con el código de barras del artículo.", "correct": false, "why": "Es recomendable, no obligatorio."}
    ],
-   "explanation": "S137.",
+   "explanation": "El precio debe ser mayor que cero y la moneda va en priceCurrency. Por eso un producto «consultar precio» no puede marcarse como ficha de comerciante.",
    "concepts": [
     "ficha-comerciante"
    ],
@@ -117,32 +65,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué exige Google para las variantes? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Un identificador único por variante.",
-     "correct": true,
-     "why": "S206."
-    },
-    {
-     "id": "b",
-     "text": "Una URL que preseleccione cada variante.",
-     "correct": true,
-     "why": "S206."
-    },
-    {
-     "id": "c",
-     "text": "name en el ProductGroup.",
-     "correct": true,
-     "why": "S206."
-    },
-    {
-     "id": "d",
-     "text": "Un GTIN común para todas las tallas.",
-     "correct": false,
-     "why": "Al contrario."
-    }
+    {"id": "a", "text": "Un identificador único por variante.", "correct": true, "why": "S206."},
+    {"id": "b", "text": "Una URL que preseleccione cada variante.", "correct": true, "why": "S206."},
+    {"id": "c", "text": "name en el ProductGroup.", "correct": true, "why": "S206."},
+    {"id": "d", "text": "Un GTIN común para todas las tallas.", "correct": false, "why": "Al contrario."}
    ],
-   "explanation": "S206.",
+   "explanation": "Cada variante necesita identificador y URL propios, y el grupo, un nombre. Un GTIN común sería erróneo: cada talla y color tiene el suyo.",
    "concepts": [
     "grupo-productos"
    ],
@@ -156,32 +84,12 @@
    "label": "Concepto",
    "prompt": "¿Qué enfoque de variantes recomienda Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "Una sola página con una URL canónica para el grupo.",
-     "correct": true,
-     "why": "S206."
-    },
-    {
-     "id": "b",
-     "text": "Una página por variante sin relación.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Recomienda uno."
-    },
-    {
-     "id": "d",
-     "text": "Variantes solo en el feed.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Una página con una URL canónica para el grupo.", "correct": true},
+    {"id": "b", "text": "Una página por variante, sin relación entre ellas.", "correct": false, "why": "Se pierde el vínculo entre variantes."},
+    {"id": "c", "text": "Ninguno: indica que cada tienda decida.", "correct": false, "why": "Documenta un enfoque."},
+    {"id": "d", "text": "Variantes solo en el feed y nunca en la web.", "correct": false, "why": "Deben estar en la página."}
    ],
-   "explanation": "S206.",
+   "explanation": "Las variantes se describen en la misma página y cada URL preselecciona una. El marcado ProductGroup expresa qué comparten y en qué se diferencian.",
    "concepts": [
     "grupo-productos"
    ],
@@ -195,32 +103,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué errores tiene la variante CAM-RO-M talla L?",
    "options": [
-    {
-     "id": "a",
-     "text": "SKU repetido y precio no válido.",
-     "correct": true,
-     "why": "Fragmento."
-    },
-    {
-     "id": "b",
-     "text": "GTIN incorrecto.",
-     "correct": false,
-     "why": "Su GTIN es válido."
-    },
-    {
-     "id": "c",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Tiene dos."
-    },
-    {
-     "id": "d",
-     "text": "Color incorrecto.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "SKU repetido y precio no válido.", "correct": true},
+    {"id": "b", "text": "GTIN con el dígito de control erróneo.", "correct": false, "why": "Su GTIN es válido."},
+    {"id": "c", "text": "Ninguno: todos los datos son correctos.", "correct": false, "why": "Tiene dos errores."},
+    {"id": "d", "text": "Color distinto al del resto del grupo.", "correct": false, "why": "No es un error."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "El SKU repetido impide distinguirla de la talla M y el precio cero invalida la oferta. Los dos errores se corrigen en el catálogo maestro.",
    "concepts": [
     "gtin"
    ],
@@ -235,20 +123,10 @@
    "label": "Verdadero o falso",
    "prompt": "Un GTIN con dígito de control válido demuestra que es auténtico.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: solo detecta errores de tecleo; un número inventado puede ser válido."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: solo detecta errores de tecleo; un número inventado puede ser válido."}
    ],
-   "explanation": "Lección.",
+   "explanation": "El dígito de control solo detecta errores de tecleo. Un número inventado puede superar la prueba y pertenecer a otro producto.",
    "concepts": [
     "gtin"
    ],
@@ -262,32 +140,12 @@
    "label": "Detección de errores",
    "prompt": "Un GTIN tiene un dígito de control erróneo. ¿Qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Pedir el GTIN correcto al proveedor o fabricante.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Calcular un dígito nuevo y ponerlo.",
-     "correct": false,
-     "why": "Podrías fabricar el GTIN de otro producto."
-    },
-    {
-     "id": "c",
-     "text": "Borrar el producto.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Copiar el de otra variante.",
-     "correct": false,
-     "why": "Prohibido."
-    }
+    {"id": "a", "text": "Pedir el código correcto al fabricante o proveedor.", "correct": true},
+    {"id": "b", "text": "Calcular el dígito que falta y publicarlo así.", "correct": false, "why": "Podría ser el código de otro artículo."},
+    {"id": "c", "text": "Eliminar el producto del catálogo de la tienda.", "correct": false, "why": "Es innecesario."},
+    {"id": "d", "text": "Copiar el código de otra variante del mismo grupo.", "correct": false, "why": "Cada variante tiene el suyo."}
    ],
-   "explanation": "Ejercicio.",
+   "explanation": "No sabes qué cifra está mal: puede ser cualquiera, no solo la última. Únicamente quien asignó el código puede confirmarlo.",
    "concepts": [
     "gtin"
    ],

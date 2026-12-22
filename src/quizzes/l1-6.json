@@ -14,7 +14,7 @@
     "Recuperación para la consulta o subconsulta",
     "Selección y cita en la respuesta"
    ],
-   "explanation": "Cada capa depende de las inferiores; el diagnóstico empieza por abajo.",
+   "explanation": "Cada capa depende de la anterior: si el rastreador no puede entrar, mejorar el texto no sirve. Por eso el diagnóstico empieza siempre por abajo.",
    "concepts": [
     "geo"
    ],
@@ -28,32 +28,12 @@
    "label": "Caso práctico",
    "prompt": "Un robots.txt contiene «User-agent: OAI-SearchBot / Disallow: /». ¿Qué consecuencia documenta OpenAI?",
    "options": [
-    {
-     "id": "a",
-     "text": "El contenido no se usará para entrenar modelos.",
-     "correct": false,
-     "why": "El entrenamiento corresponde a GPTBot."
-    },
-    {
-     "id": "b",
-     "text": "Las páginas no se mostrarán en las respuestas de búsqueda de ChatGPT.",
-     "correct": true,
-     "why": "Es la función documentada de OAI-SearchBot."
-    },
-    {
-     "id": "c",
-     "text": "La web desaparecerá de Google.",
-     "correct": false,
-     "why": "No afecta a Googlebot."
-    },
-    {
-     "id": "d",
-     "text": "Ninguna, porque ChatGPT usa Google.",
-     "correct": false,
-     "why": "OpenAI documenta su propio rastreador de búsqueda."
-    }
+    {"id": "a", "text": "El contenido no se usará para entrenar modelos.", "correct": false, "why": "El entrenamiento corresponde a GPTBot."},
+    {"id": "b", "text": "No se mostrarán en la búsqueda de ChatGPT.", "correct": true},
+    {"id": "c", "text": "La web desaparecerá de Google.", "correct": false, "why": "No afecta a Googlebot."},
+    {"id": "d", "text": "Ninguna, porque ChatGPT usa Google.", "correct": false, "why": "OpenAI documenta su propio rastreador de búsqueda."}
    ],
-   "explanation": "Distingue siempre rastreadores de búsqueda y de entrenamiento.",
+   "explanation": "Es la función documentada de ese agente. Si solo se quería evitar el entrenamiento, había que bloquear GPTBot.",
    "concepts": [
     "motor-generativo"
    ],
@@ -68,18 +48,8 @@
    "label": "Verdadero o falso",
    "prompt": "«Para impedir que un sitio aparezca en AI Overviews y AI Mode basta con bloquear Google-Extended en robots.txt.»",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "Google-Extended se refiere al uso fuera de Search."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "La aparición en AI Overviews y AI Mode se controla con el control de IA generativa de Search Console."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "Google-Extended se refiere al uso fuera de Search."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "La aparición en AI Overviews y AI Mode se controla con el control de IA generativa de Search Console."}
    ],
    "explanation": "Desde agosto de 2026, Search Console permite excluir el sitio de esas funciones sin afectar al resto de Search.",
    "concepts": [
@@ -97,30 +67,10 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué razones explican que una página bien posicionada no sea citada en una respuesta generativa? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "El motor recupera para subconsultas distintas de la consulta original.",
-     "correct": true,
-     "why": "Query fan-out."
-    },
-    {
-     "id": "b",
-     "text": "El sistema puede trabajar con pasajes y la página no tiene el pasaje más útil.",
-     "correct": true,
-     "why": "La unidad de recuperación puede ser el fragmento."
-    },
-    {
-     "id": "c",
-     "text": "Para comparar, el motor puede preferir fuentes de terceros.",
-     "correct": true,
-     "why": "Observado en algunos estudios (B)."
-    },
-    {
-     "id": "d",
-     "text": "Los motores generativos no usan ningún índice.",
-     "correct": false,
-     "why": "Los motores con búsqueda recuperan de un índice."
-    }
+    {"id": "a", "text": "El motor recupera para subconsultas distintas de la consulta original.", "correct": true, "why": "Query fan-out."},
+    {"id": "b", "text": "El sistema puede trabajar con pasajes y la página no tiene el pasaje más útil.", "correct": true, "why": "La unidad de recuperación puede ser el fragmento."},
+    {"id": "c", "text": "Para comparar, el motor puede preferir fuentes de terceros.", "correct": true, "why": "Observado en algunos estudios (B)."},
+    {"id": "d", "text": "Los motores generativos no usan ningún índice.", "correct": false, "why": "Los motores con búsqueda recuperan de un índice."}
    ],
    "explanation": "La posición ayuda, pero la selección y la cita dependen de otros factores.",
    "concepts": [
@@ -138,32 +88,12 @@
    "label": "Interpretación de datos",
    "prompt": "Chen et al. (2026) observaron un solapamiento medio de entre el 4 % y el 15 % entre los dominios citados por motores de IA y el top-10 de Google. ¿Qué conclusión es correcta?",
    "options": [
-    {
-     "id": "a",
-     "text": "El SEO ya no influye en la visibilidad en IA.",
-     "correct": false,
-     "why": "Los motores usan otros índices, subconsultas y criterios; no prueba que el SEO no importe."
-    },
-    {
-     "id": "b",
-     "text": "La posición en la lista no predice por sí sola la cita; hay que medir la presencia en respuestas por separado.",
-     "correct": true,
-     "why": "Es la lectura prudente del dato."
-    },
-    {
-     "id": "c",
-     "text": "Hay que salir del top-10 para que te citen.",
-     "correct": false,
-     "why": "No tiene ninguna base."
-    },
-    {
-     "id": "d",
-     "text": "Los motores de IA citan fuentes al azar.",
-     "correct": false,
-     "why": "No es lo que muestra el estudio."
-    }
+    {"id": "a", "text": "El SEO ya no influye en la visibilidad en IA.", "correct": false, "why": "Los motores usan otros índices, subconsultas y criterios; no prueba que el SEO no importe."},
+    {"id": "b", "text": "La posición en Google no predice por sí sola la cita.", "correct": true},
+    {"id": "c", "text": "Hay que salir del top-10 para que te citen.", "correct": false, "why": "No tiene ninguna base."},
+    {"id": "d", "text": "Los motores de IA citan fuentes al azar.", "correct": false, "why": "No es lo que muestra el estudio."}
    ],
-   "explanation": "Estudio de workshop con motores y fechas concretos: evidencia B con limitaciones.",
+   "explanation": "Los motores usan índices y subconsultas propias. Es un estudio de un taller académico, con motores y fechas concretas: evidencia B con límites.",
    "concepts": [
     "citacion"
    ],
@@ -178,22 +108,10 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada síntoma con la capa más probable.",
    "pairs": [
-    {
-     "left": "No aparece en ningún motor ni en Google",
-     "right": "Acceso o indexación"
-    },
-    {
-     "left": "Aparece en Google, pero nunca en Perplexity",
-     "right": "Acceso del rastreador específico"
-    },
-    {
-     "left": "Indexado y bien posicionado, pero nunca citado",
-     "right": "Recuperación y selección"
-    },
-    {
-     "left": "Citado con información desactualizada",
-     "right": "Selección y fuentes de terceros"
-    }
+    {"left": "No aparece en ningún motor ni en Google", "right": "Acceso o indexación"},
+    {"left": "Aparece en Google, pero nunca en Perplexity", "right": "Acceso del rastreador específico"},
+    {"left": "Indexado y bien posicionado, pero nunca citado", "right": "Recuperación y selección"},
+    {"left": "Citado con información desactualizada", "right": "Selección y fuentes de terceros"}
    ],
    "explanation": "Diagnostica de abajo arriba y no subas de capa sin comprobar la inferior.",
    "concepts": [
@@ -209,32 +127,12 @@
    "label": "Identificación de errores",
    "prompt": "Una agencia recomienda «crear una página por cada subconsulta que Google pueda generar para su producto». ¿Cuál es el problema principal?",
    "options": [
-    {
-     "id": "a",
-     "text": "Google indica que crear páginas para variaciones de fan-out puede infringir su política de abuso de contenido a escala.",
-     "correct": true,
-     "why": "Es una advertencia explícita de la documentación de Google."
-    },
-    {
-     "id": "b",
-     "text": "Es demasiado caro.",
-     "correct": false,
-     "why": "Puede serlo, pero no es el problema principal."
-    },
-    {
-     "id": "c",
-     "text": "Las subconsultas no existen.",
-     "correct": false,
-     "why": "Google documenta el query fan-out."
-    },
-    {
-     "id": "d",
-     "text": "Ninguno; es la mejor práctica GEO.",
-     "correct": false,
-     "why": "Contradice la documentación oficial."
-    }
+    {"id": "a", "text": "Puede considerarse abuso de contenido a escala.", "correct": true},
+    {"id": "b", "text": "Es demasiado caro para la mayoría de los clientes.", "correct": false, "why": "Puede serlo, pero no es el problema principal."},
+    {"id": "c", "text": "Las subconsultas no existen.", "correct": false, "why": "Google documenta el query fan-out."},
+    {"id": "d", "text": "Ninguno: es la mejor práctica GEO disponible.", "correct": false, "why": "Contradice la documentación oficial."}
    ],
-   "explanation": "Cubrir subconsultas no es lo mismo que crear una página por variación.",
+   "explanation": "Es una advertencia expresa de su documentación. Las subpreguntas se responden dentro de una buena página, no con una página para cada una.",
    "concepts": [
     "query-fan-out"
    ],

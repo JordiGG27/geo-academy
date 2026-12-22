@@ -14,7 +14,7 @@
     "Sintetiza los resultados",
     "Devuelve la respuesta con citas y consultas ejecutadas"
    ],
-   "explanation": "Es el pipeline RAG del módulo 3 en un producto comercial.",
+   "explanation": "Es el esquema RAG del módulo 3 en un producto comercial. La API devuelve las consultas ejecutadas, algo que en la app no se puede ver.",
    "concepts": [
     "grounding"
    ],
@@ -28,20 +28,10 @@
    "label": "Verdadero o falso",
    "prompt": "Bloquear Google-Extended afecta a la posición en la Búsqueda de Google.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: Google dice que no es señal de ranking."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto (S005)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: Google dice que no es señal de ranking."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Google indica que no es una señal de ranking."}
    ],
-   "explanation": "Google-Extended gestiona entrenamiento y grounding fuera de la Búsqueda.",
+   "explanation": "Solo gestiona el entrenamiento de Gemini y el grounding fuera de la Búsqueda. Es una decisión sobre el uso del contenido, no sobre posicionamiento.",
    "concepts": [
     "google-extended"
    ],
@@ -55,32 +45,12 @@
    "label": "Concepto",
    "prompt": "¿Qué control gestiona el uso del contenido para grounding en productos de IA de Google fuera de la Búsqueda?",
    "options": [
-    {
-     "id": "a",
-     "text": "Google-Extended",
-     "correct": true,
-     "why": "S005."
-    },
-    {
-     "id": "b",
-     "text": "El control de IA generativa de Search Console",
-     "correct": false,
-     "why": "Ese gestiona las funciones de IA de la Búsqueda."
-    },
-    {
-     "id": "c",
-     "text": "nosnippet",
-     "correct": false,
-     "why": "Afecta a la Búsqueda."
-    },
-    {
-     "id": "d",
-     "text": "IndexNow",
-     "correct": false,
-     "why": "Es un protocolo de notificación."
-    }
+    {"id": "a", "text": "Google-Extended", "correct": true},
+    {"id": "b", "text": "El control de IA generativa de Search Console", "correct": false, "why": "Ese gestiona las funciones de IA de la Búsqueda."},
+    {"id": "c", "text": "nosnippet", "correct": false, "why": "Afecta a la Búsqueda."},
+    {"id": "d", "text": "IndexNow", "correct": false, "why": "Es un protocolo de notificación."}
    ],
-   "explanation": "Superficies distintas, controles distintos.",
+   "explanation": "Google separa los controles según el producto. Conviene explicarlo al cliente con una tabla de dos columnas: qué quiere evitar y qué control lo consigue.",
    "concepts": [
     "google-extended",
     "grounding"
@@ -95,20 +65,10 @@
    "label": "Verdadero o falso",
    "prompt": "El informe de IA generativa de Search Console incluye datos de la app de Gemini.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: la ayuda lo excluye expresamente."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto (S068)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: la ayuda lo excluye expresamente."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Solo cubre funciones de la Búsqueda."}
    ],
-   "explanation": "No hay medición oficial de la app de Gemini para editores.",
+   "explanation": "No hay medición oficial de la app para editores. Para saber algo hay que observar respuestas y mirar las visitas de referencia.",
    "concepts": [
     "grounding"
    ],
@@ -122,32 +82,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el ejemplo de código, 128 de 180 caracteres tienen cita. ¿Qué conclusión es correcta?",
    "options": [
-    {
-     "id": "a",
-     "text": "Un 71 % del texto tiene cita, pero hay que verificar a mano si las citas respaldan las frases.",
-     "correct": true,
-     "why": "La cobertura es un primer filtro."
-    },
-    {
-     "id": "b",
-     "text": "La respuesta es fiable en un 71 %.",
-     "correct": false,
-     "why": "Cita no equivale a respaldo."
-    },
-    {
-     "id": "c",
-     "text": "La respuesta tiene un 29 % de alucinaciones.",
-     "correct": false,
-     "why": "Sin cita no significa falso."
-    },
-    {
-     "id": "d",
-     "text": "Hay que eliminar el dominio más citado.",
-     "correct": false,
-     "why": "No se deduce."
-    }
+    {"id": "a", "text": "El 71 % tiene cita, pero falta comprobarlas.", "correct": true},
+    {"id": "b", "text": "La respuesta es fiable en un 71 %.", "correct": false, "why": "Cita no equivale a respaldo."},
+    {"id": "c", "text": "La respuesta tiene un 29 % de alucinaciones.", "correct": false, "why": "Sin cita no significa falso."},
+    {"id": "d", "text": "Hay que eliminar el dominio más citado.", "correct": false, "why": "No se deduce de ese dato."}
    ],
-   "explanation": "Liu et al. mostraron que muchas citas no respaldan la frase (S063).",
+   "explanation": "128 / 180 = 71 %. La cobertura es un primer filtro: Liu et al. mostraron que muchas citas no respaldan la frase a la que acompañan (S063).",
    "concepts": [
     "citacion",
     "verificabilidad"
@@ -163,30 +103,10 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué diferencia la API de Gemini con grounding de la app de consumo? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "En la API se ven las consultas ejecutadas.",
-     "correct": true,
-     "why": "S069."
-    },
-    {
-     "id": "b",
-     "text": "En la API se factura por consulta ejecutada en Gemini 3 y posteriores.",
-     "correct": true,
-     "why": "S069."
-    },
-    {
-     "id": "c",
-     "text": "La app documenta públicamente cuándo busca.",
-     "correct": false,
-     "why": "No verificado en esta revisión."
-    },
-    {
-     "id": "d",
-     "text": "La API devuelve citas asociadas a tramos de texto.",
-     "correct": true,
-     "why": "S069."
-    }
+    {"id": "a", "text": "En la API se ven las consultas ejecutadas.", "correct": true, "why": "S069."},
+    {"id": "b", "text": "En la API se factura por consulta ejecutada en Gemini 3 y posteriores.", "correct": true, "why": "S069."},
+    {"id": "c", "text": "La app documenta públicamente cuándo busca.", "correct": false, "why": "No verificado en esta revisión."},
+    {"id": "d", "text": "La API devuelve citas asociadas a tramos de texto.", "correct": true, "why": "S069."}
    ],
    "explanation": "Los experimentos con la API orientan, no demuestran lo que ve el usuario de la app.",
    "concepts": [
@@ -202,32 +122,12 @@
    "label": "Identificación de errores",
    "prompt": "¿Cuál es el principal riesgo de extrapolar un experimento con la API a la app de Gemini?",
    "options": [
-    {
-     "id": "a",
-     "text": "La app tiene configuración, parámetros y decisiones de búsqueda propios no documentados.",
-     "correct": true,
-     "why": "Superficies distintas."
-    },
-    {
-     "id": "b",
-     "text": "La API no cita fuentes.",
-     "correct": false,
-     "why": "Sí cita."
-    },
-    {
-     "id": "c",
-     "text": "La API no usa Google Search.",
-     "correct": false,
-     "why": "Usa grounding con Google Search."
-    },
-    {
-     "id": "d",
-     "text": "La app no usa modelos Gemini.",
-     "correct": false,
-     "why": "Sí."
-    }
+    {"id": "a", "text": "La app usa una configuración que no se conoce.", "correct": true},
+    {"id": "b", "text": "La API no cita ninguna de sus fuentes.", "correct": false, "why": "Devuelve citas."},
+    {"id": "c", "text": "La API no usa Google Search.", "correct": false, "why": "Usa grounding con Google Search."},
+    {"id": "d", "text": "La app no usa modelos de la familia Gemini.", "correct": false, "why": "Sí los usa."}
    ],
-   "explanation": "Además, la temperatura y la decisión de buscar añaden variabilidad.",
+   "explanation": "Sus instrucciones, parámetros y decisión de buscar no están documentados. La API sirve para experimentar en condiciones controladas, no para saber qué ve el usuario.",
    "concepts": [
     "temperatura"
    ],
@@ -242,24 +142,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Relaciona cada superficie con su control para el editor.",
    "pairs": [
-    {
-     "left": "AI Overviews y AI Mode",
-     "right": "Control de IA generativa de Search Console"
-    },
-    {
-     "left": "App de Gemini",
-     "right": "Google-Extended"
-    },
-    {
-     "left": "Búsqueda clásica",
-     "right": "noindex, nosnippet"
-    },
-    {
-     "left": "Entrenamiento de futuros modelos Gemini",
-     "right": "Google-Extended (entrenamiento)"
-    }
+    {"left": "AI Overviews y AI Mode", "right": "Control de IA generativa de Search Console"},
+    {"left": "App de Gemini", "right": "Google-Extended"},
+    {"left": "Búsqueda clásica", "right": "noindex, nosnippet"},
+    {"left": "Entrenamiento de futuros modelos Gemini", "right": "Google-Extended (entrenamiento)"}
    ],
-   "explanation": "Gemini y la Búsqueda comparten modelos, no controles.",
+   "explanation": "Gemini y la Búsqueda comparten modelos, pero no controles. Antes de cambiar nada hay que preguntar al cliente de qué superficie quiere salir.",
    "concepts": [
     "google-extended"
    ],

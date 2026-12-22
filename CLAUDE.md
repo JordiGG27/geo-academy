@@ -29,6 +29,8 @@ python3 src/build.py                          # genera dist/ (--strict: los avis
 sh src/devtools/curriculum/regen.sh           # regenera data/curriculum.json, GEO_CURRICULUM.md y la tabla de CONTENT_STATUS.md
 python3 tests/check_links.py                  # enlaces y anclas internas, recursos externos
 (cd dist && python3 -m http.server 8765 &)    # servidor local
+node tests/sim_tests.cjs                      # cálculos de los simuladores, sin navegador
+sh tests/run_all.sh http://127.0.0.1:8765/ <node_modules> <carpeta capturas> dist            # todas las pruebas de navegador en 4 procesos
 node tests/browser_tests.mjs http://127.0.0.1:8765/ <node_modules> <carpeta capturas> dist   # 4.º argumento: prueba todas las lecciones y exámenes
 ```
 Las pruebas de navegador necesitan `playwright-core` y `axe-core` en una carpeta `node_modules` (se instalan fuera del repo, p. ej. `/tmp/pw`) y Chrome en `/usr/bin/google-chrome`.
@@ -37,7 +39,7 @@ Las pruebas de navegador necesitan `playwright-core` y `axe-core` en una carpeta
 1. Crea `src/content/lessons/mXX/<código>.md` (ej. `m03/3.3.md`). Si el archivo existe, la lección pasa a estar disponible en el menú, el programa y la navegación anterior/siguiente.
 2. Front matter YAML (ver `m03/3.2.md` como modelo): `code`, `revision`, `caducidad`, `entradilla`, `objetivos`, `previos_texto`, `previos`, `relacionadas`, `conceptos`, `quiz`, `fuentes` (ids de `data/sources.json`), `evidencia` (tabla afirmación/nivel/fuente).
 3. El cuerpo debe tener estos `h2` con id (el build avisa si falta alguno): `introduccion`, `desarrollo-teorico`, `explicacion-tecnica-avanzada`, `diagramas-visualizaciones`, `ejemplos`, `aplicaciones-profesionales`, `ejemplos-implementacion`, `fragmentos-codigo`, `comparativas`, `errores-habituales`, `mitos-afirmaciones-demostradas`, `ejercicio-practico`, `resumen`. Las otras secciones de las 26 salen del front matter y de la plantilla.
-4. Preguntas en `src/quizzes/<id>.json` (tipos: single, multiple, truefalse, match, order, open con rúbrica; `kind` data/error/case para el rótulo).
+4. El ejercicio lleva dos `::::pista` y antes hay un `### Preguntas frecuentes` con `:::faq` propio de la lección. Preguntas en `src/quizzes/<id>.json`: explicación de al menos 12 palabras, un motivo por opción y la opción correcta sin destacar por longitud (el build avisa). (tipos: single, multiple, truefalse, match, order, open con rúbrica; `kind` data/error/case para el rótulo).
 5. Términos nuevos en `data/glossary.json`; fuentes nuevas en `data/sources.json` **y** en `SOURCES.md`.
 6. Marca la lección en `STATUS` de `src/devtools/curriculum/curriculum_data.py`, ejecuta `regen.sh`, el build y las pruebas.
 
@@ -70,4 +72,5 @@ Las pruebas de navegador necesitan `playwright-core` y `axe-core` en una carpeta
 ## Estado de las decisiones
 - Programa formativo y especificaciones visuales/funcionales: recibidos (2026-12-21).
 - Tema claro por defecto, conmutador a oscuro sin persistencia (decisión de Jordi).
+- Versión 1.1.0 (2026-12-22): auditoría independiente (`AUDITORIA.md`). Pendiente: 113 fuentes sin volver a comprobar y preguntas propias para el examen final.
 - Versión 1.0.0 (2026-12-22): M01–M20 completos, evaluación inicial, de los Bloques 1–4 y examen final, 36 simuladores, 17 plantillas y proyecto final. `geo-academy.zip` generado con `src/devtools/package.sh`. Las fichas de plataformas del M04 y las lecciones 5.9 y 5.11 caducan pronto: revisarlas cada trimestre. Jordi pidió (2026-12-21) avanzar por fases sin esperar revisión: producir módulo a módulo y preguntar solo decisiones imprescindibles.

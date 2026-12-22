@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Cuál es la unidad básica de medida de la visibilidad en motores generativos?",
    "options": [
-    {
-     "id": "a",
-     "text": "La respuesta: un prompt ejecutado en una plataforma, en un contexto y una fecha.",
-     "correct": true,
-     "why": "Sobre las respuestas se calculan todas las tasas."
-    },
-    {
-     "id": "b",
-     "text": "La palabra clave.",
-     "correct": false,
-     "why": "Es la unidad del SEO clásico, no de la medición de respuestas."
-    },
-    {
-     "id": "c",
-     "text": "La sesión de GA4.",
-     "correct": false,
-     "why": "Mide tráfico, no presencia en respuestas."
-    },
-    {
-     "id": "d",
-     "text": "La captura de pantalla.",
-     "correct": false,
-     "why": "Una captura es una sola respuesta, no una medida."
-    }
+    {"id": "a", "text": "Una respuesta: un prompt, en una plataforma y fecha.", "correct": true},
+    {"id": "b", "text": "Una palabra clave con su volumen de búsqueda.", "correct": false, "why": "Es la unidad del SEO clásico."},
+    {"id": "c", "text": "Una sesión de GA4 con origen en un asistente.", "correct": false, "why": "Mide tráfico, no presencia."},
+    {"id": "d", "text": "Una captura de pantalla de la conversación.", "correct": false, "why": "Es una sola respuesta, no una medida."}
    ],
-   "explanation": "N = prompts × plataformas × repeticiones.",
+   "explanation": "El número de respuestas es prompts × plataformas × repeticiones, y sobre él se calculan todas las tasas. Por eso hay que anotar contexto y fecha en cada una.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -47,24 +27,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada métrica con su denominador.",
    "pairs": [
-    {
-     "left": "Tasa de mención",
-     "right": "Respuestas analizadas"
-    },
-    {
-     "left": "Tasa de recomendación",
-     "right": "Respuestas a prompts de recomendación"
-    },
-    {
-     "left": "Cobertura de prompts",
-     "right": "Prompts de la batería"
-    },
-    {
-     "left": "Share of Voice",
-     "right": "Menciones de todas las marcas del conjunto"
-    }
+    {"left": "Tasa de mención", "right": "Respuestas analizadas"},
+    {"left": "Tasa de recomendación", "right": "Respuestas a prompts de recomendación"},
+    {"left": "Cobertura de prompts", "right": "Prompts de la batería"},
+    {"left": "Share of Voice", "right": "Menciones de todas las marcas del conjunto"}
    ],
-   "explanation": "Cada métrica responde a una pregunta distinta según su denominador.",
+   "explanation": "Mención se mide sobre todas las respuestas; recomendación, solo donde se pedía una; cobertura, sobre prompts, y SOV, sobre las menciones de todas las marcas. Cambiar el denominador cambia la pregunta.",
    "concepts": [
     "tasa-aparicion",
     "tasa-recomendacion",
@@ -80,32 +48,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿por qué la tasa de recomendación pasa del 22,2 % al 33,3 %?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque se calcula solo sobre los 12 prompts de recomendación (P1 y P2), excluyendo el informacional.",
-     "correct": true,
-     "why": "4/18 frente a 4/12."
-    },
-    {
-     "id": "b",
-     "text": "Porque cambian las respuestas.",
-     "correct": false,
-     "why": "Las respuestas son las mismas."
-    },
-    {
-     "id": "c",
-     "text": "Porque se suman las citas.",
-     "correct": false,
-     "why": "Las citas no intervienen."
-    },
-    {
-     "id": "d",
-     "text": "Por un error de redondeo.",
-     "correct": false,
-     "why": "Es un cambio de denominador."
-    }
+    {"id": "a", "text": "Porque excluye el prompt informacional: 4 de 12 en vez de 4 de 18.", "correct": true},
+    {"id": "b", "text": "Porque las respuestas cambian al repetir el cálculo sobre la muestra.", "correct": false, "why": "Son las mismas respuestas."},
+    {"id": "c", "text": "Porque suma las citas del dominio a las recomendaciones.", "correct": false, "why": "Las citas no intervienen."},
+    {"id": "d", "text": "Porque el programa redondea al alza los porcentajes.", "correct": false, "why": "El redondeo no explica 11 puntos."}
    ],
-   "explanation": "Fragmento de código.",
+   "explanation": "Las recomendaciones siguen siendo 4. Solo cambia el denominador, de 18 respuestas a las 12 en que se pedía una recomendación. En los informes hay que decir cuál se usa.",
    "concepts": [
     "tasa-recomendacion"
    ],
@@ -120,20 +68,10 @@
    "label": "Verdadero o falso",
    "prompt": "Si se añade un competidor al conjunto, el Share of Voice de la marca puede bajar aunque sus respuestas no hayan cambiado.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto: aumenta el denominador."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "No: el SOV depende del conjunto competitivo."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto: aumenta el denominador."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "No: el SOV depende del conjunto competitivo."}
    ],
-   "explanation": "Por eso el conjunto se fija y se documenta.",
+   "explanation": "El SOV reparte un total entre marcas. Al añadir una, crece el denominador y baja la cuota de las demás, por eso el conjunto se fija y se documenta.",
    "concepts": [
     "share-of-voice"
    ],
@@ -147,32 +85,12 @@
    "label": "Concepto",
    "prompt": "¿Qué es la cuota de citas de Bing Webmaster Tools?",
    "options": [
-    {
-     "id": "a",
-     "text": "El porcentaje de citas atribuidas al sitio sobre todas las citas mostradas para la misma consulta de grounding; métrica observacional.",
-     "correct": true,
-     "why": "S087."
-    },
-    {
-     "id": "b",
-     "text": "La posición media del sitio en Copilot.",
-     "correct": false,
-     "why": "Bing no da posición."
-    },
-    {
-     "id": "c",
-     "text": "El porcentaje de clics desde Copilot.",
-     "correct": false,
-     "why": "No mide tráfico."
-    },
-    {
-     "id": "d",
-     "text": "Un ranking oficial de autoridad.",
-     "correct": false,
-     "why": "Microsoft dice expresamente que no es un ranking."
-    }
+    {"id": "a", "text": "Tu parte de las citas en una misma consulta de grounding.", "correct": true},
+    {"id": "b", "text": "La posición media del sitio en las respuestas de Copilot.", "correct": false, "why": "Bing no da posición."},
+    {"id": "c", "text": "El porcentaje de usuarios que hace clic desde Copilot.", "correct": false, "why": "No mide clics."},
+    {"id": "d", "text": "Un ranking oficial de la autoridad de cada dominio.", "correct": false, "why": "Microsoft aclara que no lo es."}
    ],
-   "explanation": "S087 (A).",
+   "explanation": "Se calcula sobre todas las citas mostradas para esa consulta. Es observacional: describe lo que ocurrió y no explica por qué ni asigna autoridad.",
    "concepts": [
     "cuota-citas"
    ],
@@ -186,32 +104,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué decisiones de denominador hay que documentar? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Si la tasa de citación se calcula solo sobre respuestas con fuentes visibles.",
-     "correct": true,
-     "why": "Sin búsqueda no puede haber cita."
-    },
-    {
-     "id": "b",
-     "text": "Si varias URL del mismo dominio en una respuesta cuentan como una o varias.",
-     "correct": true,
-     "why": "Cambia la cifra."
-    },
-    {
-     "id": "c",
-     "text": "La lista de alias de la marca.",
-     "correct": true,
-     "why": "Afecta al numerador de mención."
-    },
-    {
-     "id": "d",
-     "text": "El color de los gráficos.",
-     "correct": false,
-     "why": "No afecta a la medida."
-    }
+    {"id": "a", "text": "Si la tasa de citación se calcula solo sobre respuestas con fuentes visibles.", "correct": true, "why": "Sin búsqueda no puede haber cita."},
+    {"id": "b", "text": "Si varias URL de un dominio cuentan como una o como varias.", "correct": true, "why": "Cambia el recuento de citas."},
+    {"id": "c", "text": "La lista de alias de la marca.", "correct": true, "why": "Afecta al numerador de mención."},
+    {"id": "d", "text": "El color de los gráficos.", "correct": false, "why": "No afecta a la medida."}
    ],
-   "explanation": "Los errores más frecuentes están en el denominador.",
+   "explanation": "Dos equipos con las mismas respuestas pueden obtener tasas distintas si difieren en estas reglas. Escribirlas permite repetir y comparar.",
    "concepts": [
     "tasa-citacion"
    ],
@@ -225,32 +123,12 @@
    "label": "Caso práctico",
    "prompt": "Dos herramientas dan SOV del 40 % y del 22 % a la misma marca en el mismo mes. ¿Qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Leer la metodología de cada una (prompts, plataformas, conjunto, qué cuentan) y no compararlas directamente.",
-     "correct": true,
-     "why": "S211, S212."
-    },
-    {
-     "id": "b",
-     "text": "Promediarlas: 31 %.",
-     "correct": false,
-     "why": "Promediar métricas distintas no tiene sentido."
-    },
-    {
-     "id": "c",
-     "text": "Quedarte con la más alta.",
-     "correct": false,
-     "why": "Sesgo de confirmación."
-    },
-    {
-     "id": "d",
-     "text": "Concluir que una está mal.",
-     "correct": false,
-     "why": "Probablemente ambas son correctas según su definición."
-    }
+    {"id": "a", "text": "Leer cómo mide cada una y no compararlas directamente.", "correct": true},
+    {"id": "b", "text": "Promediarlas y comunicar un 31 % al cliente.", "correct": false, "why": "Mezcla métricas distintas."},
+    {"id": "c", "text": "Quedarte con la más alta y descartar la otra.", "correct": false, "why": "Es elegir a conveniencia."},
+    {"id": "d", "text": "Concluir que una de las dos está equivocada.", "correct": false, "why": "Pueden ser correctas según su definición."}
    ],
-   "explanation": "Cada proveedor define su métrica.",
+   "explanation": "Prompts, plataformas, conjunto de marcas y reglas de recuento cambian entre proveedores. Elige una y sigue su evolución, sin mezclar series.",
    "concepts": [
     "share-of-voice"
    ],
@@ -265,20 +143,10 @@
    "label": "Verdadero o falso",
    "prompt": "Según el estudio de SparkToro y Gumshoe, la posición de una marca en la lista es más estable que su porcentaje de apariciones.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: es al revés; el porcentaje de apariciones es más estable (S080)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: es al revés; el porcentaje de apariciones es más estable (S080)."}
    ],
-   "explanation": "S080 (B).",
+   "explanation": "Es al revés: el porcentaje de apariciones resultó bastante más estable que el orden en la lista (S080). Por eso la posición se informa como dato secundario.",
    "concepts": [
     "tasa-aparicion"
    ],

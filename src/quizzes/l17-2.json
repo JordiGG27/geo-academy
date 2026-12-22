@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Cuál es una hipótesis falsable?",
    "options": [
-    {
-     "id": "a",
-     "text": "Añadir un resumen de respuesta a las guías aumenta su tasa de citación en al menos 10 puntos en 6 semanas frente a guías sin cambio.",
-     "correct": true,
-     "why": "Acción, métrica, población, plazo y efecto."
-    },
-    {
-     "id": "b",
-     "text": "Mejorar el contenido mejora la visibilidad.",
-     "correct": false,
-     "why": "No es falsable."
-    },
-    {
-     "id": "c",
-     "text": "La IA prefiere el buen contenido.",
-     "correct": false,
-     "why": "Vaga."
-    },
-    {
-     "id": "d",
-     "text": "Haremos GEO y veremos.",
-     "correct": false,
-     "why": "No es hipótesis."
-    }
+    {"id": "a", "text": "Un resumen inicial sube la citación 10 puntos en 6 semanas frente a guías sin cambio.", "correct": true},
+    {"id": "b", "text": "Mejorar de forma continua el contenido de las guías mejora su visibilidad en los asistentes.", "correct": false, "why": "No fija acción, métrica ni plazo."},
+    {"id": "c", "text": "La IA prefiere el buen contenido y por eso citará antes las guías bien escritas.", "correct": false, "why": "«Buen contenido» no es medible."},
+    {"id": "d", "text": "Haremos GEO durante seis semanas y al final veremos qué ha cambiado en las métricas.", "correct": false, "why": "No predice nada que pueda fallar."}
    ],
-   "explanation": "Lección 17.2.",
+   "explanation": "Es falsable porque indica qué resultado la desmentiría: que la diferencia con el control sea menor de 10 puntos al cabo de seis semanas.",
    "concepts": [
     "preregistro"
    ],
@@ -47,24 +27,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada tipo de variable con su ejemplo.",
    "pairs": [
-    {
-     "left": "Independiente",
-     "right": "Añadir una tabla de especificaciones"
-    },
-    {
-     "left": "Dependiente",
-     "right": "Tasa de citación en la batería"
-    },
-    {
-     "left": "De control",
-     "right": "Idioma y ubicación fijos"
-    },
-    {
-     "left": "De confusión",
-     "right": "Actualización del motor durante la prueba"
-    }
+    {"left": "Independiente", "right": "Añadir una tabla de especificaciones"},
+    {"left": "Dependiente", "right": "Tasa de citación en la batería"},
+    {"left": "De control", "right": "Idioma y ubicación fijos"},
+    {"left": "De confusión", "right": "Actualización del motor durante la prueba"}
    ],
-   "explanation": "Lección 17.2.",
+   "explanation": "La independiente se manipula, la dependiente se mide, la de control se mantiene fija y la de confusión es la que puede explicar el resultado sin que la controles.",
    "concepts": [
     "grupo-control"
    ],
@@ -78,32 +46,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué se estratifica la asignación aleatoria?",
    "options": [
-    {
-     "id": "a",
-     "text": "Para equilibrar tráfico o tipo de página entre grupos cuando hay pocas páginas.",
-     "correct": true,
-     "why": "Reduce desequilibrios."
-    },
-    {
-     "id": "b",
-     "text": "Para elegir las mejores páginas para el tratamiento.",
-     "correct": false,
-     "why": "Es justo lo que se evita."
-    },
-    {
-     "id": "c",
-     "text": "Para que el control tenga más páginas.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "No sirve para nada.",
-     "correct": false,
-     "why": "Sí sirve."
-    }
+    {"id": "a", "text": "Para equilibrar los grupos cuando hay pocas páginas.", "correct": true},
+    {"id": "b", "text": "Para elegir las mejores páginas para el tratamiento.", "correct": false, "why": "Es el sesgo que se quiere evitar."},
+    {"id": "c", "text": "Para que el grupo de control tenga más páginas.", "correct": false, "why": "No cambia el tamaño de los grupos."},
+    {"id": "d", "text": "Para no tener que medir un periodo base.", "correct": false, "why": "El periodo base sigue siendo necesario."}
    ],
-   "explanation": "Lección 17.2.",
+   "explanation": "Con pocas unidades, el azar puede juntar las páginas fuertes en un grupo. Sortear dentro de cada estrato reparte por igual las de mucho y poco tráfico.",
    "concepts": [
     "asignacion-aleatoria"
    ],
@@ -117,32 +65,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿cuántas páginas de cada estrato hay en el grupo de tratamiento?",
    "options": [
-    {
-     "id": "a",
-     "text": "2 de tráfico alto, 2 de medio y 2 de bajo.",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "6 de tráfico alto.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "3, 3 y 0.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Depende de cada ejecución del sorteo.",
-     "correct": false,
-     "why": "La semilla fija el reparto."
-    }
+    {"id": "a", "text": "2 de tráfico alto, 2 de medio y 2 de bajo.", "correct": true},
+    {"id": "b", "text": "6 de tráfico alto y ninguna de los demás.", "correct": false, "why": "Sería elegir a mano las mejores."},
+    {"id": "c", "text": "3 de alto, 3 de medio y ninguna de bajo.", "correct": false, "why": "Rompe el equilibrio entre estratos."},
+    {"id": "d", "text": "Distinto en cada ejecución del código.", "correct": false, "why": "La semilla fija el resultado."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Cada estrato tiene cuatro páginas y se sortean dos para tratamiento. Al fijar la semilla, cualquiera puede reproducir la asignación.",
    "concepts": [
     "asignacion-aleatoria"
    ],
@@ -157,20 +85,10 @@
    "label": "Verdadero o falso",
    "prompt": "Si la tasa de citación sube después del cambio, el cambio funcionó.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: sin control no se distingue el efecto de cambios del motor, temporada u otras acciones."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: sin control no se distingue el efecto de cambios del motor, temporada u otras acciones."}
    ],
-   "explanation": "Lección 17.2.",
+   "explanation": "Puede haber subido por una actualización del motor, la temporada u otra acción. Solo comparar con un grupo que no recibió el cambio permite separar su efecto.",
    "concepts": [
     "grupo-control"
    ],
@@ -184,24 +102,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada amenaza a la validez con su mitigación.",
    "pairs": [
-    {
-     "left": "Historia (actualización del motor)",
-     "right": "Control simultáneo y registro de eventos"
-    },
-    {
-     "left": "Contaminación entre grupos",
-     "right": "Limitar los cambios a las páginas de tratamiento"
-    },
-    {
-     "left": "Regresión a la media",
-     "right": "Asignación aleatoria y periodo base"
-    },
-    {
-     "left": "Medición",
-     "right": "Protocolo fijo"
-    }
+    {"left": "Historia (actualización del motor)", "right": "Control simultáneo y registro de eventos"},
+    {"left": "Contaminación entre grupos", "right": "Limitar los cambios a las páginas de tratamiento"},
+    {"left": "Regresión a la media", "right": "Asignación aleatoria y periodo base"},
+    {"left": "Medición", "right": "Protocolo fijo"}
    ],
-   "explanation": "Lección 17.2.",
+   "explanation": "Cada amenaza ofrece una explicación alternativa del resultado, y su mitigación la elimina: el control vive los mismos eventos, el aislamiento evita mezclas y el protocolo fijo mantiene la medida.",
    "concepts": [
     "grupo-control"
    ],
@@ -215,32 +121,12 @@
    "label": "Concepto",
    "prompt": "Si un experimento crea variantes de URL, ¿qué indica Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "No hacer cloaking, usar rel=canonical hacia la original, redirecciones 302 y mantener la prueba solo lo necesario.",
-     "correct": true,
-     "why": "S219."
-    },
-    {
-     "id": "b",
-     "text": "Bloquear Googlebot en las variantes.",
-     "correct": false,
-     "why": "No es la recomendación."
-    },
-    {
-     "id": "c",
-     "text": "Usar redirecciones 301.",
-     "correct": false,
-     "why": "Temporales (302)."
-    },
-    {
-     "id": "d",
-     "text": "Mostrar a Googlebot la versión original y a los usuarios la variante.",
-     "correct": false,
-     "why": "Eso es cloaking."
-    }
+    {"id": "a", "text": "Canonical a la original, redirecciones 302 y nada de cloaking.", "correct": true},
+    {"id": "b", "text": "Bloquear a Googlebot el acceso a todas las variantes.", "correct": false, "why": "No es lo que recomienda."},
+    {"id": "c", "text": "Usar redirecciones 301 hacia la variante ganadora.", "correct": false, "why": "La prueba es temporal: corresponde 302."},
+    {"id": "d", "text": "Mostrar la original a Googlebot y la variante a los usuarios.", "correct": false, "why": "Eso es cloaking."}
    ],
-   "explanation": "S219.",
+   "explanation": "La guía de Google (S219) busca que la prueba sea transparente y temporal. Además recomienda mantenerla solo el tiempo necesario y retirar después las variantes.",
    "concepts": [
     "canonical"
    ],
@@ -254,32 +140,12 @@
    "label": "Detecta el error",
    "prompt": "Un equipo aplica el cambio a sus 10 guías con más tráfico y usa las 10 con menos como control. ¿Problema?",
    "options": [
-    {
-     "id": "a",
-     "text": "Los grupos no son comparables: las mejores guías pueden subir por sí mismas.",
-     "correct": true,
-     "why": "Sesgo de selección; hay que sortear."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Lo hay."
-    },
-    {
-     "id": "c",
-     "text": "Hay demasiadas páginas.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "El control debería recibir también el cambio.",
-     "correct": false,
-     "why": "Entonces no es control."
-    }
+    {"id": "a", "text": "Los grupos no son comparables: hay que sortear.", "correct": true},
+    {"id": "b", "text": "Ninguno: así el efecto se verá con más claridad.", "correct": false, "why": "Se verá la diferencia previa entre páginas."},
+    {"id": "c", "text": "Que veinte guías son demasiadas para una prueba.", "correct": false, "why": "Son más bien pocas."},
+    {"id": "d", "text": "Que el control debería recibir también el cambio.", "correct": false, "why": "Entonces dejaría de ser control."}
    ],
-   "explanation": "Lección 17.2.",
+   "explanation": "Las guías con más tráfico difieren en antigüedad, enlaces y tema. Cualquier diferencia final mezclaría eso con el cambio, lo que se llama sesgo de selección.",
    "concepts": [
     "asignacion-aleatoria"
    ],

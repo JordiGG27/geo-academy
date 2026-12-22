@@ -13,7 +13,7 @@
     "Ejecución en Chromium",
     "Indexación del DOM renderizado"
    ],
-   "explanation": "S099.",
+   "explanation": "Google renderiza en una segunda fase, así que lo que solo existe con JavaScript llega más tarde. Lo que está en el HTML inicial se procesa desde el principio.",
    "concepts": [
     "renderizado-js"
    ],
@@ -27,32 +27,12 @@
    "label": "Interpretación de datos",
    "prompt": "Según el análisis de Vercel (2024), ¿qué rastreadores ejecutaban JavaScript?",
    "options": [
-    {
-     "id": "a",
-     "text": "Gemini (vía Googlebot) y AppleBot.",
-     "correct": true,
-     "why": "S100."
-    },
-    {
-     "id": "b",
-     "text": "GPTBot y ClaudeBot.",
-     "correct": false,
-     "why": "Descargaban JS pero no lo ejecutaban."
-    },
-    {
-     "id": "c",
-     "text": "PerplexityBot.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Todos.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Gemini (con Googlebot) y AppleBot.", "correct": true},
+    {"id": "b", "text": "GPTBot y ClaudeBot.", "correct": false, "why": "Descargaban archivos JS sin ejecutarlos."},
+    {"id": "c", "text": "PerplexityBot y OAI-SearchBot.", "correct": false, "why": "No los ejecutaban."},
+    {"id": "d", "text": "Todos los analizados.", "correct": false, "why": "Solo algunos."}
    ],
-   "explanation": "Nivel B: una red, 2024.",
+   "explanation": "Es un análisis de 2024 en una sola red (B). La situación puede cambiar, pero servir el contenido en el HTML funciona con todos.",
    "concepts": [
     "renderizado-js",
     "rastreador-ia"
@@ -68,20 +48,10 @@
    "label": "Verdadero o falso",
    "prompt": "Si el HTML inicial tiene noindex y el JavaScript lo cambia a index, Google siempre indexará la página.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: puede omitir el renderizado al ver el noindex."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto (S099)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: puede omitir el renderizado al ver el noindex."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto (S099)."}
    ],
-   "explanation": "Metaetiquetas correctas desde el servidor.",
+   "explanation": "Al ver noindex, Google puede no renderizar la página y nunca leer el cambio. Las etiquetas que deciden la indexación deben ser correctas desde el servidor.",
    "concepts": [
     "meta-robots"
    ],
@@ -95,32 +65,12 @@
    "label": "Caso práctico",
    "prompt": "Un cliente con una SPA en CSR dice que Google le indexa bien. ¿Qué riesgo GEO sigue existiendo?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que los rastreadores que no ejecutan JavaScript reciban una página casi vacía.",
-     "correct": true,
-     "why": "S100."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno: si Google indexa, todos indexan.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Que Google deje de indexar.",
-     "correct": false,
-     "why": "No es el riesgo descrito."
-    },
-    {
-     "id": "d",
-     "text": "Que el sitemap sea inválido.",
-     "correct": false,
-     "why": "No tiene relación."
-    }
+    {"id": "a", "text": "Otros rastreadores pueden recibir una página vacía.", "correct": true},
+    {"id": "b", "text": "Ninguno: si Google la indexa, el resto también.", "correct": false, "why": "No todos ejecutan JavaScript."},
+    {"id": "c", "text": "Google dejará de indexarla en poco tiempo.", "correct": false, "why": "No es el riesgo descrito."},
+    {"id": "d", "text": "El sitemap dejará de ser válido.", "correct": false, "why": "No tiene relación."}
    ],
-   "explanation": "Comprueba el HTML inicial.",
+   "explanation": "Google renderiza, pero muchos bots de IA no. Se comprueba en un minuto: pide la página sin JavaScript y busca un dato importante.",
    "concepts": [
     "renderizado-js"
    ],
@@ -135,24 +85,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Relaciona cada modelo con lo que recibe un rastreador sin JavaScript.",
    "pairs": [
-    {
-     "left": "SSG",
-     "right": "HTML completo generado al compilar"
-    },
-    {
-     "left": "SSR",
-     "right": "HTML completo generado en cada petición"
-    },
-    {
-     "left": "CSR",
-     "right": "HTML casi vacío más scripts"
-    },
-    {
-     "left": "Hidratación",
-     "right": "HTML completo al que el JS añade interactividad"
-    }
+    {"left": "SSG", "right": "HTML completo generado al compilar"},
+    {"left": "SSR", "right": "HTML completo generado en cada petición"},
+    {"left": "CSR", "right": "HTML casi vacío más scripts"},
+    {"left": "Hidratación", "right": "HTML completo al que el JS añade interactividad"}
    ],
-   "explanation": "Lección 5.5.",
+   "explanation": "SSG y SSR entregan el contenido desde el principio; la hidratación añade interacción sobre ese HTML. Con CSR, quien no ejecuta JavaScript recibe una página casi vacía.",
    "concepts": [
     "renderizado-js"
    ],
@@ -166,32 +104,12 @@
    "label": "Identificación de errores",
    "prompt": "Las respuestas de unas preguntas frecuentes se cargan con una petición al pulsar cada pregunta. ¿Quién las ve?",
    "options": [
-    {
-     "id": "a",
-     "text": "Nadie que no haga clic: ni Google (no hace clic) ni los rastreadores sin JavaScript.",
-     "correct": true,
-     "why": "S098, S099."
-    },
-    {
-     "id": "b",
-     "text": "Solo Google.",
-     "correct": false,
-     "why": "Google no desencadena acciones de usuario."
-    },
-    {
-     "id": "c",
-     "text": "Todos los rastreadores.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Solo los fetchers de usuario.",
-     "correct": false,
-     "why": "No hay base."
-    }
+    {"id": "a", "text": "Nadie que no haga clic.", "correct": true},
+    {"id": "b", "text": "Solo Google.", "correct": false, "why": "No hace clic."},
+    {"id": "c", "text": "Todos los rastreadores.", "correct": false, "why": "La respuesta no está en el HTML."},
+    {"id": "d", "text": "Solo los fetchers de usuario.", "correct": false, "why": "Tampoco hacen clic."}
    ],
-   "explanation": "Contenido en el HTML; el acordeón solo muestra u oculta.",
+   "explanation": "Un acordeón puede ocultar visualmente un texto que ya está en el HTML, y eso funciona. El problema es pedirlo al servidor solo cuando alguien pulsa.",
    "concepts": [
     "renderizado-js"
    ],
@@ -206,32 +124,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué señales deberían estar en el HTML inicial? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Meta robots y canonical.",
-     "correct": true,
-     "why": "S099."
-    },
-    {
-     "id": "b",
-     "text": "Contenido principal y h1.",
-     "correct": true,
-     "why": "Para rastreadores sin JS."
-    },
-    {
-     "id": "c",
-     "text": "Enlaces `<a href>` a páginas importantes.",
-     "correct": true,
-     "why": "Descubrimiento."
-    },
-    {
-     "id": "d",
-     "text": "El código de seguimiento de analítica.",
-     "correct": false,
-     "why": "Irrelevante para rastreadores."
-    }
+    {"id": "a", "text": "Meta robots y canonical.", "correct": true, "why": "S099."},
+    {"id": "b", "text": "Contenido principal y h1.", "correct": true, "why": "Para rastreadores sin JS."},
+    {"id": "c", "text": "Enlaces `<a href>` a páginas importantes.", "correct": true, "why": "Descubrimiento."},
+    {"id": "d", "text": "El código de seguimiento de analítica.", "correct": false, "why": "Irrelevante para rastreadores."}
    ],
-   "explanation": "Comparador de la lección.",
+   "explanation": "Las tres primeras permiten entender e indexar la página sin ejecutar nada. El código de analítica no aporta información al rastreador.",
    "concepts": [
     "renderizado-js"
    ],
@@ -245,32 +143,12 @@
    "label": "Interpretación de datos",
    "prompt": "En los registros, solo Googlebot pide /api/productos/123; OAI-SearchBot solo pide la URL de la ficha. ¿Qué sugiere?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que OAI-SearchBot no ejecuta el JavaScript que hace esa llamada.",
-     "correct": true,
-     "why": "Indicio en registros."
-    },
-    {
-     "id": "b",
-     "text": "Que OAI-SearchBot está bloqueado.",
-     "correct": false,
-     "why": "Pide la ficha."
-    },
-    {
-     "id": "c",
-     "text": "Que la API está caída.",
-     "correct": false,
-     "why": "No hay base."
-    },
-    {
-     "id": "d",
-     "text": "Nada.",
-     "correct": false,
-     "why": "Es un indicio útil."
-    }
+    {"id": "a", "text": "Que OAI-SearchBot no ejecuta ese JavaScript.", "correct": true},
+    {"id": "b", "text": "Que OAI-SearchBot está bloqueado en la web.", "correct": false, "why": "Pide la ficha sin problemas."},
+    {"id": "c", "text": "Que la API de productos no funciona.", "correct": false, "why": "Googlebot la usa."},
+    {"id": "d", "text": "Nada que tenga interés para la auditoría.", "correct": false, "why": "Es un indicio útil."}
    ],
-   "explanation": "Diagnóstico con registros (5.10).",
+   "explanation": "La llamada a la API la hace el JavaScript de la ficha. Si solo Googlebot la realiza, los demás no están viendo los datos del producto.",
    "concepts": [
     "renderizado-js"
    ],

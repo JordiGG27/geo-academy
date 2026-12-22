@@ -806,7 +806,7 @@
 </aside>
 <h2 id="desarrollo-teorico">Desarrollo teórico</h2>
 <h3 id="entregable-4-auditoria-tecnica">Entregable 4: auditoría técnica</h3>
-<p>Por agente y por plantilla (18.3): robots.txt con su lógica de grupos (S086), cortafuegos y CDN, códigos de respuesta, HTML inicial frente a renderizado, indexación. Verifica en registros si los tienes; si no, la conclusión es riesgo, no confirmado.</p>
+<p>Por agente y por plantilla (18.3): robots.txt con su lógica de grupos (<a class="cite" href="../../../biblioteca/#S086" title="RFC 9309: Robots Exclusion Protocol">RFC 9309 (IETF, 2022)</a>), cortafuegos y CDN, códigos de respuesta, HTML inicial frente a renderizado, indexación. Verifica en registros si los tienes; si no, la conclusión es riesgo, no confirmado.</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -819,22 +819,22 @@
 <tr>
 <td>OAI-SearchBot</td>
 <td>ChatGPT</td>
-<td>Búsqueda (S002)</td>
+<td>Búsqueda (<a class="cite" href="../../../biblioteca/#S002" title="Overview of OpenAI Crawlers">OpenAI, crawlers</a>)</td>
 </tr>
 <tr>
 <td>PerplexityBot</td>
 <td>Perplexity</td>
-<td>Indexación para búsqueda (S006)</td>
+<td>Indexación para búsqueda (<a class="cite" href="../../../biblioteca/#S006" title="Perplexity Crawlers">Perplexity, crawlers</a>)</td>
 </tr>
 <tr>
 <td>Claude-SearchBot</td>
 <td>Claude</td>
-<td>Búsqueda (S003)</td>
+<td>Búsqueda (<a class="cite" href="../../../biblioteca/#S003" title="Robots.txt controls (ClaudeBot, Claude-User, Claude-SearchBot)">Anthropic, crawlers</a>)</td>
 </tr>
 <tr>
 <td>Googlebot</td>
 <td>Google, incluidas sus funciones de IA</td>
-<td>Rastreo e indexación (S004)</td>
+<td>Rastreo e indexación (<a class="cite" href="../../../biblioteca/#S004" title="Optimizing your website for generative AI features on Google Search">Google, IA generativa</a>)</td>
 </tr>
 </tbody>
 </table></div>
@@ -843,8 +843,8 @@
 <h3 id="entregable-6-estrategia-entidades">Entregable 6: estrategia de entidades</h3>
 <p>Entity Home (6.5), nombre y descripción canónicos, sameAs a perfiles verificables, coherencia de datos en perfiles y directorios, y lo que dicen los asistentes de la marca (precisión, 15.2).</p>
 <h3 id="entregable-7-propuesta-datos-estructurados">Entregable 7: propuesta de datos estructurados</h3>
-<p>Grafo con <code>@id</code> estables: Organization, sedes o delegaciones (LocalBusiness o un subtipo como HVACBusiness), Product u Offer si hay tienda, Article para guías. Solo lo que es visible en la página (S133); los datos estructurados no son requisito para las funciones de IA de Google (S004), pero ayudan a la coherencia de la entidad.</p>
-<figure class="diagram"><svg viewBox="0 0 780 179" role="img" aria-labelledby="m18c-t m18c-d" xmlns="http://www.w3.org/2000/svg">
+<p>Grafo con <code>@id</code> estables: Organization, sedes o delegaciones (LocalBusiness o un subtipo como HVACBusiness), Product u Offer si hay tienda, Article para guías. Solo lo que es visible en la página (<a class="cite" href="../../../biblioteca/#S133" title="General Structured Data Guidelines">Google: directrices generales de datos estructurados</a>); los datos estructurados no son requisito para las funciones de IA de Google (<a class="cite" href="../../../biblioteca/#S004" title="Optimizing your website for generative AI features on Google Search">Google, IA generativa</a>), pero ayudan a la coherencia de la entidad.</p>
+<figure class="diagram" tabindex="0" role="group" aria-label="Diagrama"><svg viewBox="0 0 780 179" role="img" aria-labelledby="m18c-t m18c-d" xmlns="http://www.w3.org/2000/svg">
 <title id="m18c-t">Barreras técnicas: configuración y comportamiento</title>
 <desc id="m18c-d">Tres columnas. Configuración: robots.txt por agente, reglas del cortafuegos y CDN, etiquetas de indexación. Comportamiento: peticiones verificadas en registros, códigos de respuesta, HTML inicial frente a renderizado. Conclusión: confirmado si configuración y comportamiento coinciden; riesgo si solo hay indicios; recomendación si no hay evidencia de efecto.</desc>
 <defs><marker id="m18c-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrowhead"/></marker></defs>
@@ -872,7 +872,7 @@
 <p class="callout-title">¿Bloquear GPTBot es un hallazgo de la auditoría técnica?</p>
 <details class="reveal reveal-respuesta">
 <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Ver respuesta razonada</span></summary>
-<p>Es una decisión de negocio, no un error: GPTBot se usa para entrenamiento y no afecta a la búsqueda de ChatGPT, que usa OAI-SearchBot (S002). Se registra para que el cliente decida con información, no como problema.</p>
+<p>Es una decisión de negocio, no un error: GPTBot se usa para entrenamiento y no afecta a la búsqueda de ChatGPT, que usa OAI-SearchBot (<a class="cite" href="../../../biblioteca/#S002" title="Overview of OpenAI Crawlers">OpenAI, crawlers</a>). Se registra para que el cliente decida con información, no como problema.</p>
 </details>
 </aside>
 <h2 id="explicacion-tecnica-avanzada">Explicación técnica avanzada</h2>
@@ -885,6 +885,53 @@
 </ul>
 <h3 id="hallazgo-registro">Del hallazgo al registro</h3>
 <p>Cada problema confirmado pasa al registro de hallazgos (18.6) con su evidencia; lo que no puedas confirmar va como riesgo u oportunidad.</p>
+<h3 id="diagnosticar-capas">Diagnosticar por capas</h3>
+<p>Cuando un agente no llega a una página, la causa puede estar en capas distintas. Compruébalas en este orden, porque un fallo en una capa oculta las siguientes:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Pregunta</th>
+<th>Prueba</th>
+<th>Si falla, clasifícalo como</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Política</td>
+<td>¿El grupo que aplica al agente permite la URL?</td>
+<td>robots.txt con la regla más específica (<a class="cite" href="../../../biblioteca/#S086" title="RFC 9309: Robots Exclusion Protocol">RFC 9309 (IETF, 2022)</a>)</td>
+<td>Confirmado</td>
+</tr>
+<tr>
+<td>Red</td>
+<td>¿El cortafuegos o la CDN responde 200 al agente real?</td>
+<td>Registros; una petición tuya con ese user-agent solo simula el nombre, no la IP</td>
+<td>Confirmado con registros; riesgo sin ellos</td>
+</tr>
+<tr>
+<td>Contenido</td>
+<td>¿El dato está en el HTML inicial?</td>
+<td>Comparación de HTML inicial y renderizado (5.5)</td>
+<td>Confirmado para ese dato</td>
+</tr>
+<tr>
+<td>Indexación</td>
+<td>¿La página puede mostrarse?</td>
+<td>Meta robots, canonical, inspección de URL</td>
+<td>Confirmado</td>
+</tr>
+<tr>
+<td>Selección</td>
+<td>¿El pasaje responde a la pregunta?</td>
+<td>Análisis semántico (entregable 5)</td>
+<td>Oportunidad</td>
+</tr>
+</tbody>
+</table></div>
+<p>La capa de red es la que más conclusiones falsas produce. Muchos cortafuegos deciden por la dirección IP: si pruebas desde tu ordenador con el user-agent de un bot, puedes recibir un bloqueo que el bot auténtico no sufre, o al revés.</p>
+<h3 id="escribir-cuando-puede-confirmar">Qué escribir cuando no se puede confirmar</h3>
+<p>Una redacción honesta separa lo observado de lo inferido: «robots.txt permite OAI-SearchBot. No tenemos registros, por lo que no sabemos si el cortafuegos lo bloquea. Acción: pedir 30 días de registros a Desarrollo. Hasta entonces figura como riesgo, sin prioridad de corrección». Esta ficha vale más que un «bloqueado» sin prueba.</p>
 <h2 id="diagramas-visualizaciones">Diagramas y visualizaciones</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
@@ -1005,12 +1052,12 @@ HVACBusiness Valencia: faltan ['openingHoursSpecification', 'url', 'geo']
 <aside class="callout callout-error">
 <p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
 <p><p class="callout-title">Concluir «bloqueado» sin mirar el grupo propio del agente</p></p>
-<p>Un grupo propio anula las reglas generales (S086).</p>
+<p>Un grupo propio anula las reglas generales (<a class="cite" href="../../../biblioteca/#S086" title="RFC 9309: Robots Exclusion Protocol">RFC 9309 (IETF, 2022)</a>).</p>
 </aside>
 <aside class="callout callout-error">
 <p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
 <p><p class="callout-title">Marcado con datos que no están en la página</p></p>
-<p>Incumple las directrices (S133) y genera incoherencias.</p>
+<p>Incumple las directrices (<a class="cite" href="../../../biblioteca/#S133" title="General Structured Data Guidelines">Google: directrices generales de datos estructurados</a>) y genera incoherencias.</p>
 </aside>
 <aside class="callout callout-error">
 <p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"></use></svg><span>Error habitual</span></p>
@@ -1023,11 +1070,24 @@ HVACBusiness Valencia: faltan ['openingHoursSpecification', 'url', 'geo']
 <p><p class="callout-title">«Cuanto más Schema, más citas»</p></p>
 <p>No hay evidencia; el marcado ayuda a la coherencia, no garantiza citación.</p>
 </aside>
+<h3 id="preguntas-frecuentes">Preguntas frecuentes</h3>
+<details class="reveal reveal-faq">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>¿Qué hago si el cliente no me da los registros del servidor?</span></summary>
+<p>Audita lo que se ve desde fuera (robots.txt, códigos de respuesta, HTML inicial) y clasifica los posibles bloqueos por cortafuegos como riesgo. Deja escrita la petición de registros como acción pendiente.</p>
+</details>
 <h2 id="ejercicio-practico">Ejercicio práctico</h2>
 <aside class="callout callout-ejercicio">
 <p class="callout-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pencil"></use></svg><span>Ejercicio</span></p>
 <p><p class="callout-title">Entregables 4 a 7</p></p>
 <p>Audita el acceso por agente de las URL clave, analiza las páginas de cada grupo de prompts, redacta el mapa de entidad y propone el grafo JSON-LD por plantilla. Pasa los problemas confirmados al registro de hallazgos.</p>
+<details class="reveal reveal-pista">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pista 1</span></summary>
+<p>Prueba cada URL clave con todos los agentes de búsqueda en el simulador y busca filas en las que solo falle uno.</p>
+</details>
+<details class="reveal reveal-pista">
+<summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-help"></use></svg><span>Pista 2</span></summary>
+<p>Antes de llamar «error» a algo, pregunta si puede ser una decisión del cliente, como limitar el entrenamiento.</p>
+</details>
 <details class="reveal reveal-solucion">
 <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"></use></svg><span>Solución razonada</span></summary>
 <p>Compara con la solución orientativa: PerplexityBot bloqueado (confirmado, prioridad alta), marcado de delegaciones incompleto (confirmado), nombre comercial antiguo en directorios (confirmado), precios solo en PDF (oportunidad). Revisa que cada hallazgo tenga evidencia y que no hayas convertido decisiones de negocio en errores.</p>
@@ -1129,10 +1189,10 @@ HVACBusiness Valencia: faltan ['openingHoursSpecification', 'url', 'geo']
 </article>
 <script type="application/json" id="page-terms">{"entity-home": {"def": "P\u00e1gina de referencia del sitio propio que define una entidad y desde la que se enlazan sus perfiles y fuentes.", "term": "Entity Home"}, "json-ld": {"def": "Formato basado en JSON para escribir datos enlazados; es el que Google recomienda en general para datos estructurados.", "term": "JSON-LD"}, "rastreador-ia": {"def": "Programa autom\u00e1tico de una empresa de IA que descarga p\u00e1ginas web para un fin concreto: indexarlas para su buscador o recoger datos de entrenamiento.", "term": "Rastreador de IA"}, "robots-txt": {"def": "Archivo de texto en la ra\u00edz de un host que indica a los rastreadores qu\u00e9 rutas pueden pedir.", "term": "robots.txt"}}</script>
 <script type="application/json" id="ia-context">{"block": "Aplicaci\u00f3n profesional", "concepts": ["robots.txt", "Rastreador de IA", "Entity Home", "JSON-LD"], "course": "GEO Academy", "lesson": "Lecci\u00f3n 20.3. Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "module": "M\u00f3dulo 20. Proyecto final", "objectives": ["Auditar el acceso de los agentes de b\u00fasqueda y de IA por agente y por plantilla.", "Analizar la estructura sem\u00e1ntica y los pasajes de las p\u00e1ginas clave.", "Definir la estrategia de entidad de la marca.", "Proponer datos estructurados v\u00e1lidos y coherentes con el contenido visible."]}</script>
-<script type="application/json" id="quiz-data">{"id": "l20-3", "questions": [{"concepts": ["robots-txt"], "explanation": "\u003cp\u003eFragmento.\u003c/p\u003e", "id": "q1", "kind": "data", "label": "Interpretaci\u00f3n de datos", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "options": [{"correct": true, "id": "a", "text": "PerplexityBot.", "why": "Grupo propio con Disallow: /."}, {"correct": false, "id": "b", "text": "Googlebot.", "why": "Permitido."}, {"correct": false, "id": "c", "text": "OAI-SearchBot.", "why": "Permitido."}, {"correct": false, "id": "d", "text": "Claude-SearchBot.", "why": "Permitido."}], "prompt": "\u003cp\u003eEn el fragmento, \u00bfqu\u00e9 agente no puede rastrear /delegaciones/valencia/?\u003c/p\u003e", "review": [{"term": "robots.txt", "url": "../../../glosario/#robots-txt"}], "type": "single"}, {"concepts": ["json-ld"], "explanation": "\u003cp\u003eFragmento.\u003c/p\u003e", "id": "q2", "kind": "data", "label": "Interpretaci\u00f3n de datos", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "options": [{"correct": true, "id": "a", "text": "openingHoursSpecification, url y geo.", "why": "Salida."}, {"correct": false, "id": "b", "text": "name y address.", "why": "Est\u00e1n."}, {"correct": false, "id": "c", "text": "telephone.", "why": "Est\u00e1."}, {"correct": false, "id": "d", "text": "Ninguna.", "why": "No."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 propiedades faltan en el marcado de la delegaci\u00f3n?\u003c/p\u003e", "review": [{"term": "JSON-LD", "url": "../../../glosario/#json-ld"}], "type": "single"}, {"concepts": ["rastreador-ia"], "explanation": "\u003cp\u003eS002.\u003c/p\u003e", "id": "q3", "label": "Verdadero o falso", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "options": [{"correct": false, "id": "v", "text": "Verdadero", "why": "No."}, {"correct": true, "id": "f", "text": "Falso", "why": "Correcto: la b\u00fasqueda usa OAI-SearchBot (S002)."}], "prompt": "\u003cp\u003eBloquear GPTBot impide aparecer en la b\u00fasqueda de ChatGPT.\u003c/p\u003e", "review": [{"term": "Rastreador de IA", "url": "../../../glosario/#rastreador-ia"}], "type": "truefalse"}, {"concepts": ["rastreador-ia"], "explanation": "\u003cp\u003eLecci\u00f3n 20.3.\u003c/p\u003e", "id": "q4", "label": "Asociaci\u00f3n de conceptos", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "pairs": [{"left": "OAI-SearchBot", "right": "ChatGPT"}, {"left": "PerplexityBot", "right": "Perplexity"}, {"left": "Claude-SearchBot", "right": "Claude"}], "prompt": "\u003cp\u003eAsocia cada agente con su plataforma.\u003c/p\u003e", "review": [{"term": "Rastreador de IA", "url": "../../../glosario/#rastreador-ia"}], "type": "match"}, {"concepts": ["json-ld"], "explanation": "\u003cp\u003eS133.\u003c/p\u003e", "id": "q5", "label": "Concepto", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "options": [{"correct": true, "id": "a", "text": "Deben representar el contenido visible de la p\u00e1gina.", "why": "S133."}, {"correct": false, "id": "b", "text": "Pueden incluir datos ocultos.", "why": "No."}, {"correct": false, "id": "c", "text": "Son obligatorios para las funciones de IA.", "why": "No (S004)."}, {"correct": false, "id": "d", "text": "Garantizan resultados enriquecidos.", "why": "No."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 dice Google sobre los datos estructurados?\u003c/p\u003e", "review": [{"term": "JSON-LD", "url": "../../../glosario/#json-ld"}], "type": "single"}, {"concepts": ["registro-acceso"], "explanation": "\u003cp\u003eLecci\u00f3n 20.3.\u003c/p\u003e", "id": "q6", "kind": "case", "label": "Caso pr\u00e1ctico", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "options": [{"correct": true, "id": "a", "text": "Como riesgo, no como hallazgo confirmado.", "why": "Lecci\u00f3n."}, {"correct": false, "id": "b", "text": "Confirmado.", "why": "Falta evidencia."}, {"correct": false, "id": "c", "text": "No se menciona.", "why": "Se registra."}, {"correct": false, "id": "d", "text": "Hip\u00f3tesis de contenido.", "why": "No."}], "prompt": "\u003cp\u003eSin registros del servidor, \u00bfc\u00f3mo clasificas un posible bloqueo por cortafuegos?\u003c/p\u003e", "review": [{"term": "Registro de acceso", "url": "../../../glosario/#registro-acceso"}], "type": "single"}, {"concepts": ["entity-home"], "explanation": "\u003cp\u003eLecci\u00f3n 20.3.\u003c/p\u003e", "id": "q7", "label": "Respuesta m\u00faltiple", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "options": [{"correct": true, "id": "a", "text": "Entity Home.", "why": "Lecci\u00f3n."}, {"correct": true, "id": "b", "text": "sameAs a perfiles verificables.", "why": "Lecci\u00f3n."}, {"correct": true, "id": "c", "text": "Coherencia en directorios.", "why": "Lecci\u00f3n."}, {"correct": false, "id": "d", "text": "Inventar premios para reforzar la entidad.", "why": "No."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 incluye la estrategia de entidades? Marca todas las correctas.\u003c/p\u003e", "review": [{"term": "Entity Home", "url": "../../../glosario/#entity-home"}], "type": "multiple"}, {"concepts": ["rastreador-ia"], "explanation": "\u003cp\u003eLecci\u00f3n 20.3.\u003c/p\u003e", "id": "q8", "kind": "error", "label": "Detecta el error", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "options": [{"correct": true, "id": "a", "text": "Trata una decisi\u00f3n de negocio como un error.", "why": "Lecci\u00f3n."}, {"correct": false, "id": "b", "text": "Nada.", "why": "S\u00ed."}, {"correct": false, "id": "c", "text": "Que deber\u00eda bloquear m\u00e1s.", "why": "No."}, {"correct": false, "id": "d", "text": "Que debe borrarlo.", "why": "No."}], "prompt": "\u003cp\u003eUn alumno marca como error que el cliente bloquee el entrenamiento. \u00bfQu\u00e9 falla?\u003c/p\u003e", "review": [{"term": "Rastreador de IA", "url": "../../../glosario/#rastreador-ia"}], "type": "single"}, {"concepts": ["robots-txt"], "explanation": "\u003cp\u003eLecci\u00f3n 20.3.\u003c/p\u003e", "id": "q9", "label": "Pregunta abierta", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "model": "\u003cp\u003eH01 \u00b7 T\u00e9cnico \u00b7 Confirmado. Problema: PerplexityBot no puede rastrear el sitio porque robots.txt tiene un grupo propio para ese agente con Disallow: /, y al tener grupo propio no aplica las reglas generales (RFC 9309). Evidencia: robots.txt analizado por agente y URL clave. Coherente con que la web propia apenas se cite en Perplexity. Impacto alto, confianza alta, esfuerzo bajo. Soluci\u00f3n: eliminar el grupo o limitarlo a las rutas privadas. Validaci\u00f3n: peticiones del agente en registros y citas de la web en la siguiente medici\u00f3n.\u003c/p\u003e", "prompt": "\u003cp\u003eEn 80\u2013120 palabras, redacta el hallazgo del bloqueo de PerplexityBot.\u003c/p\u003e", "review": [{"term": "robots.txt", "url": "../../../glosario/#robots-txt"}], "rubric": ["Problema y l\u00f3gica de grupos", "Evidencia", "Prioridad", "Soluci\u00f3n y validaci\u00f3n"], "type": "open"}], "title": "Evaluaci\u00f3n de la lecci\u00f3n 20.3"}</script>    <footer class="site-footer">
+<script type="application/json" id="quiz-data">{"id": "l20-3", "questions": [{"concepts": ["robots-txt"], "explanation": "\u003cp\u003ePerplexityBot tiene un grupo propio que proh\u00edbe todo el sitio. El resto conserva acceso a esa ruta, por lo que el problema afecta a una sola plataforma.\u003c/p\u003e", "id": "q1", "kind": "data", "label": "Interpretaci\u00f3n de datos", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "options": [{"correct": true, "id": "a", "text": "PerplexityBot."}, {"correct": false, "id": "b", "text": "Googlebot.", "why": "Ninguna regla se lo impide."}, {"correct": false, "id": "c", "text": "OAI-SearchBot.", "why": "Tiene permiso en esa ruta."}, {"correct": false, "id": "d", "text": "Claude-SearchBot.", "why": "Sigue el grupo general, que lo permite."}], "prompt": "\u003cp\u003eEn el fragmento, \u00bfqu\u00e9 agente no puede rastrear /delegaciones/valencia/?\u003c/p\u003e", "review": [{"term": "robots.txt", "url": "../../../glosario/#robots-txt"}], "type": "single"}, {"concepts": ["json-ld"], "explanation": "\u003cp\u003eHorario, URL y coordenadas ayudan a identificar cada delegaci\u00f3n. Google solo exige unas pocas para el resultado enriquecido; las dem\u00e1s son recomendables si el dato es real y visible.\u003c/p\u003e", "id": "q2", "kind": "data", "label": "Interpretaci\u00f3n de datos", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "options": [{"correct": true, "id": "a", "text": "openingHoursSpecification, url y geo."}, {"correct": false, "id": "b", "text": "name, address y telephone.", "why": "Son las que s\u00ed est\u00e1n."}, {"correct": false, "id": "c", "text": "logo, slogan y founder.", "why": "No son las que comprueba el fragmento."}, {"correct": false, "id": "d", "text": "Ninguna: el marcado est\u00e1 completo.", "why": "La comprobaci\u00f3n lista tres ausencias."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 propiedades faltan en el marcado de la delegaci\u00f3n?\u003c/p\u003e", "review": [{"term": "JSON-LD", "url": "../../../glosario/#json-ld"}], "type": "single"}, {"concepts": ["rastreador-ia"], "explanation": "\u003cp\u003eSon agentes distintos: GPTBot recoge datos para entrenamiento y OAI-SearchBot alimenta la b\u00fasqueda (\u003ca class=\"cite\" href=\"../../../biblioteca/#S002\" title=\"Overview of OpenAI Crawlers\"\u003eOpenAI, crawlers\u003c/a\u003e). Se puede bloquear el primero y permitir el segundo.\u003c/p\u003e", "id": "q3", "label": "Verdadero o falso", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "options": [{"correct": false, "id": "v", "text": "Verdadero", "why": "No."}, {"correct": true, "id": "f", "text": "Falso", "why": "Correcto: la b\u00fasqueda usa OAI-SearchBot (\u003ca class=\"cite\" href=\"../../../biblioteca/#S002\" title=\"Overview of OpenAI Crawlers\"\u003eOpenAI, crawlers\u003c/a\u003e)."}], "prompt": "\u003cp\u003eBloquear GPTBot impide aparecer en la b\u00fasqueda de ChatGPT.\u003c/p\u003e", "review": [{"term": "Rastreador de IA", "url": "../../../glosario/#rastreador-ia"}], "type": "truefalse"}, {"concepts": ["rastreador-ia"], "explanation": "\u003cp\u003eCada proveedor usa un agente propio para su b\u00fasqueda. Conocer la pareja permite traducir un bloqueo t\u00e9cnico en una consecuencia de negocio concreta.\u003c/p\u003e", "id": "q4", "label": "Asociaci\u00f3n de conceptos", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "pairs": [{"left": "OAI-SearchBot", "right": "ChatGPT"}, {"left": "PerplexityBot", "right": "Perplexity"}, {"left": "Claude-SearchBot", "right": "Claude"}], "prompt": "\u003cp\u003eAsocia cada agente con su plataforma.\u003c/p\u003e", "review": [{"term": "Rastreador de IA", "url": "../../../glosario/#rastreador-ia"}], "type": "match"}, {"concepts": ["json-ld"], "explanation": "\u003cp\u003eEl marcado describe la p\u00e1gina, no la ampl\u00eda. Aunque sea v\u00e1lido, Google decide si muestra o no un resultado enriquecido.\u003c/p\u003e", "id": "q5", "label": "Concepto", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "options": [{"correct": true, "id": "a", "text": "Deben representar el contenido visible."}, {"correct": false, "id": "b", "text": "Pueden incluir datos ocultos al usuario.", "why": "Lo proh\u00edben las directrices."}, {"correct": false, "id": "c", "text": "Son obligatorios para las funciones de IA.", "why": "No son necesarios."}, {"correct": false, "id": "d", "text": "Garantizan los resultados enriquecidos.", "why": "Solo dan elegibilidad."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 dice Google sobre los datos estructurados?\u003c/p\u003e", "review": [{"term": "JSON-LD", "url": "../../../glosario/#json-ld"}], "type": "single"}, {"concepts": ["registro-acceso"], "explanation": "\u003cp\u003eSin registros solo hay una sospecha. Anotarlo como riesgo mantiene la cuesti\u00f3n visible e indica qu\u00e9 dato falta para confirmarla o descartarla.\u003c/p\u003e", "id": "q6", "kind": "case", "label": "Caso pr\u00e1ctico", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "options": [{"correct": true, "id": "a", "text": "Como riesgo pendiente de comprobar."}, {"correct": false, "id": "b", "text": "Como hallazgo confirmado de alta prioridad.", "why": "Falta la prueba."}, {"correct": false, "id": "c", "text": "No se menciona, porque no hay datos.", "why": "Oculta una comprobaci\u00f3n necesaria."}, {"correct": false, "id": "d", "text": "Como hip\u00f3tesis de contenido editorial.", "why": "Es un asunto de acceso."}], "prompt": "\u003cp\u003eSin registros del servidor, \u00bfc\u00f3mo clasificas un posible bloqueo por cortafuegos?\u003c/p\u003e", "review": [{"term": "Registro de acceso", "url": "../../../glosario/#registro-acceso"}], "type": "single"}, {"concepts": ["entity-home"], "explanation": "\u003cp\u003eP\u00e1gina de referencia, enlaces a perfiles verificables y datos coherentes permiten identificar a la empresa sin ambig\u00fcedad. Inventar premios introduce informaci\u00f3n falsa que luego hay que corregir.\u003c/p\u003e", "id": "q7", "label": "Respuesta m\u00faltiple", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "options": [{"correct": true, "id": "a", "text": "Entity Home.", "why": "Lecci\u00f3n."}, {"correct": true, "id": "b", "text": "sameAs a perfiles verificables.", "why": "Lecci\u00f3n."}, {"correct": true, "id": "c", "text": "Coherencia en directorios.", "why": "Lecci\u00f3n."}, {"correct": false, "id": "d", "text": "Inventar premios para reforzar la entidad.", "why": "No."}], "prompt": "\u003cp\u003e\u00bfQu\u00e9 incluye la estrategia de entidades? Marca todas las correctas.\u003c/p\u003e", "review": [{"term": "Entity Home", "url": "../../../glosario/#entity-home"}], "type": "multiple"}, {"concepts": ["rastreador-ia"], "explanation": "\u003cp\u003eEl cliente puede no querer que su contenido entrene modelos y seguir apareciendo en b\u00fasqueda. La auditor\u00eda explica las consecuencias y respeta la decisi\u00f3n.\u003c/p\u003e", "id": "q8", "kind": "error", "label": "Detecta el error", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "options": [{"correct": true, "id": "a", "text": "Trata una decisi\u00f3n de negocio como un error."}, {"correct": false, "id": "b", "text": "Nada: bloquear el entrenamiento siempre es un fallo.", "why": "Es una opci\u00f3n leg\u00edtima."}, {"correct": false, "id": "c", "text": "Que deber\u00eda recomendar bloquear m\u00e1s agentes.", "why": "Depende de los objetivos del cliente."}, {"correct": false, "id": "d", "text": "Que debe borrar el archivo robots.txt entero.", "why": "Eliminar\u00eda controles \u00fatiles."}], "prompt": "\u003cp\u003eUn alumno marca como error que el cliente bloquee el entrenamiento. \u00bfQu\u00e9 falla?\u003c/p\u003e", "review": [{"term": "Rastreador de IA", "url": "../../../glosario/#rastreador-ia"}], "type": "single"}, {"concepts": ["robots-txt"], "explanation": "\u003cp\u003eLecci\u00f3n 20.3.\u003c/p\u003e", "id": "q9", "label": "Pregunta abierta", "lessonLinks": [{"available": true, "title": "20.3 Fase 2: auditor\u00eda t\u00e9cnica, an\u00e1lisis sem\u00e1ntico, entidades y datos estructurados", "url": "../../../modulos/m20-proyecto-final/20-3-fase-2-auditoria-tecnica-analisis/"}], "lessons": ["20.3"], "model": "\u003cp\u003eH01 \u00b7 T\u00e9cnico \u00b7 Confirmado. Problema: PerplexityBot no puede rastrear el sitio porque robots.txt tiene un grupo propio para ese agente con Disallow: /, y al tener grupo propio no aplica las reglas generales (RFC 9309). Evidencia: robots.txt analizado por agente y URL clave. Coherente con que la web propia apenas se cite en Perplexity. Impacto alto, confianza alta, esfuerzo bajo. Soluci\u00f3n: eliminar el grupo o limitarlo a las rutas privadas. Validaci\u00f3n: peticiones del agente en registros y citas de la web en la siguiente medici\u00f3n.\u003c/p\u003e", "prompt": "\u003cp\u003eEn 80\u2013120 palabras, redacta el hallazgo del bloqueo de PerplexityBot.\u003c/p\u003e", "review": [{"term": "robots.txt", "url": "../../../glosario/#robots-txt"}], "rubric": ["Problema y l\u00f3gica de grupos", "Evidencia", "Prioridad", "Soluci\u00f3n y validaci\u00f3n"], "type": "open"}], "title": "Evaluaci\u00f3n de la lecci\u00f3n 20.3"}</script>    <footer class="site-footer">
       <p><strong>GEO Academy</strong> · Formación profesional avanzada en Generative Engine Optimization.</p>
       <p>Formación abierta y gratuita. Sin cuentas, sin cookies, sin seguimiento: no se guarda ningún progreso ni resultado. <a href="../../../acerca/">Metodología, evidencia y privacidad</a>.</p>
-      <p class="muted">Versión 1.0.0. Las afirmaciones sobre plataformas indican su fecha de consulta y pueden quedar desactualizadas.</p>
+      <p class="muted">Versión 1.1.0. Las afirmaciones sobre plataformas indican su fecha de consulta y pueden quedar desactualizadas.</p>
     </footer>
   </main>
 <aside class="toc" aria-labelledby="toc-title">
@@ -1142,7 +1202,7 @@ HVACBusiness Valencia: faltan ['openingHoursSpecification', 'url', 'geo']
 <li><a href="#introduccion">Introducción</a>
     </li><li><a href="#desarrollo-teorico">Desarrollo teórico</a>
 <ol><li><a href="#entregable-4-auditoria-tecnica">Entregable 4: auditoría técnica</a></li><li><a href="#entregable-5-analisis-semantico">Entregable 5: análisis semántico</a></li><li><a href="#entregable-6-estrategia-entidades">Entregable 6: estrategia de entidades</a></li><li><a href="#entregable-7-propuesta-datos-estructurados">Entregable 7: propuesta de datos estructurados</a></li></ol>    </li><li><a href="#explicacion-tecnica-avanzada">Explicación técnica avanzada</a>
-<ol><li><a href="#comprobaciones-reproducibles">Comprobaciones reproducibles</a></li><li><a href="#hallazgo-registro">Del hallazgo al registro</a></li></ol>    </li><li><a href="#diagramas-visualizaciones">Diagramas y visualizaciones</a>
+<ol><li><a href="#comprobaciones-reproducibles">Comprobaciones reproducibles</a></li><li><a href="#hallazgo-registro">Del hallazgo al registro</a></li><li><a href="#diagnosticar-capas">Diagnosticar por capas</a></li><li><a href="#escribir-cuando-puede-confirmar">Qué escribir cuando no se puede confirmar</a></li></ol>    </li><li><a href="#diagramas-visualizaciones">Diagramas y visualizaciones</a>
     </li><li><a href="#ejemplos">Ejemplos</a>
     </li><li><a href="#aplicaciones-profesionales">Aplicaciones profesionales</a>
     </li><li><a href="#ejemplos-implementacion">Ejemplos de implementación</a>
@@ -1150,7 +1210,7 @@ HVACBusiness Valencia: faltan ['openingHoursSpecification', 'url', 'geo']
     </li><li><a href="#comparativas">Comparativas</a>
     </li><li><a href="#errores-habituales">Errores habituales</a>
     </li><li><a href="#mitos-afirmaciones-demostradas">Mitos y afirmaciones no demostradas</a>
-    </li><li><a href="#ejercicio-practico">Ejercicio práctico</a>
+<ol><li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li></ol>    </li><li><a href="#ejercicio-practico">Ejercicio práctico</a>
     </li><li><a href="#resumen">Resumen</a>
     </li>    <li><a href="#evaluacion">Preguntas de evaluación</a></li>
     <li><a href="#profundizar-ia">Profundizar con IA</a></li>

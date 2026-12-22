@@ -8,32 +8,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué muestra el informe de rendimiento en IA de Bing Webmaster Tools? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Total de citas.",
-     "correct": true,
-     "why": "S073."
-    },
-    {
-     "id": "b",
-     "text": "Consultas de grounding de muestra.",
-     "correct": true,
-     "why": "S073."
-    },
-    {
-     "id": "c",
-     "text": "Actividad de citas por URL.",
-     "correct": true,
-     "why": "S073."
-    },
-    {
-     "id": "d",
-     "text": "La posición de la página dentro de la respuesta.",
-     "correct": false,
-     "why": "No indica posición."
-    }
+    {"id": "a", "text": "Total de citas.", "correct": true, "why": "S073."},
+    {"id": "b", "text": "Consultas de grounding de muestra.", "correct": true, "why": "S073."},
+    {"id": "c", "text": "Actividad de citas por URL.", "correct": true, "why": "S073."},
+    {"id": "d", "text": "La posición de la página dentro de la respuesta.", "correct": false, "why": "No indica posición."}
    ],
-   "explanation": "Copilot, resúmenes de IA de Bing y socios seleccionados.",
+   "explanation": "Cubre Copilot, los resúmenes de Bing y algunos socios. La posición no se ofrece, y las consultas son una muestra, no la lista completa.",
    "concepts": [
     "citacion",
     "grounding"
@@ -48,32 +28,12 @@
    "label": "Interpretación de datos",
    "prompt": "Una consulta de grounding tuvo 200 citas en total y 24 de tu web. ¿Cuál es la cuota de citas?",
    "options": [
-    {
-     "id": "a",
-     "text": "12 %",
-     "correct": true,
-     "why": "24 / 200 = 0,12."
-    },
-    {
-     "id": "b",
-     "text": "24 %",
-     "correct": false,
-     "why": "Confunde citas con porcentaje."
-    },
-    {
-     "id": "c",
-     "text": "15 %",
-     "correct": false,
-     "why": "Es la del periodo anterior del ejercicio."
-    },
-    {
-     "id": "d",
-     "text": "8,3 %",
-     "correct": false,
-     "why": "Cálculo erróneo."
-    }
+    {"id": "a", "text": "12 %", "correct": true},
+    {"id": "b", "text": "24 %", "correct": false, "why": "Confunde citas con porcentaje."},
+    {"id": "c", "text": "15 %", "correct": false, "why": "Es la del periodo anterior del ejercicio."},
+    {"id": "d", "text": "8,3 %", "correct": false, "why": "Invierte la división."}
    ],
-   "explanation": "Métrica observacional, no un ranking (S087).",
+   "explanation": "24 / 200 = 0,12. Es una métrica descriptiva (S087): no es una posición ni explica por qué otras webs reciben el resto.",
    "concepts": [
     "citacion"
    ],
@@ -88,20 +48,10 @@
    "label": "Verdadero o falso",
    "prompt": "IndexNow garantiza que Bing indexe inmediatamente las URL enviadas.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: cada buscador decide según sus cuotas."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto (S076)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: cada buscador decide según sus cuotas."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Solo avisa de un cambio."}
    ],
-   "explanation": "Las respuestas 200 o 202 indican recepción, no indexación.",
+   "explanation": "Una respuesta 200 o 202 significa que han recibido el aviso. Rastrear e indexar sigue dependiendo de cada buscador.",
    "concepts": [
     "indexnow"
    ],
@@ -115,32 +65,12 @@
    "label": "Concepto",
    "prompt": "¿Qué buscador no participa en IndexNow según la web del protocolo?",
    "options": [
-    {
-     "id": "a",
-     "text": "Google",
-     "correct": true,
-     "why": "No figura entre los participantes."
-    },
-    {
-     "id": "b",
-     "text": "Bing",
-     "correct": false,
-     "why": "Participa."
-    },
-    {
-     "id": "c",
-     "text": "Yandex",
-     "correct": false,
-     "why": "Participa."
-    },
-    {
-     "id": "d",
-     "text": "Seznam.cz",
-     "correct": false,
-     "why": "Participa."
-    }
+    {"id": "a", "text": "Google", "correct": true},
+    {"id": "b", "text": "Bing", "correct": false, "why": "Participa."},
+    {"id": "c", "text": "Yandex", "correct": false, "why": "Participa."},
+    {"id": "d", "text": "Seznam.cz", "correct": false, "why": "Participa."}
    ],
-   "explanation": "Las notificaciones se comparten entre participantes.",
+   "explanation": "No figura entre los participantes, así que para Google siguen haciendo falta el sitemap y los enlaces. Los demás comparten entre sí los avisos.",
    "concepts": [
     "indexnow"
    ],
@@ -154,32 +84,12 @@
    "label": "Identificación de errores",
    "prompt": "¿Qué nivel de evidencia tiene la afirmación de Microsoft de que su grounding da servicio a «casi todos los grandes asistentes»?",
    "options": [
-    {
-     "id": "a",
-     "text": "D: afirmación corporativa sin datos verificables.",
-     "correct": true,
-     "why": "S081."
-    },
-    {
-     "id": "b",
-     "text": "A: está en un blog oficial.",
-     "correct": false,
-     "why": "Oficial no equivale a verificado cuando es una afirmación comercial sin datos."
-    },
-    {
-     "id": "c",
-     "text": "B",
-     "correct": false,
-     "why": "No hay medición independiente."
-    },
-    {
-     "id": "d",
-     "text": "C",
-     "correct": false,
-     "why": "No se deriva de un mecanismo documentado para cada asistente."
-    }
+    {"id": "a", "text": "D: es una afirmación sin datos verificables.", "correct": true},
+    {"id": "b", "text": "A: está publicada en un blog oficial.", "correct": false, "why": "Oficial no equivale a verificado cuando es una afirmación comercial sin datos."},
+    {"id": "c", "text": "B: la respaldan mediciones publicadas.", "correct": false, "why": "No hay medición independiente."},
+    {"id": "d", "text": "C: se deduce de un mecanismo conocido.", "correct": false, "why": "No se deriva de un mecanismo documentado para cada asistente."}
    ],
-   "explanation": "Lo documentado: Copilot, Bing y socios seleccionados; OpenAI menciona Bing como ejemplo.",
+   "explanation": "Que sea oficial no la prueba: es comercial y no lleva datos. Lo documentado es Copilot, Bing y algunos socios; OpenAI menciona Bing como ejemplo.",
    "concepts": [
     "grounding"
    ],
@@ -194,32 +104,12 @@
    "label": "Concepto",
    "prompt": "Según la crónica de SEJ sobre las directrices de Bing, ¿qué se trata como abuso?",
    "options": [
-    {
-     "id": "a",
-     "text": "La inyección de prompts y el lenguaje diseñado artificialmente para provocar citas.",
-     "correct": true,
-     "why": "S074."
-    },
-    {
-     "id": "b",
-     "text": "Usar nombres de entidades coherentes.",
-     "correct": false,
-     "why": "Es una recomendación."
-    },
-    {
-     "id": "c",
-     "text": "Centrar cada URL en un tema.",
-     "correct": false,
-     "why": "Es una recomendación."
-    },
-    {
-     "id": "d",
-     "text": "Usar IndexNow.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Inyectar prompts y forzar texto para ser citado.", "correct": true},
+    {"id": "b", "text": "Usar siempre el mismo nombre de entidad.", "correct": false, "why": "Es una buena práctica."},
+    {"id": "c", "text": "Dedicar cada URL a un solo tema.", "correct": false, "why": "Es una recomendación habitual."},
+    {"id": "d", "text": "Avisar de los cambios con IndexNow.", "correct": false, "why": "Es su propio protocolo."}
    ],
-   "explanation": "Las directrices mencionan el GEO y dicen que no garantiza citas.",
+   "explanation": "Las directrices mencionan el GEO y aclaran que no garantiza citas. La fuente es una crónica, así que conviene leer también el texto original.",
    "concepts": [
     "grounding"
    ],
@@ -233,18 +123,8 @@
    "label": "Verdadero o falso",
    "prompt": "La transición de NOARCHIVE y NOCACHE a controles de «AI Training» y «AI Grounding» debe verificarse en documentación oficial antes de aplicarla.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto: la fuente disponible es secundaria y muy reciente (nivel C)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "No: es información de diciembre de 2026 sin sintaxis oficial consultada."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto: la fuente disponible es secundaria y muy reciente (nivel C)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "No: es información de diciembre de 2026 sin sintaxis oficial consultada."}
    ],
    "explanation": "Fechas clave anunciadas: 1 de febrero y 1 de marzo de 2027.",
    "concepts": [
@@ -260,32 +140,12 @@
    "label": "Interpretación de datos",
    "prompt": "Tu web pasa de 18/120 citas a 24/200 en una consulta de grounding. ¿Qué conclusión es correcta?",
    "options": [
-    {
-     "id": "a",
-     "text": "Más citas absolutas y menos cuota: ambas lecturas son ciertas.",
-     "correct": true,
-     "why": "+33 % citas; cuota del 15 % al 12 %."
-    },
-    {
-     "id": "b",
-     "text": "Has perdido presencia.",
-     "correct": false,
-     "why": "Las citas absolutas suben."
-    },
-    {
-     "id": "c",
-     "text": "Has ganado cuota.",
-     "correct": false,
-     "why": "La cuota baja."
-    },
-    {
-     "id": "d",
-     "text": "No se puede calcular nada.",
-     "correct": false,
-     "why": "Sí se puede."
-    }
+    {"id": "a", "text": "Hay más citas y menos cuota.", "correct": true},
+    {"id": "b", "text": "Has perdido presencia.", "correct": false, "why": "Las citas absolutas suben."},
+    {"id": "c", "text": "Has ganado cuota en esa consulta.", "correct": false, "why": "Baja del 15 % al 12 %."},
+    {"id": "d", "text": "No se puede calcular nada con eso.", "correct": false, "why": "Hay datos de sobra."}
    ],
-   "explanation": "El denominador variable es una trampa frecuente.",
+   "explanation": "Las citas suben un 33 %, pero el total creció más. Contar solo una de las dos lecturas sería engañoso, así que se presentan juntas.",
    "concepts": [
     "citacion"
    ],

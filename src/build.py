@@ -18,6 +18,7 @@ from pathlib import Path
 
 import markdown
 import yaml
+from markupsafe import Markup
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from pygments.formatters import HtmlFormatter
 
@@ -28,6 +29,7 @@ STATIC = ROOT / "static"
 DIST = ROOT / "dist"
 
 WARNINGS: list[str] = []
+SIMS: list[dict] = json.loads((DATA / "simulators.json").read_text(encoding="utf-8"))
 
 
 def warn(msg: str) -> None:
@@ -149,12 +151,22 @@ EMBED_RE = re.compile(r"\{\{\s*(sim|svg|ia|quiz|widget)(?::([a-z0-9\-]+))?\s*\}\
 
 
 class Renderer:
-    def __init__(self, glossary: dict, root: str):
+    def __init__(self, glossary: dict, root: str, sources: dict | None = None):
         self.glossary = glossary
         self.root = root
+        self.sources = sources or {}
         self.used_terms: set[str] = set()
         self.sims: list[str] = []
         self.flags: set[str] = set()
+
+    def sim_note(self, sim_id: str) -> str:
+        """Leyenda con las fuentes que el simulador cita por su código."""
+        deps = next((x.get("deps", []) for x in SIMS if x["id"] == sim_id), [])
+        srcs = sim_sources([d for d in deps if not d.startswith("vendor/")] + [sim_id], self.sources)
+        if not srcs:
+            return ""
+        items = " · ".join(f'<code>{x["id"]}</code> <a href="{self.root}biblioteca/#{x["id"]}">{html.escape(x["short"])}</a>' for x in srcs)
+        return f'\n<p class="sim-sources">Fuentes citadas en el simulador: {items}.</p>\n'
 
     def terms(self, text: str) -> str:
         def rep(m):
@@ -172,13 +184,13 @@ class Renderer:
             kind, arg = m.group(1), m.group(2)
             if kind == "sim":
                 self.sims.append(arg)
-                return f'\n<div class="sim-mount" data-sim="{arg}"><p class="noscript-note">Este simulador necesita JavaScript.</p></div>\n'
+                return f'\n<div class="sim-mount" data-sim="{arg}"><p class="noscript-note">Este simulador necesita JavaScript.</p></div>\n' + self.sim_note(arg)
             if kind == "svg":
                 p = SRC / "content" / "diagrams" / f"{arg}.svg"
                 if not p.exists():
                     warn(f"Diagrama inexistente: {arg}")
                     return ""
-                return f'\n<figure class="diagram">{p.read_text(encoding="utf-8")}</figure>\n'
+                return f'\n<figure class="diagram" tabindex="0" role="group" aria-label="Diagrama">{p.read_text(encoding="utf-8")}</figure>\n'
             if kind == "widget":
                 p = SRC / "content" / "widgets" / f"{arg}.json"
                 if not p.exists():
@@ -216,6 +228,8 @@ class Renderer:
         out = out.replace("<pre>", '<pre tabindex="0">')
         # La CSP prohíbe estilos en línea: la alineación de columnas de las tablas Markdown pasa a clases.
         out = re.sub(r' style="text-align: (left|right|center);"', r' class="ta-\1"', out)
+        if self.sources:
+            out = link_cites(out, self.sources, self.root)
         return out, (getattr(mdp, "toc_tokens", []) if toc else [])
 
     def inline(self, text: str) -> str:
@@ -261,6 +275,49 @@ def wrap_code(h: str) -> str:
     h = re.sub(r'<div class="hl"><pre><span></span><code(?: class="language-([\w-]+)")?>', lambda m: f'<div class="hl" data-lang="{m.group(1) or ""}"><pre><code>', h)
     h = re.sub(r'<div class="hl" data-lang="([\w-]*)">(<pre><code>.*?</code></pre>)</div>', rep, h, flags=re.S)
     return h
+
+
+CITE_RE = re.compile(r"\bS\d{3}\b")
+TAG_SPLIT_RE = re.compile(r"(<script\b.*?</script>|<[^>]+>)", re.S)
+
+
+def link_cites(h: str, sources: dict, root: str) -> str:
+    """Convierte los códigos internos de fuente (S001) del texto en enlaces legibles a la biblioteca.
+    No toca atributos, código ni texto que ya está dentro de un enlace."""
+    out, skip = [], 0
+    for part in TAG_SPLIT_RE.split(h):
+        if part.startswith("<"):
+            if part.startswith("<script"):
+                out.append(part)
+                continue
+            m = re.match(r"<(/?)(a|code|pre|svg|summary|button)\b", part)
+            if m:
+                skip += -1 if m.group(1) else 1
+            out.append(part)
+            continue
+        if skip <= 0:
+            def rep(m):
+                src = sources.get(m.group(0))
+                if not src:
+                    warn(f"Fuente citada inexistente: {m.group(0)}")
+                    return m.group(0)
+                return (f'<a class="cite" href="{root}biblioteca/#{src["id"]}" '
+                        f'title="{html.escape(src["title"], quote=True)}">{html.escape(src["short"])}</a>')
+            part = CITE_RE.sub(rep, part)
+        out.append(part)
+    return "".join(out)
+
+
+def sim_sources(ids: list, sources: dict) -> list:
+    """Fuentes (S001…) citadas en los textos de los simuladores indicados, para enlazarlas junto a ellos."""
+    found: list[str] = []
+    for i in ids:
+        js = (STATIC / "assets" / "js" / "sim" / f"{i}.js").read_text(encoding="utf-8")
+        js = re.sub(r"/\*.*?\*/", "", js, flags=re.S)
+        for c in CITE_RE.findall(js):
+            if c in sources and c not in found:
+                found.append(c)
+    return [sources[c] for c in sorted(found)]
 
 
 def wrap_tables(h: str) -> str:
@@ -342,6 +399,7 @@ def main() -> int:
                       trim_blocks=True, lstrip_blocks=True)
     env.globals.update(fmt_minutes=fmt_minutes, hours=hours, icon=icon)
     env.filters["md"] = lambda t: t
+    env.filters["cites"] = lambda t, root: Markup(link_cites(html.escape(t or ""), s.sources, root))
     sprite = (STATIC / "assets" / "icons" / "sprite.svg").read_text(encoding="utf-8")
 
     # CSS de resaltado de código (claro + oscuro). Estilos elegidos por contraste ≥ 4,5:1 sobre el fondo de código
@@ -374,7 +432,7 @@ def main() -> int:
             continue
         fm = yaml.safe_load(fm_m.group(1))
         body = fm_m.group(2)
-        r = Renderer(s.glossary, rel_root(l["url"]))
+        r = Renderer(s.glossary, rel_root(l["url"]), s.sources)
         body_html, toc = r.md(body, toc=True)
         # comprobación de secciones obligatorias del cuerpo
         required = fm_required_sections()
@@ -393,12 +451,20 @@ def main() -> int:
             for x in e.get("fuentes", []):
                 if x not in s.sources:
                     warn(f"Fuente inexistente {x} en {l['code']}")
+            if e["nivel"] in ("A", "B") and not e.get("fuentes"):
+                warn(f"Lección {l['code']}: afirmación de nivel {e['nivel']} sin fuente: {e['afirmacion'][:60]}")
         srcs = []
         for x in fm.get("fuentes", []):
             if x in s.sources:
                 srcs.append(s.sources[x])
             else:
                 warn(f"Fuente inexistente {x} en {l['code']}")
+        undeclared = sorted((set(CITE_RE.findall(body)) | {x for e in fm.get("evidencia", []) for x in e.get("fuentes", [])}) - set(fm.get("fuentes", [])))
+        if undeclared:
+            warn(f"Lección {l['code']}: cita fuentes que no declara en 'fuentes': {undeclared}")
+        for block in ("::::pista", ":::pregunta"):
+            if block not in body:
+                warn(f"Lección {l['code']}: falta el bloque obligatorio {block}")
         concepts = [s.glossary[c] for c in fm.get("conceptos", []) if c in s.glossary]
         for c in fm.get("conceptos", []):
             r.used_terms.add(c)
@@ -433,7 +499,7 @@ def main() -> int:
     render("", "home.html", s.site["name"], "home", search={"t": "Inicio", "k": "Página", "x": s.site["subtitle"]})
     render("programa/", "program.html", "Programa formativo", "program", search={"t": "Programa formativo", "k": "Página", "x": "programa horas módulos lecciones itinerario"})
     gl_sorted = sorted(s.glossary.values(), key=lambda g: unicodedata.normalize("NFKD", g["term"].lower()))
-    rg = Renderer(s.glossary, rel_root("glosario/"))
+    rg = Renderer(s.glossary, rel_root("glosario/"), s.sources)
     gl_view = []
     for g in gl_sorted:
         gl_view.append({**g, "simple_h": rg.inline(g["simple"]), "technical_h": rg.md(g["technical"])[0],
@@ -453,13 +519,13 @@ def main() -> int:
            search={"t": "Simuladores", "k": "Página", "x": " ".join(x["title"] + " " + x["summary"] for x in s.sims.values())})
     for sim in s.sims.values():
         if sim.get("available"):
-            rs = Renderer(s.glossary, rel_root(f"simuladores/{sim['id']}/"))
+            rs = Renderer(s.glossary, rel_root(f"simuladores/{sim['id']}/"), s.sources)
             intro_h = rs.md(sim.get("intro", ""))[0]
-            render(f"simuladores/{sim['id']}/", "simulator.html", sim["title"], "simulators", sim=sim, intro=intro_h,
+            render(f"simuladores/{sim['id']}/", "simulator.html", sim["title"], "simulators", sim=sim, intro=intro_h, sim_note=rs.sim_note(sim["id"]),
                    lessons_l=[x for x in s.lessons if x["code"] in sim.get("lessons", [])],
                    search={"t": sim["title"], "k": "Simulador", "x": sim["summary"]})
     for ex in s.exams.values():
-        rx = Renderer(s.glossary, rel_root(ex["url"]))
+        rx = Renderer(s.glossary, rel_root(ex["url"]), s.sources)
         quiz = load_quiz_data(json.loads(json.dumps(ex)), rx, s)
         mod = next((m for m in s.modules if m.get("exam") is ex), None)
         blk = next((b for b in s.blocks if b.get("exam") is ex), None)
@@ -506,8 +572,26 @@ def load_quiz(qid: str, r: Renderer, s: Site) -> dict | None:
     return load_quiz_data(json.loads(p.read_text(encoding="utf-8")), r, s)
 
 
+MIN_EXPLANATION_WORDS = 12
+
+
+def check_question(quiz_id: str, item: dict) -> None:
+    """Avisa de preguntas sin explicación suficiente o con la respuesta correcta delatada por su longitud."""
+    if item["type"] == "open":
+        return
+    where = f"Pregunta {quiz_id}/{item['id']}"
+    if len(item.get("explanation", "").split()) < MIN_EXPLANATION_WORDS:
+        warn(f"{where}: explicación de menos de {MIN_EXPLANATION_WORDS} palabras")
+    if item["type"] == "single":
+        right = max(len(o["text"]) for o in item["options"] if o.get("correct"))
+        wrong = max(len(o["text"]) for o in item["options"] if not o.get("correct"))
+        if right > 1.25 * wrong + 6:
+            warn(f"{where}: la opción correcta destaca por su longitud ({right} frente a {wrong} caracteres)")
+
+
 def load_quiz_data(q: dict, r: Renderer, s: Site) -> dict:
     for item in q["questions"]:
+        check_question(q["id"], item)
         for c in item.get("concepts", []):
             if c not in s.glossary:
                 warn(f"Concepto sin glosario en pregunta {q['id']}/{item['id']}: {c}")

@@ -11,32 +11,12 @@
    "label": "Concepto",
    "prompt": "¿Qué agente debe permitirse para poder aparecer en ChatGPT search?",
    "options": [
-    {
-     "id": "a",
-     "text": "OAI-SearchBot",
-     "correct": true,
-     "why": "S002."
-    },
-    {
-     "id": "b",
-     "text": "GPTBot",
-     "correct": false,
-     "why": "Entrenamiento."
-    },
-    {
-     "id": "c",
-     "text": "ChatGPT-User",
-     "correct": false,
-     "why": "Visitas de usuario; no decide la búsqueda."
-    },
-    {
-     "id": "d",
-     "text": "Google-Extended",
-     "correct": false,
-     "why": "Es de Google."
-    }
+    {"id": "a", "text": "OAI-SearchBot", "correct": true},
+    {"id": "b", "text": "GPTBot", "correct": false, "why": "Es el de entrenamiento."},
+    {"id": "c", "text": "ChatGPT-User", "correct": false, "why": "Visitas de usuario; no decide la búsqueda."},
+    {"id": "d", "text": "Google-Extended", "correct": false, "why": "Es de Google."}
    ],
-   "explanation": "Cada función, su agente.",
+   "explanation": "OpenAI separa sus agentes por función. Además de permitirlo en robots.txt hay que comprobar que la CDN no lo rechaza.",
    "concepts": [
     "rastreador-ia"
    ],
@@ -50,32 +30,12 @@
    "label": "Caso práctico",
    "prompt": "¿Qué control saca un sitio de AI Overviews y AI Mode sin afectar al resto de la Búsqueda?",
    "options": [
-    {
-     "id": "a",
-     "text": "El control de IA generativa de Search Console",
-     "correct": true,
-     "why": "S030."
-    },
-    {
-     "id": "b",
-     "text": "Google-Extended",
-     "correct": false,
-     "why": "No afecta a la Búsqueda."
-    },
-    {
-     "id": "c",
-     "text": "noindex",
-     "correct": false,
-     "why": "Saca de Google."
-    },
-    {
-     "id": "d",
-     "text": "Bloquear Googlebot",
-     "correct": false,
-     "why": "Saca de la Búsqueda."
-    }
+    {"id": "a", "text": "El control de IA generativa de Search Console", "correct": true},
+    {"id": "b", "text": "El token Google-Extended en robots.txt", "correct": false, "why": "No afecta a la Búsqueda."},
+    {"id": "c", "text": "La etiqueta noindex en todas las páginas", "correct": false, "why": "Las saca de Google."},
+    {"id": "d", "text": "Un bloqueo de Googlebot en robots.txt", "correct": false, "why": "Afecta a toda la Búsqueda."}
    ],
-   "explanation": "Desplegado a todos los sitios el 31 de agosto de 2026.",
+   "explanation": "Está disponible para todos los sitios desde el 31 de agosto de 2026. Se pierde la presencia en esas funciones, no en los resultados clásicos.",
    "concepts": [
     "ai-overviews"
    ],
@@ -90,20 +50,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Relaciona cada agente de usuario con su tratamiento documentado de robots.txt.",
    "pairs": [
-    {
-     "left": "ChatGPT-User",
-     "right": "Puede no aplicarse"
-    },
-    {
-     "left": "Claude-User",
-     "right": "Lo respeta"
-    },
-    {
-     "left": "Perplexity-User",
-     "right": "Generalmente lo ignora"
-    }
+    {"left": "ChatGPT-User", "right": "Puede no aplicarse"},
+    {"left": "Claude-User", "right": "Lo respeta"},
+    {"left": "Perplexity-User", "right": "Generalmente lo ignora"}
    ],
-   "explanation": "S002, S003, S006.",
+   "explanation": "Los tres actúan porque una persona lo pide, y aun así cada proveedor decide distinto. No se puede dar por hecho que todos se comporten igual.",
    "concepts": [
     "fetcher-usuario"
    ],
@@ -119,20 +70,10 @@
    "label": "Verdadero o falso",
    "prompt": "Google-Extended gestiona el uso del contenido para entrenar Gemini y para grounding en productos de IA de Google fuera de la Búsqueda.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto (S005)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "No: es lo que dice Google."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto (S005)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Es lo que indica Google."}
    ],
-   "explanation": "No afecta a la Búsqueda.",
+   "explanation": "No cambia nada en la Búsqueda ni en AI Overviews, que tienen su propio control. Tampoco es un rastreador: es una señal en robots.txt.",
    "concepts": [
     "google-extended"
    ],
@@ -147,32 +88,12 @@
    "label": "Concepto",
    "prompt": "¿Qué mide el informe de IA generativa de Search Console?",
    "options": [
-    {
-     "id": "a",
-     "text": "Impresiones, clics y CTR en AI Overviews y AI Mode, por página, país, fecha y dispositivo.",
-     "correct": true,
-     "why": "S068."
-    },
-    {
-     "id": "b",
-     "text": "Citas y consultas de grounding.",
-     "correct": false,
-     "why": "Es Bing Webmaster Tools."
-    },
-    {
-     "id": "c",
-     "text": "La posición en la respuesta.",
-     "correct": false,
-     "why": "No hay posición."
-    },
-    {
-     "id": "d",
-     "text": "Datos de la app de Gemini.",
-     "correct": false,
-     "why": "La excluye."
-    }
+    {"id": "a", "text": "Impresiones, clics y CTR en funciones de IA.", "correct": true},
+    {"id": "b", "text": "Citas y consultas usadas para el grounding.", "correct": false, "why": "Es Bing Webmaster Tools."},
+    {"id": "c", "text": "La posición dentro de la respuesta.", "correct": false, "why": "No la ofrece."},
+    {"id": "d", "text": "Los datos de uso de la app de Gemini.", "correct": false, "why": "No los incluye."}
    ],
-   "explanation": "Leer reglas de recuento.",
+   "explanation": "Cubre AI Overviews y AI Mode, por página, país, fecha y dispositivo. No dice qué frase se usó ni por qué se eligió la página.",
    "concepts": [
     "ai-overviews"
    ],
@@ -186,32 +107,12 @@
    "label": "Concepto",
    "prompt": "¿Qué mide la cuota de citas de Bing Webmaster Tools?",
    "options": [
-    {
-     "id": "a",
-     "text": "El porcentaje de citas del sitio sobre todas las citas mostradas para la misma consulta de grounding.",
-     "correct": true,
-     "why": "S087."
-    },
-    {
-     "id": "b",
-     "text": "La cuota de mercado de Bing.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "El tráfico desde Copilot.",
-     "correct": false,
-     "why": "No mide clics."
-    },
-    {
-     "id": "d",
-     "text": "La posición media.",
-     "correct": false,
-     "why": "No hay posición."
-    }
+    {"id": "a", "text": "Tu parte de las citas en una consulta.", "correct": true},
+    {"id": "b", "text": "La cuota de mercado del buscador Bing.", "correct": false, "why": "Es otra métrica."},
+    {"id": "c", "text": "El tráfico que llega desde Copilot.", "correct": false, "why": "Son visitas, no citas."},
+    {"id": "d", "text": "La posición media en los resultados.", "correct": false, "why": "No es una posición."}
    ],
-   "explanation": "Métrica observacional, no ranking.",
+   "explanation": "Son tus citas divididas entre todas las mostradas para esa misma consulta de grounding. Puede bajar aunque tus citas suban, si el total crece más.",
    "concepts": [
     "citacion"
    ],
@@ -225,32 +126,12 @@
    "label": "Interpretación de datos",
    "prompt": "Una marca aparece en 5 de 20 ejecuciones en una plataforma. ¿Qué intervalo de Wilson al 95 % corresponde, aproximadamente?",
    "options": [
-    {
-     "id": "a",
-     "text": "11 %–47 %",
-     "correct": true,
-     "why": "Calculado en la lección 4.9."
-    },
-    {
-     "id": "b",
-     "text": "20 %–30 %",
-     "correct": false,
-     "why": "Demasiado estrecho."
-    },
-    {
-     "id": "c",
-     "text": "25 %–25 %",
-     "correct": false,
-     "why": "Ignora la incertidumbre."
-    },
-    {
-     "id": "d",
-     "text": "48 %–85 %",
-     "correct": false,
-     "why": "Es el de 14/20."
-    }
+    {"id": "a", "text": "11 %–47 %", "correct": true},
+    {"id": "b", "text": "20 %–30 %", "correct": false, "why": "Demasiado estrecho."},
+    {"id": "c", "text": "25 %–25 %", "correct": false, "why": "Ignora la incertidumbre."},
+    {"id": "d", "text": "48 %–85 %", "correct": false, "why": "Es el de 14/20."}
    ],
-   "explanation": "Con 20 ejecuciones los márgenes rondan ±20 puntos.",
+   "explanation": "La tasa observada es 25 %. Con 20 ejecuciones, los márgenes rondan los 20 puntos, así que no se puede distinguir de una marca con 9 de 20.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -265,32 +146,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué afirmaciones son de nivel A? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Bloquear OAI-SearchBot excluye de las respuestas de ChatGPT search.",
-     "correct": true,
-     "why": "S002."
-    },
-    {
-     "id": "b",
-     "text": "nosnippet impide el uso como entrada directa de AI Overviews.",
-     "correct": true,
-     "why": "S083."
-    },
-    {
-     "id": "c",
-     "text": "El grounding de Microsoft sirve a casi todos los asistentes.",
-     "correct": false,
-     "why": "D (S081)."
-    },
-    {
-     "id": "d",
-     "text": "Los bots de Anthropic respetan robots.txt.",
-     "correct": true,
-     "why": "S003."
-    }
+    {"id": "a", "text": "Bloquear OAI-SearchBot excluye de las respuestas de ChatGPT search.", "correct": true, "why": "S002."},
+    {"id": "b", "text": "nosnippet impide el uso como entrada directa de AI Overviews.", "correct": true, "why": "S083."},
+    {"id": "c", "text": "El grounding de Microsoft sirve a casi todos los asistentes.", "correct": false, "why": "D (S081)."},
+    {"id": "d", "text": "Los bots de Anthropic respetan robots.txt.", "correct": true, "why": "S003."}
    ],
-   "explanation": "Distinguir documentación de afirmación corporativa.",
+   "explanation": "Tres están en la documentación de cada proveedor. La cuarta es una afirmación comercial de Microsoft sin datos que permitan comprobarla.",
    "concepts": [
     "rastreador-ia"
    ],
@@ -307,32 +168,12 @@
    "label": "Identificación de errores",
    "prompt": "La acusación de Cloudflare contra Perplexity (2025) debe presentarse como…",
    "options": [
-    {
-     "id": "a",
-     "text": "Una disputa entre partes interesadas, con ambas versiones y nivel C.",
-     "correct": true,
-     "why": "S071, S072."
-    },
-    {
-     "id": "b",
-     "text": "Un hecho probado.",
-     "correct": false,
-     "why": "No hay verificación independiente."
-    },
-    {
-     "id": "c",
-     "text": "Un bulo.",
-     "correct": false,
-     "why": "La acusación existe."
-    },
-    {
-     "id": "d",
-     "text": "Documentación oficial de Perplexity.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Una disputa sin verificar, con ambas versiones.", "correct": true},
+    {"id": "b", "text": "Un hecho probado por varios expertos.", "correct": false, "why": "No hay verificación independiente."},
+    {"id": "c", "text": "Un bulo que no merece mencionarse.", "correct": false, "why": "La acusación existe."},
+    {"id": "d", "text": "Documentación oficial de Perplexity.", "correct": false, "why": "Perplexity la niega."}
    ],
-   "explanation": "Neutralidad y nivel de evidencia.",
+   "explanation": "Es de nivel C. Al citarla se nombra a las dos partes y se dice qué interés tiene cada una, sin tomar partido.",
    "concepts": [
     "rastreador-ia"
    ],
@@ -347,20 +188,10 @@
    "label": "Verdadero o falso",
    "prompt": "IndexNow comparte las URL enviadas entre los buscadores participantes, entre los que no está Google.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto (S076)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "No: Google no figura."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto (S076)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Google no figura."}
    ],
-   "explanation": "No garantiza indexación.",
+   "explanation": "Avisas a uno y se comparte con los demás. Para Google siguen siendo necesarios el sitemap y los enlaces internos.",
    "concepts": [
     "indexnow"
    ],
@@ -374,32 +205,12 @@
    "label": "Concepto",
    "prompt": "En la API de Claude con búsqueda web, ¿qué es cierto?",
    "options": [
-    {
-     "id": "a",
-     "text": "Claude decide cuándo buscar, puede buscar varias veces y las citas incluyen el texto citado.",
-     "correct": true,
-     "why": "S085."
-    },
-    {
-     "id": "b",
-     "text": "Siempre busca exactamente una vez.",
-     "correct": false,
-     "why": "Puede repetir."
-    },
-    {
-     "id": "c",
-     "text": "Las citas son opcionales.",
-     "correct": false,
-     "why": "Siempre activadas."
-    },
-    {
-     "id": "d",
-     "text": "Usa el índice de Google.",
-     "correct": false,
-     "why": "No documentado."
-    }
+    {"id": "a", "text": "Claude decide cuándo buscar y cita el texto.", "correct": true},
+    {"id": "b", "text": "Busca exactamente una vez por petición.", "correct": false, "why": "Puede buscar varias."},
+    {"id": "c", "text": "Las citas son opcionales y se desactivan.", "correct": false, "why": "Están siempre activas."},
+    {"id": "d", "text": "Usa por contrato el índice de Google.", "correct": false, "why": "No está documentado."}
    ],
-   "explanation": "Comportamiento agéntico.",
+   "explanation": "Puede hacer varias búsquedas, con un máximo que fija quien programa. Las citas incluyen el fragmento usado, lo que facilita revisarlas.",
    "concepts": [
     "agentic-rag"
    ],
@@ -413,32 +224,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Qué conclusión metodológica deja el estudio de SparkToro y Gumshoe (2026)?",
    "options": [
-    {
-     "id": "a",
-     "text": "Medir tasas de aparición con repeticiones, no posiciones ni pantallazos.",
-     "correct": true,
-     "why": "Listas casi nunca repetidas; tasa más estable."
-    },
-    {
-     "id": "b",
-     "text": "Los asistentes siempre devuelven la misma lista.",
-     "correct": false,
-     "why": "Menos de 1 entre 100."
-    },
-    {
-     "id": "c",
-     "text": "La posición es la mejor métrica.",
-     "correct": false,
-     "why": "Es la más inestable."
-    },
-    {
-     "id": "d",
-     "text": "Basta con una ejecución por plataforma.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Hay que medir tasas con muchas repeticiones.", "correct": true},
+    {"id": "b", "text": "Los asistentes siempre devuelven la misma lista.", "correct": false, "why": "Menos de 1 entre 100."},
+    {"id": "c", "text": "La posición es la mejor métrica.", "correct": false, "why": "Es la más inestable."},
+    {"id": "d", "text": "Basta con una ejecución por plataforma.", "correct": false, "why": "Una lista casi nunca se repite."}
    ],
-   "explanation": "Sin revisión por pares; condiciones no controladas.",
+   "explanation": "Las listas cambiaban casi siempre, pero la frecuencia de aparición era más estable. Es un estudio sin revisión por pares y con condiciones poco controladas.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -459,7 +250,7 @@
     "Medición para editores (solo algunos)",
     "Criterios de selección de fuentes"
    ],
-   "explanation": "La selección es lo menos visible.",
+   "explanation": "Cuanto más cerca del editor, más se documenta. La selección, que es lo que más interesa al GEO, es lo que menos se publica.",
    "concepts": [
     "motor-generativo"
    ],
@@ -474,32 +265,12 @@
    "label": "Caso práctico",
    "prompt": "Un cliente B2B pregunta si debe seguir Grok, Le Chat y DeepSeek. ¿Qué haces primero?",
    "options": [
-    {
-     "id": "a",
-     "text": "Aplicar los criterios de priorización (audiencia, tráfico, búsqueda, documentación, coste) con datos del cliente.",
-     "correct": true,
-     "why": "Lección 4.8."
-    },
-    {
-     "id": "b",
-     "text": "Seguir todas con la misma intensidad.",
-     "correct": false,
-     "why": "Dispersa recursos."
-    },
-    {
-     "id": "c",
-     "text": "Descartarlas por ser minoritarias.",
-     "correct": false,
-     "why": "Depende de la audiencia."
-    },
-    {
-     "id": "d",
-     "text": "Copiar fichas de terceros.",
-     "correct": false,
-     "why": "No son verificables."
-    }
+    {"id": "a", "text": "Priorizar con criterios y datos del cliente.", "correct": true},
+    {"id": "b", "text": "Seguirlas todas con la misma intensidad.", "correct": false, "why": "Dispersa el trabajo."},
+    {"id": "c", "text": "Descartarlas por ser minoritarias.", "correct": false, "why": "Depende de la audiencia."},
+    {"id": "d", "text": "Copiar las fichas que publican otros.", "correct": false, "why": "No son verificables."}
    ],
-   "explanation": "Decisión explícita y documentada.",
+   "explanation": "Audiencia, tráfico, si busca y cita, documentación y coste. Puede que una sea importante para su sector aunque tenga poca cuota general.",
    "concepts": [
     "motor-generativo"
    ],

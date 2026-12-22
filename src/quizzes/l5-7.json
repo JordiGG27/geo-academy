@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué ocurre si la página A anota hreflang a B, pero B no anota a A?",
    "options": [
-    {
-     "id": "a",
-     "text": "Google ignora esa relación.",
-     "correct": true,
-     "why": "S101: sin retorno, se ignoran."
-    },
-    {
-     "id": "b",
-     "text": "Google la acepta solo en un sentido.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "B se desindexa.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Nada.",
-     "correct": false,
-     "why": "Sí tiene efecto."
-    }
+    {"id": "a", "text": "Google ignora esa relación.", "correct": true},
+    {"id": "b", "text": "Google la acepta en un solo sentido.", "correct": false, "why": "Exige reciprocidad."},
+    {"id": "c", "text": "La página B desaparece del índice.", "correct": false, "why": "No la desindexa."},
+    {"id": "d", "text": "No ocurre nada: funciona igual.", "correct": false, "why": "Se pierde la relación."}
    ],
-   "explanation": "Retorno obligatorio.",
+   "explanation": "Las anotaciones tienen que confirmarse mutuamente (S101). Suele fallar cuando una versión se publica después o usa otra plantilla.",
    "concepts": [
     "hreflang"
    ],
@@ -47,32 +27,12 @@
    "label": "Identificación de errores",
    "prompt": "¿Qué código usarías para inglés del Reino Unido?",
    "options": [
-    {
-     "id": "a",
-     "text": "en-GB",
-     "correct": true,
-     "why": "ISO 3166-1 alfa-2."
-    },
-    {
-     "id": "b",
-     "text": "en-UK",
-     "correct": false,
-     "why": "UK es un código reservado que Google ignora."
-    },
-    {
-     "id": "c",
-     "text": "uk-EN",
-     "correct": false,
-     "why": "Orden y códigos incorrectos."
-    },
-    {
-     "id": "d",
-     "text": "GB",
-     "correct": false,
-     "why": "No se puede indicar solo el país."
-    }
+    {"id": "a", "text": "en-GB", "correct": true, "why": "ISO 3166-1 alfa-2."},
+    {"id": "b", "text": "en-UK", "correct": false, "why": "UK es un código reservado que Google ignora."},
+    {"id": "c", "text": "uk-EN", "correct": false, "why": "Orden y códigos incorrectos."},
+    {"id": "d", "text": "GB", "correct": false, "why": "No se puede indicar solo el país."}
    ],
-   "explanation": "S101.",
+   "explanation": "Primero el idioma (ISO 639-1) y después la región (ISO 3166-1). El código del Reino Unido es GB, y una región sola no es válida (S101).",
    "concepts": [
     "hreflang"
    ],
@@ -87,20 +47,10 @@
    "label": "Verdadero o falso",
    "prompt": "Google usa hreflang para detectar el idioma del texto de una página.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: usa sus algoritmos; hreflang relaciona versiones."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto (S101)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: usa sus algoritmos; hreflang relaciona versiones."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto (S101)."}
    ],
-   "explanation": "Tampoco usa el atributo lang para eso.",
+   "explanation": "Google detecta el idioma analizando el texto. Hreflang solo indica qué páginas son versiones equivalentes para otros idiomas o regiones.",
    "concepts": [
     "hreflang"
    ],
@@ -114,32 +64,12 @@
    "label": "Identificación de errores",
    "prompt": "En un clúster hreflang, la versión francesa declara canonical a la española. ¿Qué pasa?",
    "options": [
-    {
-     "id": "a",
-     "text": "Rompe la coherencia: cada versión debe ser canónica de sí misma.",
-     "correct": true,
-     "why": "S094."
-    },
-    {
-     "id": "b",
-     "text": "Es lo recomendado.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Mejora la autoridad.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Solo afecta a Bing.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Rompe el grupo: cada una debe apuntarse a sí misma.", "correct": true},
+    {"id": "b", "text": "Es lo que recomienda Google para traducciones.", "correct": false, "why": "Recomienda lo contrario."},
+    {"id": "c", "text": "Suma la autoridad de las dos versiones.", "correct": false, "why": "La francesa puede dejar de mostrarse."},
+    {"id": "d", "text": "Solo tiene efecto en los resultados de Bing.", "correct": false, "why": "Afecta a Google."}
    ],
-   "explanation": "Canonical en el mismo idioma.",
+   "explanation": "Dice que la francesa es una copia de la española, y a la vez que es su versión en otro idioma. Las dos señales se contradicen.",
    "concepts": [
     "hreflang",
     "canonical"
@@ -155,32 +85,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué métodos de hreflang acepta Google como equivalentes? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Elementos link en el head",
-     "correct": true,
-     "why": "S101."
-    },
-    {
-     "id": "b",
-     "text": "Cabecera HTTP Link",
-     "correct": true,
-     "why": "S101."
-    },
-    {
-     "id": "c",
-     "text": "Sitemap XML",
-     "correct": true,
-     "why": "S101."
-    },
-    {
-     "id": "d",
-     "text": "Atributo lang del html",
-     "correct": false,
-     "why": "No es hreflang."
-    }
+    {"id": "a", "text": "Elementos link en el head", "correct": true, "why": "S101."},
+    {"id": "b", "text": "Cabecera HTTP Link", "correct": true, "why": "S101."},
+    {"id": "c", "text": "Sitemap XML", "correct": true, "why": "S101."},
+    {"id": "d", "text": "Atributo lang del html", "correct": false, "why": "No es hreflang."}
    ],
-   "explanation": "Elige el más mantenible.",
+   "explanation": "Los tres sirven y no hay que combinarlos. El atributo lang describe el idioma de la página, no la relaciona con otras.",
    "concepts": [
     "hreflang"
    ],
@@ -194,32 +104,12 @@
    "label": "Concepto",
    "prompt": "¿Qué afirmación sobre hreflang y motores generativos es correcta?",
    "options": [
-    {
-     "id": "a",
-     "text": "Ningún proveedor documenta si lo usa: qué versión se cita se observa con pruebas.",
-     "correct": true,
-     "why": "Nivel D si se afirma que lo usan."
-    },
-    {
-     "id": "b",
-     "text": "ChatGPT usa hreflang para elegir el idioma de la cita.",
-     "correct": false,
-     "why": "No documentado."
-    },
-    {
-     "id": "c",
-     "text": "Los motores generativos ignoran las páginas con hreflang.",
-     "correct": false,
-     "why": "No documentado."
-    },
-    {
-     "id": "d",
-     "text": "hreflang es un factor de visibilidad en IA.",
-     "correct": false,
-     "why": "No documentado."
-    }
+    {"id": "a", "text": "Ningún proveedor documenta si lo utiliza.", "correct": true},
+    {"id": "b", "text": "ChatGPT lo usa para elegir el idioma que cita.", "correct": false, "why": "No está documentado."},
+    {"id": "c", "text": "Los motores generativos evitan páginas con hreflang.", "correct": false, "why": "No está documentado."},
+    {"id": "d", "text": "Es un factor de visibilidad confirmado en la IA.", "correct": false, "why": "No está confirmado."}
    ],
-   "explanation": "Observa, no supongas.",
+   "explanation": "Qué versión se cita se averigua con pruebas en cada idioma. Afirmar que lo usan sería especular (D).",
    "concepts": [
     "hreflang"
    ],
@@ -233,32 +123,12 @@
    "label": "Caso práctico",
    "prompt": "Una web usa subdominios por país. ¿Qué debes revisar además de hreflang?",
    "options": [
-    {
-     "id": "a",
-     "text": "robots.txt y reglas de agentes en cada subdominio, porque se aplican por host.",
-     "correct": true,
-     "why": "S092."
-    },
-    {
-     "id": "b",
-     "text": "Nada más.",
-     "correct": false,
-     "why": "robots.txt es por host."
-    },
-    {
-     "id": "c",
-     "text": "Que todos compartan un solo sitemap sin verificar.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Que usen el mismo idioma.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "El robots.txt y las reglas de cada subdominio.", "correct": true},
+    {"id": "b", "text": "Nada más, si hreflang es correcto.", "correct": false, "why": "robots.txt es distinto en cada uno."},
+    {"id": "c", "text": "Que todos compartan el mismo sitemap.", "correct": false, "why": "No es lo determinante."},
+    {"id": "d", "text": "Que todos usen el mismo idioma.", "correct": false, "why": "Precisamente no lo hacen."}
    ],
-   "explanation": "Lección 5.2.",
+   "explanation": "robots.txt se aplica por host. Es habitual encontrar el principal bien configurado y un subdominio con las reglas de pruebas.",
    "concepts": [
     "robots-txt",
     "hreflang"
@@ -274,24 +144,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Relaciona cada código con su significado.",
    "pairs": [
-    {
-     "left": "es-ES",
-     "right": "Castellano para España"
-    },
-    {
-     "left": "es-LA",
-     "right": "Castellano para Laos"
-    },
-    {
-     "left": "x-default",
-     "right": "Versión de reserva"
-    },
-    {
-     "left": "en",
-     "right": "Inglés sin región"
-    }
+    {"left": "es-ES", "right": "Castellano para España"},
+    {"left": "es-LA", "right": "Castellano para Laos"},
+    {"left": "x-default", "right": "Versión de reserva"},
+    {"left": "en", "right": "Inglés sin región"}
    ],
-   "explanation": "Cuidado con los códigos válidos pero equivocados.",
+   "explanation": "Todos son códigos válidos, y ahí está la trampa: es-LA no significa Latinoamérica, sino español para Laos. Un validador no lo detecta.",
    "concepts": [
     "hreflang"
    ],

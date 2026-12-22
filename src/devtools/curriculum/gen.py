@@ -77,7 +77,8 @@ for b in data["blocks"]:
     for m in b["modules"]:
         n=len(m["lessons"]); c=sum(1 for l in m["lessons"] if STATUS.get(l['code']))
         ex=os.path.exists(f"{OUT}/src/quizzes/exams/modulo-{m['id']:02d}.json")
-        est="Completo" if c==n and ex else ("En desarrollo" if c else "Planificado")
-        sm.append(f"| M{m['id']:02d}. {m['title']} | {n} | {c} | {'Publicada' if ex else 'Planificada'} | {est} |")
+        rub = not m["evalMinutes"]  # el módulo sin examen (20) se evalúa con la rúbrica del proyecto final
+        est="Completo" if c==n and (ex or rub) else ("En desarrollo" if c else "Planificado")
+        sm.append(f"| M{m['id']:02d}. {m['title']} | {n} | {c} | {'Rúbrica' if rub else 'Publicada' if ex else 'Planificada'} | {est} |")
 open(f"{OUT}/_gen_modsum.md","w").write("\n".join(sm)+"\n")
 print("T",T/60,"P",P/60,"E",E/60,"TOTAL",(T+P+E)/60)

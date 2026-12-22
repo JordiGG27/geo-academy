@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "La auditoría observa que las guías no tienen respuesta directa al inicio. ¿Qué tipo de hallazgo es?",
    "options": [
-    {
-     "id": "a",
-     "text": "Oportunidad: el problema se observa, su efecto es plausible (C).",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Confirmado con efecto garantizado.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Hipótesis sin observación.",
-     "correct": false,
-     "why": "Se observa."
-    },
-    {
-     "id": "d",
-     "text": "No es un hallazgo.",
-     "correct": false,
-     "why": "Sí."
-    }
+    {"id": "a", "text": "Oportunidad: el problema se ve y su efecto es plausible.", "correct": true},
+    {"id": "b", "text": "Confirmado: corregirlo garantiza más citas en todos los motores.", "correct": false, "why": "Ninguna corrección de contenido garantiza citas."},
+    {"id": "c", "text": "Hipótesis: no se ha observado nada en las páginas analizadas.", "correct": false, "why": "La carencia sí se ha observado."},
+    {"id": "d", "text": "No es un hallazgo: el formato de las guías es solo cuestión de estilo.", "correct": false, "why": "Afecta a lo fácil que es extraer la respuesta."}
    ],
-   "explanation": "Lección 18.4.",
+   "explanation": "El hecho (no hay respuesta al inicio) es observable, pero su efecto en la citación es una inferencia razonable de nivel C. Por eso se implanta y se mide, sin presentarlo como causa demostrada.",
    "concepts": [
     "answer-first"
    ],
@@ -47,32 +27,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿por qué el segundo bloque JSON-LD no es válido?",
    "options": [
-    {
-     "id": "a",
-     "text": "Tiene una coma final antes de cerrar el objeto.",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "Falta @context.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Product no existe en Schema.org.",
-     "correct": false,
-     "why": "Sí existe."
-    },
-    {
-     "id": "d",
-     "text": "Es demasiado largo.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Tiene una coma final antes de cerrar el objeto.", "correct": true},
+    {"id": "b", "text": "Le falta la propiedad @context al comienzo del objeto.", "correct": false, "why": "El contexto está presente."},
+    {"id": "c", "text": "Usa Product, un tipo que no existe en Schema.org.", "correct": false, "why": "Product es un tipo estándar."},
+    {"id": "d", "text": "Supera la longitud máxima que admite el formato JSON-LD.", "correct": false, "why": "JSON-LD no fija esa longitud."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "JSON no permite una coma después del último elemento. El analizador rechaza el bloque completo, así que ninguna de sus propiedades llega a leerse aunque el resto sea correcto.",
    "concepts": [
     "json-ld"
    ],
@@ -87,32 +47,12 @@
    "label": "Concepto",
    "prompt": "¿Qué indica Google sobre los datos estructurados y el contenido visible?",
    "options": [
-    {
-     "id": "a",
-     "text": "Deben representar el contenido visible de la página.",
-     "correct": true,
-     "why": "S133."
-    },
-    {
-     "id": "b",
-     "text": "Pueden incluir información oculta.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Son obligatorios para la IA.",
-     "correct": false,
-     "why": "No (S004)."
-    },
-    {
-     "id": "d",
-     "text": "No importan.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Deben representar el contenido visible de la página.", "correct": true},
+    {"id": "b", "text": "Pueden añadir información que el usuario no ve en la página.", "correct": false, "why": "Contradice las directrices generales."},
+    {"id": "c", "text": "Son obligatorios para aparecer en las respuestas con IA.", "correct": false, "why": "Google indica que no son necesarios."},
+    {"id": "d", "text": "Pueden contradecir el texto si el marcado es más reciente.", "correct": false, "why": "Las incoherencias incumplen las directrices."}
    ],
-   "explanation": "S133.",
+   "explanation": "Las directrices de Google exigen que el marcado describa lo que el usuario puede ver. Marcar datos ocultos o distintos puede dejar la página sin resultados enriquecidos.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -126,20 +66,10 @@
    "label": "Verdadero o falso",
    "prompt": "Los datos estructurados son un requisito para aparecer en las funciones de IA de Google.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: Google indica que no son necesarios (S004)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: Google indica que no son necesarios (S004)."}
    ],
-   "explanation": "S004.",
+   "explanation": "Google aconseja seguir usándolos dentro del SEO porque habilitan resultados enriquecidos, pero la elegibilidad para funciones de IA depende de estar indexado y poder mostrarse con fragmento.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -153,32 +83,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué se revisa en la entidad? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Entity Home.",
-     "correct": true,
-     "why": "6.5."
-    },
-    {
-     "id": "b",
-     "text": "Coherencia en perfiles.",
-     "correct": true,
-     "why": "10.7."
-    },
-    {
-     "id": "c",
-     "text": "Precisión de lo que dicen los asistentes.",
-     "correct": true,
-     "why": "15.2."
-    },
-    {
-     "id": "d",
-     "text": "El número de palabras de la portada.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Entity Home.", "correct": true, "why": "6.5."},
+    {"id": "b", "text": "Coherencia en perfiles.", "correct": true, "why": "10.7."},
+    {"id": "c", "text": "Precisión de lo que dicen los asistentes.", "correct": true, "why": "15.2."},
+    {"id": "d", "text": "El número de palabras de la portada.", "correct": false, "why": "No."}
    ],
-   "explanation": "Lección 18.4.",
+   "explanation": "La entidad se audita comprobando dónde se define la empresa, si los perfiles externos coinciden y si los asistentes la describen bien. El número de palabras de la portada no dice nada de eso.",
    "concepts": [
     "entity-home"
    ],
@@ -192,32 +102,12 @@
    "label": "Caso práctico",
    "prompt": "Dos asistentes atribuyen a la marca una certificación que no tiene. ¿Qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Registrar un hallazgo confirmado, localizar el origen y pedir su corrección.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Ignorarlo.",
-     "correct": false,
-     "why": "Alto impacto."
-    },
-    {
-     "id": "c",
-     "text": "Añadir la certificación a la web.",
-     "correct": false,
-     "why": "Sería falso."
-    },
-    {
-     "id": "d",
-     "text": "Pedir a los asistentes que lo borren por correo.",
-     "correct": false,
-     "why": "No es la vía."
-    }
+    {"id": "a", "text": "Registrar el hallazgo, localizar el origen y pedir la corrección.", "correct": true},
+    {"id": "b", "text": "Ignorarlo, porque los asistentes siempre se corrigen solos con el tiempo.", "correct": false, "why": "Si la fuente errónea sigue publicada, el error puede repetirse."},
+    {"id": "c", "text": "Añadir la certificación a la web para que la información sea coherente.", "correct": false, "why": "Sería publicar un dato falso."},
+    {"id": "d", "text": "Escribir a cada asistente para que borre la respuesta por correo.", "correct": false, "why": "No actúa sobre la fuente que origina el error."}
    ],
-   "explanation": "Lección 18.4.",
+   "explanation": "Dos asistentes que coinciden en un error suelen compartir una fuente. Localizarla y corregirla actúa sobre la causa; atribuirse una certificación inexistente tendría además consecuencias legales.",
    "concepts": [
     "precision-respuesta"
    ],
@@ -232,32 +122,12 @@
    "label": "Concepto",
    "prompt": "¿Qué respaldo tiene «añadir datos, citas y fuentes»?",
    "options": [
-    {
-     "id": "a",
-     "text": "Estudio GEO en entorno simplificado (B).",
-     "correct": true,
-     "why": "S001."
-    },
-    {
-     "id": "b",
-     "text": "Confirmación oficial de Google (A).",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Ninguno (D).",
-     "correct": false,
-     "why": "Hay estudio."
-    },
-    {
-     "id": "d",
-     "text": "Garantía de citación.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Un estudio académico en un entorno simplificado (B).", "correct": true},
+    {"id": "b", "text": "La confirmación oficial de Google en su guía de IA (A).", "correct": false, "why": "La guía no asigna un efecto a esa técnica."},
+    {"id": "c", "text": "Ninguno: es una especulación sin datos publicados (D).", "correct": false, "why": "Hay un experimento publicado."},
+    {"id": "d", "text": "Una garantía de citación ofrecida por las plataformas.", "correct": false, "why": "Ninguna plataforma la ofrece."}
    ],
-   "explanation": "S001.",
+   "explanation": "El artículo GEO midió mejoras al añadir citas y estadísticas en un motor experimental. Es evidencia empírica con validez externa limitada: orienta, pero no asegura el mismo efecto en un producto comercial.",
    "concepts": [
     "geo-bench"
    ],
@@ -271,32 +141,12 @@
    "label": "Concepto",
    "prompt": "¿Para qué se comparan las páginas del cliente con las fuentes citadas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Para entender por qué se citan y orientar la solución, sin copiar.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Para copiarlas.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Para denunciarlas.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "No sirve.",
-     "correct": false,
-     "why": "Sí."
-    }
+    {"id": "a", "text": "Para entender por qué se citan y orientar la mejora.", "correct": true},
+    {"id": "b", "text": "Para copiar su estructura y su texto con pocos cambios.", "correct": false, "why": "Es plagio y no aporta nada nuevo."},
+    {"id": "c", "text": "Para denunciar a los sitios que ocupan el lugar del cliente.", "correct": false, "why": "Ser citado no es una infracción."},
+    {"id": "d", "text": "Para nada: las fuentes citadas son siempre aleatorias.", "correct": false, "why": "Varían, pero muestran patrones por tema."}
    ],
-   "explanation": "Lección 18.4.",
+   "explanation": "La comparación revela diferencias concretas de respuesta, datos, actualización o tipo de fuente. A veces la conclusión es que el motor busca un tercero independiente, y entonces la acción es de autoridad y no de contenido.",
    "concepts": [
     "content-gap"
    ],

@@ -14,7 +14,7 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Fecha:** v1 16-11-2023 · v3 28-06-2024
 - **URL:** https://arxiv.org/abs/2311.09735 (HTML: https://arxiv.org/html/2311.09735v3)
 - **Respalda:** Definición académica de GEO; GEO-bench (10K consultas, 25 dominios; 80 % informacionales); métricas Position-Adjusted Word Count y Subjective Impression (evaluada con GPT-3.5); nueve métodos; mejores resultados para Quotation Addition y Statistics Addition, Keyword Stuffing por debajo de la línea base; mejora de visibilidad de hasta ~40 % en su motor experimental y hasta 37 % en Perplexity.ai.
-- **Limitaciones:** Motor experimental simplificado (top-5 resultados de Google + gpt-3.5-turbo, 5 respuestas por consulta a temperatura 0,7); métricas definidas por los autores; consultas mayoritariamente informacionales; modelos de 2023–2024 ya superados; el contenido optimizado se modifica en un entorno controlado, sin competencia real ni efectos de ranking. La sección de limitaciones de los autores no se ha leído completa: **pendiente de lectura antes de redactar 1.2**.
+- **Limitaciones:** Motor experimental simplificado (top-5 resultados de Google + gpt-3.5-turbo, 5 respuestas por consulta a temperatura 0,7); métricas definidas por los autores; consultas mayoritariamente informacionales; modelos de 2023–2024 ya superados; el contenido optimizado se modifica en un entorno controlado, sin competencia real ni efectos de ranking. La sección de limitaciones de los autores no se ha leído completa (**pendiente**).
 - **Nivel:** B (dentro de su configuración experimental).
 - **Consulta:** 2026-12-21 (copia almacenada del 2026-12-04 para la versión HTML).
 
@@ -158,15 +158,15 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Fecha:** 2025-11-04
 - **URL:** https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update
 - **Respalda:** En consultas con AI Overview el CTR orgánico cayó un 61 % (1,76 % → 0,61 %) y el de pago un 68 %. En el tercer trimestre de 2025 las marcas citadas en el AIO tuvieron un CTR orgánico mayor que las no citadas (0,70 % frente a 0,52 %).
-- **Limitaciones:** Agencia; muestra de sus clientes. Solo consultas informacionales. Los propios autores advierten que la citación no prueba causalidad. El artículo contiene alguna cifra inconsistente entre secciones.
+- **Limitaciones:** Agencia; muestra de sus clientes. Solo consultas informacionales. Los propios autores advierten que la citación no prueba causalidad. El artículo contiene alguna cifra inconsistente entre secciones. La caída del 61 % no coincide con el cálculo sobre los porcentajes redondeados que publica (1,76 % → 0,61 % equivale a −65 %).
 - **Nivel:** B (fuente con interés comercial). **Consulta:** 2026-12-21.
 
-### S018 — 2024 Zero-Click Search Study: For every 1,000 US Google Searches, only 374 clicks go to the Open Web. In the EU, it's 360.
+### S018 — 2024 Zero-Click Search Study: For every 1,000 EU Google Searches, only 374 clicks go to the Open Web. In the US, it's 360.
 - **Autores:** Rand Fishkin
 - **Organización:** SparkToro, con datos de panel de Datos (Semrush)
 - **Fecha:** 2024-07-01
 - **URL:** https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/
-- **Respalda:** El 58,5 % de las búsquedas en EE. UU. y el 59,7 % en la UE terminaron sin clic (2024). Por cada 1.000 búsquedas, 374 clics van a la web abierta en EE. UU. y 360 en la UE.
+- **Respalda:** El 58,5 % de las búsquedas en EE. UU. y el 59,7 % en la UE terminaron sin clic (2024). Por cada 1.000 búsquedas, 360 clics van a la web abierta en EE. UU. y 374 en la UE.
 - **Limitaciones:** Panel que no representa perfectamente a la población; cobertura mínima de iOS; datos móviles solo de enero a mayo de 2024; anterior a la generalización de AI Overviews en Europa.
 - **Nivel:** B (fuente con interés comercial). **Consulta:** 2026-12-21.
 
@@ -658,7 +658,7 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Autores:** Perplexity Team
 - **Organización:** Perplexity
 - **Fecha:** 2025-08-04
-- **URL:** https://hub-prod.perplexity.ai/hub/blog/agents-or-bots-making-sense-of-ai-on-the-open-web
+- **URL:** https://www.perplexity.ai/hub/blog/agents-or-bots-making-sense-of-ai-on-the-open-web
 - **Respalda:** Perplexity sostiene que los agentes que actúan a petición de un usuario no son rastreadores, los compara con los fetchers activados por usuarios de Google y atribuye el tráfico de 3–6 millones de peticiones diarias a un servicio de navegador en la nube de terceros (BrowserBase), que dice usar para menos de 45.000 peticiones diarias.
 - **Limitaciones:** Parte interesada; sin verificación independiente; URL del espacio de blog de Perplexity tal como se consultó.
 - **Nivel:** C (fuente comercial o parte interesada). **Consulta:** 2026-12-21.
@@ -2203,3 +2203,24 @@ Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL,
 | P22 | ~~Ahrefs Brand Radar: documentación de metodología~~ → verificada como S211 | M15 |
 | P23 | ~~Search Console: documentación del informe de IA generativa~~ → verificada como S068 | M15 |
 | P24 | ~~Wilson (1927) intervalo de puntuación para proporciones~~ → verificada como S082 | M15, M17 |
+
+## Auditoría de fuentes (2026-12-22, versión 1.1.0)
+
+Se volvieron a abrir las fuentes y se comparó lo que dicen con la afirmación que respaldan en el curso. En los artículos académicos sin cifra citada se comprobó título y autoría.
+
+**Comprobadas de nuevo (124):** S001, S002, S003, S004, S005, S006, S007, S008, S009, S014, S015, S016, S017, S018, S019, S025, S027, S028, S030, S031, S032, S033, S034, S036, S038, S039, S040, S041, S042, S043, S044, S046, S047, S048, S049, S052, S053, S054, S055, S056, S057, S058, S059, S060, S061, S062, S063, S064, S065, S066, S067, S068, S069, S072, S073, S075, S076, S077, S078, S080, S081, S084, S085, S086, S087, S088, S092, S093, S094, S096, S097, S100, S103, S105, S107, S108, S109, S112, S113, S118, S119, S120, S123, S134, S137, S139, S150, S151, S154, S156, S158, S159, S161, S162, S164, S165, S171, S173, S174, S177, S178, S179, S180, S182, S186, S190, S191, S192, S199, S201, S203, S204, S206, S210, S211, S218, S219, S221, S222, S223, S224, S228, S229, S237.
+
+**Correcciones derivadas:**
+- S018 (SparkToro): las cifras de EE. UU. y la UE estaban intercambiadas; ahora 360 clics por 1.000 búsquedas en EE. UU. y 374 en la UE.
+- S017 (Seer): la caída del 61 % publicada no cuadra con sus porcentajes redondeados (−65 %); se advierte en la lección 1.4.
+- S072: URL actualizada.
+
+**No comprobadas de nuevo (113).** Conservan la fecha de consulta original, pero esta auditoría no las ha confirmado (se agotó la cuota de consultas web de la sesión): S010, S011, S012, S013, S020, S021, S022, S023, S024, S026, S029, S035, S037, S045, S050, S051, S070, S071, S074, S079, S082, S083, S089, S090, S091, S095, S098, S099, S101, S102, S104, S106, S110, S111, S114, S115, S116, S117, S121, S122, S124, S125, S126, S127, S128, S129, S130, S131, S132, S133, S135, S136, S138, S140, S141, S142, S143, S144, S145, S146, S147, S148, S149, S152, S153, S155, S157, S160, S163, S166, S167, S168, S169, S170, S172, S175, S176, S181, S183, S184, S185, S187, S188, S189, S193, S194, S195, S196, S197, S198, S200, S202, S205, S207, S208, S209, S212, S213, S214, S215, S216, S217, S220, S225, S226, S227, S230, S231, S232, S233, S234, S235, S236.
+
+Revisar antes que las demás:
+- S117 (Wikidata, notabilidad): la página no se pudo abrir.
+- S225 (Perplexity, Sonar): la página está cambiando a la Agent API; la copia abierta ya no muestra los campos `citations` y `search_results` que citan 16.2 y 16.5.
+- S126 (prominencia de entidades): las cifras solo están en el PDF, que no se abrió.
+- S033: el número de tokenizadores que se cita no aparece en el resumen del artículo.
+- Productos con cambios frecuentes: S200, S202, S205 (compras con asistentes), S089, S090 (agentes de Google), S102 (Cloudflare), S197 (Apple Business) y S233, S234 (APIs de Ahrefs y Semrush).
+

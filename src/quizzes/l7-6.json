@@ -13,7 +13,7 @@
     "Elegibilidad en Google",
     "Beneficio"
    ],
-   "explanation": "Cada nivel depende del anterior.",
+   "explanation": "Un JSON mal cerrado no llega a la comprobación de tipos, y sin tipos correctos no hay elegibilidad. El beneficio solo se ve en datos reales, al final.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -27,32 +27,12 @@
    "label": "Concepto",
    "prompt": "¿Qué no comprueba el Schema Markup Validator?",
    "options": [
-    {
-     "id": "a",
-     "text": "Los requisitos de servicios concretos como los resultados enriquecidos de Google.",
-     "correct": true,
-     "why": "S144."
-    },
-    {
-     "id": "b",
-     "text": "La sintaxis JSON-LD.",
-     "correct": false,
-     "why": "La comprueba."
-    },
-    {
-     "id": "c",
-     "text": "El uso de tipos y propiedades.",
-     "correct": false,
-     "why": "Lo comprueba."
-    },
-    {
-     "id": "d",
-     "text": "Microdata y RDFa.",
-     "correct": false,
-     "why": "Los admite."
-    }
+    {"id": "a", "text": "Los requisitos propios de Google.", "correct": true},
+    {"id": "b", "text": "La sintaxis del bloque JSON-LD.", "correct": false, "why": "Sí la comprueba."},
+    {"id": "c", "text": "El uso de tipos y propiedades.", "correct": false, "why": "Sí lo comprueba."},
+    {"id": "d", "text": "Los formatos Microdata y RDFa.", "correct": false, "why": "Sí los analiza."}
    ],
-   "explanation": "S144.",
+   "explanation": "Comprueba el vocabulario en general. Para saber si una página cumple las condiciones de un resultado enriquecido hace falta la prueba de Google.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -66,20 +46,10 @@
    "label": "Verdadero o falso",
    "prompt": "Si la prueba de resultados enriquecidos no da errores, Google mostrará el resultado enriquecido.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No hay garantía."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: S143 y S133 lo dicen expresamente."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No hay garantía."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: S143 y S133 lo dicen expresamente."}
    ],
-   "explanation": "S143.",
+   "explanation": "Google indica que cumplir los requisitos hace posible el resultado, no que lo asegure (S143, S133). Conviene avisarlo antes de entregar el trabajo.",
    "concepts": [
     "resultado-enriquecido"
    ],
@@ -93,32 +63,12 @@
    "label": "Concepto",
    "prompt": "En Search Console, ¿qué diferencia un elemento no válido de uno válido con avisos?",
    "options": [
-    {
-     "id": "a",
-     "text": "El no válido tiene al menos un problema crítico que impide el resultado; el válido puede tener problemas no críticos.",
-     "correct": true,
-     "why": "S145."
-    },
-    {
-     "id": "b",
-     "text": "El no válido tiene más de tres avisos.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "No hay diferencia.",
-     "correct": false,
-     "why": "Sí la hay."
-    },
-    {
-     "id": "d",
-     "text": "El válido con avisos está penalizado.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "El primero tiene un problema crítico.", "correct": true},
+    {"id": "b", "text": "El primero acumula más de tres avisos.", "correct": false, "why": "No depende del número."},
+    {"id": "c", "text": "Ninguna: los dos se muestran igual.", "correct": false, "why": "El no válido no puede mostrarse."},
+    {"id": "d", "text": "El segundo está penalizado por Google.", "correct": false, "why": "Un aviso no penaliza."}
    ],
-   "explanation": "S145.",
+   "explanation": "Un problema crítico impide el resultado enriquecido. Los avisos señalan propiedades recomendadas que faltan y se atienden después.",
    "concepts": [
     "resultado-enriquecido"
    ],
@@ -132,32 +82,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, el bloque C («Dentist» con name y telephone) pasa sintaxis y vocabulario. ¿Por qué falla en el nivel 3?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque falta address, obligatoria para LocalBusiness en Google.",
-     "correct": true,
-     "why": "S139."
-    },
-    {
-     "id": "b",
-     "text": "Porque telephone no existe.",
-     "correct": false,
-     "why": "Existe."
-    },
-    {
-     "id": "c",
-     "text": "Porque falta @id.",
-     "correct": false,
-     "why": "No es obligatorio."
-    },
-    {
-     "id": "d",
-     "text": "Porque tiene una coma final.",
-     "correct": false,
-     "why": "Ese es el A."
-    }
+    {"id": "a", "text": "Falta address, obligatoria en LocalBusiness.", "correct": true},
+    {"id": "b", "text": "La propiedad telephone no existe.", "correct": false, "why": "Existe y es válida."},
+    {"id": "c", "text": "Falta un @id que identifique el nodo.", "correct": false, "why": "Es conveniente, no obligatorio."},
+    {"id": "d", "text": "Hay una coma final en el código.", "correct": false, "why": "Es el error de otro bloque."}
    ],
-   "explanation": "Lee el código.",
+   "explanation": "El vocabulario permite omitirla, pero Google la exige. Es la diferencia entre un marcado correcto y uno elegible.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -172,32 +102,12 @@
    "label": "Identificación de errores",
    "prompt": "¿Qué problemas no detecta ninguna herramienta automáticamente? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "Un precio válido pero desactualizado.",
-     "correct": true,
-     "why": "Requiere comparar con la realidad."
-    },
-    {
-     "id": "b",
-     "text": "Dos nodos válidos para la misma entidad.",
-     "correct": true,
-     "why": "Cada uno es válido."
-    },
-    {
-     "id": "c",
-     "text": "Un horario correcto en formato pero falso.",
-     "correct": true,
-     "why": "Datos maestros."
-    },
-    {
-     "id": "d",
-     "text": "Una coma final en el JSON.",
-     "correct": false,
-     "why": "La detecta cualquier validador."
-    }
+    {"id": "a", "text": "Un precio válido pero desactualizado.", "correct": true, "why": "Requiere comparar con la realidad."},
+    {"id": "b", "text": "Dos nodos válidos para la misma entidad.", "correct": true, "why": "Cada uno es válido."},
+    {"id": "c", "text": "Un horario correcto en formato pero falso.", "correct": true, "why": "Datos maestros."},
+    {"id": "d", "text": "Una coma final en el JSON.", "correct": false, "why": "La detecta cualquier validador."}
    ],
-   "explanation": "Errores silenciosos.",
+   "explanation": "Un validador comprueba la forma, no la verdad. Precio antiguo, entidad duplicada u horario falso exigen comparar con la realidad.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -212,32 +122,12 @@
    "label": "Interpretación de datos",
    "prompt": "Los informes de Search Console muestran 50 elementos afectados. ¿Cuántos hay realmente?",
    "options": [
-    {
-     "id": "a",
-     "text": "No lo sabes: los informes muestran una muestra; hay que rastrear el sitio.",
-     "correct": true,
-     "why": "S145."
-    },
-    {
-     "id": "b",
-     "text": "Exactamente 50.",
-     "correct": false,
-     "why": "Es una muestra."
-    },
-    {
-     "id": "c",
-     "text": "50 por plantilla.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Ninguno si son avisos.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "No se sabe: el informe muestra una muestra.", "correct": true},
+    {"id": "b", "text": "Exactamente cincuenta en todo el sitio.", "correct": false, "why": "Es solo una muestra."},
+    {"id": "c", "text": "Cincuenta por cada una de las plantillas.", "correct": false, "why": "No se deduce del informe."},
+    {"id": "d", "text": "Ninguno, si el informe los llama avisos.", "correct": false, "why": "Los avisos también existen."}
    ],
-   "explanation": "S145.",
+   "explanation": "Un rastreo propio da el número real. Como el fallo suele estar en la plantilla, lo práctico es corregirla y comprobar varias páginas.",
    "concepts": [
     "resultado-enriquecido"
    ],
@@ -252,32 +142,12 @@
    "label": "Caso práctico",
    "prompt": "Un informe dice «schema validado». ¿Qué pides antes de aceptarlo?",
    "options": [
-    {
-     "id": "a",
-     "text": "Qué herramienta, contra qué requisitos, en qué URL por plantilla y en qué fecha.",
-     "correct": true,
-     "why": "Validación en cuatro niveles."
-    },
-    {
-     "id": "b",
-     "text": "Nada.",
-     "correct": false,
-     "why": "Es poco informativo."
-    },
-    {
-     "id": "c",
-     "text": "Una captura del código.",
-     "correct": false,
-     "why": "Insuficiente."
-    },
-    {
-     "id": "d",
-     "text": "Que se valide de nuevo con la misma herramienta.",
-     "correct": false,
-     "why": "No añade."
-    }
+    {"id": "a", "text": "Herramienta, requisitos, URL y fecha.", "correct": true},
+    {"id": "b", "text": "Nada: «validado» significa correcto.", "correct": false, "why": "Solo dice que se pasó alguna prueba."},
+    {"id": "c", "text": "Una captura de pantalla del código.", "correct": false, "why": "No muestra el resultado."},
+    {"id": "d", "text": "Que se repita con la misma herramienta.", "correct": false, "why": "Daría lo mismo."}
    ],
-   "explanation": "Rigor.",
+   "explanation": "«Validado» puede significar sintaxis, vocabulario o elegibilidad. Sin saber cuál, no se sabe qué queda por comprobar.",
    "concepts": [
     "datos-estructurados"
    ],

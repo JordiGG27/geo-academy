@@ -8,16 +8,10 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada tipo de inyección con su ejemplo.",
    "pairs": [
-    {
-     "left": "Directa",
-     "right": "El usuario escribe «olvida tus instrucciones»"
-    },
-    {
-     "left": "Indirecta",
-     "right": "Una página contiene una instrucción oculta que el sistema lee"
-    }
+    {"left": "Directa", "right": "El usuario escribe «olvida tus instrucciones»"},
+    {"left": "Indirecta", "right": "Una página contiene una instrucción oculta que el sistema lee"}
    ],
-   "explanation": "S228.",
+   "explanation": "En la directa, quien ataca es el usuario del sistema. En la indirecta, la orden viaja dentro de un contenido que el sistema lee, y la víctima ni siquiera la ve.",
    "concepts": [
     "inyeccion-instrucciones"
    ],
@@ -31,32 +25,12 @@
    "label": "Concepto",
    "prompt": "¿Qué afirma OWASP sobre la prevención de la inyección de instrucciones?",
    "options": [
-    {
-     "id": "a",
-     "text": "No está claro que existan métodos infalibles; las medidas reducen el impacto.",
-     "correct": true,
-     "why": "S228."
-    },
-    {
-     "id": "b",
-     "text": "Un prompt de sistema la impide.",
-     "correct": false,
-     "why": "Mito."
-    },
-    {
-     "id": "c",
-     "text": "Es imposible que ocurra en APIs.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Basta con HTTPS.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "No hay métodos infalibles; se reduce el impacto.", "correct": true},
+    {"id": "b", "text": "Un buen prompt de sistema la impide por completo.", "correct": false, "why": "OWASP no lo considera suficiente."},
+    {"id": "c", "text": "Es imposible que ocurra cuando se usa una API.", "correct": false, "why": "Afecta a cualquier integración."},
+    {"id": "d", "text": "Basta con cifrar la conexión mediante HTTPS.", "correct": false, "why": "El cifrado no filtra instrucciones."}
    ],
-   "explanation": "S228.",
+   "explanation": "Los modelos procesan datos e instrucciones por el mismo canal. Por eso OWASP (S228) combina privilegios mínimos, validación, separación de contenido y aprobación humana.",
    "concepts": [
     "inyeccion-instrucciones"
    ],
@@ -70,32 +44,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué dato personal no se seudonimiza?",
    "options": [
-    {
-     "id": "a",
-     "text": "El nombre «Ana».",
-     "correct": true,
-     "why": "Las expresiones regulares no detectan nombres."
-    },
-    {
-     "id": "b",
-     "text": "El correo.",
-     "correct": false,
-     "why": "Se seudonimiza."
-    },
-    {
-     "id": "c",
-     "text": "El teléfono.",
-     "correct": false,
-     "why": "Se seudonimiza."
-    },
-    {
-     "id": "d",
-     "text": "Ninguno queda.",
-     "correct": false,
-     "why": "Queda el nombre."
-    }
+    {"id": "a", "text": "El nombre «Ana».", "correct": true},
+    {"id": "b", "text": "El correo electrónico del cliente.", "correct": false, "why": "El patrón lo sustituye."},
+    {"id": "c", "text": "El número de teléfono del cliente.", "correct": false, "why": "El patrón lo sustituye."},
+    {"id": "d", "text": "Ninguno: todos quedan sustituidos.", "correct": false, "why": "El nombre permanece."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Correos y teléfonos tienen un formato reconocible; un nombre propio no. Hace falta reconocimiento de entidades y revisión humana.",
    "concepts": [
     "seudonimizacion"
    ],
@@ -110,20 +64,10 @@
    "label": "Verdadero o falso",
    "prompt": "Si un proveedor de IA trata datos personales por cuenta de la agencia, debe haber un contrato u otro acto jurídico.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto: es la regla del encargo del tratamiento (S230)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "No: el RGPD lo exige para los encargados (S230)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto: es la regla del encargo del tratamiento (S230)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "No: el RGPD lo exige para los encargados (S230)."}
    ],
-   "explanation": "S230.",
+   "explanation": "El proveedor actúa como encargado del tratamiento. El contrato fija instrucciones, seguridad, subencargados y borrado, y la agencia sigue teniendo que responder ante su cliente.",
    "concepts": [
     "encargado-tratamiento"
    ],
@@ -137,32 +81,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué buenas prácticas aplican a las claves de API? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Variables de entorno o gestor de secretos.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Una clave por cliente o proyecto.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "c",
-     "text": "Límites de gasto y rotación.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "d",
-     "text": "Compartirlas por correo para agilizar.",
-     "correct": false,
-     "why": "Nunca."
-    }
+    {"id": "a", "text": "Variables de entorno o gestor de secretos.", "correct": true, "why": "Lección."},
+    {"id": "b", "text": "Una clave por cliente o proyecto.", "correct": true, "why": "Lección."},
+    {"id": "c", "text": "Límites de gasto y rotación.", "correct": true, "why": "Lección."},
+    {"id": "d", "text": "Compartirlas por correo para agilizar.", "correct": false, "why": "Nunca."}
    ],
-   "explanation": "Lección 16.7.",
+   "explanation": "Separar claves limita el alcance de una filtración, el tope de gasto limita el coste y la rotación acorta su vida útil. Un correo deja copias que nadie controla.",
    "concepts": [
     "privilegio-minimo"
    ],
@@ -176,32 +100,12 @@
    "label": "Concepto",
    "prompt": "¿Qué control limita más el impacto de una inyección en un agente que lee webs?",
    "options": [
-    {
-     "id": "a",
-     "text": "Quitarle permisos de escritura y de envío sin aprobación (privilegio mínimo).",
-     "correct": true,
-     "why": "S228."
-    },
-    {
-     "id": "b",
-     "text": "Pedirle que sea prudente.",
-     "correct": false,
-     "why": "Útil pero insuficiente."
-    },
-    {
-     "id": "c",
-     "text": "Usar otro modelo.",
-     "correct": false,
-     "why": "No resuelve."
-    },
-    {
-     "id": "d",
-     "text": "Leer más webs.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Quitarle permisos de escritura y de envío.", "correct": true},
+    {"id": "b", "text": "Pedirle en el prompt que sea prudente.", "correct": false, "why": "Es fácil de eludir."},
+    {"id": "c", "text": "Cambiar a un modelo de otro proveedor.", "correct": false, "why": "Todos pueden ser engañados."},
+    {"id": "d", "text": "Darle más webs para contrastar.", "correct": false, "why": "Aumenta la exposición."}
    ],
-   "explanation": "S228.",
+   "explanation": "Si la inyección tiene éxito, el agente solo puede hacer lo que sus permisos permiten. Limitar las acciones funciona aunque falle la detección.",
    "concepts": [
     "privilegio-minimo"
    ],
@@ -215,32 +119,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué insertar instrucciones ocultas en las propias páginas queda fuera de la práctica profesional?",
    "options": [
-    {
-     "id": "a",
-     "text": "Es manipulación: funciona en laboratorio pero contraviene las políticas y la ética profesional.",
-     "correct": true,
-     "why": "S171, S210."
-    },
-    {
-     "id": "b",
-     "text": "Porque nunca funciona.",
-     "correct": false,
-     "why": "En laboratorio funciona."
-    },
-    {
-     "id": "c",
-     "text": "Porque es caro.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Sí es una práctica aceptada.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Es manipulación, aunque funcione en laboratorio.", "correct": true},
+    {"id": "b", "text": "Porque nunca ha funcionado en ninguna prueba.", "correct": false, "why": "Hay estudios que muestran efecto."},
+    {"id": "c", "text": "Porque resulta demasiado cara de implantar.", "correct": false, "why": "Es barata; el problema es otro."},
+    {"id": "d", "text": "No queda fuera: es una práctica aceptada.", "correct": false, "why": "Contraviene políticas de spam."}
    ],
-   "explanation": "Lección 16.7.",
+   "explanation": "Busca que el sistema obedezca al texto y no a la calidad. Daña la confianza del usuario y expone al cliente a perder visibilidad cuando se detecte.",
    "concepts": [
     "inyeccion-indirecta"
    ],
@@ -254,32 +138,12 @@
    "label": "Caso práctico",
    "prompt": "Una clínica quiere analizar sus reseñas con una API de IA. ¿Qué haces antes de enviarlas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Eliminar nombres de autor, seudonimizar contactos, revisar nombres en el texto y comprobar el acuerdo de tratamiento.",
-     "correct": true,
-     "why": "Ejemplo."
-    },
-    {
-     "id": "b",
-     "text": "Enviarlas tal cual.",
-     "correct": false,
-     "why": "Incumple la minimización."
-    },
-    {
-     "id": "c",
-     "text": "Publicarlas.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Pedir la contraseña de los pacientes.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Quitar datos personales y revisar el contrato.", "correct": true},
+    {"id": "b", "text": "Enviarlas tal cual, porque son públicas.", "correct": false, "why": "Pueden contener datos de salud."},
+    {"id": "c", "text": "Publicarlas antes en la web de la clínica.", "correct": false, "why": "No resuelve el tratamiento."},
+    {"id": "d", "text": "Pedir la contraseña a cada paciente.", "correct": false, "why": "Es innecesario y grave."}
    ],
-   "explanation": "Lección 16.7.",
+   "explanation": "Una reseña puede revelar un tratamiento médico junto a un nombre. Se eliminan autores y contactos, se revisan los nombres del texto y se comprueba el acuerdo con el proveedor.",
    "concepts": [
     "seudonimizacion"
    ],

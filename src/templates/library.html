@@ -27,10 +27,10 @@
       <p class="lib-cat">{{ x.category }} · <span class="evidence-badge ev-{{ x.evidence }}" title="Nivel de evidencia">{{ x.evidence }}</span>{% if x.commercial %} · <span class="tag tag-warn">Proveedor comercial</span>{% endif %}</p>
       <h2 class="lib-title"><a href="{{ x.url }}" rel="noopener noreferrer" target="_blank">{{ x.title }}{{ icon('external-link', 'icon icon-xs')|safe }}</a></h2>
       <p class="lib-meta">{{ x.authors }} · {{ x.organization }} · {{ x.date }}</p>
-      <p>{{ x.summary }}</p>
+      <p>{{ x.summary|cites(root) }}</p>
       <dl class="lib-fields">
-        <dt>Respalda</dt><dd>{{ x.supports }}</dd>
-        <dt>Limitaciones</dt><dd>{{ x.limitations }}</dd>
+        <dt>Respalda</dt><dd>{{ x.supports|cites(root) }}</dd>
+        <dt>Limitaciones</dt><dd>{{ x.limitations|cites(root) }}</dd>
         <dt>Módulos</dt><dd>{% for c in x.modules %}{% if c in mods %}<a href="{{ root }}{{ mods[c].url }}">{{ c }}</a>{% else %}{{ c }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
         <dt>Consulta</dt><dd>{{ x.accessed }}</dd>
       </dl>

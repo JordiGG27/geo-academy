@@ -8,32 +8,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué agente no puede rastrear /delegaciones/valencia/?",
    "options": [
-    {
-     "id": "a",
-     "text": "PerplexityBot.",
-     "correct": true,
-     "why": "Grupo propio con Disallow: /."
-    },
-    {
-     "id": "b",
-     "text": "Googlebot.",
-     "correct": false,
-     "why": "Permitido."
-    },
-    {
-     "id": "c",
-     "text": "OAI-SearchBot.",
-     "correct": false,
-     "why": "Permitido."
-    },
-    {
-     "id": "d",
-     "text": "Claude-SearchBot.",
-     "correct": false,
-     "why": "Permitido."
-    }
+    {"id": "a", "text": "PerplexityBot.", "correct": true},
+    {"id": "b", "text": "Googlebot.", "correct": false, "why": "Ninguna regla se lo impide."},
+    {"id": "c", "text": "OAI-SearchBot.", "correct": false, "why": "Tiene permiso en esa ruta."},
+    {"id": "d", "text": "Claude-SearchBot.", "correct": false, "why": "Sigue el grupo general, que lo permite."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "PerplexityBot tiene un grupo propio que prohíbe todo el sitio. El resto conserva acceso a esa ruta, por lo que el problema afecta a una sola plataforma.",
    "concepts": [
     "robots-txt"
    ],
@@ -48,32 +28,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Qué propiedades faltan en el marcado de la delegación?",
    "options": [
-    {
-     "id": "a",
-     "text": "openingHoursSpecification, url y geo.",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "name y address.",
-     "correct": false,
-     "why": "Están."
-    },
-    {
-     "id": "c",
-     "text": "telephone.",
-     "correct": false,
-     "why": "Está."
-    },
-    {
-     "id": "d",
-     "text": "Ninguna.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "openingHoursSpecification, url y geo.", "correct": true},
+    {"id": "b", "text": "name, address y telephone.", "correct": false, "why": "Son las que sí están."},
+    {"id": "c", "text": "logo, slogan y founder.", "correct": false, "why": "No son las que comprueba el fragmento."},
+    {"id": "d", "text": "Ninguna: el marcado está completo.", "correct": false, "why": "La comprobación lista tres ausencias."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Horario, URL y coordenadas ayudan a identificar cada delegación. Google solo exige unas pocas para el resultado enriquecido; las demás son recomendables si el dato es real y visible.",
    "concepts": [
     "json-ld"
    ],
@@ -88,20 +48,10 @@
    "label": "Verdadero o falso",
    "prompt": "Bloquear GPTBot impide aparecer en la búsqueda de ChatGPT.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: la búsqueda usa OAI-SearchBot (S002)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: la búsqueda usa OAI-SearchBot (S002)."}
    ],
-   "explanation": "S002.",
+   "explanation": "Son agentes distintos: GPTBot recoge datos para entrenamiento y OAI-SearchBot alimenta la búsqueda (S002). Se puede bloquear el primero y permitir el segundo.",
    "concepts": [
     "rastreador-ia"
    ],
@@ -115,20 +65,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada agente con su plataforma.",
    "pairs": [
-    {
-     "left": "OAI-SearchBot",
-     "right": "ChatGPT"
-    },
-    {
-     "left": "PerplexityBot",
-     "right": "Perplexity"
-    },
-    {
-     "left": "Claude-SearchBot",
-     "right": "Claude"
-    }
+    {"left": "OAI-SearchBot", "right": "ChatGPT"},
+    {"left": "PerplexityBot", "right": "Perplexity"},
+    {"left": "Claude-SearchBot", "right": "Claude"}
    ],
-   "explanation": "Lección 20.3.",
+   "explanation": "Cada proveedor usa un agente propio para su búsqueda. Conocer la pareja permite traducir un bloqueo técnico en una consecuencia de negocio concreta.",
    "concepts": [
     "rastreador-ia"
    ],
@@ -142,32 +83,12 @@
    "label": "Concepto",
    "prompt": "¿Qué dice Google sobre los datos estructurados?",
    "options": [
-    {
-     "id": "a",
-     "text": "Deben representar el contenido visible de la página.",
-     "correct": true,
-     "why": "S133."
-    },
-    {
-     "id": "b",
-     "text": "Pueden incluir datos ocultos.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Son obligatorios para las funciones de IA.",
-     "correct": false,
-     "why": "No (S004)."
-    },
-    {
-     "id": "d",
-     "text": "Garantizan resultados enriquecidos.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Deben representar el contenido visible.", "correct": true},
+    {"id": "b", "text": "Pueden incluir datos ocultos al usuario.", "correct": false, "why": "Lo prohíben las directrices."},
+    {"id": "c", "text": "Son obligatorios para las funciones de IA.", "correct": false, "why": "No son necesarios."},
+    {"id": "d", "text": "Garantizan los resultados enriquecidos.", "correct": false, "why": "Solo dan elegibilidad."}
    ],
-   "explanation": "S133.",
+   "explanation": "El marcado describe la página, no la amplía. Aunque sea válido, Google decide si muestra o no un resultado enriquecido.",
    "concepts": [
     "json-ld"
    ],
@@ -181,32 +102,12 @@
    "label": "Caso práctico",
    "prompt": "Sin registros del servidor, ¿cómo clasificas un posible bloqueo por cortafuegos?",
    "options": [
-    {
-     "id": "a",
-     "text": "Como riesgo, no como hallazgo confirmado.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Confirmado.",
-     "correct": false,
-     "why": "Falta evidencia."
-    },
-    {
-     "id": "c",
-     "text": "No se menciona.",
-     "correct": false,
-     "why": "Se registra."
-    },
-    {
-     "id": "d",
-     "text": "Hipótesis de contenido.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Como riesgo pendiente de comprobar.", "correct": true},
+    {"id": "b", "text": "Como hallazgo confirmado de alta prioridad.", "correct": false, "why": "Falta la prueba."},
+    {"id": "c", "text": "No se menciona, porque no hay datos.", "correct": false, "why": "Oculta una comprobación necesaria."},
+    {"id": "d", "text": "Como hipótesis de contenido editorial.", "correct": false, "why": "Es un asunto de acceso."}
    ],
-   "explanation": "Lección 20.3.",
+   "explanation": "Sin registros solo hay una sospecha. Anotarlo como riesgo mantiene la cuestión visible e indica qué dato falta para confirmarla o descartarla.",
    "concepts": [
     "registro-acceso"
    ],
@@ -221,32 +122,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué incluye la estrategia de entidades? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Entity Home.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "sameAs a perfiles verificables.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "c",
-     "text": "Coherencia en directorios.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "d",
-     "text": "Inventar premios para reforzar la entidad.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Entity Home.", "correct": true, "why": "Lección."},
+    {"id": "b", "text": "sameAs a perfiles verificables.", "correct": true, "why": "Lección."},
+    {"id": "c", "text": "Coherencia en directorios.", "correct": true, "why": "Lección."},
+    {"id": "d", "text": "Inventar premios para reforzar la entidad.", "correct": false, "why": "No."}
    ],
-   "explanation": "Lección 20.3.",
+   "explanation": "Página de referencia, enlaces a perfiles verificables y datos coherentes permiten identificar a la empresa sin ambigüedad. Inventar premios introduce información falsa que luego hay que corregir.",
    "concepts": [
     "entity-home"
    ],
@@ -260,32 +141,12 @@
    "label": "Detecta el error",
    "prompt": "Un alumno marca como error que el cliente bloquee el entrenamiento. ¿Qué falla?",
    "options": [
-    {
-     "id": "a",
-     "text": "Trata una decisión de negocio como un error.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Nada.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Que debería bloquear más.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Que debe borrarlo.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Trata una decisión de negocio como un error.", "correct": true},
+    {"id": "b", "text": "Nada: bloquear el entrenamiento siempre es un fallo.", "correct": false, "why": "Es una opción legítima."},
+    {"id": "c", "text": "Que debería recomendar bloquear más agentes.", "correct": false, "why": "Depende de los objetivos del cliente."},
+    {"id": "d", "text": "Que debe borrar el archivo robots.txt entero.", "correct": false, "why": "Eliminaría controles útiles."}
    ],
-   "explanation": "Lección 20.3.",
+   "explanation": "El cliente puede no querer que su contenido entrene modelos y seguir apareciendo en búsqueda. La auditoría explica las consecuencias y respeta la decisión.",
    "concepts": [
     "rastreador-ia"
    ],

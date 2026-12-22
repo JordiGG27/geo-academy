@@ -8,20 +8,10 @@
    "label": "Verdadero o falso",
    "prompt": "«Entity Home» es un término definido en la documentación de Google Search Central.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: es un término de la práctica profesional (C)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: es un término de la práctica profesional (C)."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto."}
    ],
-   "explanation": "Google habla de colocar Organization en la página de inicio o en una que describa la organización (S119).",
+   "explanation": "Es un término de la práctica profesional (C). Google habla de poner el marcado Organization en la portada o en la página que describe la empresa (S119).",
    "concepts": [
     "entity-home"
    ],
@@ -35,32 +25,12 @@
    "label": "Concepto",
    "prompt": "¿Qué indica la propiedad sameAs según schema.org?",
    "options": [
-    {
-     "id": "a",
-     "text": "La URL de una página de referencia que identifica sin ambigüedad al elemento.",
-     "correct": true,
-     "why": "S122."
-    },
-    {
-     "id": "b",
-     "text": "Cualquier página que mencione la marca.",
-     "correct": false,
-     "why": "Eso no identifica la entidad."
-    },
-    {
-     "id": "c",
-     "text": "Una página duplicada del mismo contenido.",
-     "correct": false,
-     "why": "Eso es canonical."
-    },
-    {
-     "id": "d",
-     "text": "El dominio antiguo tras una migración.",
-     "correct": false,
-     "why": "Para eso hay redirecciones."
-    }
+    {"id": "a", "text": "Una página que identifica a la entidad sin ambigüedad.", "correct": true},
+    {"id": "b", "text": "Cualquier página donde se menciona la marca.", "correct": false, "why": "Mencionar no es identificar."},
+    {"id": "c", "text": "Una página duplicada con el mismo contenido.", "correct": false, "why": "Es cosa de canonical."},
+    {"id": "d", "text": "El dominio antiguo tras una migración.", "correct": false, "why": "Para eso hay redirecciones."}
    ],
-   "explanation": "Perfiles oficiales, registros, Wikidata.",
+   "explanation": "Significa «esto y aquello son la misma cosa». Un perfil oficial o un registro lo cumplen; una noticia sobre la empresa, no.",
    "concepts": [
     "sameas"
    ],
@@ -80,7 +50,7 @@
     "Inventariar fuentes externas y construir la matriz de coherencia",
     "Corregir fuentes por prioridad"
    ],
-   "explanation": "Sin datos maestros no hay referencia.",
+   "explanation": "Sin datos maestros no se sabe qué fuente está bien. Primero se arregla la propia casa y después se corrige lo externo, por orden de impacto.",
    "concepts": [
     "entity-home"
    ],
@@ -94,32 +64,12 @@
    "label": "Interpretación de datos",
    "prompt": "En la salida del código, ¿qué discrepancia es de menor gravedad?",
    "options": [
-    {
-     "id": "a",
-     "text": "El nombre legal sin tildes ni «S.L.» en el perfil profesional.",
-     "correct": true,
-     "why": "Solo formato."
-    },
-    {
-     "id": "b",
-     "text": "La fundación 1989 frente a 1987.",
-     "correct": false,
-     "why": "Dato distinto."
-    },
-    {
-     "id": "c",
-     "text": "La sede en Terrassa.",
-     "correct": false,
-     "why": "Dato distinto y de gravedad alta."
-    },
-    {
-     "id": "d",
-     "text": "El teléfono distinto.",
-     "correct": false,
-     "why": "Afecta a usuarios reales."
-    }
+    {"id": "a", "text": "El nombre legal sin tildes ni «S.L.».", "correct": true},
+    {"id": "b", "text": "El año de fundación: 1989 y no 1987.", "correct": false, "why": "Es un dato distinto."},
+    {"id": "c", "text": "La sede en Terrassa y no en Sabadell.", "correct": false, "why": "Es un dato distinto y grave."},
+    {"id": "d", "text": "Un número de teléfono diferente.", "correct": false, "why": "Afecta a clientes reales."}
    ],
-   "explanation": "El script separa formato de dato distinto.",
+   "explanation": "Es una diferencia de escritura que no confunde a nadie. Las otras tres pueden enviar a un cliente al lugar equivocado o hacer dudar de los datos.",
    "concepts": [
     "entity-home"
    ],
@@ -134,38 +84,13 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué afirmaciones sobre el marcado Organization de Google (S119) son correctas? Marca las propiedades que figuran como recomendadas.",
    "options": [
-    {
-     "id": "a",
-     "text": "legalName",
-     "correct": true,
-     "why": "Recomendada."
-    },
-    {
-     "id": "b",
-     "text": "sameAs",
-     "correct": true,
-     "why": "Recomendada."
-    },
-    {
-     "id": "c",
-     "text": "vatID",
-     "correct": true,
-     "why": "Recomendada."
-    },
-    {
-     "id": "d",
-     "text": "foundingDate",
-     "correct": true,
-     "why": "Recomendada."
-    },
-    {
-     "id": "e",
-     "text": "name y logo, que son obligatorias",
-     "correct": false,
-     "why": "S119: Organization no tiene propiedades obligatorias."
-    }
+    {"id": "a", "text": "legalName", "correct": true, "why": "Recomendada."},
+    {"id": "b", "text": "sameAs", "correct": true, "why": "Recomendada."},
+    {"id": "c", "text": "vatID", "correct": true, "why": "Recomendada."},
+    {"id": "d", "text": "foundingDate", "correct": true, "why": "Recomendada."},
+    {"id": "e", "text": "name y logo, que son obligatorias", "correct": false, "why": "S119: Organization no tiene propiedades obligatorias."}
    ],
-   "explanation": "Organization no tiene propiedades obligatorias.",
+   "explanation": "Google no exige ninguna propiedad en Organization; recomienda añadir las que ayuden a identificarla. Solo se incluyen datos ciertos y visibles.",
    "concepts": [
     "sameas"
    ],
@@ -179,32 +104,12 @@
    "label": "Caso práctico",
    "prompt": "El panel de conocimiento de un cliente muestra un logotipo antiguo. ¿Cuál es el procedimiento documentado?",
    "options": [
-    {
-     "id": "a",
-     "text": "Reclamar el panel como representante oficial y sugerir el cambio, además de actualizar el logo en el marcado y la web.",
-     "correct": true,
-     "why": "S115, S119."
-    },
-    {
-     "id": "b",
-     "text": "Usar la Knowledge Graph Search API para cambiarlo.",
-     "correct": false,
-     "why": "Es de solo lectura."
-    },
-    {
-     "id": "c",
-     "text": "Editar Wikipedia para cambiar el logo.",
-     "correct": false,
-     "why": "Conflicto de interés y no es el procedimiento."
-    },
-    {
-     "id": "d",
-     "text": "Esperar: no se puede hacer nada.",
-     "correct": false,
-     "why": "Hay procedimiento."
-    }
+    {"id": "a", "text": "Reclamar el panel y sugerir el cambio.", "correct": true},
+    {"id": "b", "text": "Cambiarlo con la Knowledge Graph Search API.", "correct": false, "why": "Es de solo lectura."},
+    {"id": "c", "text": "Editar el artículo de Wikipedia.", "correct": false, "why": "Hay conflicto de interés."},
+    {"id": "d", "text": "Esperar, porque no se puede actuar.", "correct": false, "why": "Hay un procedimiento."}
    ],
-   "explanation": "Hay vías oficiales.",
+   "explanation": "El representante verificado puede proponer cambios. Conviene actualizar a la vez el logotipo en la web y en el marcado, para que las fuentes coincidan.",
    "concepts": [
     "knowledge-graph"
    ],
@@ -219,32 +124,12 @@
    "label": "Identificación de errores",
    "prompt": "Una agencia añade al sameAs 40 URL de artículos de prensa que mencionan al cliente. ¿Qué error comete?",
    "options": [
-    {
-     "id": "a",
-     "text": "sameAs es para páginas que identifican la entidad, no para menciones.",
-     "correct": true,
-     "why": "S122."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno: cuantas más, mejor.",
-     "correct": false,
-     "why": "No hay evidencia y contradice la definición."
-    },
-    {
-     "id": "c",
-     "text": "Debería usar nofollow.",
-     "correct": false,
-     "why": "No tiene relación."
-    },
-    {
-     "id": "d",
-     "text": "Solo puede haber un sameAs.",
-     "correct": false,
-     "why": "Puede haber varios."
-    }
+    {"id": "a", "text": "sameAs identifica a la entidad, no enlaza menciones.", "correct": true},
+    {"id": "b", "text": "Ninguno: cuantas más URL, mejor funciona.", "correct": false, "why": "Contradice su definición."},
+    {"id": "c", "text": "Debería añadir nofollow a esos enlaces.", "correct": false, "why": "No son enlaces de la página."},
+    {"id": "d", "text": "Solo está permitida una URL en sameAs.", "correct": false, "why": "Admite varias."}
    ],
-   "explanation": "Calidad, no cantidad.",
+   "explanation": "Un artículo de prensa habla de la empresa, pero no es la empresa. Esas noticias pueden enlazarse desde una sala de prensa.",
    "concepts": [
     "sameas"
    ],
@@ -259,32 +144,12 @@
    "label": "Concepto",
    "prompt": "¿Qué nivel de evidencia corresponde a «la coherencia de datos entre fuentes mejora el reconocimiento por motores generativos»?",
    "options": [
-    {
-     "id": "a",
-     "text": "C: hipótesis razonable basada en cómo funciona el entity linking, sin medición directa.",
-     "correct": true,
-     "why": "Así se clasifica en la lección."
-    },
-    {
-     "id": "b",
-     "text": "A: Google lo confirma.",
-     "correct": false,
-     "why": "No hay tal confirmación para motores generativos."
-    },
-    {
-     "id": "c",
-     "text": "B: hay experimentos publicados que lo miden.",
-     "correct": false,
-     "why": "No se conocen."
-    },
-    {
-     "id": "d",
-     "text": "D: no tiene ningún fundamento.",
-     "correct": false,
-     "why": "Tiene fundamento en S124."
-    }
+    {"id": "a", "text": "C: razonable, pero sin medición directa.", "correct": true},
+    {"id": "b", "text": "A: Google lo confirma en su documentación.", "correct": false, "why": "No hay esa confirmación."},
+    {"id": "c", "text": "B: hay experimentos publicados que lo miden.", "correct": false, "why": "No se conocen."},
+    {"id": "d", "text": "D: carece por completo de fundamento.", "correct": false, "why": "Lo tiene en cómo se enlazan entidades."}
    ],
-   "explanation": "Distinguir hipótesis de evidencia.",
+   "explanation": "Se apoya en cómo funciona el entity linking (S124), pero nadie ha medido su efecto. Se recomienda porque también beneficia a clientes y a buscadores.",
    "concepts": [
     "entidad"
    ],

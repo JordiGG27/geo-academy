@@ -732,3 +732,16 @@ a.term:hover { color: var(--accent); }
 .op-actions li { margin-bottom: .35rem; }
 .chart-box { position: relative; height: 260px; margin: 6px 0 10px; }
 .chart-box[hidden] { display: none; }
+
+/* --- Auditoría 1.1.0: lectura en móvil y citas --- */
+.table-wrap { position: relative; }
+:not(pre) > code { overflow-wrap: anywhere; }
+.table-wrap :not(pre) > code { overflow-wrap: normal; }
+.search-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+a.cite { font-size: .92em; text-decoration-style: dotted; text-underline-offset: 3px; }
+.sim-sources { font-size: .9rem; color: var(--text-muted); margin: -.4em 0 1.6em; }
+@media (max-width: 760px) {
+  .prose figure.diagram svg, .diagram svg { min-width: 640px; }
+  .prose figure.diagram { padding: 12px; }
+  .prose figure.diagram::before { content: "Desliza el diagrama en horizontal para verlo completo"; position: sticky; left: 0; display: block; margin-bottom: 8px; font-size: .8rem; color: var(--text-muted); }
+}

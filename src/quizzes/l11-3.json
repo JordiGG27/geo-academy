@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué propiedades de LocalBusiness son obligatorias según Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "name y address.",
-     "correct": true,
-     "why": "S139."
-    },
-    {
-     "id": "b",
-     "text": "geo y telephone.",
-     "correct": false,
-     "why": "Son recomendadas."
-    },
-    {
-     "id": "c",
-     "text": "aggregateRating.",
-     "correct": false,
-     "why": "Solo para sitios que reseñan a otros negocios."
-    },
-    {
-     "id": "d",
-     "text": "areaServed.",
-     "correct": false,
-     "why": "No figura en la documentación de Google."
-    }
+    {"id": "a", "text": "name y address.", "correct": true},
+    {"id": "b", "text": "geo y telephone.", "correct": false, "why": "Son recomendadas."},
+    {"id": "c", "text": "aggregateRating.", "correct": false, "why": "Solo para sitios que reseñan a otros negocios."},
+    {"id": "d", "text": "areaServed.", "correct": false, "why": "No figura en la documentación de Google."}
    ],
-   "explanation": "S139.",
+   "explanation": "Google exige nombre y dirección. Teléfono, horario y coordenadas son recomendados, y aportarlos ayuda a completar la ficha.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -47,32 +27,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué debe tener una buena página de ubicación? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Dirección, teléfono y horario de esa sede.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Servicios que se ofrecen en esa sede.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "c",
-     "text": "Información práctica (cómo llegar, accesibilidad).",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "d",
-     "text": "El mismo texto que las demás sedes cambiando la ciudad.",
-     "correct": false,
-     "why": "Patrón de páginas puerta."
-    }
+    {"id": "a", "text": "Dirección, teléfono y horario de esa sede.", "correct": true, "why": "Lección."},
+    {"id": "b", "text": "Servicios que se ofrecen en esa sede.", "correct": true, "why": "Lección."},
+    {"id": "c", "text": "Información práctica (cómo llegar, accesibilidad).", "correct": true, "why": "Lección."},
+    {"id": "d", "text": "El mismo texto que las demás sedes cambiando la ciudad.", "correct": false, "why": "Patrón de páginas puerta."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Una sede real tiene datos que solo valen para ella. Cambiar el nombre de la ciudad en un texto idéntico es un patrón de página puerta.",
    "concepts": [
     "pagina-ubicacion"
    ],
@@ -86,32 +46,12 @@
    "label": "Concepto",
    "prompt": "¿Qué describe Google como ejemplo de abuso de páginas puerta?",
    "options": [
-    {
-     "id": "a",
-     "text": "Varios dominios o páginas dirigidos a regiones o ciudades que canalizan a los usuarios hacia una sola página.",
-     "correct": true,
-     "why": "S162."
-    },
-    {
-     "id": "b",
-     "text": "Una página por sede real con contenido propio.",
-     "correct": false,
-     "why": "Es correcto."
-    },
-    {
-     "id": "c",
-     "text": "Un mapa en la página de contacto.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Usar hreflang.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Páginas por ciudad que llevan todas al mismo sitio.", "correct": true},
+    {"id": "b", "text": "Una página por cada sede real, con contenido propio.", "correct": false, "why": "Es una buena práctica."},
+    {"id": "c", "text": "Un mapa interactivo en la página de contacto.", "correct": false, "why": "Es útil para el usuario."},
+    {"id": "d", "text": "Versiones por idioma conectadas con hreflang.", "correct": false, "why": "Es una práctica recomendada."}
    ],
-   "explanation": "S162.",
+   "explanation": "Existen para captar búsquedas y no para ayudar. La prueba es sencilla: si quitas el nombre de la ciudad y no queda nada propio, sobra.",
    "concepts": [
     "pagina-ubicacion"
    ],
@@ -125,32 +65,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿por qué «C/ Colón, 12» y «Calle Colon 12» coinciden tras normalizar?",
    "options": [
-    {
-     "id": "a",
-     "text": "Se pasan a minúsculas, se quitan tildes y puntuación y «C/» se convierte en «calle».",
-     "correct": true,
-     "why": "Fragmento."
-    },
-    {
-     "id": "b",
-     "text": "Porque el teléfono coincide.",
-     "correct": false,
-     "why": "Se compara también la dirección."
-    },
-    {
-     "id": "c",
-     "text": "Por azar.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "No coinciden.",
-     "correct": false,
-     "why": "Sí coinciden."
-    }
+    {"id": "a", "text": "Porque la normalización las convierte en el mismo texto.", "correct": true},
+    {"id": "b", "text": "Porque solo se compara el número de teléfono.", "correct": false, "why": "También compara la dirección."},
+    {"id": "c", "text": "Porque el código acepta cualquier calle con el número 12.", "correct": false, "why": "Compara todo el texto."},
+    {"id": "d", "text": "En realidad no coinciden y el código da un aviso.", "correct": false, "why": "Coinciden."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Pasa a minúsculas, elimina tildes y puntuación y cambia «C/» por «calle». Así solo quedan como errores las diferencias reales.",
    "concepts": [
     "nap"
    ],
@@ -165,32 +85,12 @@
    "label": "Concepto",
    "prompt": "¿Cómo se relaciona cada sede con la organización en el grafo del fragmento?",
    "options": [
-    {
-     "id": "a",
-     "text": "Con parentOrganization apuntando al @id de la organización.",
-     "correct": true,
-     "why": "Fragmento."
-    },
-    {
-     "id": "b",
-     "text": "Con sameAs.",
-     "correct": false,
-     "why": "sameAs enlaza la misma entidad en otros sitios."
-    },
-    {
-     "id": "c",
-     "text": "Repitiendo el nombre.",
-     "correct": false,
-     "why": "No crea relación."
-    },
-    {
-     "id": "d",
-     "text": "No se relacionan.",
-     "correct": false,
-     "why": "Sí."
-    }
+    {"id": "a", "text": "Con parentOrganization hacia el @id de la organización.", "correct": true},
+    {"id": "b", "text": "Con sameAs hacia la portada de la organización.", "correct": false, "why": "sameAs une perfiles de la misma entidad."},
+    {"id": "c", "text": "Repitiendo el nombre comercial en todas las sedes.", "correct": false, "why": "No expresa la relación."},
+    {"id": "d", "text": "No se relacionan: son nodos independientes.", "correct": false, "why": "Hay una propiedad que las une."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Usar el @id evita duplicar datos y deja claro que son sedes de una misma empresa y no negocios distintos con el mismo nombre.",
    "concepts": [
     "grafo-jsonld"
    ],
@@ -204,20 +104,10 @@
    "label": "Verdadero o falso",
    "prompt": "Un restaurante puede marcar con aggregateRating las reseñas de sus propios clientes para obtener estrellas en Google.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: Google solo recomienda aggregateRating y review para sitios que recogen reseñas de otros negocios (S139)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: Google solo recomienda aggregateRating y review para sitios que recogen reseñas de otros negocios (S139)."}
    ],
-   "explanation": "S139.",
+   "explanation": "Google reserva ese uso a sitios que recogen reseñas de otros negocios (S139). Marcar las propias se considera interesado y no genera estrellas.",
    "concepts": [
     "resena-autoatribuida"
    ],
@@ -231,32 +121,12 @@
    "label": "Concepto",
    "prompt": "¿Cuándo se justifica una página por zona para un negocio con área de servicio?",
    "options": [
-    {
-     "id": "a",
-     "text": "Cuando la zona tiene información propia: plazos, precios de desplazamiento, casos o técnico asignado.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Siempre, para cada municipio.",
-     "correct": false,
-     "why": "Riesgo de páginas puerta."
-    },
-    {
-     "id": "c",
-     "text": "Nunca.",
-     "correct": false,
-     "why": "A veces sí."
-    },
-    {
-     "id": "d",
-     "text": "Solo si tiene volumen de búsqueda.",
-     "correct": false,
-     "why": "El criterio es la información propia."
-    }
+    {"id": "a", "text": "Cuando la zona tiene información propia que contar.", "correct": true},
+    {"id": "b", "text": "Siempre: una por cada municipio de la provincia.", "correct": false, "why": "Riesgo de páginas puerta."},
+    {"id": "c", "text": "Nunca: Google las prohíbe en todos los casos.", "correct": false, "why": "Depende del contenido."},
+    {"id": "d", "text": "Cuando la zona tenga volumen de búsqueda.", "correct": false, "why": "El criterio es la información."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Plazos, coste de desplazamiento, casos o técnico asignado justifican una página. Si no hay nada específico, basta con listar las zonas en la de servicio.",
    "concepts": [
     "negocio-area-servicio"
    ],
@@ -270,32 +140,12 @@
    "label": "Detección de errores",
    "prompt": "Un despacho enlaza los perfiles de sus dos oficinas a la portada. ¿Qué corriges?",
    "options": [
-    {
-     "id": "a",
-     "text": "Cada perfil debe enlazar a la página de su ubicación.",
-     "correct": true,
-     "why": "S192."
-    },
-    {
-     "id": "b",
-     "text": "Nada.",
-     "correct": false,
-     "why": "La web debe representar la ubicación."
-    },
-    {
-     "id": "c",
-     "text": "Quitar la web del perfil.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Enlazar a un PDF.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Enlazar cada perfil con la página de su sede.", "correct": true},
+    {"id": "b", "text": "Nada: la portada es siempre la mejor opción.", "correct": false, "why": "No representa cada ubicación."},
+    {"id": "c", "text": "Quitar la web de los dos perfiles.", "correct": false, "why": "Se pierde información."},
+    {"id": "d", "text": "Enlazar los perfiles a un folleto en PDF.", "correct": false, "why": "Es peor destino."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Quien viene del perfil busca esa oficina. La página de la sede confirma dirección y horario y evita mezclar datos de las dos.",
    "concepts": [
     "pagina-ubicacion"
    ],

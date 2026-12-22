@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué dos ventajas destacaron Lewis et al. (2020) en la arquitectura RAG, además de la exactitud?",
    "options": [
-    {
-     "id": "a",
-     "text": "Procedencia (saber de qué documentos sale la respuesta) y actualización sin reentrenar.",
-     "correct": true,
-     "why": "Centrales para el GEO."
-    },
-    {
-     "id": "b",
-     "text": "Menor coste de entrenamiento y menos parámetros.",
-     "correct": false,
-     "why": "No son las destacadas."
-    },
-    {
-     "id": "c",
-     "text": "Eliminación de las alucinaciones y respuestas más cortas.",
-     "correct": false,
-     "why": "No elimina alucinaciones."
-    },
-    {
-     "id": "d",
-     "text": "Mejor posicionamiento en Google.",
-     "correct": false,
-     "why": "No tiene relación."
-    }
+    {"id": "a", "text": "Saber de dónde sale el dato y actualizar sin reentrenar.", "correct": true},
+    {"id": "b", "text": "Menor coste de entrenamiento y menos parámetros.", "correct": false, "why": "No son las que destacan."},
+    {"id": "c", "text": "Eliminar las alucinaciones y dar respuestas cortas.", "correct": false, "why": "No las elimina."},
+    {"id": "d", "text": "Mejorar la posición de las fuentes en Google.", "correct": false, "why": "No tiene relación."}
    ],
-   "explanation": "Evidencia B.",
+   "explanation": "Son las dos ideas centrales para el GEO: hay fuentes que se pueden citar, y un contenido publicado hoy puede usarse mañana.",
    "concepts": [
     "rag"
    ],
@@ -54,7 +34,7 @@
     "Generar la respuesta",
     "Asociar citas"
    ],
-   "explanation": "De la pregunta a la respuesta citada.",
+   "explanation": "De la pregunta a la respuesta citada. Tu contenido puede quedarse fuera en cualquiera de los pasos, y cada uno tiene una solución distinta.",
    "concepts": [
     "rag"
    ],
@@ -68,32 +48,12 @@
    "label": "Cálculo",
    "prompt": "Con un presupuesto de 150 tokens, instrucciones y pregunta de 44 tokens y candidatos ordenados de 85, 72 y 51 tokens, ¿qué entra con un ensamblado que salta lo que no cabe y sigue probando?",
    "options": [
-    {
-     "id": "a",
-     "text": "Solo el primero (85): con él se usan 129; el de 72 y el de 51 superarían 150.",
-     "correct": true,
-     "why": "129 + 72 = 201 y 129 + 51 = 180."
-    },
-    {
-     "id": "b",
-     "text": "El primero y el segundo.",
-     "correct": false,
-     "why": "Sumarían 201."
-    },
-    {
-     "id": "c",
-     "text": "El primero y el tercero.",
-     "correct": false,
-     "why": "Sumarían 180."
-    },
-    {
-     "id": "d",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "El primero cabe."
-    }
+    {"id": "a", "text": "Solo el primero de los tres.", "correct": true},
+    {"id": "b", "text": "El primero y el segundo.", "correct": false, "why": "Sumarían 201."},
+    {"id": "c", "text": "El primero y el tercero.", "correct": false, "why": "Sumarían 180."},
+    {"id": "d", "text": "Ninguno de los tres cabe.", "correct": false, "why": "El primero sí cabe."}
    ],
-   "explanation": "Es el caso del ejemplo «el pasaje que no cabe».",
+   "explanation": "44 + 85 = 129, y quedan 21 tokens. Los otros dos no caben aunque sean relevantes: un pasaje largo puede expulsar a los demás.",
    "concepts": [
     "ventana-contexto",
     "rag"
@@ -109,20 +69,10 @@
    "label": "Verdadero o falso",
    "prompt": "«Si una respuesta se genera con pasajes recuperados en el contexto, todas sus afirmaciones proceden de esos pasajes.»",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "El modelo puede completar con su memoria, leer mal o mezclar."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "El modelo puede completar con su memoria, leer mal o mezclar."}
    ],
-   "explanation": "Grounding no es verificación.",
+   "explanation": "El modelo también puede usar lo que recuerda, leer mal un pasaje o mezclar dos. Que haya fuentes en el contexto no garantiza que cada frase salga de ellas.",
    "concepts": [
     "grounding"
    ],
@@ -136,32 +86,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Qué recomienda Anthropic cuando toda la base de conocimiento ocupa menos de unos 200.000 tokens?",
    "options": [
-    {
-     "id": "a",
-     "text": "Considerar incluirla entera en el prompt en lugar de usar RAG.",
-     "correct": true,
-     "why": "Recomendación de S057."
-    },
-    {
-     "id": "b",
-     "text": "Usar siempre RAG.",
-     "correct": false,
-     "why": "No es lo que indica."
-    },
-    {
-     "id": "c",
-     "text": "Fragmentar en proposiciones.",
-     "correct": false,
-     "why": "No es la recomendación."
-    },
-    {
-     "id": "d",
-     "text": "No usar modelos de lenguaje.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Incluirla entera en el prompt, sin usar RAG.", "correct": true},
+    {"id": "b", "text": "Usar siempre RAG, aunque sea pequeña.", "correct": false, "why": "No es lo que indica."},
+    {"id": "c", "text": "Fragmentarla en proposiciones sueltas.", "correct": false, "why": "No es la recomendación."},
+    {"id": "d", "text": "Prescindir de los modelos de lenguaje.", "correct": false, "why": "No tiene relación."}
    ],
-   "explanation": "No aplica a la web, que no cabe en ningún contexto.",
+   "explanation": "Si todo cabe, recuperar solo añade un posible fallo. Sirve para documentación interna; la web entera no cabe en ningún contexto.",
    "concepts": [
     "rag",
     "ventana-contexto"
@@ -177,24 +107,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada fallo con la fase en que se produce.",
    "pairs": [
-    {
-     "left": "La página no está entre los candidatos",
-     "right": "Recuperación"
-    },
-    {
-     "left": "El pasaje no cabe",
-     "right": "Ensamblado del contexto"
-    },
-    {
-     "left": "Datos mezclados de dos fuentes",
-     "right": "Generación"
-    },
-    {
-     "left": "La tarifa antigua supera a la vigente",
-     "right": "Reranking y filtros"
-    }
+    {"left": "La página no está entre los candidatos", "right": "Recuperación"},
+    {"left": "El pasaje no cabe", "right": "Ensamblado del contexto"},
+    {"left": "Datos mezclados de dos fuentes", "right": "Generación"},
+    {"left": "La tarifa antigua supera a la vigente", "right": "Reranking y filtros"}
    ],
-   "explanation": "Diagnóstico por fases.",
+   "explanation": "Localizar la fase evita aplicar la solución equivocada. Si la página ni siquiera es candidata, reescribir un párrafo para que se cite mejor no servirá.",
    "concepts": [
     "rag"
    ],
@@ -208,32 +126,12 @@
    "label": "Caso práctico",
    "prompt": "Un cliente tiene los plazos de entrega solo en un PDF escaneado. ¿Qué riesgo tiene en un sistema RAG?",
    "options": [
-    {
-     "id": "a",
-     "text": "Si el texto no se extrae, el dato no puede entrar en el contexto y el sistema lo tomará de otra fuente o lo omitirá.",
-     "correct": true,
-     "why": "Lo que no es texto no se recupera."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno: los modelos leen imágenes siempre.",
-     "correct": false,
-     "why": "Depende del sistema y no es lo habitual en recuperación web."
-    },
-    {
-     "id": "c",
-     "text": "Que el PDF penaliza la web.",
-     "correct": false,
-     "why": "No hay evidencia de penalización."
-    },
-    {
-     "id": "d",
-     "text": "Que el dato se cite dos veces.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Si no se extrae el texto, el dato no existe.", "correct": true},
+    {"id": "b", "text": "Ninguno: los modelos siempre leen imágenes.", "correct": false, "why": "Depende del sistema."},
+    {"id": "c", "text": "Que el PDF penaliza a toda la web.", "correct": false, "why": "No hay evidencia."},
+    {"id": "d", "text": "Que el dato termine citándose dos veces.", "correct": false, "why": "No es un riesgo real aquí."}
    ],
-   "explanation": "Datos en texto.",
+   "explanation": "El sistema omitirá el plazo o lo tomará de otra web. Se soluciona publicando esos datos como texto en la ficha o en una página de condiciones.",
    "concepts": [
     "rag"
    ],
@@ -248,32 +146,12 @@
    "label": "Identificación de errores",
    "prompt": "Un informe concluye: «ChatGPT usa exactamente el pipeline de Lewis et al. (2020)». ¿Cómo lo valoras?",
    "options": [
-    {
-     "id": "a",
-     "text": "Exagerado: que los motores comerciales sigan un esquema tipo RAG es una hipótesis razonable (C), pero su implementación no está documentada.",
-     "correct": true,
-     "why": "Separa arquitectura general de producto."
-    },
-    {
-     "id": "b",
-     "text": "Correcto (A).",
-     "correct": false,
-     "why": "No hay documentación de ese detalle."
-    },
-    {
-     "id": "c",
-     "text": "Correcto (B), porque Lewis et al. lo demostraron.",
-     "correct": false,
-     "why": "El artículo no estudia ChatGPT."
-    },
-    {
-     "id": "d",
-     "text": "Falso: los motores no recuperan nada.",
-     "correct": false,
-     "why": "Sí documentan búsqueda con fuentes."
-    }
+    {"id": "a", "text": "Exagerado: nadie ha publicado ese detalle.", "correct": true},
+    {"id": "b", "text": "Correcto (A): está documentado por OpenAI.", "correct": false, "why": "No hay documentación de ese detalle."},
+    {"id": "c", "text": "Correcto (B): lo demostraron Lewis et al.", "correct": false, "why": "El artículo no estudia ChatGPT."},
+    {"id": "d", "text": "Falso: los motores no recuperan nada.", "correct": false, "why": "Documentan búsqueda con fuentes."}
    ],
-   "explanation": "Clasificación de evidencia.",
+   "explanation": "Que usen recuperación y generación es razonable (C). «Exactamente» ese artículo es una afirmación sobre un producto que nadie ha publicado.",
    "concepts": [
     "rag"
    ],

@@ -8,32 +8,12 @@
    "label": "Interpretación de datos",
    "prompt": "Una marca aparece en 14 de 20 ejecuciones. ¿Cuál es el intervalo de Wilson al 95 % aproximado?",
    "options": [
-    {
-     "id": "a",
-     "text": "48 %–85 %",
-     "correct": true,
-     "why": "Calculado en la lección."
-    },
-    {
-     "id": "b",
-     "text": "60 %–80 %",
-     "correct": false,
-     "why": "Demasiado estrecho."
-    },
-    {
-     "id": "c",
-     "text": "70 %–70 %",
-     "correct": false,
-     "why": "Ignora la incertidumbre."
-    },
-    {
-     "id": "d",
-     "text": "26 %–66 %",
-     "correct": false,
-     "why": "Es el de 9/20."
-    }
+    {"id": "a", "text": "48 %–85 %", "correct": true},
+    {"id": "b", "text": "60 %–80 %", "correct": false, "why": "Demasiado estrecho para 20."},
+    {"id": "c", "text": "70 %–70 %", "correct": false, "why": "Ignora la incertidumbre."},
+    {"id": "d", "text": "26 %–66 %", "correct": false, "why": "Es el de 9/20."}
    ],
-   "explanation": "Con 20 ejecuciones los intervalos son amplios.",
+   "explanation": "La tasa observada es 70 %, pero con veinte ejecuciones la real puede estar en un margen de casi 40 puntos. Por eso se informa siempre del intervalo.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -48,32 +28,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Cuántas ejecuciones hacen falta para un margen de ±10 puntos al 95 % en el peor caso (p = 0,5)?",
    "options": [
-    {
-     "id": "a",
-     "text": "97",
-     "correct": true,
-     "why": "1,96² · 0,25 / 0,01 = 96,04 → 97."
-    },
-    {
-     "id": "b",
-     "text": "20",
-     "correct": false,
-     "why": "Margen ±22."
-    },
-    {
-     "id": "c",
-     "text": "43",
-     "correct": false,
-     "why": "Margen ±15."
-    },
-    {
-     "id": "d",
-     "text": "400",
-     "correct": false,
-     "why": "Sería para ±5 puntos aprox."
-    }
+    {"id": "a", "text": "97", "correct": true},
+    {"id": "b", "text": "20", "correct": false, "why": "Da unos ±22 puntos."},
+    {"id": "c", "text": "43", "correct": false, "why": "Da unos ±15 puntos."},
+    {"id": "d", "text": "400", "correct": false, "why": "Sería para ±5 puntos aprox."}
    ],
-   "explanation": "Supone ejecuciones independientes.",
+   "explanation": "n = 1,96² × 0,25 / 0,1² = 96,04, y se redondea hacia arriba. Reducir el margen a la mitad exige cuatro veces más ejecuciones.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -88,20 +48,10 @@
    "label": "Verdadero o falso",
    "prompt": "Si los intervalos de dos plataformas se solapan, se puede concluir que no hay diferencia.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: no se puede concluir ni que haya ni que no haya diferencia."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: hace falta más muestra."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: no se puede concluir ni que haya ni que no haya diferencia."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: hace falta más muestra."}
    ],
-   "explanation": "Regla prudente; el módulo 17 trata contrastes formales.",
+   "explanation": "Solaparse significa que faltan datos para decidir, no que sean iguales. Se amplía la muestra o se usa un contraste formal, como el del módulo 17.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -122,7 +72,7 @@
     "Calcular tasas e intervalos",
     "Interpretar sin extrapolar"
    ],
-   "explanation": "Diagrama del protocolo.",
+   "explanation": "Fijar prompts y condiciones antes de ejecutar evita elegir después lo que mejor queda. Interpretar es el último paso, y sin extrapolar.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -136,32 +86,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué condiciones hay que documentar en el protocolo? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Cuenta (limpia, sin memoria).",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "b",
-     "text": "Idioma y ubicación.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Modo (con o sin búsqueda).",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "d",
-     "text": "El color de la interfaz.",
-     "correct": false,
-     "why": "Irrelevante."
-    }
+    {"id": "a", "text": "Cuenta (limpia, sin memoria).", "correct": true, "why": "Sí."},
+    {"id": "b", "text": "Idioma y ubicación.", "correct": true, "why": "Sí."},
+    {"id": "c", "text": "Modo (con o sin búsqueda).", "correct": true, "why": "Sí."},
+    {"id": "d", "text": "El color de la interfaz.", "correct": false, "why": "Irrelevante."}
    ],
-   "explanation": "Condiciones distintas miden condiciones, no plataformas.",
+   "explanation": "Si cambian la cuenta, el idioma o el modo, cambia la respuesta. Comparar mediciones con condiciones distintas mide las condiciones, no las plataformas.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -175,32 +105,12 @@
    "label": "Concepto",
    "prompt": "¿Qué lectura de la matriz comparativa es correcta?",
    "options": [
-    {
-     "id": "a",
-     "text": "El acceso está bien documentado; los criterios de selección de citas, no.",
-     "correct": true,
-     "why": "Lectura transversal."
-    },
-    {
-     "id": "b",
-     "text": "Todas las plataformas ofrecen informes a editores.",
-     "correct": false,
-     "why": "Solo Google y Microsoft."
-    },
-    {
-     "id": "c",
-     "text": "Todos los agentes de usuario respetan robots.txt.",
-     "correct": false,
-     "why": "OpenAI y Perplexity advierten de excepciones."
-    },
-    {
-     "id": "d",
-     "text": "Todas usan el mismo índice.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Se documenta el acceso, pero no la selección.", "correct": true},
+    {"id": "b", "text": "Todas las plataformas ofrecen informes a editores.", "correct": false, "why": "Solo Google y Microsoft."},
+    {"id": "c", "text": "Todos los agentes de usuario respetan robots.txt.", "correct": false, "why": "OpenAI y Perplexity advierten de excepciones."},
+    {"id": "d", "text": "Todas usan el mismo índice web.", "correct": false, "why": "No está documentado."}
    ],
-   "explanation": "Datos de la consulta del 2026-12-21.",
+   "explanation": "Se sabe cómo permitir o bloquear cada agente, pero no por qué se elige una fuente. Los datos son de la consulta del 21 de diciembre de 2026.",
    "concepts": [
     "motor-generativo"
    ],
@@ -214,20 +124,10 @@
    "label": "Verdadero o falso",
    "prompt": "Una tasa de aparición obtenida con una cuenta limpia en Madrid representa lo que ven todos los usuarios.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: es una condición estándar, no una muestra de la población."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: personalización, ubicación y versión cambian las respuestas."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: es una condición estándar, no una muestra de la población."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: personalización, ubicación y versión cambian las respuestas."}
    ],
-   "explanation": "Nivel D como generalización.",
+   "explanation": "Permite comparar en el tiempo porque las condiciones no cambian. No representa a la población: cada usuario tiene su historial, su ubicación y su versión.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -241,32 +141,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué se prefiere el intervalo de Wilson al intervalo normal simple?",
    "options": [
-    {
-     "id": "a",
-     "text": "Se comporta mejor con muestras pequeñas y proporciones cercanas a 0 o 1.",
-     "correct": true,
-     "why": "S082."
-    },
-    {
-     "id": "b",
-     "text": "Es siempre más estrecho.",
-     "correct": false,
-     "why": "No necesariamente."
-    },
-    {
-     "id": "c",
-     "text": "No necesita el número de ejecuciones.",
-     "correct": false,
-     "why": "Lo necesita."
-    },
-    {
-     "id": "d",
-     "text": "Elimina la variabilidad.",
-     "correct": false,
-     "why": "La cuantifica."
-    }
+    {"id": "a", "text": "Funciona mejor con pocas ejecuciones.", "correct": true},
+    {"id": "b", "text": "Es siempre más estrecho que el normal.", "correct": false, "why": "No siempre."},
+    {"id": "c", "text": "No necesita saber cuántas ejecuciones hay.", "correct": false, "why": "Las necesita."},
+    {"id": "d", "text": "Elimina la variabilidad de las respuestas.", "correct": false, "why": "Solo la describe."}
    ],
-   "explanation": "Habitual en observación de marcas.",
+   "explanation": "También cuando la tasa está cerca de 0 o de 1, donde el normal puede dar valores imposibles, como un porcentaje negativo. Es habitual al observar marcas.",
    "concepts": [
     "tasa-aparicion"
    ],

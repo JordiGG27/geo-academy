@@ -11,32 +11,12 @@
    "label": "Diagnóstico",
    "prompt": "Una página está indexada, pero no aparece entre las fuentes de una respuesta. ¿Qué afirmación es correcta?",
    "options": [
-    {
-     "id": "a",
-     "text": "Puede no haberse recuperado para las subconsultas, haber perdido en reranking o filtros, no haber cabido en el contexto, o haberse usado sin citarse.",
-     "correct": true,
-     "why": "Varios filtros entre índice y cita."
-    },
-    {
-     "id": "b",
-     "text": "Seguro que no se usó.",
-     "correct": false,
-     "why": "El uso no es observable."
-    },
-    {
-     "id": "c",
-     "text": "Tiene una penalización.",
-     "correct": false,
-     "why": "Nada lo indica."
-    },
-    {
-     "id": "d",
-     "text": "Falta un archivo llms.txt.",
-     "correct": false,
-     "why": "Google indica que no es necesario."
-    }
+    {"id": "a", "text": "Pudo perderse en una fase intermedia.", "correct": true},
+    {"id": "b", "text": "No se ha usado, con toda seguridad.", "correct": false, "why": "El uso no es observable."},
+    {"id": "c", "text": "Tiene una penalización del buscador.", "correct": false, "why": "Nada lo indica."},
+    {"id": "d", "text": "Le falta un archivo llms.txt en la raíz.", "correct": false, "why": "Google indica que no es necesario."}
    ],
-   "explanation": "Integra 3.1, 3.7, 3.8 y 3.10.",
+   "explanation": "Puede no recuperarse, perder en el reranking, no caber en el contexto o usarse sin citarla. Entre el índice y la cita hay varios filtros.",
    "concepts": [
     "recuperacion-informacion",
     "citacion"
@@ -53,32 +33,12 @@
    "label": "Concepto",
    "prompt": "Con k1 = 1,2 y b = 0,75, ¿qué efecto tiene repetir muchas veces un término en un documento en BM25?",
    "options": [
-    {
-     "id": "a",
-     "text": "Rendimientos decrecientes: la contribución del término se satura.",
-     "correct": true,
-     "why": "Saturación por k1."
-    },
-    {
-     "id": "b",
-     "text": "Crecimiento lineal de la puntuación.",
-     "correct": false,
-     "why": "Eso sería sin saturación."
-    },
-    {
-     "id": "c",
-     "text": "Penalización automática.",
-     "correct": false,
-     "why": "BM25 no penaliza la repetición; satura."
-    },
-    {
-     "id": "d",
-     "text": "Ningún efecto.",
-     "correct": false,
-     "why": "Sí aumenta, con saturación."
-    }
+    {"id": "a", "text": "Cada repetición suma menos: se satura.", "correct": true},
+    {"id": "b", "text": "La puntuación crece de forma lineal.", "correct": false, "why": "Sería sin saturación."},
+    {"id": "c", "text": "Se aplica una penalización automática.", "correct": false, "why": "BM25 no penaliza la repetición."},
+    {"id": "d", "text": "No tiene ningún efecto en la puntuación.", "correct": false, "why": "Aumenta, cada vez menos."}
    ],
-   "explanation": "Repaso de 3.2.",
+   "explanation": "Con k1 = 1,2 la contribución nunca supera 2,2 veces la IDF. Además, el texto añadido alarga el documento y eso también resta.",
    "concepts": [
     "bm25",
     "saturacion-tf"
@@ -93,32 +53,12 @@
    "label": "Cálculo",
    "prompt": "Dos listas: A = [D2, D5, D1] y B = [D5, D3, D2]. Con RRF (k = 60), ¿qué documento queda primero?",
    "options": [
-    {
-     "id": "a",
-     "text": "D5: 1/62 + 1/61 ≈ 0,0325.",
-     "correct": true,
-     "why": "D2: 1/61 + 1/63 ≈ 0,0323; D1: 1/63; D3: 1/62."
-    },
-    {
-     "id": "b",
-     "text": "D2.",
-     "correct": false,
-     "why": "0,0323 < 0,0325."
-    },
-    {
-     "id": "c",
-     "text": "D1.",
-     "correct": false,
-     "why": "Solo aparece en una lista."
-    },
-    {
-     "id": "d",
-     "text": "D3.",
-     "correct": false,
-     "why": "Solo aparece en una lista."
-    }
+    {"id": "a", "text": "D5: 1/62 + 1/61 ≈ 0,0325.", "correct": true},
+    {"id": "b", "text": "D2: 1/61 + 1/63 ≈ 0,0323.", "correct": false, "why": "Queda muy cerca, pero por debajo."},
+    {"id": "c", "text": "D1.", "correct": false, "why": "Solo aparece en una lista."},
+    {"id": "d", "text": "D3.", "correct": false, "why": "Solo aparece en una lista."}
    ],
-   "explanation": "Cálculo de RRF.",
+   "explanation": "D5 es segundo en A y primero en B; D2, primero y tercero. La diferencia es mínima, pero RRF ordena por esa suma. Los demás solo están en una lista.",
    "concepts": [
     "rrf"
    ],
@@ -133,24 +73,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada técnica con la fase en la que actúa.",
    "pairs": [
-    {
-     "left": "HyDE",
-     "right": "Transformación de la consulta"
-    },
-    {
-     "left": "HNSW",
-     "right": "Recuperación densa"
-    },
-    {
-     "left": "Cross-encoder",
-     "right": "Reranking"
-    },
-    {
-     "left": "Contextual Retrieval",
-     "right": "Indexación de fragmentos"
-    }
+    {"left": "HyDE", "right": "Transformación de la consulta"},
+    {"left": "HNSW", "right": "Recuperación densa"},
+    {"left": "Cross-encoder", "right": "Reranking"},
+    {"left": "Contextual Retrieval", "right": "Indexación de fragmentos"}
    ],
-   "explanation": "Mapa del pipeline.",
+   "explanation": "HyDE actúa antes de buscar, HNSW al buscar, el cross-encoder después, y Contextual Retrieval mucho antes, cuando se preparan los fragmentos.",
    "concepts": [
     "hyde",
     "ann",
@@ -170,38 +98,13 @@
    "label": "Documentación oficial",
    "prompt": "¿Qué afirmaciones están documentadas oficialmente por Google (nivel A)? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Para aparecer en sus funciones de IA, una página debe estar indexada y ser apta para fragmento.",
-     "correct": true,
-     "why": "Search Central."
-    },
-    {
-     "id": "b",
-     "text": "AI Mode y AI Overviews pueden usar query fan-out.",
-     "correct": true,
-     "why": "Search Central y blog."
-    },
-    {
-     "id": "c",
-     "text": "Crear páginas para variaciones de fan-out puede infringir la política de abuso de contenido a escala.",
-     "correct": true,
-     "why": "Search Central."
-    },
-    {
-     "id": "d",
-     "text": "AI Mode usa RRF con k = 60.",
-     "correct": false,
-     "why": "No documentado."
-    },
-    {
-     "id": "e",
-     "text": "Hay que fragmentar el contenido en párrafos de 40–60 palabras.",
-     "correct": false,
-     "why": "Google indica que no es necesario fragmentar."
-    }
+    {"id": "a", "text": "Para aparecer en sus funciones de IA, una página debe estar indexada y ser apta para fragmento.", "correct": true, "why": "Search Central."},
+    {"id": "b", "text": "AI Mode y AI Overviews pueden usar query fan-out.", "correct": true, "why": "Search Central y blog."},
+    {"id": "c", "text": "Crear páginas para variaciones de fan-out puede infringir la política de abuso de contenido a escala.", "correct": true, "why": "Search Central."},
+    {"id": "d", "text": "AI Mode usa RRF con k = 60.", "correct": false, "why": "No documentado."},
+    {"id": "e", "text": "Hay que fragmentar el contenido en párrafos de 40–60 palabras.", "correct": false, "why": "Google indica que no es necesario fragmentar."}
    ],
-   "explanation": "Separar lo oficial de lo supuesto.",
+   "explanation": "Las tres primeras están en su documentación. RRF con k = 60 en AI Mode es una suposición, y sobre fragmentar dice que no es necesario.",
    "concepts": [
     "query-fan-out"
    ],
@@ -217,32 +120,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Qué consulta tiene más probabilidad de fallar en búsqueda densa pura y acertar en léxica?",
    "options": [
-    {
-     "id": "a",
-     "text": "«VB-316-CL25»",
-     "correct": true,
-     "why": "Identificador sin significado para el modelo."
-    },
-    {
-     "id": "b",
-     "text": "«qué válvula usar en una fábrica de quesos»",
-     "correct": false,
-     "why": "Paráfrasis: la densa acierta."
-    },
-    {
-     "id": "c",
-     "text": "«por qué gotean las válvulas al limpiarlas»",
-     "correct": false,
-     "why": "Paráfrasis: la densa acierta."
-    },
-    {
-     "id": "d",
-     "text": "«válvulas higiénicas para lácteos»",
-     "correct": false,
-     "why": "La densa suele acertar."
-    }
+    {"id": "a", "text": "«VB-316-CL25»", "correct": true},
+    {"id": "b", "text": "«qué válvula usar en una fábrica de quesos»", "correct": false, "why": "Paráfrasis: la densa acierta."},
+    {"id": "c", "text": "«por qué gotean las válvulas al limpiarlas»", "correct": false, "why": "Paráfrasis: la densa acierta."},
+    {"id": "d", "text": "«válvulas higiénicas para lácteos»", "correct": false, "why": "La densa suele acertar."}
    ],
-   "explanation": "Complementariedad.",
+   "explanation": "Un código apenas tiene significado para un modelo de embeddings, pero coincide letra a letra en un índice léxico. Las otras son paráfrasis, donde la densa funciona bien.",
    "concepts": [
     "recuperacion-densa"
    ],
@@ -258,20 +141,10 @@
    "label": "Verdadero o falso",
    "prompt": "«En las pruebas de Anthropic, añadir contexto del documento a cada fragmento redujo los fallos de recuperación top-20, y la mayor reducción (67 %) se obtuvo combinando embeddings y BM25 contextuales con reranking.»",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "Es la cifra publicada (B, proveedor)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Es la cifra publicada (B, proveedor)."}
    ],
-   "explanation": "Evidencia de proveedor sin revisión por pares.",
+   "explanation": "Es la cifra publicada por el proveedor (B), sin revisión por pares. Mide su sistema con sus datos, no lo que hacen los buscadores.",
    "concepts": [
     "chunking"
    ],
@@ -285,32 +158,12 @@
    "label": "Caso práctico",
    "prompt": "Un sistema recupera 6 candidatos y un reranker sin señal temporal coloca primero una tarifa de 2023 frente a la de 2026. ¿Cuál es la acción más útil para quien publica?",
    "options": [
-    {
-     "id": "a",
-     "text": "Retirar, redirigir o marcar como histórica la tarifa antigua y publicar la vigente con fecha y precios en texto.",
-     "correct": true,
-     "why": "Gestiona lo controlable."
-    },
-    {
-     "id": "b",
-     "text": "Cambiar la fecha de la antigua.",
-     "correct": false,
-     "why": "Engañoso."
-    },
-    {
-     "id": "c",
-     "text": "Duplicar la tarifa nueva.",
-     "correct": false,
-     "why": "No resuelve la competencia."
-    },
-    {
-     "id": "d",
-     "text": "Bloquear los rastreadores.",
-     "correct": false,
-     "why": "Elimina la visibilidad."
-    }
+    {"id": "a", "text": "Retirar o marcar la antigua y fechar la vigente.", "correct": true},
+    {"id": "b", "text": "Cambiar la fecha de la tarifa antigua.", "correct": false, "why": "Es engañoso."},
+    {"id": "c", "text": "Duplicar la tarifa nueva en otra URL.", "correct": false, "why": "No resuelve la competencia."},
+    {"id": "d", "text": "Bloquear a todos los rastreadores.", "correct": false, "why": "Elimina también la vigente."}
    ],
-   "explanation": "Integra 3.7 y 3.8.",
+   "explanation": "No puedes cambiar el reranker, pero sí qué documentos compiten. Si solo queda una tarifa actual, con fecha y precios en texto, no hay confusión posible.",
    "concepts": [
     "reranking"
    ],
@@ -333,7 +186,7 @@
     "Generación",
     "Citas"
    ],
-   "explanation": "Del módulo completo.",
+   "explanation": "Primero se preparan las consultas, luego se busca, se ordena, se elige lo que cabe, se escribe y se atribuye. Cada fase reduce lo que llega a la siguiente.",
    "concepts": [
     "rag"
    ],
@@ -347,32 +200,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el simulador RAG, con 150 tokens, la pregunta sobre fugas obtiene «Los pasajes recuperados no contienen información suficiente». ¿Por qué?",
    "options": [
-    {
-     "id": "a",
-     "text": "El catálogo general, primer candidato, agota el presupuesto y el foro con la respuesta no cabe.",
-     "correct": true,
-     "why": "Presupuesto y orden."
-    },
-    {
-     "id": "b",
-     "text": "El foro no se recupera.",
-     "correct": false,
-     "why": "Está entre los candidatos."
-    },
-    {
-     "id": "c",
-     "text": "El modelo se niega a responder.",
-     "correct": false,
-     "why": "Es una plantilla, y la causa es el contexto."
-    },
-    {
-     "id": "d",
-     "text": "La pregunta no tiene respuesta en el corpus.",
-     "correct": false,
-     "why": "El foro la tiene."
-    }
+    {"id": "a", "text": "El catálogo ocupa el sitio del foro.", "correct": true},
+    {"id": "b", "text": "El foro no se llega a recuperar.", "correct": false, "why": "Está entre los candidatos."},
+    {"id": "c", "text": "El modelo se niega a responder.", "correct": false, "why": "Es una plantilla."},
+    {"id": "d", "text": "La respuesta no está en el corpus.", "correct": false, "why": "El foro la tiene."}
    ],
-   "explanation": "Presupuesto de contexto.",
+   "explanation": "El primer candidato ocupa casi todo el presupuesto sin responder. Un pasaje útil puede quedar fuera por el tamaño de otro, no por su calidad.",
    "concepts": [
     "rag",
     "ventana-contexto"
@@ -388,32 +221,12 @@
    "label": "Concepto",
    "prompt": "¿Qué diferencia a deep research de un RAG de un paso?",
    "options": [
-    {
-     "id": "a",
-     "text": "Investiga en varios pasos, decide nuevas búsquedas según lo que lee y consulta muchas fuentes durante minutos.",
-     "correct": true,
-     "why": "Sistema agéntico."
-    },
-    {
-     "id": "b",
-     "text": "Que no usa búsqueda.",
-     "correct": false,
-     "why": "Sí la usa."
-    },
-    {
-     "id": "c",
-     "text": "Que no cita.",
-     "correct": false,
-     "why": "Cita."
-    },
-    {
-     "id": "d",
-     "text": "Que siempre es más fiable.",
-     "correct": false,
-     "why": "OpenAI reconoce errores."
-    }
+    {"id": "a", "text": "Encadena búsquedas según lo que va leyendo.", "correct": true},
+    {"id": "b", "text": "No utiliza la búsqueda web.", "correct": false, "why": "La usa de forma intensiva."},
+    {"id": "c", "text": "No cita las fuentes que consulta.", "correct": false, "why": "Las cita."},
+    {"id": "d", "text": "Siempre es más fiable que un RAG.", "correct": false, "why": "Reconoce errores propios."}
    ],
-   "explanation": "Repaso de 3.9.",
+   "explanation": "Consulta muchas fuentes durante varios minutos y cambia de plan. Un RAG de un paso busca una vez y responde con lo que ha encontrado.",
    "concepts": [
     "agentic-rag"
    ],
@@ -427,32 +240,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Qué conclusión es correcta sobre los estudios de citas (Liu et al., ALCE, Tow Center)?",
    "options": [
-    {
-     "id": "a",
-     "text": "Muestran respaldo incompleto frecuente y grandes diferencias entre sistemas; ilustran tipos de fallo, no tasas actuales de un producto.",
-     "correct": true,
-     "why": "Interpretación prudente."
-    },
-    {
-     "id": "b",
-     "text": "Demuestran que los motores actuales fallan el 60 % de las veces.",
-     "correct": false,
-     "why": "Generalización indebida."
-    },
-    {
-     "id": "c",
-     "text": "Demuestran que las citas son fiables.",
-     "correct": false,
-     "why": "Lo contrario."
-    },
-    {
-     "id": "d",
-     "text": "Solo estudian modelos sin búsqueda.",
-     "correct": false,
-     "why": "Estudian buscadores y sistemas con recuperación."
-    }
+    {"id": "a", "text": "Muestran tipos de fallo, no tasas actuales.", "correct": true},
+    {"id": "b", "text": "Prueban que hoy falla el 60 % de las respuestas.", "correct": false, "why": "Es una tarea concreta de 2025."},
+    {"id": "c", "text": "Demuestran que las citas son fiables.", "correct": false, "why": "Encontraron muchos fallos."},
+    {"id": "d", "text": "Solo estudian modelos sin búsqueda.", "correct": false, "why": "Estudian buscadores y sistemas con recuperación."}
    ],
-   "explanation": "Validez externa.",
+   "explanation": "Coinciden en que el respaldo suele ser incompleto y en que cambia mucho entre sistemas. Cada cifra pertenece a su tarea y su fecha.",
    "concepts": [
     "verificabilidad"
    ],
@@ -467,32 +260,12 @@
    "label": "Identificación de errores",
    "prompt": "Un informe recomienda «posicionar en todas las subconsultas de AI Mode que muestra la herramienta X». ¿Qué corrige?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que las subconsultas de la herramienta son simuladas, que el número real no es observable y que crear páginas por variación puede infringir las políticas de Google.",
-     "correct": true,
-     "why": "Tres correcciones."
-    },
-    {
-     "id": "b",
-     "text": "Nada.",
-     "correct": false,
-     "why": "Hay errores."
-    },
-    {
-     "id": "c",
-     "text": "Que debería usar otra herramienta que sí ve el fan-out real.",
-     "correct": false,
-     "why": "Ninguna lo ve."
-    },
-    {
-     "id": "d",
-     "text": "Que el fan-out solo existe en Bing.",
-     "correct": false,
-     "why": "Google lo documenta."
-    }
+    {"id": "a", "text": "Que esas subconsultas son una simulación.", "correct": true},
+    {"id": "b", "text": "Nada: la recomendación es correcta.", "correct": false, "why": "Parte de un dato que no es real."},
+    {"id": "c", "text": "Que debe usar otra herramienta que las vea.", "correct": false, "why": "Google no las publica."},
+    {"id": "d", "text": "Que el fan-out solo existe en Bing.", "correct": false, "why": "Google lo documenta."}
    ],
-   "explanation": "Pensamiento crítico.",
+   "explanation": "Nadie de fuera puede ver las reales. Además, crear una página por variación puede infringir la política de abuso de contenido a escala.",
    "concepts": [
     "query-fan-out"
    ],
@@ -507,44 +280,14 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué recomendaciones de contenido tienen una justificación técnica defendible tras este módulo? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Incluir los identificadores exactos y una explicación en lenguaje natural.",
-     "correct": true,
-     "why": "Búsqueda híbrida."
-    },
-    {
-     "id": "b",
-     "text": "Secciones autocontenidas que mantienen juntos dato y condición.",
-     "correct": true,
-     "why": "Chunking (C)."
-    },
-    {
-     "id": "c",
-     "text": "Datos clave en texto HTML, no solo en PDF o imágenes.",
-     "correct": true,
-     "why": "Recuperación y contexto."
-    },
-    {
-     "id": "d",
-     "text": "Párrafos de exactamente 50 palabras.",
-     "correct": false,
-     "why": "Sin respaldo (D)."
-    },
-    {
-     "id": "e",
-     "text": "Gestionar el contenido caducado.",
-     "correct": true,
-     "why": "Reranking y contexto."
-    },
-    {
-     "id": "f",
-     "text": "Páginas para cada variación de fan-out.",
-     "correct": false,
-     "why": "Desaconsejado por Google (A)."
-    }
+    {"id": "a", "text": "Incluir los identificadores exactos y una explicación en lenguaje natural.", "correct": true, "why": "Búsqueda híbrida."},
+    {"id": "b", "text": "Secciones autocontenidas que mantienen juntos dato y condición.", "correct": true, "why": "Chunking (C)."},
+    {"id": "c", "text": "Datos clave en texto HTML, no solo en PDF o imágenes.", "correct": true, "why": "Recuperación y contexto."},
+    {"id": "d", "text": "Párrafos de exactamente 50 palabras.", "correct": false, "why": "Sin respaldo (D)."},
+    {"id": "e", "text": "Gestionar el contenido caducado.", "correct": true, "why": "Reranking y contexto."},
+    {"id": "f", "text": "Páginas para cada variación de fan-out.", "correct": false, "why": "Desaconsejado por Google (A)."}
    ],
-   "explanation": "Síntesis aplicada.",
+   "explanation": "Identificadores exactos, secciones que se entienden solas, datos en HTML y contenido vigente ayudan en fases concretas del sistema. Las longitudes fijas y las páginas por variante no tienen respaldo.",
    "concepts": [
     "chunking",
     "busqueda-hibrida",

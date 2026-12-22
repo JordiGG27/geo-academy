@@ -1,5 +1,16 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-22: versión 1.1.0 (auditoría independiente)
+
+- `python3 src/build.py --strict`: 0 avisos, 158 lecciones.
+- `python3 tests/check_links.py`: 253 páginas y 62.764 enlaces internos correctos; ningún recurso externo cargado.
+- `sh tests/run_all.sh`, sobre el paquete descomprimido y servido como web estática: **1.908 de 1.908 comprobaciones superadas** (carga, `noindex`, accesibilidad en claro y oscuro, 360 px en todas las páginas, claves de respuesta de todos los bancos, simuladores, buscador, sin almacenamiento, sin peticiones externas y sin errores de consola).
+- `node tests/sim_tests.cjs`: 46 de 46 cálculos coinciden con valores obtenidos por otra vía.
+- 161 fragmentos de código ejecutados. El de 1.3 necesita un archivo del alumno (`consultas.csv`) y la transcripción interactiva de 2.2 no se contrastó.
+- 11 CSV y 1 JSON descargables abiertos y con columnas coherentes.
+- Privacidad: sin `localStorage`, `sessionStorage`, cookies, peticiones de red, formularios de envío ni archivos de servidor. La lección 3.2 pesa 195 KB (42 KB comprimida) y el índice de búsqueda, que se carga al abrir el buscador, 818 KB (254 KB comprimido).
+- Informe completo en `AUDITORIA.md`. No probado: Safari, Firefox, dispositivos reales ni el servidor de destino.
+
 ## 2026-12-22: versión 1.0.0 (módulos 14 a 20, Bloque 4, examen final, plantillas y proyecto final)
 
 - `python3 src/build.py --strict`: 0 avisos; 158 lecciones disponibles, 675 entradas de búsqueda.

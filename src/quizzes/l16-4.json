@@ -8,24 +8,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada pieza de MCP con su función.",
    "pairs": [
-    {
-     "left": "Host",
-     "right": "Aplicación de IA que usa el analista"
-    },
-    {
-     "left": "Cliente",
-     "right": "Conexión del host con un servidor"
-    },
-    {
-     "left": "Servidor",
-     "right": "Programa que expone capacidades"
-    },
-    {
-     "left": "Herramienta",
-     "right": "Función que el modelo puede invocar"
-    }
+    {"left": "Host", "right": "Aplicación de IA que usa el analista"},
+    {"left": "Cliente", "right": "Conexión del host con un servidor"},
+    {"left": "Servidor", "right": "Programa que expone capacidades"},
+    {"left": "Herramienta", "right": "Función que el modelo puede invocar"}
    ],
-   "explanation": "S108.",
+   "explanation": "El host es la aplicación, mantiene un cliente por conexión y cada servidor ofrece herramientas, recursos o prompts. Saberlo ayuda a decidir dónde se aplica cada permiso.",
    "concepts": [
     "mcp"
    ],
@@ -39,32 +27,12 @@
    "label": "Concepto",
    "prompt": "¿Qué formato de mensajes usa MCP?",
    "options": [
-    {
-     "id": "a",
-     "text": "JSON-RPC 2.0.",
-     "correct": true,
-     "why": "S108."
-    },
-    {
-     "id": "b",
-     "text": "SOAP.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "GraphQL.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "CSV.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "JSON-RPC 2.0.", "correct": true},
+    {"id": "b", "text": "SOAP.", "correct": false, "why": "No."},
+    {"id": "c", "text": "GraphQL.", "correct": false, "why": "No."},
+    {"id": "d", "text": "CSV.", "correct": false, "why": "No."}
    ],
-   "explanation": "S108.",
+   "explanation": "MCP define mensajes JSON-RPC 2.0 entre cliente y servidor (S108). Al ser un estándar abierto, un mismo servidor funciona con distintos asistentes.",
    "concepts": [
     "mcp"
    ],
@@ -78,32 +46,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué ocurre al llamar a actualizar_meta_title sin aprobación?",
    "options": [
-    {
-     "id": "a",
-     "text": "Se bloquea: requiere aprobación humana.",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "Se actualiza el título.",
-     "correct": false,
-     "why": "Solo con aprobación."
-    },
-    {
-     "id": "c",
-     "text": "Error de herramienta desconocida.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Se borra la entrada.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Se bloquea: requiere aprobación humana.", "correct": true},
+    {"id": "b", "text": "Se actualiza el título y queda registrado.", "correct": false, "why": "Solo tras la aprobación."},
+    {"id": "c", "text": "Devuelve un error de herramienta desconocida.", "correct": false, "why": "La herramienta existe."},
+    {"id": "d", "text": "Se borra la entrada para evitar conflictos.", "correct": false, "why": "No hay borrado."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "El fragmento distingue lectura y escritura. Las escrituras esperan a que alguien vea qué se va a cambiar y lo autorice.",
    "concepts": [
     "privilegio-minimo"
    ],
@@ -118,20 +66,10 @@
    "label": "Verdadero o falso",
    "prompt": "Según la especificación de seguridad, un servidor MCP puede aceptar tokens emitidos para otro servicio si el usuario lo autoriza.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: los servidores no deben aceptar tokens no emitidos explícitamente para ellos (S227)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: los servidores no deben aceptar tokens no emitidos explícitamente para ellos (S227)."}
    ],
-   "explanation": "S227.",
+   "explanation": "Aceptar tokens ajenos (token passthrough) impide saber para quién se emitió la autorización y elude controles. La especificación lo prohíbe aunque el usuario esté conforme.",
    "concepts": [
     "mcp"
    ],
@@ -145,32 +83,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué combinación hace peligroso a un agente ante la inyección indirecta? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Lee contenido externo no fiable.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Accede a datos privados.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "c",
-     "text": "Puede enviar información hacia fuera.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "d",
-     "text": "Usa un tema oscuro.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Lee contenido externo no fiable.", "correct": true, "why": "Lección."},
+    {"id": "b", "text": "Accede a datos privados.", "correct": true, "why": "Lección."},
+    {"id": "c", "text": "Puede enviar información hacia fuera.", "correct": true, "why": "Lección."},
+    {"id": "d", "text": "Usa un tema oscuro.", "correct": false, "why": "No."}
    ],
-   "explanation": "Lección 16.4.",
+   "explanation": "Con las tres condiciones, una web puede ordenar al agente que lea datos privados y los envíe. Basta con quitar una, normalmente la salida, para reducir mucho el riesgo.",
    "concepts": [
     "inyeccion-indirecta"
    ],
@@ -184,32 +102,12 @@
    "label": "Concepto",
    "prompt": "¿Qué exige la especificación antes de ejecutar un servidor MCP local configurado con un clic?",
    "options": [
-    {
-     "id": "a",
-     "text": "Mostrar el comando completo y pedir aprobación explícita.",
-     "correct": true,
-     "why": "S227."
-    },
-    {
-     "id": "b",
-     "text": "Nada.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Pagar una licencia.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Reiniciar el equipo.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Mostrar el comando completo y pedir permiso.", "correct": true},
+    {"id": "b", "text": "Nada, si el servidor aparece en un directorio.", "correct": false, "why": "Un directorio no garantiza seguridad."},
+    {"id": "c", "text": "Comprar una licencia del protocolo MCP.", "correct": false, "why": "Es un estándar abierto."},
+    {"id": "d", "text": "Reiniciar el equipo tras la instalación.", "correct": false, "why": "No protege de nada."}
    ],
-   "explanation": "S227.",
+   "explanation": "Un servidor local ejecuta código en tu equipo. Ver el comando entero permite detectar parámetros peligrosos antes de aceptarlo.",
    "concepts": [
     "mcp"
    ],
@@ -223,32 +121,12 @@
    "label": "Concepto",
    "prompt": "¿Para qué es más adecuado un asistente con MCP que una API llamada desde código fijo?",
    "options": [
-    {
-     "id": "a",
-     "text": "Análisis exploratorio y borradores, no la medición periódica.",
-     "correct": true,
-     "why": "Reproducibilidad."
-    },
-    {
-     "id": "b",
-     "text": "La medición semanal.",
-     "correct": false,
-     "why": "Menos reproducible."
-    },
-    {
-     "id": "c",
-     "text": "Publicar sin revisión.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Mejorar la visibilidad de la web.",
-     "correct": false,
-     "why": "MCP no es un factor de visibilidad."
-    }
+    {"id": "a", "text": "Para explorar datos y preparar borradores.", "correct": true},
+    {"id": "b", "text": "Para la medición semanal comparable.", "correct": false, "why": "Necesita pasos fijos y repetibles."},
+    {"id": "c", "text": "Para publicar cambios sin revisión.", "correct": false, "why": "Elimina un control esencial."},
+    {"id": "d", "text": "Para que la web gane visibilidad.", "correct": false, "why": "MCP no influye en ella."}
    ],
-   "explanation": "Lección 16.4.",
+   "explanation": "El asistente decide en cada momento qué consultar: es flexible, pero poco reproducible. La medición periódica necesita código que haga siempre lo mismo.",
    "concepts": [
     "mcp"
    ],
@@ -262,32 +140,12 @@
    "label": "Caso práctico",
    "prompt": "Un asistente propone cambiar 40 títulos. ¿Qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Revisar una muestra y aprobar con registro, con permisos limitados a esos campos.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Aprobar todo sin revisar.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Dar permisos de administrador al servidor.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Rechazar siempre cualquier propuesta.",
-     "correct": false,
-     "why": "Desaprovecha el valor."
-    }
+    {"id": "a", "text": "Revisar una muestra y aprobar con registro.", "correct": true},
+    {"id": "b", "text": "Aprobar los cuarenta de una vez, sin mirarlos.", "correct": false, "why": "Un error se repetiría en todos."},
+    {"id": "c", "text": "Dar al servidor permisos de administrador.", "correct": false, "why": "Amplía el riesgo sin necesidad."},
+    {"id": "d", "text": "Rechazar siempre lo que proponga un asistente.", "correct": false, "why": "Renuncia a una ayuda útil."}
    ],
-   "explanation": "Lección 16.4.",
+   "explanation": "La revisión busca errores de criterio y el registro permite deshacer. En páginas de mucho valor, conviene revisar todos y no solo una muestra.",
    "concepts": [
     "privilegio-minimo"
    ],

@@ -8,24 +8,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada concepto con su definición.",
    "pairs": [
-    {
-     "left": "Error tipo I",
-     "right": "Concluir que hay efecto cuando no lo hay"
-    },
-    {
-     "left": "Error tipo II",
-     "right": "No detectar un efecto que existe"
-    },
-    {
-     "left": "Potencia",
-     "right": "Probabilidad de detectar el efecto mínimo si existe"
-    },
-    {
-     "left": "Nivel de significación",
-     "right": "Probabilidad aceptada de error tipo I"
-    }
+    {"left": "Error tipo I", "right": "Concluir que hay efecto cuando no lo hay"},
+    {"left": "Error tipo II", "right": "No detectar un efecto que existe"},
+    {"left": "Potencia", "right": "Probabilidad de detectar el efecto mínimo si existe"},
+    {"left": "Nivel de significación", "right": "Probabilidad aceptada de error tipo I"}
    ],
-   "explanation": "Lección 17.3.",
+   "explanation": "Tipo I es una falsa alarma y tipo II, una oportunidad no detectada. El nivel de significación limita la primera y la potencia reduce la segunda; bajar una sin más muestra aumenta la otra.",
    "concepts": [
     "potencia-estadistica"
    ],
@@ -39,32 +27,12 @@
    "label": "Concepto",
    "prompt": "¿Qué es el valor p?",
    "options": [
-    {
-     "id": "a",
-     "text": "La probabilidad de observar una diferencia igual o mayor si no hubiera efecto.",
-     "correct": true,
-     "why": "Definición."
-    },
-    {
-     "id": "b",
-     "text": "La probabilidad de que el cambio funcione.",
-     "correct": false,
-     "why": "Error frecuente."
-    },
-    {
-     "id": "c",
-     "text": "El tamaño del efecto.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "La potencia.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "La probabilidad de ver esa diferencia si no hubiera efecto.", "correct": true},
+    {"id": "b", "text": "La probabilidad de que el cambio aplicado funcione de verdad.", "correct": false, "why": "Es la confusión más común."},
+    {"id": "c", "text": "El tamaño del efecto expresado en puntos porcentuales.", "correct": false, "why": "El efecto se mide aparte."},
+    {"id": "d", "text": "La probabilidad de detectar el efecto si existe.", "correct": false, "why": "Eso es la potencia."}
    ],
-   "explanation": "Lección 17.3.",
+   "explanation": "El valor p parte de suponer que no hay efecto y mide lo raro que sería el dato (esa diferencia u otra mayor). No dice cuán probable es la hipótesis ni cuánto importa.",
    "concepts": [
     "valor-p"
    ],
@@ -78,32 +46,12 @@
    "label": "Interpretación de datos",
    "prompt": "Con una base del 20 % y un efecto mínimo de +10 puntos (α = 5 %, potencia 80 %), ¿cuántas ejecuciones por grupo?",
    "options": [
-    {
-     "id": "a",
-     "text": "Unas 294.",
-     "correct": true,
-     "why": "Fórmula de la lección."
-    },
-    {
-     "id": "b",
-     "text": "Unas 30.",
-     "correct": false,
-     "why": "Muy pocas."
-    },
-    {
-     "id": "c",
-     "text": "Unas 906.",
-     "correct": false,
-     "why": "Es para 15 % → 20 %."
-    },
-    {
-     "id": "d",
-     "text": "Unas 14 751.",
-     "correct": false,
-     "why": "Es para +1 punto sobre el 10 %."
-    }
+    {"id": "a", "text": "Unas 294.", "correct": true},
+    {"id": "b", "text": "Unas 30.", "correct": false, "why": "Solo detectaría diferencias enormes."},
+    {"id": "c", "text": "Unas 906.", "correct": false, "why": "Es para 15 % → 20 %."},
+    {"id": "d", "text": "Unas 14 751.", "correct": false, "why": "Es para +1 punto sobre el 10 %."}
    ],
-   "explanation": "Lección 17.3.",
+   "explanation": "La muestra depende de la base y del efecto mínimo. Un salto de 10 puntos desde el 20 % pide unas 294 por grupo; efectos más pequeños disparan la cifra porque la diferencia va al cuadrado en el denominador.",
    "concepts": [
     "efecto-minimo"
    ],
@@ -118,32 +66,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, con 6 comparaciones y Bonferroni, ¿qué combinación es significativa?",
    "options": [
-    {
-     "id": "a",
-     "text": "Solo perplexity/atex (p = 0,001).",
-     "correct": true,
-     "why": "Umbral 0,0083."
-    },
-    {
-     "id": "b",
-     "text": "chatgpt/atex (p = 0,022).",
-     "correct": false,
-     "why": "Solo sin corregir."
-    },
-    {
-     "id": "c",
-     "text": "Todas.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Ninguna.",
-     "correct": false,
-     "why": "perplexity/atex sí."
-    }
+    {"id": "a", "text": "Solo perplexity/atex (p = 0,001).", "correct": true},
+    {"id": "b", "text": "Solo chatgpt/atex (p = 0,022).", "correct": false, "why": "Supera el umbral corregido de 0,0083."},
+    {"id": "c", "text": "Todas las que bajan de 0,05.", "correct": false, "why": "Ignora la corrección."},
+    {"id": "d", "text": "Ninguna de las seis.", "correct": false, "why": "Una sí queda por debajo."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Con seis comparaciones el umbral es 0,05/6 = 0,0083. Solo p = 0,001 lo cumple; la de 0,022 parecería significativa si se mirase aislada.",
    "concepts": [
     "comparaciones-multiples"
    ],
@@ -158,20 +86,10 @@
    "label": "Verdadero o falso",
    "prompt": "Un resultado no significativo con intervalo de −4 a +24 puntos demuestra que el cambio no funciona.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: indica que la muestra no basta para saberlo."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: indica que la muestra no basta para saberlo."}
    ],
-   "explanation": "Lección 17.3.",
+   "explanation": "El intervalo admite desde un pequeño perjuicio hasta una gran mejora. La conclusión correcta es que faltan datos, no que el efecto sea nulo.",
    "concepts": [
     "intervalo-confianza"
    ],
@@ -185,32 +103,12 @@
    "label": "Interpretación de datos",
    "prompt": "Con 6 comparaciones independientes al 5 %, ¿probabilidad de al menos un falso positivo?",
    "options": [
-    {
-     "id": "a",
-     "text": "Un 26,5 %.",
-     "correct": true,
-     "why": "1 − 0,95⁶."
-    },
-    {
-     "id": "b",
-     "text": "Un 5 %.",
-     "correct": false,
-     "why": "Es por comparación."
-    },
-    {
-     "id": "c",
-     "text": "Un 30 %.",
-     "correct": false,
-     "why": "Aproximado pero incorrecto."
-    },
-    {
-     "id": "d",
-     "text": "Un 0,83 %.",
-     "correct": false,
-     "why": "Es el umbral corregido."
-    }
+    {"id": "a", "text": "Un 26,5 %.", "correct": true},
+    {"id": "b", "text": "Un 5 %.", "correct": false, "why": "Es la de una sola comparación."},
+    {"id": "c", "text": "Un 30 %.", "correct": false, "why": "Suma las probabilidades sin descontar coincidencias."},
+    {"id": "d", "text": "Un 0,83 %.", "correct": false, "why": "Es el umbral corregido por comparación."}
    ],
-   "explanation": "Lección 17.3.",
+   "explanation": "1 − 0,95⁶ = 0,265. Más de una de cada cuatro veces aparecería una falsa mejora en algún grupo, y por eso se corrige o se fija una métrica principal.",
    "concepts": [
     "comparaciones-multiples"
    ],
@@ -225,32 +123,12 @@
    "label": "Interpretación de datos",
    "prompt": "Dos rondas sin cambios dan 55 % y 55 %, con un 80 % de acuerdo prompt a prompt. ¿Qué indica?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que la tasa global es estable pero hay variabilidad por prompt que el experimento debe superar.",
-     "correct": true,
-     "why": "Repetibilidad."
-    },
-    {
-     "id": "b",
-     "text": "Que no hay variabilidad.",
-     "correct": false,
-     "why": "El 20 % de prompts cambia."
-    },
-    {
-     "id": "c",
-     "text": "Que hay que descartar la batería.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Que el motor está roto.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "La tasa global es estable, pero cambia prompt a prompt.", "correct": true},
+    {"id": "b", "text": "No hay variabilidad: las dos tasas son iguales.", "correct": false, "why": "Uno de cada cinco prompts cambia."},
+    {"id": "c", "text": "Hay que descartar la batería y crear otra.", "correct": false, "why": "La batería funciona como se espera."},
+    {"id": "d", "text": "El motor está averiado y conviene esperar.", "correct": false, "why": "Es su comportamiento normal."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Los cambios individuales se compensan en el total. Esa variación de fondo es el ruido que el efecto de un experimento tiene que superar.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -265,32 +143,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué tratar cada ejecución como independiente puede engañar?",
    "options": [
-    {
-     "id": "a",
-     "text": "Las ejecuciones del mismo prompt comparten el prompt; el intervalo sale artificialmente estrecho.",
-     "correct": true,
-     "why": "Ejecuciones agrupadas."
-    },
-    {
-     "id": "b",
-     "text": "Porque las ejecuciones son siempre idénticas.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "No engaña.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "d",
-     "text": "Porque los motores lo prohíben.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Comparten prompt y el intervalo sale demasiado estrecho.", "correct": true},
+    {"id": "b", "text": "Las ejecuciones de un prompt son siempre idénticas.", "correct": false, "why": "Varían, aunque se parezcan."},
+    {"id": "c", "text": "No engaña: el número total es lo único que importa.", "correct": false, "why": "Importa también de cuántos prompts viene."},
+    {"id": "d", "text": "Los motores prohíben repetir la misma consulta.", "correct": false, "why": "No tiene relación con la estadística."}
    ],
-   "explanation": "Lección 17.3.",
+   "explanation": "Diez respuestas al mismo prompt aportan menos información que diez prompts distintos. Tratarlas como independientes hace creer que hay más precisión de la real.",
    "concepts": [
     "intervalo-confianza"
    ],

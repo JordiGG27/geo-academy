@@ -8,24 +8,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada tipología con un elemento de evidencia característico.",
    "pairs": [
-    {
-     "left": "Página de servicio",
-     "right": "Precio orientativo y plazos"
-    },
-    {
-     "left": "Ficha de producto",
-     "right": "Compatibilidades y limitaciones"
-    },
-    {
-     "left": "Comparativa",
-     "right": "Mediciones propias y para quién es cada opción"
-    },
-    {
-     "left": "Caso de éxito",
-     "right": "Resultado con fecha y método"
-    }
+    {"left": "Página de servicio", "right": "Precio orientativo y plazos"},
+    {"left": "Ficha de producto", "right": "Compatibilidades y limitaciones"},
+    {"left": "Comparativa", "right": "Mediciones propias y para quién es cada opción"},
+    {"left": "Caso de éxito", "right": "Resultado con fecha y método"}
    ],
-   "explanation": "Diagrama de tipologías.",
+   "explanation": "Cada tipo de página responde a una duda distinta, y su evidencia también lo es. Un caso sin fecha o una ficha sin límites pierden lo que los hace útiles.",
    "concepts": [
     "information-gain"
    ],
@@ -39,32 +27,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué recomienda Google para reseñas y comparativas de calidad? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Evidencias propias como fotos o mediciones.",
-     "correct": true,
-     "why": "S170."
-    },
-    {
-     "id": "b",
-     "text": "Comparar con alternativas e indicar para quién es mejor cada una.",
-     "correct": true,
-     "why": "S170."
-    },
-    {
-     "id": "c",
-     "text": "Justificar cualquier «mejor» con evidencia de primera mano.",
-     "correct": true,
-     "why": "S170."
-    },
-    {
-     "id": "d",
-     "text": "Superar las 3.000 palabras.",
-     "correct": false,
-     "why": "La longitud no es un criterio."
-    }
+    {"id": "a", "text": "Evidencias propias como fotos o mediciones.", "correct": true, "why": "S170."},
+    {"id": "b", "text": "Comparar con alternativas e indicar para quién es mejor cada una.", "correct": true, "why": "S170."},
+    {"id": "c", "text": "Justificar cualquier «mejor» con evidencia de primera mano.", "correct": true, "why": "S170."},
+    {"id": "d", "text": "Superar las 3.000 palabras.", "correct": false, "why": "La longitud no es un criterio."}
    ],
-   "explanation": "S170.",
+   "explanation": "Piden experiencia demostrable y criterio. No existe un número de palabras recomendado: una comparativa breve con mediciones vale más que una larga sin ellas.",
    "concepts": [
     "information-gain"
    ],
@@ -78,32 +46,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué es crítica la coherencia entre texto, datos estructurados y feed en una ficha de producto?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque las incoherencias de precio o disponibilidad generan respuestas erróneas y problemas con las políticas de comerciantes.",
-     "correct": true,
-     "why": "Explicación técnica."
-    },
-    {
-     "id": "b",
-     "text": "Porque Google penaliza cualquier diferencia de redacción.",
-     "correct": false,
-     "why": "No es eso."
-    },
-    {
-     "id": "c",
-     "text": "Porque los feeds sustituyen a la página.",
-     "correct": false,
-     "why": "Conviven."
-    },
-    {
-     "id": "d",
-     "text": "No es importante.",
-     "correct": false,
-     "why": "Lo es."
-    }
+    {"id": "a", "text": "Un precio distinto provoca respuestas erróneas y rechazos.", "correct": true},
+    {"id": "b", "text": "Google penaliza cualquier diferencia de redacción.", "correct": false, "why": "Importan los datos, no el estilo."},
+    {"id": "c", "text": "El feed acaba sustituyendo a la página del producto.", "correct": false, "why": "Se complementan."},
+    {"id": "d", "text": "En realidad, no tiene ninguna importancia.", "correct": false, "why": "Afecta a políticas y a usuarios."}
    ],
-   "explanation": "Coherencia entre capas.",
+   "explanation": "Precio y disponibilidad son los datos que más se comparan. Si no coinciden, un comprador puede llegar con una expectativa falsa.",
    "concepts": [
     "ficha-comerciante"
    ],
@@ -117,32 +65,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué le falta a la página /caso-planta-quimica/?",
    "options": [
-    {
-     "id": "a",
-     "text": "Fecha y método del resultado.",
-     "correct": true,
-     "why": "Salida del código."
-    },
-    {
-     "id": "b",
-     "text": "Situación inicial.",
-     "correct": false,
-     "why": "La tiene."
-    },
-    {
-     "id": "c",
-     "text": "Intervención.",
-     "correct": false,
-     "why": "La tiene."
-    },
-    {
-     "id": "d",
-     "text": "Nada.",
-     "correct": false,
-     "why": "Falta un elemento."
-    }
+    {"id": "a", "text": "La fecha y el método del resultado.", "correct": true},
+    {"id": "b", "text": "La situación inicial del cliente.", "correct": false, "why": "Sí la tiene."},
+    {"id": "c", "text": "La intervención que se realizó.", "correct": false, "why": "Sí la tiene."},
+    {"id": "d", "text": "Nada: contiene todos los elementos.", "correct": false, "why": "Le faltan dos."}
    ],
-   "explanation": "Fragmento de código.",
+   "explanation": "Sin saber cuándo y cómo se midió, el resultado es una afirmación. Lo puede completar quien llevó el proyecto.",
    "concepts": [
     "information-gain"
    ],
@@ -157,32 +85,12 @@
    "label": "Caso práctico",
    "prompt": "Una empresa B2B trabaja siempre con presupuesto. ¿Qué puede mostrar en la página de servicio para responder «cuánto cuesta»?",
    "options": [
-    {
-     "id": "a",
-     "text": "Rangos orientativos, ejemplos o los factores que determinan el precio.",
-     "correct": true,
-     "why": "Pregunta intercalada."
-    },
-    {
-     "id": "b",
-     "text": "Nada: el precio es confidencial.",
-     "correct": false,
-     "why": "El motor tomará la respuesta de otra fuente."
-    },
-    {
-     "id": "c",
-     "text": "Un precio inventado.",
-     "correct": false,
-     "why": "Nunca."
-    },
-    {
-     "id": "d",
-     "text": "«Precios competitivos».",
-     "correct": false,
-     "why": "No responde."
-    }
+    {"id": "a", "text": "Rangos, ejemplos o factores que lo determinan.", "correct": true},
+    {"id": "b", "text": "Nada, porque el precio es información confidencial.", "correct": false, "why": "La respuesta saldrá de otra fuente."},
+    {"id": "c", "text": "Una cifra inventada que parezca razonable.", "correct": false, "why": "Es engañoso."},
+    {"id": "d", "text": "La frase «precios competitivos y a medida».", "correct": false, "why": "No responde a la pregunta."}
    ],
-   "explanation": "Páginas de servicio.",
+   "explanation": "Explicar de qué depende el precio ayuda a decidir y filtra contactos. No compromete a un importe y puede citarse.",
    "concepts": [
     "answer-first"
    ],
@@ -197,20 +105,10 @@
    "label": "Verdadero o falso",
    "prompt": "Hay estudios controlados que demuestran que las comparativas con la competencia son las páginas más citadas por la IA.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: solo hay correlaciones de herramientas; es una afirmación no demostrada."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: solo hay correlaciones de herramientas; es una afirmación no demostrada."}
    ],
-   "explanation": "Mitos.",
+   "explanation": "Solo hay correlaciones de herramientas. Las comparativas son útiles porque responden a una pregunta frecuente, y con eso basta para recomendarlas.",
    "concepts": [
     "information-gain"
    ],
@@ -224,32 +122,12 @@
    "label": "Concepto",
    "prompt": "¿Qué conviene hacer con los datos técnicos que solo están en PDF?",
    "options": [
-    {
-     "id": "a",
-     "text": "Publicar también en HTML los que responden preguntas frecuentes.",
-     "correct": true,
-     "why": "El PDF tiene estructura pobre."
-    },
-    {
-     "id": "b",
-     "text": "Eliminar los PDF.",
-     "correct": false,
-     "why": "Siguen siendo útiles."
-    },
-    {
-     "id": "c",
-     "text": "Convertirlos en imágenes.",
-     "correct": false,
-     "why": "Peor."
-    },
-    {
-     "id": "d",
-     "text": "Nada.",
-     "correct": false,
-     "why": "Se pierde información citable."
-    }
+    {"id": "a", "text": "Publicar en HTML los que se consultan a menudo.", "correct": true},
+    {"id": "b", "text": "Eliminar todos los PDF de la web.", "correct": false, "why": "Son útiles para descargar."},
+    {"id": "c", "text": "Convertir las tablas del PDF en imágenes.", "correct": false, "why": "Se leen todavía peor."},
+    {"id": "d", "text": "Nada: un PDF es igual de accesible.", "correct": false, "why": "Pierde estructura."}
    ],
-   "explanation": "Contenido fuera de la página.",
+   "explanation": "El PDF puede seguir disponible para descargar. En HTML, los datos conservan su contexto y se puede enlazar a cada producto.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -263,32 +141,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué auditar plantillas en lugar de páginas sueltas en un e-commerce de 4.000 fichas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque los elementos que faltan suelen faltar de forma sistemática en la plantilla.",
-     "correct": true,
-     "why": "Aplicaciones profesionales."
-    },
-    {
-     "id": "b",
-     "text": "Porque las fichas no importan.",
-     "correct": false,
-     "why": "Sí importan."
-    },
-    {
-     "id": "c",
-     "text": "Porque Google solo lee plantillas.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Porque es obligatorio.",
-     "correct": false,
-     "why": "Es una cuestión de eficiencia."
-    }
+    {"id": "a", "text": "Lo que falta en la plantilla falta en todas las fichas.", "correct": true},
+    {"id": "b", "text": "Las fichas de producto tienen poca importancia.", "correct": false, "why": "Son muy importantes."},
+    {"id": "c", "text": "Google solo analiza una ficha de cada plantilla.", "correct": false, "why": "Analiza páginas."},
+    {"id": "d", "text": "Es un requisito obligatorio de Merchant Center.", "correct": false, "why": "Es una cuestión de eficiencia."}
    ],
-   "explanation": "Aplicaciones.",
+   "explanation": "Un solo cambio puede corregir miles de páginas. Después se revisan a mano las fichas con más valor o con características especiales.",
    "concepts": [
     "ficha-comerciante"
    ],

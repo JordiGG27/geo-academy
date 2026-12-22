@@ -8,6 +8,12 @@ const { chromium } = require("playwright-core");
 const fs = require("fs");
 const axeSource = fs.readFileSync(NM + "/axe-core/axe.min.js", "utf8");
 
+// Reparto en paralelo (opcional): PART=func (pruebas funcionales) o PART=pages con SHARD=i/n (páginas i de cada n).
+// Sin variables se ejecuta todo en un solo proceso. Ver tests/run_all.sh.
+const FUNC = process.env.PART !== "pages", PAGE_LOOPS = process.env.PART !== "func";
+const [SI, SN] = (process.env.SHARD || "0/1").split("/").map(Number);
+const mine = list => PAGE_LOOPS ? list.filter((_, i) => i % SN === SI) : [];
+
 const results = []; let failed = 0;
 function ok(name, cond, detail = "") { results.push(`${cond ? "PASA" : "FALLA"} · ${name}${detail ? " · " + detail : ""}`); if (!cond) failed++; }
 
@@ -47,7 +53,7 @@ page.on("console", m => { if (m.type() === "error" || m.type() === "warning") co
 page.on("pageerror", e => consoleErrors.push(page.url() + " · " + e.message));
 
 // 1. Carga de páginas, noindex, encabezados, axe
-for (const p of PAGES) {
+for (const p of mine(PAGES)) {
   const resp = await page.goto(BASE + p, { waitUntil: "load" });
   ok(`Carga ${p || "inicio"}`, resp && resp.status() === 200);
   const robots = await page.$eval('meta[name="robots"]', e => e.content).catch(() => null);
@@ -57,6 +63,10 @@ for (const p of PAGES) {
   const cur = await page.$$eval(".sidebar [aria-current='page']", e => e.length);
   if (p !== "acerca/") ok(`Página actual marcada en el menú (${p || "inicio"})`, cur === 1, `marcas=${cur}`);
   await axePage.goto(BASE + p, { waitUntil: "load" });
+  await axePage.setViewportSize({ width: 360, height: 780 });
+  const over = await axePage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  ok(`Sin desbordamiento horizontal a 360 px en ${p || "inicio"}`, over <= 1, `sobran ${over} px`);
+  await axePage.setViewportSize({ width: 1440, height: 900 });
   await axePage.addScriptTag({ content: axeSource });
   for (const theme of ["light", "dark"]) {
     await axePage.evaluate(t => document.documentElement.setAttribute("data-theme", t), theme);
@@ -68,6 +78,7 @@ for (const p of PAGES) {
   }
 }
 
+if (FUNC) {
 // 2. Tema claro/oscuro
 await page.goto(BASE, { waitUntil: "load" });
 ok("Tema claro por defecto", (await page.getAttribute("html", "data-theme")) === "light");
@@ -122,6 +133,8 @@ const prompt = await page.inputValue("#ia-output");
 ok("Profundizar con IA: el prompt incluye curso, módulo, lección, objetivos, conceptos y pregunta",
   ["GEO Academy", "Módulo 3", "Lección 3.2", "Objetivos", "Conceptos estudiados", "¿Por qué BM25 satura", "fuentes"].every(s => prompt.includes(s)));
 
+}
+
 // 5. Evaluación: todo correcto
 async function answerAll(correct) {
   const data = await page.$eval("#quiz-data", e => JSON.parse(e.textContent));
@@ -150,6 +163,8 @@ async function answerAll(correct) {
   await page.click("text=Ver resultado de la evaluación");
   return page.$eval(".q-summary", s => s.innerText);
 }
+if (FUNC) {
+await page.goto(BASE + LESSON, { waitUntil: "load" });
 let summary = await answerAll(true);
 ok("Evaluación: todo correcto da 10,0 y 100 %", summary.includes("10,0") && summary.includes("100 %"), summary.replace(/\s+/g, " ").slice(0, 160));
 const fb = await page.$$eval(".q-feedback", f => f.length);
@@ -167,8 +182,10 @@ const firstAuto = await page.$(".q-card:has(.q-options)");
 await firstAuto.$eval(".q-actions button", b => b.click());
 ok("Comprobar sin responder pide respuesta", (await firstAuto.$eval(".q-feedback-mount", e => e.textContent)).includes("Responde antes"));
 
+}
+
 // 5b. Claves de respuesta de todas las evaluaciones publicadas
-for (const qp of QUIZ_PAGES) {
+for (const qp of mine(QUIZ_PAGES)) {
   await page.goto(BASE + qp, { waitUntil: "load" });
   if (!(await page.$("#quiz-data"))) continue;
   const s2 = await answerAll(true);
@@ -176,7 +193,7 @@ for (const qp of QUIZ_PAGES) {
 }
 
 // 5c. Componentes interactivos de lección
-for (const qp of QUIZ_PAGES) {
+for (const qp of mine(QUIZ_PAGES)) {
   await page.goto(BASE + qp, { waitUntil: "load" });
   for (const w of await page.$$(".widget-mount")) {
     const id = await w.getAttribute("data-widget");
@@ -225,6 +242,7 @@ for (const qp of QUIZ_PAGES) {
 }
 
 
+if (FUNC) {
 // 5d. Simuladores del módulo 2 (valores calculados de forma independiente en Python)
 await page.goto(BASE + "simuladores/tokenizacion/", { waitUntil: "load" });
 const nTok = async () => page.$$eval(".sim-tokens .tok", l => l.length);
@@ -448,6 +466,7 @@ await mp.goto(BASE, { waitUntil: "load" });
 ok("Móvil: inicio sin desbordamiento", await mp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
 await mp.screenshot({ path: SHOTS + "/movil-inicio.png", fullPage: true });
 await m.close();
+}
 
 ok("Sin peticiones a dominios externos", external.length === 0, external.slice(0, 5).join(", "));
 ok("Sin errores ni avisos de consola (incluye CSP)", consoleErrors.length === 0, consoleErrors.slice(0, 5).join(" || "));

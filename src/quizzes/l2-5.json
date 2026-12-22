@@ -1,46 +1,185 @@
-{"id": "l2-5", "title": "Evaluación de la lección 2.5", "questions": [
-{"id": "q1", "type": "order", "label": "Ordenación de procesos", "prompt": "Ordena las fases del ciclo de vida de un asistente.", "items": ["Recopilación y filtrado de datos", "Preentrenamiento (predecir el siguiente token)", "Ajuste con instrucciones (demostraciones)", "Optimización de preferencias (RLHF, DPO…)", "Despliegue en un producto con búsqueda y herramientas"],
- "explanation": "Cada nueva versión repite el ciclo con nuevos datos y nueva fecha de corte.", "concepts": ["preentrenamiento", "postentrenamiento"], "lessons": ["2.5"]},
-{"id": "q2", "type": "single", "label": "Concepto", "prompt": "¿Qué es la fecha de corte de conocimiento?", "options": [
- {"id": "a", "text": "El límite temporal de los datos de entrenamiento; lo posterior no forma parte del conocimiento paramétrico.", "correct": true, "why": "Es la definición."},
- {"id": "b", "text": "La fecha en la que el modelo deja de estar disponible.", "correct": false, "why": "Eso sería la retirada del modelo."},
- {"id": "c", "text": "La fecha de la última búsqueda web del producto.", "correct": false, "why": "La búsqueda es independiente del entrenamiento."},
- {"id": "d", "text": "La fecha de publicación de la página más antigua del índice.", "correct": false, "why": "No guarda relación."}],
- "explanation": "Lo posterior solo llega por recuperación.", "concepts": ["fecha-corte"], "lessons": ["2.5"]},
-{"id": "q3", "type": "match", "label": "Asociación de conceptos", "prompt": "Asocia cada técnica con su característica.", "pairs": [
- {"left": "Ajuste supervisado (SFT)", "right": "Aprende de demostraciones de buenas respuestas"},
- {"left": "RLHF", "right": "Entrena un modelo de recompensa y optimiza con aprendizaje por refuerzo"},
- {"left": "DPO", "right": "Optimiza preferencias con una pérdida directa, sin modelo de recompensa explícito"},
- {"left": "Preentrenamiento", "right": "Predice el siguiente token sobre un corpus enorme"}],
- "explanation": "Las tres primeras forman el postentrenamiento.", "concepts": ["rlhf", "postentrenamiento"], "lessons": ["2.5"]},
-{"id": "q4", "type": "truefalse", "label": "Verdadero o falso", "prompt": "«Bloquear GPTBot en robots.txt impide que una web aparezca en las respuestas de ChatGPT search.»", "options": [
- {"id": "v", "text": "Verdadero", "correct": false, "why": "GPTBot se usa para entrenamiento; la búsqueda usa OAI-SearchBot."},
- {"id": "f", "text": "Falso", "correct": true, "why": "Según la documentación de OpenAI, son agentes distintos."}],
- "explanation": "Separa la decisión de entrenamiento de la de búsqueda.", "concepts": ["preentrenamiento"], "lessons": ["2.5"]},
-{"id": "q5", "type": "single", "label": "Caso práctico", "kind": "case", "prompt": "Una empresa cambió de nombre hace dos meses. Un asistente sin búsqueda usa el nombre antiguo. ¿Qué recomiendas?", "options": [
- {"id": "a", "text": "Reclamar al proveedor para que reentrene el modelo.", "correct": false, "why": "No es un mecanismo disponible ni realista."},
- {"id": "b", "text": "Documentar el cambio de forma clara en la web propia y en terceros fiables para que las respuestas con búsqueda lo encuentren, sin prometer cuándo lo aprenderán futuros modelos.", "correct": true, "why": "Actúa sobre la recuperación y gestiona expectativas."},
- {"id": "c", "text": "Repetir el nombre nuevo muchas veces en todas las páginas.", "correct": false, "why": "No cambia los parámetros del modelo."},
- {"id": "d", "text": "Bloquear todos los rastreadores de IA.", "correct": false, "why": "Impediría precisamente que se encuentre la información nueva."}],
- "explanation": "Fecha de corte: lo posterior solo llega buscando.", "concepts": ["fecha-corte", "conocimiento-parametrico"], "lessons": ["2.5"]},
-{"id": "q6", "type": "multiple", "label": "Respuesta múltiple", "prompt": "¿Qué suelen publicar los proveedores sobre sus modelos? Marca todas las correctas.", "options": [
- {"id": "a", "text": "La fecha de corte de cada modelo.", "correct": true, "why": "Por ejemplo, en el Transparency Hub de Anthropic."},
- {"id": "b", "text": "Una descripción general de los tipos de datos de entrenamiento.", "correct": true, "why": "En términos generales."},
- {"id": "c", "text": "La lista de páginas web usadas en el entrenamiento.", "correct": false, "why": "No se publica."},
- {"id": "d", "text": "Los nombres y funciones de sus rastreadores.", "correct": true, "why": "OpenAI, Anthropic, Google y Perplexity los documentan."}],
- "explanation": "Lo que no se publica no se puede verificar desde fuera.", "concepts": ["preentrenamiento"], "lessons": ["2.5"]},
-{"id": "q7", "type": "single", "label": "Interpretación de datos", "kind": "data", "prompt": "En el estudio de InstructGPT (Ouyang et al., 2022), ¿qué resultado se obtuvo?", "options": [
- {"id": "a", "text": "Un modelo de 1.300 millones de parámetros ajustado con instrucciones y preferencias fue preferido por evaluadores humanos frente a GPT-3 de 175.000 millones.", "correct": true, "why": "Resultado del resumen del artículo."},
- {"id": "b", "text": "El ajuste con preferencias empeoró la veracidad.", "correct": false, "why": "La mejoró."},
- {"id": "c", "text": "GPT-3 base fue preferido en todas las tareas.", "correct": false, "why": "Al contrario."},
- {"id": "d", "text": "RLHF eliminó todos los errores del modelo.", "correct": false, "why": "Los autores reconocen que sigue cometiendo errores simples."}],
- "explanation": "El postentrenamiento cambia mucho el comportamiento.", "concepts": ["rlhf"], "lessons": ["2.5"]},
-{"id": "q8", "type": "single", "label": "Identificación de errores", "kind": "error", "prompt": "Una propuesta comercial dice: «Con nuestra estrategia de contenidos, la próxima versión de ChatGPT conocerá su marca en 6 meses». ¿Qué falla?", "options": [
- {"id": "a", "text": "Promete algo no verificable: nadie fuera del proveedor sabe qué entra en los datos ni cuándo habrá nueva versión.", "correct": true, "why": "Nivel D, y además es una garantía."},
- {"id": "b", "text": "Debería decir 3 meses.", "correct": false, "why": "El problema no es el plazo concreto."},
- {"id": "c", "text": "Nada, es una promesa razonable.", "correct": false, "why": "No se puede garantizar."},
- {"id": "d", "text": "Debería prometerlo para Gemini.", "correct": false, "why": "El mismo problema en cualquier proveedor."}],
- "explanation": "No prometas lo que no puedes verificar.", "concepts": ["preentrenamiento"], "lessons": ["2.5"]},
-{"id": "q9", "type": "open", "label": "Pregunta abierta", "prompt": "Un cliente quiere bloquear todos los rastreadores de IA «para proteger su contenido». Redacta en 6 a 10 líneas una recomendación que separe entrenamiento y búsqueda.", "model": "Respuesta orientativa: «Hay dos decisiones distintas. Bloquear los rastreadores de entrenamiento (GPTBot, ClaudeBot, el token Google-Extended) evita, según los proveedores, que su contenido se use para entrenar modelos, sin afectar a su aparición en respuestas con búsqueda. Bloquear los de búsqueda (OAI-SearchBot, Claude-SearchBot, PerplexityBot) sí puede sacarles de esas respuestas. Recomiendo decidir sobre entrenamiento según su política de contenidos y mantener abiertos los de búsqueda si quieren aparecer. En Google, AI Overviews y AI Mode se controlan desde Search Console, no con Google-Extended.»", "rubric": ["Separa rastreadores de entrenamiento y de búsqueda.", "Nombra al menos dos agentes de cada tipo correctamente.", "Menciona el caso de Google y su control específico.", "Plantea la decisión como de negocio.", "No promete efectos no documentados."],
- "explanation": "Lección 1.6 y 2.5: decisiones distintas con efectos distintos.", "concepts": ["preentrenamiento"], "lessons": ["2.5", "1.6"]}
-]}
+{
+ "id": "l2-5",
+ "title": "Evaluación de la lección 2.5",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena las fases del ciclo de vida de un asistente.",
+   "items": [
+    "Recopilación y filtrado de datos",
+    "Preentrenamiento (predecir el siguiente token)",
+    "Ajuste con instrucciones (demostraciones)",
+    "Optimización de preferencias (RLHF, DPO…)",
+    "Despliegue en un producto con búsqueda y herramientas"
+   ],
+   "explanation": "Cada nueva versión repite el ciclo con nuevos datos y nueva fecha de corte.",
+   "concepts": [
+    "preentrenamiento",
+    "postentrenamiento"
+   ],
+   "lessons": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué es la fecha de corte de conocimiento?",
+   "options": [
+    {"id": "a", "text": "El límite temporal de los datos de entrenamiento.", "correct": true},
+    {"id": "b", "text": "La fecha en la que el modelo deja de estar disponible.", "correct": false, "why": "Eso sería la retirada del modelo."},
+    {"id": "c", "text": "La fecha de la última búsqueda web del producto.", "correct": false, "why": "La búsqueda es independiente del entrenamiento."},
+    {"id": "d", "text": "La fecha de la página más antigua del índice.", "correct": false, "why": "Un índice es otra cosa."}
+   ],
+   "explanation": "Lo ocurrido después no está en sus parámetros. Solo puede llegar por búsqueda, por un documento adjunto o porque lo escriba el usuario.",
+   "concepts": [
+    "fecha-corte"
+   ],
+   "lessons": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada técnica con su característica.",
+   "pairs": [
+    {"left": "Ajuste supervisado (SFT)", "right": "Aprende de demostraciones de buenas respuestas"},
+    {"left": "RLHF", "right": "Entrena un modelo de recompensa y optimiza con aprendizaje por refuerzo"},
+    {"left": "DPO", "right": "Optimiza preferencias con una pérdida directa, sin modelo de recompensa explícito"},
+    {"left": "Preentrenamiento", "right": "Predice el siguiente token sobre un corpus enorme"}
+   ],
+   "explanation": "El preentrenamiento crea el modelo de lenguaje; las otras tres lo convierten en asistente. DPO busca lo mismo que RLHF con un procedimiento más sencillo.",
+   "concepts": [
+    "rlhf",
+    "postentrenamiento"
+   ],
+   "lessons": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "«Bloquear GPTBot en robots.txt impide que una web aparezca en las respuestas de ChatGPT search.»",
+   "options": [
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "GPTBot se usa para entrenamiento; la búsqueda usa OAI-SearchBot."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Según la documentación de OpenAI, son agentes distintos."}
+   ],
+   "explanation": "GPTBot recoge datos para entrenar. La aparición en la búsqueda depende de OAI-SearchBot, que se controla aparte según la documentación de OpenAI.",
+   "concepts": [
+    "preentrenamiento"
+   ],
+   "lessons": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "single",
+   "label": "Caso práctico",
+   "kind": "case",
+   "prompt": "Una empresa cambió de nombre hace dos meses. Un asistente sin búsqueda usa el nombre antiguo. ¿Qué recomiendas?",
+   "options": [
+    {"id": "a", "text": "Reclamar al proveedor para que reentrene su modelo.", "correct": false, "why": "No es un mecanismo disponible."},
+    {"id": "b", "text": "Publicar el cambio con claridad, sin prometer plazos.", "correct": true},
+    {"id": "c", "text": "Repetir el nuevo nombre muchas veces en cada página.", "correct": false, "why": "No cambia los parámetros."},
+    {"id": "d", "text": "Bloquear todos los rastreadores de IA.", "correct": false, "why": "Impediría precisamente que se encuentre la información nueva."}
+   ],
+   "explanation": "Se actualiza la web, los perfiles y las fuentes de terceros para que quien busque lo encuentre. Cuándo lo sabrá sin buscar no depende de ti.",
+   "concepts": [
+    "fecha-corte",
+    "conocimiento-parametrico"
+   ],
+   "lessons": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué suelen publicar los proveedores sobre sus modelos? Marca todas las correctas.",
+   "options": [
+    {"id": "a", "text": "La fecha de corte de cada modelo.", "correct": true, "why": "Por ejemplo, en el Transparency Hub de Anthropic."},
+    {"id": "b", "text": "Una descripción general de los tipos de datos de entrenamiento.", "correct": true, "why": "En términos generales."},
+    {"id": "c", "text": "La lista de páginas web usadas en el entrenamiento.", "correct": false, "why": "No se publica."},
+    {"id": "d", "text": "Los nombres y funciones de sus rastreadores.", "correct": true, "why": "OpenAI, Anthropic, Google y Perplexity los documentan."}
+   ],
+   "explanation": "Se conocen fechas, tipos de datos y rastreadores, pero no la lista de páginas. Por eso no se puede comprobar si una web concreta entró en el entrenamiento.",
+   "concepts": [
+    "preentrenamiento"
+   ],
+   "lessons": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "kind": "data",
+   "prompt": "En el estudio de InstructGPT (Ouyang et al., 2022), ¿qué resultado se obtuvo?",
+   "options": [
+    {"id": "a", "text": "Uno pequeño y ajustado gustó más que GPT-3.", "correct": true},
+    {"id": "b", "text": "El ajuste con preferencias empeoró la veracidad.", "correct": false, "why": "Mejoró en sus pruebas."},
+    {"id": "c", "text": "GPT-3 base fue preferido en todas las tareas.", "correct": false, "why": "Ocurrió lo contrario."},
+    {"id": "d", "text": "RLHF eliminó todos los errores del modelo.", "correct": false, "why": "Seguía cometiendo errores simples."}
+   ],
+   "explanation": "Un modelo de 1.300 millones de parámetros ganó a otro de 175.000 millones. El ajuste posterior puede pesar más que el tamaño.",
+   "concepts": [
+    "rlhf"
+   ],
+   "lessons": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Identificación de errores",
+   "kind": "error",
+   "prompt": "Una propuesta comercial dice: «Con nuestra estrategia de contenidos, la próxima versión de ChatGPT conocerá su marca en 6 meses». ¿Qué falla?",
+   "options": [
+    {"id": "a", "text": "Promete algo que nadie puede comprobar.", "correct": true},
+    {"id": "b", "text": "Debería decir 3 meses.", "correct": false, "why": "El problema no es el plazo concreto."},
+    {"id": "c", "text": "Nada, es una promesa razonable.", "correct": false, "why": "No se puede garantizar."},
+    {"id": "d", "text": "Debería prometerlo para Gemini.", "correct": false, "why": "El mismo problema en cualquier proveedor."}
+   ],
+   "explanation": "No se sabe qué datos entrarán ni cuándo habrá una versión nueva. Lo defendible es comprometerse con acciones y mediciones, no con lo que aprenda un modelo ajeno.",
+   "concepts": [
+    "preentrenamiento"
+   ],
+   "lessons": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Un cliente quiere bloquear todos los rastreadores de IA «para proteger su contenido». Redacta en 6 a 10 líneas una recomendación que separe entrenamiento y búsqueda.",
+   "model": "Respuesta orientativa: «Hay dos decisiones distintas. Bloquear los rastreadores de entrenamiento (GPTBot, ClaudeBot, el token Google-Extended) evita, según los proveedores, que su contenido se use para entrenar modelos, sin afectar a su aparición en respuestas con búsqueda. Bloquear los de búsqueda (OAI-SearchBot, Claude-SearchBot, PerplexityBot) sí puede sacarles de esas respuestas. Recomiendo decidir sobre entrenamiento según su política de contenidos y mantener abiertos los de búsqueda si quieren aparecer. En Google, AI Overviews y AI Mode se controlan desde Search Console, no con Google-Extended.»",
+   "rubric": [
+    "Separa rastreadores de entrenamiento y de búsqueda.",
+    "Nombra al menos dos agentes de cada tipo correctamente.",
+    "Menciona el caso de Google y su control específico.",
+    "Plantea la decisión como de negocio.",
+    "No promete efectos no documentados."
+   ],
+   "explanation": "Lección 1.6 y 2.5: decisiones distintas con efectos distintos.",
+   "concepts": [
+    "preentrenamiento"
+   ],
+   "lessons": [
+    "2.5",
+    "1.6"
+   ]
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 > Planificación de módulos y lecciones de GEO Academy y seguimiento de su desarrollo.
 > **Última actualización:** 2026-12-22
-> **Resumen:** 20 módulos y 158 lecciones. **158 lecciones completas (v1.0.0): los 20 módulos enteros, con examen en los módulos 1 a 19 y rúbrica del proyecto final en el 20.** Evaluaciones globales publicadas: inicial (12 preguntas), acumulativas de los Bloques 1 a 4 (16 preguntas cada una) y examen final (42 preguntas, 2 h). La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las fichas de plataformas del M04 y las lecciones 5.9, 5.11 y 16.2 tienen caducidad alta (revisión trimestral). Las tablas de este archivo se regeneran con `regen.sh`.
+> **Resumen:** 20 módulos y 158 lecciones. **158 lecciones completas (v1.1.0): los 20 módulos enteros, con examen en los módulos 1 a 19 y rúbrica del proyecto final en el 20.** Evaluaciones globales publicadas: inicial (12 preguntas), acumulativas de los Bloques 1 a 4 (16 preguntas cada una) y examen final (42 preguntas, 2 h). La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las fichas de plataformas del M04 y las lecciones 5.9, 5.11 y 16.2 tienen caducidad alta (revisión trimestral). Las tablas de este archivo se regeneran con `regen.sh`.
 
 ## Leyenda de estados
 
@@ -15,7 +15,7 @@
 | Completa | 26/26 secciones, fuentes verificadas con fecha, componentes probados (ver `TESTING.md`) |
 
 Columnas:
-- **Fuentes verificadas:** «Sí» solo cuando todas las fuentes de la lección tienen URL comprobada y fecha de consulta en `SOURCES.md`.
+- **Fuentes verificadas:** «Sí» cuando todas las fuentes de la lección tienen URL y fecha de consulta en `SOURCES.md`. La auditoría 1.1.0 volvió a comprobar de forma independiente 124 de las 237; el resto conserva la comprobación hecha al redactar.
 - **26 secciones:** número de secciones obligatorias presentes (ver `GEO_CURRICULUM.md` §5).
 - **Revisión:** fecha de última revisión del contenido.
 
@@ -54,7 +54,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M17. Investigación científica y experimentación | 6 | 6 | Publicada | Completo |
 | M18. Auditoría GEO profesional | 8 | 8 | Publicada | Completo |
 | M19. Comercialización de servicios GEO | 6 | 6 | Publicada | Completo |
-| M20. Proyecto final | 7 | 7 | Planificada | En desarrollo |
+| M20. Proyecto final | 7 | 7 | Rúbrica | Completo |
 
 ## Planificación detallada de lecciones
 
@@ -273,17 +273,16 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 
 | Recurso | Estado |
 |---|---|
-| Glosario técnico | Publicado y en crecimiento (122 términos, M01–M09) |
-| Biblioteca de fuentes | Publicada y en crecimiento (171 fuentes verificadas; `SOURCES.md`) |
-| Checklists descargables | Checklist técnico GEO interactivo con exportación a Markdown (lección 5.13); resto planificado |
-| Plantillas de auditoría | Planificadas |
-| Plantillas de prompt research | Constructor de universos con 6 plantillas sectoriales y exportación CSV (lecciones 8.4 y 8.7); matriz de priorización (8.5) |
-| Plantillas de análisis competitivo | Planificadas |
-| Plantillas de reporting | Planificadas |
-| Ejemplos de robots.txt | Generador y analizador interactivos con plantillas por política (lecciones 5.2 y 5.9) |
-| Ejemplos de JSON-LD | Planificados |
-| Ejemplos de mapas de entidades | Simulador de mapa de entidades con ejemplo de fabricante y exportación del plan a Markdown (lección 6.8); editor de tripletas con ejemplos de fabricante y clínica (lección 6.3) |
-| Ejemplos de estrategias de contenidos | Planificados |
-| Casos prácticos | Planificados |
-| Plantillas de propuestas comerciales | Planificadas |
-| Roadmaps de implementación | Planificados |
+| Glosario técnico | Publicado (187 términos) |
+| Biblioteca de fuentes | Publicada (237 fuentes; revisión de la auditoría en `SOURCES.md`, «Auditoría de fuentes») |
+| Plantillas descargables | 17 publicadas en `downloads/plantillas/`: auditorías, prompt research, análisis competitivo, medición, reporting, propuesta comercial, roadmap, RACI, estimación, experimento, JSON-LD y brief |
+| Checklist técnico | Publicado como simulador, con exportación a Markdown (5.13) |
+| Ejemplos de robots.txt | Publicados: generador y analizador (5.2 y 5.9) |
+| Mapas de entidades | Publicados: simulador con ejemplo de fabricante (6.8) y editor de tripletas (6.3) |
+| Casos prácticos | Publicados dentro de las lecciones y en el proyecto final (empresas ficticias, etiquetadas) |
+
+## Ampliación de contenidos en la auditoría 1.1.0
+
+- Todas las lecciones: dos pistas en el ejercicio y una pregunta frecuente con respuesta propia de la lección.
+- Desarrollo técnico ampliado en las lecciones más breves: 16.5, 17.6, 18.2, 18.5, 18.6, 19.3, 19.4 y 20.2–20.6; efecto de diseño por repeticiones en 15.3.
+- Lecciones que siguen siendo las más concisas (1.100–1.300 palabras sin contar código): 18.3, 18.4, 18.7, 18.8, 19.2, 19.5, 19.6, 17.3, 8.4–8.7 y 20.1. Tienen las 26 secciones; ampliarlas con más casos es una mejora, no una carencia.

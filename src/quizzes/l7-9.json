@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué @id usa el generador para la organización?",
    "options": [
-    {
-     "id": "a",
-     "text": "https://dominio/#organizacion",
-     "correct": true,
-     "why": "Convención de la formación."
-    },
-    {
-     "id": "b",
-     "text": "La URL de la página de contacto.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Un número aleatorio.",
-     "correct": false,
-     "why": "No sería estable."
-    },
-    {
-     "id": "d",
-     "text": "No usa @id.",
-     "correct": false,
-     "why": "Sí lo usa."
-    }
+    {"id": "a", "text": "https://dominio/#organizacion", "correct": true},
+    {"id": "b", "text": "https://dominio/contacto/", "correct": false, "why": "Es la dirección de una página."},
+    {"id": "c", "text": "Un número aleatorio en cada bloque", "correct": false, "why": "Impediría enlazarlos."},
+    {"id": "d", "text": "Ninguno, porque es opcional", "correct": false, "why": "El generador lo incluye."}
    ],
-   "explanation": "Convención.",
+   "explanation": "Es siempre el mismo, así que todas las páginas apuntan a la misma organización. Cualquier convención sirve si es estable.",
    "concepts": [
     "grafo-jsonld"
    ],
@@ -47,20 +27,10 @@
    "label": "Verdadero o falso",
    "prompt": "La convención de @id del generador es un requisito de Google.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No lo es."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: es una elección de la formación; cualquier convención estable sirve."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No lo es."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: es una elección de la formación; cualquier convención estable sirve."}
    ],
-   "explanation": "Lección 7.9.",
+   "explanation": "Es una decisión de esta formación. Yoast y otros plugins usan las suyas; si ya existe una en el sitio, se respeta.",
    "concepts": [
     "grafo-jsonld"
    ],
@@ -74,32 +44,12 @@
    "label": "Interpretación de datos",
    "prompt": "Al borrar la imagen del producto, el validador muestra un aviso de Google. ¿Cuál y por qué?",
    "options": [
-    {
-     "id": "a",
-     "text": "image es obligatoria para fichas de comerciante (S137).",
-     "correct": true,
-     "why": "Es el requisito que muestra el validador."
-    },
-    {
-     "id": "b",
-     "text": "image es obligatoria en Organization.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "La imagen debe estar en Merchant Center.",
-     "correct": false,
-     "why": "No es el aviso."
-    },
-    {
-     "id": "d",
-     "text": "Falta el GTIN.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Que image es obligatoria en la ficha de comerciante.", "correct": true},
+    {"id": "b", "text": "Que image es obligatoria en el tipo Organization.", "correct": false, "why": "Es recomendada."},
+    {"id": "c", "text": "Que la imagen debe subirse a Merchant Center.", "correct": false, "why": "No es el aviso."},
+    {"id": "d", "text": "Que falta el GTIN que identifica el producto.", "correct": false, "why": "Es recomendado."}
    ],
-   "explanation": "Lee el resultado.",
+   "explanation": "Es un requisito de Google (S137), no de schema.org. El bloque sigue siendo válido como vocabulario, pero deja de ser elegible.",
    "concepts": [
     "ficha-comerciante"
    ],
@@ -114,32 +64,12 @@
    "label": "Interpretación de datos",
    "prompt": "La salida del fragmento termina en «Organizaciones distintas referenciadas: 1». ¿Qué garantiza?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que todas las páginas generadas apuntan al mismo nodo de organización.",
-     "correct": true,
-     "why": "Coherencia del grafo."
-    },
-    {
-     "id": "b",
-     "text": "Que Google mostrará el panel de conocimiento.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Que hay una sola página.",
-     "correct": false,
-     "why": "Hay tres."
-    },
-    {
-     "id": "d",
-     "text": "Que el JSON es válido.",
-     "correct": false,
-     "why": "Eso es otra comprobación."
-    }
+    {"id": "a", "text": "Que las páginas apuntan a la misma organización.", "correct": true},
+    {"id": "b", "text": "Que Google mostrará un panel de conocimiento.", "correct": false, "why": "No lo garantiza."},
+    {"id": "c", "text": "Que el sitio web tiene una sola página.", "correct": false, "why": "Cuenta organizaciones."},
+    {"id": "d", "text": "Que el código JSON es válido.", "correct": false, "why": "Es otra comprobación."}
    ],
-   "explanation": "Lee el código.",
+   "explanation": "Si saliera 2, habría un @id distinto en alguna página, por ejemplo por usar «www» en unas y no en otras.",
    "concepts": [
     "grafo-jsonld"
    ],
@@ -154,32 +84,12 @@
    "label": "Identificación de errores",
    "prompt": "¿Qué errores hay en este plan? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "Usar https://valvulas.example en unas páginas y https://www.valvulas.example en otras como base de @id.",
-     "correct": true,
-     "why": "Dos organizaciones."
-    },
-    {
-     "id": "b",
-     "text": "Pegar el bloque generado junto al grafo del plugin SEO.",
-     "correct": true,
-     "why": "Duplica."
-    },
-    {
-     "id": "c",
-     "text": "Escribir propiedades vacías (\"vatID\": \"\").",
-     "correct": true,
-     "why": "Sobran."
-    },
-    {
-     "id": "d",
-     "text": "Generar los bloques desde los datos maestros.",
-     "correct": false,
-     "why": "Correcto."
-    }
+    {"id": "a", "text": "Usar https://valvulas.example en unas páginas y https://www.valvulas.example en otras como base de @id.", "correct": true, "why": "Dos organizaciones."},
+    {"id": "b", "text": "Pegar el bloque generado junto al grafo del plugin SEO.", "correct": true, "why": "Duplica."},
+    {"id": "c", "text": "Escribir propiedades vacías (\"vatID\": \"\").", "correct": true, "why": "Sobran."},
+    {"id": "d", "text": "Generar los bloques desde los datos maestros.", "correct": false, "why": "Correcto."}
    ],
-   "explanation": "Errores típicos.",
+   "explanation": "Bases distintas rompen los enlaces, dos grafos se contradicen y las propiedades vacías no aportan nada. Generar desde datos maestros es lo correcto.",
    "concepts": [
     "grafo-jsonld"
    ],
@@ -194,32 +104,12 @@
    "label": "Caso práctico",
    "prompt": "En una web WordPress con plugin SEO, ¿cómo usas lo generado en el laboratorio?",
    "options": [
-    {
-     "id": "a",
-     "text": "Como especificación para ampliar el grafo del plugin, no como código para pegar.",
-     "correct": true,
-     "why": "Evita duplicidades."
-    },
-    {
-     "id": "b",
-     "text": "Pegándolo en el pie del tema.",
-     "correct": false,
-     "why": "Duplica."
-    },
-    {
-     "id": "c",
-     "text": "En el gestor de etiquetas.",
-     "correct": false,
-     "why": "Desaconsejado (S146)."
-    },
-    {
-     "id": "d",
-     "text": "Sustituyendo el plugin.",
-     "correct": false,
-     "why": "No necesariamente."
-    }
+    {"id": "a", "text": "Como especificación para ampliar el del plugin.", "correct": true},
+    {"id": "b", "text": "Pegándolo en el pie del tema.", "correct": false, "why": "Duplica las entidades."},
+    {"id": "c", "text": "Insertándolo con el gestor de etiquetas.", "correct": false, "why": "Duplica las entidades."},
+    {"id": "d", "text": "Reemplazando por completo el plugin.", "correct": false, "why": "Pierde el resto de funciones."}
    ],
-   "explanation": "Implementación.",
+   "explanation": "Dice qué propiedades y relaciones se quieren. El desarrollador las añade al grafo existente con la API del plugin.",
    "concepts": [
     "grafo-jsonld"
    ],
@@ -234,32 +124,12 @@
    "label": "Concepto",
    "prompt": "¿Qué no puede comprobar el generador?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que los datos coincidan con lo visible en la página real.",
-     "correct": true,
-     "why": "S133."
-    },
-    {
-     "id": "b",
-     "text": "Que el JSON sea válido.",
-     "correct": false,
-     "why": "Lo comprueba."
-    },
-    {
-     "id": "c",
-     "text": "Que falte address en LocalBusiness.",
-     "correct": false,
-     "why": "Lo comprueba."
-    },
-    {
-     "id": "d",
-     "text": "Que la moneda sea ISO 4217.",
-     "correct": false,
-     "why": "Lo comprueba."
-    }
+    {"id": "a", "text": "Que los datos coincidan con los de la página.", "correct": true},
+    {"id": "b", "text": "Que el código JSON esté bien formado.", "correct": false, "why": "Lo comprueba."},
+    {"id": "c", "text": "Que falte la dirección en LocalBusiness.", "correct": false, "why": "Lo comprueba."},
+    {"id": "d", "text": "Que la moneda use el código ISO 4217.", "correct": false, "why": "Lo comprueba."}
    ],
-   "explanation": "Límites.",
+   "explanation": "Solo conoce lo que has escrito en el formulario. Un precio correcto en forma puede ser falso, y eso lo comprueba una persona.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -279,7 +149,7 @@
     "Implementación en plantilla o por lotes",
     "Validación en cuatro niveles"
    ],
-   "explanation": "Lección 7.9.",
+   "explanation": "Primero se decide qué entidades hay y cómo se identifican; al final se valida lo publicado. Empezar por el código obliga a rehacerlo.",
    "concepts": [
     "grafo-jsonld"
    ],

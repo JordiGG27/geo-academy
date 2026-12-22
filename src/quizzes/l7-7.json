@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "Según su documentación, ¿qué genera Yoast SEO?",
    "options": [
-    {
-     "id": "a",
-     "text": "Un único @graph en JSON-LD con nodos enlazados por @id.",
-     "correct": true,
-     "why": "S146."
-    },
-    {
-     "id": "b",
-     "text": "Microdata en el tema.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Un bloque por tipo sin @id.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Nada si no se configura.",
-     "correct": false,
-     "why": "Lo genera por defecto."
-    }
+    {"id": "a", "text": "Un único @graph con nodos enlazados.", "correct": true},
+    {"id": "b", "text": "Microdata repartida por el tema.", "correct": false, "why": "Usa JSON-LD."},
+    {"id": "c", "text": "Un bloque suelto por tipo, sin @id.", "correct": false, "why": "Los conecta con @id."},
+    {"id": "d", "text": "Nada hasta que se configura.", "correct": false, "why": "Lo genera por defecto."}
    ],
-   "explanation": "S146.",
+   "explanation": "Sus nodos se refieren unos a otros. Por eso conviene ampliar ese grafo y no añadir bloques sueltos al lado.",
    "concepts": [
     "grafo-jsonld"
    ],
@@ -47,20 +27,10 @@
    "label": "Verdadero o falso",
    "prompt": "Yoast recomienda inyectar el marcado adicional mediante un gestor de etiquetas.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "Lo desaconseja."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: recomienda su API para no descoser el grafo (S146)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "Lo desaconseja."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: recomienda su API para no descoser el grafo (S146)."}
    ],
-   "explanation": "S146.",
+   "explanation": "Recomienda usar su API para no romper las conexiones del grafo (S146). Un bloque inyectado aparte suele acabar duplicando entidades.",
    "concepts": [
     "grafo-jsonld"
    ],
@@ -74,32 +44,12 @@
    "label": "Concepto",
    "prompt": "¿Qué indica la documentación de Shopify sobre el filtro structured_data?",
    "options": [
-    {
-     "id": "a",
-     "text": "Convierte product y article en Product, ProductGroup (con variantes) o Article; el marcado real depende de que el tema lo use.",
-     "correct": true,
-     "why": "S149."
-    },
-    {
-     "id": "b",
-     "text": "Se aplica siempre, sin intervención del tema.",
-     "correct": false,
-     "why": "Depende del tema."
-    },
-    {
-     "id": "c",
-     "text": "Genera Organization y LocalBusiness.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Solo genera Microdata.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Genera el marcado si el tema lo utiliza.", "correct": true},
+    {"id": "b", "text": "Se aplica siempre, sin que el tema intervenga.", "correct": false, "why": "Depende del tema."},
+    {"id": "c", "text": "Genera Organization y LocalBusiness.", "correct": false, "why": "Trata productos y artículos."},
+    {"id": "d", "text": "Produce Microdata y no JSON-LD.", "correct": false, "why": "Produce JSON-LD."}
    ],
-   "explanation": "S149.",
+   "explanation": "Convierte product en Product o ProductGroup y article en Article. Hay que mirar el HTML para saber si el tema lo usa o tiene su propio código.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -113,32 +63,12 @@
    "label": "Interpretación de datos",
    "prompt": "El inventario del fragmento muestra «Tipos repetidos: {'Organization': 2, 'Product': 2}». ¿Qué conclusión sacas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Hay duplicidad (y, por los nombres distintos, contradicción): dos generadores describen las mismas entidades.",
-     "correct": true,
-     "why": "Lee el código."
-    },
-    {
-     "id": "b",
-     "text": "Es normal en WooCommerce y no hay que hacer nada.",
-     "correct": false,
-     "why": "Hay que decidir un responsable."
-    },
-    {
-     "id": "c",
-     "text": "Es un error de sintaxis.",
-     "correct": false,
-     "why": "Los bloques son válidos."
-    },
-    {
-     "id": "d",
-     "text": "Google elige siempre el primero.",
-     "correct": false,
-     "why": "No documentado."
-    }
+    {"id": "a", "text": "Dos generadores describen las mismas entidades.", "correct": true},
+    {"id": "b", "text": "Es lo habitual en WooCommerce y no importa.", "correct": false, "why": "Hay que decidir un responsable."},
+    {"id": "c", "text": "El código JSON contiene errores de sintaxis.", "correct": false, "why": "Los bloques son válidos."},
+    {"id": "d", "text": "Google leerá siempre el primero de ellos.", "correct": false, "why": "No está documentado."}
    ],
-   "explanation": "Lee el código.",
+   "explanation": "Además los nombres difieren, así que se contradicen. Se elige quién genera cada entidad y se desactiva en el otro.",
    "concepts": [
     "grafo-jsonld"
    ],
@@ -153,32 +83,12 @@
    "label": "Identificación de errores",
    "prompt": "¿Qué tipos de conflicto entre generadores existen? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "Duplicidad de nodos.",
-     "correct": true,
-     "why": "Es uno de los tipos o limitaciones descritos en la lección."
-    },
-    {
-     "id": "b",
-     "text": "Contradicción de datos.",
-     "correct": true,
-     "why": "Es uno de los tipos o limitaciones descritos en la lección."
-    },
-    {
-     "id": "c",
-     "text": "Fragmentación por @id distintos.",
-     "correct": true,
-     "why": "Es uno de los tipos o limitaciones descritos en la lección."
-    },
-    {
-     "id": "d",
-     "text": "Usar un único @graph enlazado.",
-     "correct": false,
-     "why": "Eso es lo correcto."
-    }
+    {"id": "a", "text": "Duplicidad de nodos.", "correct": true, "why": "Es uno de los tipos o limitaciones descritos en la lección."},
+    {"id": "b", "text": "Contradicción entre los datos.", "correct": true, "why": "Es uno de los tipos o limitaciones descritos en la lección."},
+    {"id": "c", "text": "Fragmentación por @id distintos.", "correct": true, "why": "Es uno de los tipos o limitaciones descritos en la lección."},
+    {"id": "d", "text": "Usar un único @graph enlazado.", "correct": false, "why": "Eso es lo correcto."}
    ],
-   "explanation": "Tipos de conflicto.",
+   "explanation": "Los tres primeros aparecen cuando varios componentes actúan sin coordinarse. Un grafo único y enlazado es la solución.",
    "concepts": [
     "grafo-jsonld"
    ],
@@ -193,32 +103,12 @@
    "label": "Concepto",
    "prompt": "¿Qué sabemos documentalmente del marcado de PrestaShop?",
    "options": [
-    {
-     "id": "a",
-     "text": "No se ha localizado documentación oficial; depende del tema y de los módulos y hay que revisar el HTML.",
-     "correct": true,
-     "why": "Sin verificar."
-    },
-    {
-     "id": "b",
-     "text": "Genera siempre un @graph completo.",
-     "correct": false,
-     "why": "No verificado."
-    },
-    {
-     "id": "c",
-     "text": "No genera nada.",
-     "correct": false,
-     "why": "Depende del tema."
-    },
-    {
-     "id": "d",
-     "text": "Usa el mismo sistema que Shopify.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Que depende del tema y los módulos.", "correct": true},
+    {"id": "b", "text": "Que genera siempre un grafo completo.", "correct": false, "why": "No está documentado."},
+    {"id": "c", "text": "Que no genera ningún tipo de marcado.", "correct": false, "why": "Depende de la instalación."},
+    {"id": "d", "text": "Que usa el mismo sistema que Shopify.", "correct": false, "why": "Son plataformas distintas."}
    ],
-   "explanation": "Rigor sobre lo no verificado.",
+   "explanation": "No se ha localizado documentación oficial que lo detalle. En esos casos se dice abiertamente y se comprueba el HTML de cada tienda.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -232,32 +122,12 @@
    "label": "Caso práctico",
    "prompt": "¿Dónde compruebas el marcado real de una ficha WooCommerce con plugin SEO?",
    "options": [
-    {
-     "id": "a",
-     "text": "En el HTML publicado (y renderizado si hay JavaScript), no en la configuración.",
-     "correct": true,
-     "why": "Lo que cuenta es lo publicado."
-    },
-    {
-     "id": "b",
-     "text": "En la configuración del plugin.",
-     "correct": false,
-     "why": "Puede no reflejar la salida."
-    },
-    {
-     "id": "c",
-     "text": "En Merchant Center.",
-     "correct": false,
-     "why": "Es otra fuente."
-    },
-    {
-     "id": "d",
-     "text": "En el panel de WooCommerce.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "En el HTML publicado, ya renderizado.", "correct": true},
+    {"id": "b", "text": "En la configuración del plugin de SEO.", "correct": false, "why": "Puede no reflejar la salida."},
+    {"id": "c", "text": "En el panel de Merchant Center.", "correct": false, "why": "Muestra otros datos."},
+    {"id": "d", "text": "En la ficha del panel de WooCommerce.", "correct": false, "why": "Muestra datos, no marcado."}
    ],
-   "explanation": "Método.",
+   "explanation": "Es lo que reciben los sistemas. La configuración dice lo que debería ocurrir; el tema, la caché u otro plugin pueden cambiarlo.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -272,24 +142,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada herramienta con su marcado documentado.",
    "pairs": [
-    {
-     "left": "Yoast",
-     "right": "@graph enlazado por @id"
-    },
-    {
-     "left": "Rank Math",
-     "right": "Tipo por defecto por tipo de contenido"
-    },
-    {
-     "left": "WooCommerce",
-     "right": "Clase propia con Product, Review y BreadcrumbList"
-    },
-    {
-     "left": "Shopify",
-     "right": "Filtro Liquid structured_data"
-    }
+    {"left": "Yoast", "right": "@graph enlazado por @id"},
+    {"left": "Rank Math", "right": "Tipo por defecto por tipo de contenido"},
+    {"left": "WooCommerce", "right": "Clase propia con Product, Review y BreadcrumbList"},
+    {"left": "Shopify", "right": "Filtro Liquid structured_data"}
    ],
-   "explanation": "S146–S149.",
+   "explanation": "Conocer qué genera cada uno ayuda a prever duplicados. Aun así, la comprobación final se hace siempre sobre la página.",
    "concepts": [
     "datos-estructurados"
    ],

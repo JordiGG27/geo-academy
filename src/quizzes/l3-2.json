@@ -3,19 +3,30 @@
  "title": "Evaluación de la lección 3.2",
  "questions": [
   {
-   "id": "q1", "type": "single", "label": "Caso práctico",
+   "id": "q1",
+   "type": "single",
+   "label": "Caso práctico",
    "prompt": "Un cliente industrial te pide «subir la densidad» de la expresión *válvula de mariposa* en su ficha de producto, de 3 a 12 menciones, porque «así los buscadores y las IA entenderán mejor de qué trata». Desde el punto de vista de BM25, ¿qué respuesta es más correcta?",
    "options": [
     {"id": "a", "text": "Tiene sentido: la puntuación crece en proporción al número de menciones.", "correct": false, "why": "Eso describe un TF-IDF sin saturación. En BM25 la contribución de la frecuencia se aplana: con k1 = 1,2 pasar de 3 a 12 menciones aumenta poco la puntuación de ese término."},
-    {"id": "b", "text": "Aporta poco: la contribución de un término está limitada a (k1 + 1) × IDF y cada mención adicional suma menos. Es mejor añadir información específica útil.", "correct": true, "why": "Es la propiedad de saturación de BM25. Además, añadir texto repetido alarga el documento y aumenta la normalización por longitud."},
+    {"id": "b", "text": "Aporta poco: cada repetición suma menos y hay un máximo.", "correct": true, "why": "Es la propiedad de saturación de BM25. Además, añadir texto repetido alarga el documento y aumenta la normalización por longitud."},
     {"id": "c", "text": "Es perjudicial porque BM25 resta puntos por cada repetición por encima del 2 %.", "correct": false, "why": "BM25 no tiene umbrales de densidad ni penalizaciones por porcentaje. La repetición deja de sumar, pero no resta por sí misma."},
     {"id": "d", "text": "No importa: BM25 solo tiene en cuenta si el término aparece o no.", "correct": false, "why": "Eso solo ocurre con k1 = 0. Con los valores habituales, la frecuencia sí cuenta, aunque con saturación."}
    ],
    "explanation": "La saturación controlada por k1 hace que la contribución de un término tienda a un máximo. Repetir una expresión tiene rendimientos decrecientes y alarga el documento. Además, el estudio GEO observó que el *keyword stuffing* no mejoró la visibilidad en su motor experimental.",
-   "concepts": ["saturacion-tf", "bm25"], "lessons": ["3.2", "9.10"]
+   "concepts": [
+    "saturacion-tf",
+    "bm25"
+   ],
+   "lessons": [
+    "3.2",
+    "9.10"
+   ]
   },
   {
-   "id": "q2", "type": "single", "label": "Interpretación de datos",
+   "id": "q2",
+   "type": "single",
+   "label": "Interpretación de datos",
    "prompt": "En una colección de 1.000 fichas técnicas, ¿qué término tendrá mayor IDF?",
    "data": "| Término | Documentos que lo contienen |\n|---|---|\n| acero | 640 |\n| galvanizado | 210 |\n| S275JR | 35 |\n| EN 1090 | 12 |",
    "options": [
@@ -25,10 +36,17 @@
     {"id": "d", "text": "EN 1090", "correct": true, "why": "Es el término que aparece en menos documentos (12 de 1.000), así que su IDF es la más alta."}
    ],
    "explanation": "La IDF crece cuanto menos documentos contienen el término. Con la fórmula de Lucene, la IDF de «EN 1090» es ln(1 + 988,5 / 12,5) ≈ 4,38, mientras que la de «acero» es ln(1 + 360,5 / 640,5) ≈ 0,45.",
-   "concepts": ["idf"], "lessons": ["3.2"]
+   "concepts": [
+    "idf"
+   ],
+   "lessons": [
+    "3.2"
+   ]
   },
   {
-   "id": "q3", "type": "multiple", "label": "Respuesta múltiple",
+   "id": "q3",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
    "prompt": "¿Qué afirmaciones sobre BM25 están **documentadas** (nivel de evidencia A)? Marca todas las correctas.",
    "options": [
     {"id": "a", "text": "Es la similitud por defecto de Elasticsearch, con k1 = 1,2 y b = 0,75.", "correct": true, "why": "Lo indica la documentación oficial de Elasticsearch y de Lucene."},
@@ -38,20 +56,37 @@
     {"id": "e", "text": "Con b = 0 la longitud del documento deja de influir en la puntuación.", "correct": true, "why": "Con b = 0 el factor de longitud se reduce a k1, igual para todos los documentos."}
    ],
    "explanation": "Hay que distinguir entre la definición y las implementaciones documentadas de BM25 (A) y su supuesto uso en motores comerciales, que no está documentado (D).",
-   "concepts": ["bm25", "normalizacion-longitud"], "lessons": ["3.2", "4.2", "4.3"]
+   "concepts": [
+    "bm25",
+    "normalizacion-longitud"
+   ],
+   "lessons": [
+    "3.2",
+    "4.2",
+    "4.3"
+   ]
   },
   {
-   "id": "q4", "type": "truefalse", "label": "Verdadero o falso",
+   "id": "q4",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
    "prompt": "«La IDF de un término es una propiedad fija de ese término, igual en cualquier colección de documentos.»",
    "options": [
     {"id": "v", "text": "Verdadero", "correct": false, "why": "La IDF depende de N y de n, que son propiedades de la colección."},
     {"id": "f", "text": "Falso", "correct": true, "why": "El mismo término puede ser raro en la web y muy común en el sitio de un fabricante especializado. Su IDF cambia con la colección."}
    ],
    "explanation": "IDF = ln(1 + (N − n + 0,5)/(n + 0,5)) depende del número de documentos de la colección (N) y de cuántos contienen el término (n).",
-   "concepts": ["idf"], "lessons": ["3.2"]
+   "concepts": [
+    "idf"
+   ],
+   "lessons": [
+    "3.2"
+   ]
   },
   {
-   "id": "q5", "type": "match", "label": "Asociación de conceptos",
+   "id": "q5",
+   "type": "match",
+   "label": "Asociación de conceptos",
    "prompt": "Asocia cada elemento de BM25 con su función.",
    "pairs": [
     {"left": "k1", "right": "Controla la saturación de la frecuencia de término"},
@@ -61,10 +96,21 @@
     {"left": "Analizador", "right": "Convierte el texto en términos (minúsculas, stemming, palabras vacías)"}
    ],
    "explanation": "Los parámetros k1 y b modelan la frecuencia y la longitud; la IDF modela la rareza en la colección; avgdl es la referencia de longitud; el analizador decide qué términos existen.",
-   "concepts": ["bm25", "saturacion-tf", "normalizacion-longitud", "idf", "stemming"], "lessons": ["3.2"]
+   "concepts": [
+    "bm25",
+    "saturacion-tf",
+    "normalizacion-longitud",
+    "idf",
+    "stemming"
+   ],
+   "lessons": [
+    "3.2"
+   ]
   },
   {
-   "id": "q6", "type": "order", "label": "Ordenación de procesos",
+   "id": "q6",
+   "type": "order",
+   "label": "Ordenación de procesos",
    "prompt": "Ordena los pasos de una búsqueda léxica con BM25, del primero al último.",
    "items": [
     "Recibir la consulta del usuario",
@@ -74,10 +120,19 @@
     "Sumar las contribuciones y ordenar los documentos por puntuación"
    ],
    "explanation": "La consulta se analiza con el mismo analizador que los documentos, el índice invertido limita el cálculo a los documentos candidatos, se puntúa término a término y se ordena por la suma.",
-   "concepts": ["indice-invertido", "bm25"], "lessons": ["3.1", "3.2"]
+   "concepts": [
+    "indice-invertido",
+    "bm25"
+   ],
+   "lessons": [
+    "3.1",
+    "3.2"
+   ]
   },
   {
-   "id": "q7", "type": "single", "label": "Identificación de errores",
+   "id": "q7",
+   "type": "single",
+   "label": "Identificación de errores",
    "prompt": "Este fragmento pretende calcular la contribución BM25 de un término. ¿Cuál es el error?\n\n```python\nK = k1 * (1 - b + b * avgdl / dl)\ncontribucion = idf * tf * (k1 + 1) / (tf + K)\n```",
    "options": [
     {"id": "a", "text": "El cociente de longitudes está invertido: debe ser dl / avgdl.", "correct": true, "why": "Con avgdl / dl, los documentos largos tendrían un factor menor y serían favorecidos, justo lo contrario de lo que pretende la normalización."},
@@ -86,10 +141,17 @@
     {"id": "d", "text": "La IDF debería sumarse en lugar de multiplicarse.", "correct": false, "why": "En BM25 la IDF multiplica la frecuencia saturada de cada término."}
    ],
    "explanation": "El factor correcto es K = k1 · (1 − b + b · dl/avgdl). Un documento más largo que la media obtiene un K mayor y, por tanto, una contribución menor para la misma frecuencia.",
-   "concepts": ["normalizacion-longitud"], "lessons": ["3.2"]
+   "concepts": [
+    "normalizacion-longitud"
+   ],
+   "lessons": [
+    "3.2"
+   ]
   },
   {
-   "id": "q8", "type": "single", "label": "Interpretación de datos",
+   "id": "q8",
+   "type": "single",
+   "label": "Interpretación de datos",
    "prompt": "Con la misma consulta y la misma colección, un analista obtiene estos resultados al cambiar un parámetro:",
    "data": "| Documento | Configuración A | Configuración B |\n|---|---|---|\n| Ficha técnica (22 términos) | 2,596 | 2,556 |\n| Catálogo general (44 términos) | 1,006 | 1,376 |\n\nLa longitud media de la colección es de 23 términos.",
    "options": [
@@ -99,34 +161,61 @@
     {"id": "d", "text": "En B se han eliminado las palabras vacías.", "correct": false, "why": "Eso cambiaría las longitudes de todos los documentos y probablemente el orden, no favorecería específicamente al más largo."}
    ],
    "explanation": "Son los valores del caso del fabricante: A es la configuración por defecto (b = 0,75) y B usa b = 0. El documento largo es el más beneficiado cuando la longitud deja de penalizar.",
-   "concepts": ["normalizacion-longitud", "bm25"], "lessons": ["3.2"]
+   "concepts": [
+    "normalizacion-longitud",
+    "bm25"
+   ],
+   "lessons": [
+    "3.2"
+   ]
   },
   {
-   "id": "q9", "type": "single", "label": "Caso práctico",
+   "id": "q9",
+   "type": "single",
+   "label": "Caso práctico",
    "prompt": "Una guía excelente sobre «cómo certificar estructuras de acero» no aparece entre los primeros resultados léxicos para la consulta «certificación EN 1090». ¿Cuál es la explicación más probable y la acción más adecuada?",
    "options": [
-    {"id": "a", "text": "Desajuste de vocabulario: la guía no contiene «EN 1090». Conviene incorporar la referencia de forma natural donde aporte (por ejemplo, al explicar la norma aplicable).", "correct": true, "why": "BM25 solo puntúa términos coincidentes. Mencionar la norma donde es pertinente mejora la coincidencia léxica sin degradar el texto."},
+    {"id": "a", "text": "No contiene «EN 1090»: hay que citar la norma donde aporte.", "correct": true, "why": "BM25 solo puntúa términos coincidentes. Mencionar la norma donde es pertinente mejora la coincidencia léxica sin degradar el texto."},
     {"id": "b", "text": "La guía es demasiado corta; hay que ampliarla a 5.000 palabras.", "correct": false, "why": "La longitud no resuelve la falta del término. Además, en BM25 un documento más largo que la media se penaliza."},
     {"id": "c", "text": "La IDF de «certificación» es negativa en esa colección.", "correct": false, "why": "Con la variante de Lucene la IDF nunca es negativa. Y la guía sí contiene «certificación»."},
     {"id": "d", "text": "BM25 penaliza las guías frente a las fichas técnicas.", "correct": false, "why": "BM25 no conoce tipos de página; solo términos, frecuencias y longitudes."}
    ],
    "explanation": "Es el problema de *vocabulary mismatch* que motiva la búsqueda semántica e híbrida. Profesionalmente, la acción correcta es que el contenido use también el vocabulario del comprador, sin repetición artificial.",
-   "concepts": ["busqueda-lexica", "busqueda-hibrida"], "lessons": ["3.2", "3.3", "3.4"]
+   "concepts": [
+    "busqueda-lexica",
+    "busqueda-hibrida"
+   ],
+   "lessons": [
+    "3.2",
+    "3.3",
+    "3.4"
+   ]
   },
   {
-   "id": "q10", "type": "single", "label": "Respuesta única",
+   "id": "q10",
+   "type": "single",
+   "label": "Respuesta única",
    "prompt": "Según el benchmark BEIR (Thakur et al., 2021), ¿qué afirmación es correcta?",
    "options": [
     {"id": "a", "text": "Los modelos densos superan a BM25 en todos los conjuntos de datos.", "correct": false, "why": "BEIR mostró lo contrario: muchos modelos densos no superaban a BM25 fuera de su dominio de entrenamiento."},
-    {"id": "b", "text": "BM25 es una línea base robusta en evaluación zero-shot, y los modelos de reranking obtuvieron los mejores resultados medios a mayor coste.", "correct": true, "why": "Es la conclusión principal de los autores sobre BM25 y los rerankers."},
+    {"id": "b", "text": "BM25 es robusto y los rerankers dan mejor media, a más coste.", "correct": true, "why": "Es la conclusión principal de los autores sobre BM25 y los rerankers."},
     {"id": "c", "text": "BM25 dejó de usarse en investigación a partir de 2021.", "correct": false, "why": "Sigue siendo la línea base estándar."},
     {"id": "d", "text": "BEIR demuestra que los motores generativos comerciales usan BM25.", "correct": false, "why": "BEIR evalúa modelos de recuperación en conjuntos de datos públicos; no dice nada de motores comerciales."}
    ],
    "explanation": "BEIR es una evidencia de nivel B sobre el rendimiento comparativo de recuperadores. No permite inferir qué usan los motores comerciales.",
-   "concepts": ["bm25", "busqueda-semantica"], "lessons": ["3.2", "3.3"]
+   "concepts": [
+    "bm25",
+    "busqueda-semantica"
+   ],
+   "lessons": [
+    "3.2",
+    "3.3"
+   ]
   },
   {
-   "id": "q11", "type": "open", "label": "Pregunta abierta",
+   "id": "q11",
+   "type": "open",
+   "label": "Pregunta abierta",
    "prompt": "Un director de marketing te dice: «Si las IA usan embeddings, ya no hace falta preocuparse por las palabras exactas». Redacta una respuesta de 5 a 8 líneas, rigurosa y sin exagerar, que puedas enviarle.",
    "model": "Una respuesta orientativa: «Es cierto que muchos sistemas de búsqueda con IA usan representaciones semánticas (embeddings) que captan sinónimos y paráfrasis. Pero no sabemos qué combinación de señales usa cada motor comercial, porque no lo han publicado. En investigación, la búsqueda léxica (BM25) sigue siendo una referencia robusta, y en la práctica es habitual combinar ambas (búsqueda híbrida). Además, los términos exactos, como normas, referencias o modelos, son justo donde los embeddings pueden ser menos fiables. Por eso recomendamos que nuestras páginas usen con naturalidad el vocabulario real de los compradores, sin repetirlo artificialmente. Es una buena práctica SEO consolidada y una hipótesis razonable para GEO, no una garantía.»",
    "rubric": [
@@ -137,7 +226,15 @@
     "Recomienda usar el vocabulario del comprador sin repetición artificial.",
     "No promete resultados ni usa lenguaje absoluto."
    ],
-   "concepts": ["busqueda-hibrida", "busqueda-semantica", "busqueda-lexica"], "lessons": ["3.2", "3.4"]
+   "concepts": [
+    "busqueda-hibrida",
+    "busqueda-semantica",
+    "busqueda-lexica"
+   ],
+   "lessons": [
+    "3.2",
+    "3.4"
+   ]
   }
  ]
 }

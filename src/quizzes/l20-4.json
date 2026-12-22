@@ -8,32 +8,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Qué grupo de prompts va primero en el fragmento?",
    "options": [
-    {
-     "id": "a",
-     "text": "Aerotermia y ayudas (9 prompts, sin página).",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "Avería de aire acondicionado.",
-     "correct": false,
-     "why": "Tiene página."
-    },
-    {
-     "id": "c",
-     "text": "Comparativas de marcas.",
-     "correct": false,
-     "why": "6 prompts."
-    },
-    {
-     "id": "d",
-     "text": "Repuestos.",
-     "correct": false,
-     "why": "Tiene página."
-    }
+    {"id": "a", "text": "Aerotermia y ayudas (sin página).", "correct": true},
+    {"id": "b", "text": "Avería de aire acondicionado.", "correct": false, "why": "Ya tiene una página que responde."},
+    {"id": "c", "text": "Comparativas de marcas.", "correct": false, "why": "Tiene menos prompts y prioridad."},
+    {"id": "d", "text": "Repuestos y compatibilidades.", "correct": false, "why": "Queda por detrás en la ordenación."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "El fragmento da prioridad a grupos sin página y, entre ellos, a los que reúnen más prompts. Aerotermia cumple ambas condiciones.",
    "concepts": [
     "content-gap"
    ],
@@ -48,32 +28,12 @@
    "label": "Concepto",
    "prompt": "¿Escribirías una página por cada prompt?",
    "options": [
-    {
-     "id": "a",
-     "text": "No: una página bien estructurada responde a un grupo.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Sí, cuantas más mejor.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Solo con IA.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Sí, en otro dominio.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "No: una buena página responde a un grupo.", "correct": true},
+    {"id": "b", "text": "Sí: cuantas más páginas, más citas se consiguen.", "correct": false, "why": "Genera contenido casi duplicado."},
+    {"id": "c", "text": "Sí, siempre que las redacte una herramienta de IA.", "correct": false, "why": "El método no arregla la redundancia."},
+    {"id": "d", "text": "Sí, pero repartidas en varios dominios.", "correct": false, "why": "Dispersa autoridad y mantenimiento."}
    ],
-   "explanation": "Lección 20.4.",
+   "explanation": "Los prompts de un grupo son variantes de la misma necesidad. Google advierte además contra crear páginas para cada variación de una consulta (S004).",
    "concepts": [
     "abuso-contenido-escala"
    ],
@@ -87,32 +47,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué lleva la especificación de un contenido? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Respuesta directa en el primer párrafo.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Datos con fuente y fecha.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "c",
-     "text": "Autoría y revisión.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "d",
-     "text": "Texto oculto para modelos.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Respuesta directa en el primer párrafo.", "correct": true, "why": "Lección."},
+    {"id": "b", "text": "Datos con fuente y fecha.", "correct": true, "why": "Lección."},
+    {"id": "c", "text": "Autoría y revisión.", "correct": true, "why": "Lección."},
+    {"id": "d", "text": "Texto oculto para modelos.", "correct": false, "why": "No."}
    ],
-   "explanation": "Lección 20.4.",
+   "explanation": "Respuesta directa, datos con fuente y autoría sirven tanto al lector como a la extracción de pasajes. El texto oculto es engañoso y contrario a las políticas de spam.",
    "concepts": [
     "answer-first"
    ],
@@ -126,20 +66,10 @@
    "label": "Verdadero o falso",
    "prompt": "Las reseñas generadas con IA son una táctica de autoridad aceptable si son pocas.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: son reseñas falsas (S178)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: son reseñas falsas (S178)."}
    ],
-   "explanation": "S178.",
+   "explanation": "Una sola reseña inventada ya es falsa. La cantidad solo cambia la probabilidad de que se detecte, no el engaño ni el riesgo legal.",
    "concepts": [
     "earned-media"
    ],
@@ -153,20 +83,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada tipo de fuente con una acción legítima.",
    "pairs": [
-    {
-     "left": "Directorio",
-     "right": "Perfil completo y coherente"
-    },
-    {
-     "left": "Foro",
-     "right": "Participación transparente e identificada"
-    },
-    {
-     "left": "Medio sectorial",
-     "right": "Información verificada y datos propios"
-    }
+    {"left": "Directorio", "right": "Perfil completo y coherente"},
+    {"left": "Foro", "right": "Participación transparente e identificada"},
+    {"left": "Medio sectorial", "right": "Información verificada y datos propios"}
    ],
-   "explanation": "Lección 20.4.",
+   "explanation": "Cada fuente admite una contribución distinta: datos correctos en un directorio, ayuda identificada en un foro, información con interés periodístico en un medio.",
    "concepts": [
     "earned-media"
    ],
@@ -180,32 +101,12 @@
    "label": "Caso práctico",
    "prompt": "Los precios de instalación solo están en un PDF. ¿Qué propones?",
    "options": [
-    {
-     "id": "a",
-     "text": "Una página HTML de precios orientativos con fecha y condiciones.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Nada.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Más PDF.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Ocultar los precios.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Una página HTML con precios, fecha y condiciones.", "correct": true},
+    {"id": "b", "text": "Dejarlo así: los PDF se leen igual que el HTML.", "correct": false, "why": "Se indexan, pero son más difíciles de extraer y mantener."},
+    {"id": "c", "text": "Publicar varios PDF, uno por cada servicio.", "correct": false, "why": "Multiplica el problema."},
+    {"id": "d", "text": "Retirar los precios para evitar comparaciones.", "correct": false, "why": "Quita una respuesta muy buscada."}
    ],
-   "explanation": "Lección 20.4.",
+   "explanation": "Una página HTML se enlaza, se actualiza y permite extraer un pasaje concreto. La fecha y las condiciones evitan que se cite un precio fuera de contexto.",
    "concepts": [
     "pasaje-autocontenido"
    ],
@@ -220,32 +121,12 @@
    "label": "Concepto",
    "prompt": "¿Qué respaldo tiene añadir datos y fuentes?",
    "options": [
-    {
-     "id": "a",
-     "text": "Estudio en entorno controlado (B), sin garantía en una plataforma concreta.",
-     "correct": true,
-     "why": "S001."
-    },
-    {
-     "id": "b",
-     "text": "Confirmación oficial (A).",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Hay estudio."
-    },
-    {
-     "id": "d",
-     "text": "Garantía de citación.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Un estudio controlado (B), sin garantía de efecto.", "correct": true},
+    {"id": "b", "text": "La confirmación oficial de los motores (A).", "correct": false, "why": "Ninguno la ha publicado."},
+    {"id": "c", "text": "Ninguno: nadie lo ha investigado (D).", "correct": false, "why": "Existe el estudio GEO."},
+    {"id": "d", "text": "La garantía de citación del estudio GEO.", "correct": false, "why": "El estudio no garantiza nada."}
    ],
-   "explanation": "S001.",
+   "explanation": "El estudio GEO encontró mejoras en un entorno experimental, mientras que otros trabajos posteriores hallan efectos menores (S165). Es razonable hacerlo por calidad y medir el resultado.",
    "concepts": [
     "geo-bench"
    ],
@@ -259,32 +140,12 @@
    "label": "Detecta el error",
    "prompt": "Un plan de autoridad incluye «comprar menciones en foros con cuentas falsas». ¿Error?",
    "options": [
-    {
-     "id": "a",
-     "text": "Es manipulación, no una acción legítima.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Es caro.",
-     "correct": false,
-     "why": "No es el problema."
-    },
-    {
-     "id": "d",
-     "text": "Falta un KPI.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Sí: es manipulación, no autoridad legítima.", "correct": true},
+    {"id": "b", "text": "No: es una táctica aceptada en los foros.", "correct": false, "why": "Incumple sus normas."},
+    {"id": "c", "text": "Sí: resulta demasiado cara para el cliente.", "correct": false, "why": "El coste no es el problema."},
+    {"id": "d", "text": "Sí: le falta un KPI para medir las menciones.", "correct": false, "why": "Medirla no la hace legítima."}
    ],
-   "explanation": "Lección 20.4.",
+   "explanation": "Suplantar a usuarios engaña a la comunidad y puede acabar en expulsión y daño reputacional. La alternativa es participar con identidad y aportar respuestas útiles.",
    "concepts": [
     "earned-media"
    ],
