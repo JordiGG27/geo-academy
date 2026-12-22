@@ -1,9 +1,9 @@
 # PROJECT_STATUS.md: estado técnico
 
-**Última actualización:** 2026-12-22 · **Versión:** 1.0.0
+**Última actualización:** 2026-12-22 · **Versión:** 1.1.0
 
 ## Estado general
-**Versión 1.0.0 completa.** Las 13 fases de desarrollo están hechas y probadas. Los 20 módulos (158 lecciones, ≈ 119 h) están publicados con sus evaluaciones, simuladores, plantillas y proyecto final. El paquete `geo-academy.zip` se genera con `src/devtools/package.sh` (contenido de `dist/` más `publicacion/README.md` en la raíz).
+**Versión 1.1.0: contenido completo y auditado** (informe en `AUDITORIA.md`). Las 13 fases de desarrollo están hechas y probadas. Los 20 módulos (158 lecciones, ≈ 119 h) están publicados con sus evaluaciones, simuladores, plantillas y proyecto final. El paquete `geo-academy.zip` se genera con `src/devtools/package.sh` (contenido de `dist/` más `publicacion/README.md` en la raíz).
 
 | Fase | Estado |
 |---|---|
@@ -43,19 +43,24 @@ dist/            sitio generado, listo para publicar
 ```
 
 ## Métricas de la salida
-- 253 páginas HTML. Tamaño de `dist/` ≈ 32 MB en disco (fuentes, Chart.js, diagramas y el índice de búsqueda).
+- 253 páginas HTML. Tamaño de `dist/` ≈ 33 MB en disco (fuentes, Chart.js, diagramas y el índice de búsqueda).
 - El menú lateral con las 158 lecciones se incrusta en cada página; con gzip del servidor el peso baja mucho.
 
 ## Limitaciones conocidas
 - En `file://` las fuentes web se bloquean por CORS y se usa la tipografía del sistema.
 - Pruebas automáticas solo en Chrome (escritorio y emulación móvil). No probado en Safari, Firefox ni dispositivos reales.
 - Las fichas de plataformas del M04 y las lecciones 5.9, 5.11 y 16.2 describen servicios que cambian: revisar cada trimestre (próxima revisión antes del 2027-03-22).
+- La auditoría 1.1.0 volvió a comprobar 124 de las 237 fuentes; las 113 restantes están listadas en `SOURCES.md` («Auditoría de fuentes»).
+- El examen final y los de bloque reutilizan preguntas de otros exámenes.
 - Fuentes pendientes de verificación (P09, P14, P15, P16, P19, P20 en `SOURCES.md`): no se citan en el contenido.
 
 ## Próximos pasos (mantenimiento)
-1. Publicar el paquete siguiendo `publicacion/README.md` y revisar la web en el servidor.
-2. Revisión trimestral de las lecciones con caducidad alta y de las fechas de consulta de las fuentes de plataformas.
-3. Retirar `noindex` cuando Jordi lo decida.
+1. Comprobar de nuevo las 113 fuentes pendientes, empezando por las señaladas en `SOURCES.md`.
+2. Escribir preguntas propias para el examen final y los de bloque.
+3. Probar en Safari, Firefox y móviles reales.
+4. Publicar el paquete siguiendo `publicacion/README.md` y revisar la web en el servidor.
+5. Revisión trimestral de las lecciones con caducidad alta y de las fechas de consulta de las fuentes de plataformas.
+6. Retirar `noindex` cuando Jordi lo decida.
 
 ## Notas técnicas añadidas en 0.7.0
 - El build avisa (y `--strict` falla) si un texto contiene etiquetas HTML en bruto fuera de código, salvo `div`, `sub` y `sup` (fórmulas). Escribe `<a href>` entre comillas invertidas.

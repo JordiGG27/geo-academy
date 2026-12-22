@@ -1,5 +1,23 @@
 # CHANGELOG.md
 
+## [1.1.0] — 2026-12-22 — Auditoría independiente
+### Corregido
+- Exámenes y bancos de preguntas: en 843 de 1.036 preguntas de opción única la respuesta correcta se distinguía por ser la más larga, y la mayoría de las explicaciones tenían cuatro palabras o menos. Reescritas 1.527 preguntas y ampliadas 82 explicaciones más.
+- Examen del módulo 12: suma ponderada errónea en una explicación (52 → 62).
+- Lección 1.4: cifras de SparkToro intercambiadas entre EE. UU. y la UE (S018); aviso sobre la cifra de Seer (S017).
+- Simulador de robots.txt: otros campos, como `Sitemap`, separaban por error grupos de agentes consecutivos, y no se equiparaban las rutas con y sin codificación (`/café` y `/caf%C3%A9`).
+- Lección 17.6 y diseñador de experimentos: la muestra calculada para dos proporciones (294) no basta para analizar con diferencia en diferencias (542 por grupo y periodo). El simulador muestra las dos cifras.
+- Solución orientativa del proyecto final: las menciones por grupo de prompts (20.4) no cuadraban con la línea base (20.2). El experimento de 20.5 declara que 12 prompts por grupo son pocos.
+- Vista móvil: 8 páginas se desbordaban a 360 px y 117 tenían diagramas con texto ilegible.
+- Filas de evidencia de nivel A sin fuente retiradas de 7.9, 9.9, 11.6 y 13.9; fuentes citadas y no declaradas añadidas en 20 lecciones.
+- `CONTENT_STATUS.md` mostraba el módulo 20 y varias plantillas como planificados.
+### Añadido
+- Dos pistas en el ejercicio de las 108 lecciones que no las tenían y una pregunta frecuente en las 158.
+- Desarrollo técnico ampliado en 16.5, 17.6, 18.2, 18.5, 18.6, 19.3, 19.4 y 20.2–20.6; efecto de diseño por repeticiones en 15.3.
+- Avisos del build sobre calidad de preguntas, evidencia A o B sin fuente, fuentes no declaradas y lecciones sin pistas.
+- `tests/sim_tests.cjs` (46 cálculos de simuladores), prueba de desbordamiento a 360 px en todas las páginas y `tests/run_all.sh` (ejecución en paralelo).
+- `AUDITORIA.md` y sección «Auditoría de fuentes» en `SOURCES.md`.
+
 ## [1.0.0] — 2026-12-22 — Versión completa
 ### Añadido
 - Módulo 19 completo: lecciones 19.1–19.6 (definición y alcance del servicio GEO y su dependencia del SEO, tres modalidades, modelo de estimación de horas, equipo, RACI y procesos, propuesta comercial honesta y señales de cliente no adecuado, reporting y retorno con escenarios) con las 26 secciones, código ejecutado, 6 bancos de preguntas y examen del módulo. Simulador «Calculadora de estimación de horas». Seis diagramas (`diagrams_m19.py`).

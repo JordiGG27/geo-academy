@@ -1,12 +1,12 @@
 # GEO Academy: instrucciones de publicación
 
-Versión del paquete: **1.0.0** (2026-12-22).
+Versión del paquete: **1.1.0** (2026-12-22).
 
 Este paquete es una web estática. No necesita base de datos, PHP, Node.js, comandos, variables de entorno, usuarios, API ni servicios de pago. Basta con copiar los archivos al directorio público del subdominio.
 
 ## Estado del contenido
 
-- Publicado y completo: los 20 módulos (158 lecciones, unas 119 horas), cada lección con sus 26 secciones, ejercicios y preguntas de evaluación; examen de cada uno de los módulos 1 a 19 (el 20 se evalúa con la rúbrica del proyecto final); evaluación inicial; evaluaciones acumulativas de los Bloques 1 a 4; examen final (42 preguntas, 2 horas); 36 simuladores; 18 componentes interactivos; glosario (187 términos); biblioteca (237 fuentes verificadas con fecha de consulta); 17 plantillas descargables (CSV, Markdown y JSON); proyecto final con solución orientativa y rúbrica interactiva.
+- Publicado y completo: los 20 módulos (158 lecciones, unas 119 horas), cada lección con sus 26 secciones, ejercicios y preguntas de evaluación; examen de cada uno de los módulos 1 a 19 (el 20 se evalúa con la rúbrica del proyecto final); evaluación inicial; evaluaciones acumulativas de los Bloques 1 a 4; examen final (42 preguntas, 2 horas); 36 simuladores; 18 componentes interactivos; glosario (187 términos); biblioteca (237 fuentes con fecha de consulta); 17 plantillas descargables (CSV, Markdown y JSON); proyecto final con solución orientativa y rúbrica interactiva.
 - No queda ninguna sección «en preparación».
 - La web lleva `noindex`: los buscadores no la mostrarán hasta que lo quites (paso 11).
 - Las fichas de plataformas del módulo 4 y las lecciones 5.9 y 5.11 describen servicios que cambian a menudo: llevan fecha de consulta y conviene revisarlas cada trimestre.
@@ -112,6 +112,6 @@ Ten en cuenta que la siguiente versión generada con `"noindex": true` volverá 
 - Abierta en local con doble clic (`file://`), la web funciona, pero el navegador bloquea las fuentes web y usa la tipografía del sistema. En el servidor se ven bien.
 - Probada con pruebas automáticas en Chrome (escritorio y emulación móvil, accesibilidad con axe-core). No se ha probado en Safari, Firefox ni en dispositivos iOS o Android reales.
 - Las descargas de los simuladores (CSV, Markdown) se generan en el navegador; algunos navegadores móviles antiguos pueden no admitirlas.
-- El tamaño del paquete descomprimido es de unos 32 MB.
+- El tamaño del paquete descomprimido es de unos 33 MB.
 - Las respuestas de los exámenes abiertos no se corrigen automáticamente: se comparan con la respuesta modelo y la rúbrica.
 - La cabecera noindex de `.htaccess` solo funciona en Apache con `mod_headers`. En Nginx o LiteSpeed sin soporte de `.htaccess`, las páginas HTML siguen teniendo su etiqueta `noindex`; solo los archivos no HTML quedan sin cabecera.

@@ -63,6 +63,10 @@ for (const p of mine(PAGES)) {
   const cur = await page.$$eval(".sidebar [aria-current='page']", e => e.length);
   if (p !== "acerca/") ok(`Página actual marcada en el menú (${p || "inicio"})`, cur === 1, `marcas=${cur}`);
   await axePage.goto(BASE + p, { waitUntil: "load" });
+  await axePage.setViewportSize({ width: 360, height: 780 });
+  const over = await axePage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  ok(`Sin desbordamiento horizontal a 360 px en ${p || "inicio"}`, over <= 1, `sobran ${over} px`);
+  await axePage.setViewportSize({ width: 1440, height: 900 });
   await axePage.addScriptTag({ content: axeSource });
   for (const theme of ["light", "dark"]) {
     await axePage.evaluate(t => document.documentElement.setAttribute("data-theme", t), theme);
