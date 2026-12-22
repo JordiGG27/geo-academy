@@ -1,20 +1,31 @@
 {% extends "base.html" %}
 {% block main %}
+{% set m20 = S.modules[-1] %}
 <div class="page-wrap">
   <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li aria-current="page">Proyecto final</li></ol></nav>
   <h1>Proyecto final</h1>
   <p class="lead">El reto que cierra la formación: aplicar la metodología GEO completa a una empresa real que elijas tú, y terminar con un entregable profesional reutilizable.</p>
-  <aside class="callout callout-info"><p class="callout-label">{{ icon('info')|safe }}<span>Estado</span></p><p>El enunciado completo, las plantillas, la rúbrica y la solución orientativa se publicarán con el Bloque 5. Abajo tienes el planteamiento para que puedas ir eligiendo empresa.</p></aside>
-  <h2>Planteamiento</h2>
+  <h2>Cómo funciona</h2>
   <ul class="plain-list">
-    <li>Puedes usar cualquier empresa real: un cliente, tu agencia o una marca que conozcas.</li>
-    <li>Trabaja solo con información pública o con información que estés autorizado a usar. No introduzcas en ninguna herramienta información confidencial de clientes.</li>
-    <li>La solución orientativa se desarrolla sobre una empresa ficticia, claramente identificada como tal.</li>
+    <li>Puedes usar cualquier empresa real: un cliente (con permiso escrito para usar sus datos), tu agencia o una marca que conozcas.</li>
+    <li>Trabaja solo con información pública o con información que estés autorizado a usar. No introduzcas información confidencial de clientes en ninguna herramienta externa.</li>
+    <li>La solución orientativa se desarrolla sobre una empresa ficticia, «Climatización Ejemplo», claramente identificada como simulación educativa.</li>
+    <li>Te autoevalúas con una rúbrica interactiva de nueve criterios. Nada se guarda: exporta el resultado si quieres conservarlo.</li>
   </ul>
-  <h2>Entregables previstos</h2>
+  <h2>Fases y lecciones</h2>
   <ol class="plain-list">
-    <li>Diagnóstico inicial</li><li>Investigación de prompts</li><li>Benchmark competitivo</li><li>Auditoría técnica</li><li>Análisis semántico</li><li>Estrategia de entidades</li><li>Optimización de contenidos</li><li>Estrategia de autoridad</li><li>Propuesta de datos estructurados</li><li>Sistema de medición</li><li>Dashboard</li><li>Plan de automatización</li><li>Roadmap a 30, 60, 90 y 180 días</li><li>Presentación ejecutiva</li><li>Estimación de recursos</li><li>Diseño de experimentos</li><li>Plan de seguimiento</li>
+    {% for l in m20.lessons %}<li>{% if l.available %}<a href="{{ root }}{{ l.url }}">{{ l.code }} {{ l.title }}</a>{% else %}{{ l.code }} {{ l.title }} <span class="tag tag-muted">en preparación</span>{% endif %} <span class="small muted">· {{ fmt_minutes(l.minutes) }}</span></li>{% endfor %}
   </ol>
-  <p><a href="{{ root }}{{ S.modules[-1].url }}">Ver el Módulo 20 {{ icon('arrow-right', 'icon icon-xs')|safe }}</a></p>
+  <h2>Los 17 entregables</h2>
+  <ol class="plain-list">
+    <li>Diagnóstico inicial</li><li>Investigación de prompts</li><li>Benchmark competitivo</li><li>Auditoría técnica</li><li>Análisis semántico</li><li>Estrategia de entidades</li><li>Propuesta de datos estructurados</li><li>Optimización de contenidos</li><li>Estrategia de autoridad</li><li>Sistema de medición</li><li>Dashboard</li><li>Plan de automatización</li><li>Diseño de experimentos</li><li>Roadmap a 30, 60, 90 y 180 días</li><li>Estimación de recursos</li><li>Plan de seguimiento</li><li>Presentación ejecutiva</li>
+  </ol>
+  <h2>Recursos</h2>
+  <ul class="plain-list">
+    <li><a href="{{ root }}downloads/plantillas/brief-proyecto-final.md" download>Brief y lista de entregables (Markdown)</a></li>
+    <li><a href="{{ root }}plantillas/">Todas las plantillas descargables</a></li>
+    <li><a href="{{ root }}simuladores/rubrica/">Rúbrica interactiva de autoevaluación</a></li>
+    <li><a href="{{ root }}{{ m20.url }}">Página del Módulo 20</a></li>
+  </ul>
 </div>
 {% endblock %}

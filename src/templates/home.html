@@ -14,9 +14,9 @@
       <li><strong>≈ {{ (S.total_minutes / 60)|round|int }} h</strong><span>de teoría, práctica y evaluación</span></li>
       <li><strong>5</strong><span>bloques</span></li>
       <li><strong>{{ S.modules|length }}</strong><span>módulos</span></li>
-      <li><strong>{{ S.lessons|length }}</strong><span>lecciones planificadas</span></li>
+      <li><strong>{{ S.lessons|length }}</strong><span>lecciones</span></li>
     </ul>
-    <p class="muted small">Estado actual: {{ S.avail_count }} de {{ S.lessons|length }} lecciones publicadas. El resto se activan a medida que se completan y revisan; las lecciones en preparación aparecen marcadas.</p>
+    <p class="muted small">{% if S.avail_count < S.lessons|length %}Estado actual: {{ S.avail_count }} de {{ S.lessons|length }} lecciones publicadas. El resto se activan a medida que se completan y revisan; las lecciones en preparación aparecen marcadas.{% else %}Programa completo: las {{ S.lessons|length }} lecciones, los exámenes, los simuladores y el proyecto final están publicados.{% endif %}</p>
   </section>
 
   <section aria-labelledby="h-para-quien">

@@ -1,14 +1,15 @@
 # GEO Academy: instrucciones de publicación
 
-Versión del paquete: **0.7.0** (2026-12-21).
+Versión del paquete: **1.0.0** (2026-12-22).
 
 Este paquete es una web estática. No necesita base de datos, PHP, Node.js, comandos, variables de entorno, usuarios, API ni servicios de pago. Basta con copiar los archivos al directorio público del subdominio.
 
 ## Estado del contenido
 
-- Publicado: módulos 1 a 5 completos (48 de 158 lecciones), con ejercicios, preguntas por lección y examen de cada módulo; evaluación inicial y evaluación del Bloque 1; 15 simuladores; glosario (83 términos); biblioteca (113 fuentes verificadas); programa completo de los 20 módulos.
-- En preparación: módulos 6 a 20 (110 lecciones), 9 simuladores, evaluaciones de los Bloques 2 a 4, examen final, plantillas descargables y materiales del proyecto final. En la web aparecen rotulados «en preparación», sin enlace.
+- Publicado y completo: los 20 módulos (158 lecciones, unas 119 horas), cada lección con sus 26 secciones, ejercicios y preguntas de evaluación; examen de cada uno de los módulos 1 a 19 (el 20 se evalúa con la rúbrica del proyecto final); evaluación inicial; evaluaciones acumulativas de los Bloques 1 a 4; examen final (42 preguntas, 2 horas); 36 simuladores; 18 componentes interactivos; glosario (187 términos); biblioteca (237 fuentes verificadas con fecha de consulta); 17 plantillas descargables (CSV, Markdown y JSON); proyecto final con solución orientativa y rúbrica interactiva.
+- No queda ninguna sección «en preparación».
 - La web lleva `noindex`: los buscadores no la mostrarán hasta que lo quites (paso 11).
+- Las fichas de plataformas del módulo 4 y las lecciones 5.9 y 5.11 describen servicios que cambian a menudo: llevan fecha de consulta y conviene revisarlas cada trimestre.
 
 ## Contenido del paquete
 
@@ -20,6 +21,7 @@ assets/           CSS, JavaScript, fuentes, iconos, diagramas y Chart.js (licenc
 modulos/          módulos y lecciones
 evaluaciones/     exámenes
 simuladores/      simuladores interactivos
+downloads/        plantillas descargables (CSV, Markdown, JSON)
 bloques/, programa/, glosario/, biblioteca/, plantillas/, proyecto-final/, acerca/
 README.md         este archivo
 ```
@@ -60,13 +62,16 @@ Abre https://geo.jordigomez.es en el navegador. Si ves una versión antigua, rec
 
 ## 8. Comprobar las funcionalidades principales
 
-- **Inicio y menú**: el menú lateral muestra los bloques, módulos y lecciones; los pendientes aparecen como «en preparación».
+- **Inicio y menú**: el menú lateral muestra los 5 bloques, los 20 módulos y sus lecciones.
 - **Tema**: el botón de tema cambia entre claro y oscuro (no se recuerda al recargar, a propósito).
 - **Buscador**: busca «BM25» y abre un resultado.
 - **Lección**: abre la 5.2; comprueba el índice lateral, el glosario emergente al pasar el ratón por un término, el botón «Copiar» de un bloque de código y el simulador de robots.txt.
 - **Evaluación**: responde un examen (por ejemplo, Evaluaciones › Módulo 5), pulsa «Ver resultado» y luego «Repetir».
 - **Profundizar con IA**: genera un prompt y cópialo (no llama a ninguna API).
 - **Glosario y Biblioteca**: filtra por texto.
+- **Plantillas**: descarga un CSV desde Plantillas y ábrelo en una hoja de cálculo (separador «;»).
+- **Proyecto final**: abre la lección 20.7 y prueba la rúbrica interactiva («Cargar ejemplo» debe dar 75/100).
+- **Examen final**: Evaluaciones › Examen final.
 - **Móvil**: abre la web en el teléfono y comprueba el menú.
 - **Consola del navegador** (F12): no debe haber errores.
 
@@ -86,14 +91,14 @@ En el administrador de archivos, selecciona todo el contenido del directorio del
 
 ## 11. Eliminar la directiva noindex
 
-Mientras la formación esté incompleta se recomienda mantener `noindex`. Cuando quieras que aparezca en buscadores, hay dos formas:
+Mantén `noindex` hasta que hayas revisado la web publicada. Cuando quieras que aparezca en buscadores, hay dos formas:
 
 **Recomendada:** cambia `"noindex": true` por `"noindex": false` en `data/site.json` del repositorio, regenera el paquete (`python3 src/build.py`) y súbelo. El generador quita la etiqueta de todas las páginas y el `.htaccess`.
 
 **Manual, sobre los archivos publicados:**
 
 1. Borra el archivo `.htaccess` (solo contiene la cabecera noindex).
-2. En las 104 páginas `.html`, elimina esta línea exacta con una herramienta de «buscar y reemplazar en archivos» (VS Code, Notepad++ o similar) antes de subirlas:
+2. En las 253 páginas `.html`, elimina esta línea exacta con una herramienta de «buscar y reemplazar en archivos» (VS Code, Notepad++ o similar) antes de subirlas:
    ```html
    <meta name="robots" content="noindex, nofollow">
    ```
@@ -105,5 +110,8 @@ Ten en cuenta que la siguiente versión generada con `"noindex": true` volverá 
 ## Limitaciones conocidas
 
 - Abierta en local con doble clic (`file://`), la web funciona, pero el navegador bloquea las fuentes web y usa la tipografía del sistema. En el servidor se ven bien.
-- Probada en Chrome de escritorio y emulación móvil. No se ha probado en Safari ni en dispositivos iOS reales.
+- Probada con pruebas automáticas en Chrome (escritorio y emulación móvil, accesibilidad con axe-core). No se ha probado en Safari, Firefox ni en dispositivos iOS o Android reales.
+- Las descargas de los simuladores (CSV, Markdown) se generan en el navegador; algunos navegadores móviles antiguos pueden no admitirlas.
+- El tamaño del paquete descomprimido es de unos 32 MB.
+- Las respuestas de los exámenes abiertos no se corrigen automáticamente: se comparan con la respuesta modelo y la rúbrica.
 - La cabecera noindex de `.htaccess` solo funciona en Apache con `mod_headers`. En Nginx o LiteSpeed sin soporte de `.htaccess`, las páginas HTML siguen teniendo su etiqueta `noindex`; solo los archivos no HTML quedan sin cabecera.

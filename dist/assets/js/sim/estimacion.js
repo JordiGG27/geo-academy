@@ -36,8 +36,9 @@
   var mounts = document.querySelectorAll('.sim-mount[data-sim="estimacion"]');
   if (!mounts.length) return;
   var FIELDS = [["prompts", "Prompts de la batería", 1], ["plataformas", "Plataformas", 1], ["repeticiones", "Repeticiones por prompt", 1], ["plantillas", "Plantillas técnicas", 0], ["temas", "Temas", 1], ["sedes", "Sedes", 0], ["tarifa", "Tarifa (€/h, hipotética)", 0], ["contingencia", "Contingencia (%)", 0]];
+  var SING = { prompts: "prompt", ejecuciones: "ejecución", plantillas: "plantilla", temas: "tema", sedes: "sede" };
   function fmt(x) { return String(x).replace(".", ","); }
-  function eur(x) { return x.toLocaleString("es-ES") + " €"; }
+  function eur(x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €"; }
   mounts.forEach(function (mount, mi) {
     var id = "est-" + mi;
     mount.innerHTML =
@@ -47,7 +48,7 @@
       '<p class="small muted">Horas por tarea y tarifa: <strong>ejemplo orientativo</strong>. Sustitúyelas por los datos reales de tu agencia.</p>' +
       '<div class="sim-grid">' + FIELDS.map(function (f) { return '<div class="sim-field"><label for="' + id + "-" + f[0] + '">' + f[1] + '</label><input type="number" class="input" min="' + f[2] + '" step="1" id="' + id + "-" + f[0] + '" value="' + DEFAULTS[f[0]] + '"></div>'; }).join("") + "</div>" +
       '<p class="sim-subtitle">Horas por unidad</p>' +
-      '<div class="sim-grid">' + TASKS.map(function (t) { return '<div class="sim-field"><label for="' + id + "-b-" + t.id + '">' + t.label + " (base" + (t.unit ? " · por " + t.unit.replace(/s$/, "") : "") + ')</label><input type="text" inputmode="decimal" class="input" id="' + id + "-b-" + t.id + '" value="' + fmt(t.base) + (t.unit ? " + " + fmt(t.per) : "") + '"></div>'; }).join("") + "</div>" +
+      '<div class="sim-grid">' + TASKS.map(function (t) { return '<div class="sim-field"><label for="' + id + "-b-" + t.id + '">' + t.label + " (base" + (t.unit ? " · por " + SING[t.unit] : "") + ')</label><input type="text" inputmode="decimal" class="input" id="' + id + "-b-" + t.id + '" value="' + fmt(t.base) + (t.unit ? " + " + fmt(t.per) : "") + '"></div>'; }).join("") + "</div>" +
       '<p class="small muted">Formato: «horas base» o «horas base + horas por unidad» (por ejemplo, «8 + 1»).</p>' +
       '<div id="' + id + '-out" aria-live="polite"></div>' +
       '<div class="q-actions"><button type="button" class="btn btn-secondary btn-small" id="' + id + '-reset">Restablecer ejemplo</button><button type="button" class="btn btn-secondary btn-small" id="' + id + '-csv">Descargar CSV</button></div>' +
@@ -68,7 +69,7 @@
       if (x.bad.length) { out.innerHTML = '<p class="callout callout-advertencia">Revisa: ' + x.bad.join(", ") + ".</p>"; return null; }
       var res = estimate(x.p, x.tasks);
       out.innerHTML = '<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Tarea</th><th scope="col">Unidades</th><th scope="col">Horas</th></tr></thead><tbody>' +
-        res.rows.map(function (r) { return "<tr><td>" + r.label + "</td><td>" + (r.unit ? r.units + " " + r.unit : "—") + "</td><td>" + fmt(r.hours) + "</td></tr>"; }).join("") +
+        res.rows.map(function (r) { return "<tr><td>" + r.label + "</td><td>" + (r.unit ? r.units + " " + (r.units === 1 ? SING[r.unit] : r.unit) : "—") + "</td><td>" + fmt(r.hours) + "</td></tr>"; }).join("") +
         "</tbody></table></div>" +
         '<div class="stat-row"><p><strong>' + fmt(res.subtotal) + " h</strong> subtotal</p><p><strong>" + fmt(res.total) + " h</strong> con " + x.p.contingencia + " % de contingencia</p><p><strong>" + eur(res.cost) + "</strong> ejemplo orientativo</p></div>" +
         '<p class="small">' + res.executions + " ejecuciones de medición; margen de error por plataforma en el peor caso: ±" + fmt(res.margin) + " puntos (95 %).</p>";

@@ -12,7 +12,7 @@ const results = []; let failed = 0;
 function ok(name, cond, detail = "") { results.push(`${cond ? "PASA" : "FALLA"} · ${name}${detail ? " · " + detail : ""}`); if (!cond) failed++; }
 
 const LESSON = "modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/";
-const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "simuladores/jsonld/", "simuladores/jsonld-grafo/", "simuladores/jsonld-validador/", "simuladores/universo/", "simuladores/priorizacion/", "simuladores/fragmentos/", "simuladores/offpage/", "simuladores/metricas/", "simuladores/share-of-voice/", "simuladores/laboratorio/", "simuladores/referentes/", "simuladores/dashboard/", "simuladores/competidores/", "simuladores/experimentos/", "simuladores/extractor/", "simuladores/hallazgos/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
+const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "simuladores/jsonld/", "simuladores/jsonld-grafo/", "simuladores/jsonld-validador/", "simuladores/universo/", "simuladores/priorizacion/", "simuladores/fragmentos/", "simuladores/offpage/", "simuladores/metricas/", "simuladores/share-of-voice/", "simuladores/laboratorio/", "simuladores/referentes/", "simuladores/dashboard/", "simuladores/competidores/", "simuladores/experimentos/", "simuladores/extractor/", "simuladores/hallazgos/", "simuladores/estimacion/", "simuladores/rubrica/", "evaluaciones/final/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
 // Descubrir lecciones y exámenes publicados
 const QUIZ_PAGES = [];
 if (DIST) {
@@ -402,6 +402,20 @@ let r18 = await m3("hallazgos", () => { const H = window.GeoHallazgos, r = H.ran
   const rows1 = mount.querySelectorAll("tbody tr").length; mount.querySelector('button[id$="-clear"]').click();
   return [pr, w, csv, rows0, rows1, mount.querySelectorAll("tbody tr").length]; });
 ok("Registro de hallazgos: prioridades, avisos, CSV y alta/vaciado", JSON.stringify(r18) === '["9,6,3,2,2,1",2,true,6,7,0]', JSON.stringify(r18));
+
+let r19 = await m3("estimacion", () => { const E = window.GeoEstimacion, a = E.estimate(E.DEFAULTS), mount = document.querySelector('.sim-mount[data-sim="estimacion"]');
+  const before = mount.querySelector(".stat-row").textContent.includes("85,4 h"); const inp = mount.querySelector('input[id$="-plataformas"]'); inp.value = "6"; inp.dispatchEvent(new Event("input", { bubbles: true }));
+  const after = mount.querySelector(".stat-row").textContent; const b = mount.querySelector('input[id$="-b-tec"]'); b.value = "x"; b.dispatchEvent(new Event("input", { bubbles: true }));
+  const warn = !!mount.querySelector(".callout-advertencia"); mount.querySelector('button[id$="-reset"]').click();
+  return [a.subtotal, a.total, a.cost, a.executions, a.margin, before, after.includes("97,9 h"), warn, mount.querySelector(".stat-row").textContent.includes("85,4 h")]; });
+ok("Calculadora de horas: estimación, cambio de plataformas, validación y restablecer", JSON.stringify(r19) === '[74.3,85.4,5978,540,7.3,true,true,true,true]', JSON.stringify(r19));
+
+let r20 = await m3("rubrica", () => { const R = window.GeoRubrica, mount = document.querySelector('.sim-mount[data-sim="rubrica"]'); const ex = {}; for (const k in R.EXAMPLE) ex[k] = String(R.EXAMPLE[k]);
+  const s = R.score(ex), empty = mount.querySelector('div[id$="-out"]').textContent.includes("Puntúa"); mount.querySelector('button[id$="-ex"]').click();
+  const shown = mount.querySelector(".stat-row").textContent.includes("75/100"); const sel = mount.querySelector('select[id$="-pres"]'); sel.value = "0"; sel.dispatchEvent(new Event("change", { bubbles: true }));
+  const warn = !!mount.querySelector(".callout-advertencia"), after = mount.querySelector(".stat-row").textContent.includes("68,3/100"); mount.querySelector('button[id$="-clear"]').click();
+  return [s.score, s.band, s.weak.length, R.CRITERIA.reduce((a, c) => a + c.w, 0), empty, shown, warn, after, mount.querySelector('div[id$="-out"]').textContent.includes("Puntúa")]; });
+ok("Rúbrica del proyecto final: puntuación, banda, aviso de nivel 0 y vaciado", JSON.stringify(r20) === '[75,"Notable",1,100,true,true,true,true,true]', JSON.stringify(r20));
 
 // 6. Sin almacenamiento ni cookies
 const writes = await page.evaluate(() => window.__storageWrites);

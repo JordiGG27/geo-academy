@@ -86,10 +86,10 @@
       var r = ranked(list);
       var counts = TIPOS.map(function (t) { return t + ": " + r.filter(function (h) { return h.tipo === t; }).length; }).join(" · ");
       $("#" + id + "-out").innerHTML = '<p><strong>' + r.length + "</strong> hallazgos · " + counts + "</p>" +
-        '<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Id</th><th scope="col">Tipo</th><th scope="col">Área</th><th scope="col">Problema</th><th scope="col">I · C · E</th><th scope="col">Prioridad</th><th scope="col">Avisos</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr></thead><tbody>' +
+        '<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Id</th><th scope="col">Tipo</th><th scope="col">Área</th><th scope="col">Problema</th><th scope="col"><abbr title="Impacto, confianza y esfuerzo">I·C·E</abbr></th><th scope="col">Prioridad</th><th scope="col">Avisos</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr></thead><tbody>' +
         r.map(function (h) {
           var w = warnings(h), idx = h._i;
-          return "<tr><td>" + h.id + "</td><td>" + esc(h.tipo) + "</td><td>" + esc(h.area) + "</td><td>" + esc(h.problema) + "<br><span class=\"small muted\">" + esc(h.evidencia) + "</span></td><td>" + h.impacto + " · " + h.confianza + " · " + h.esfuerzo + "</td><td><strong>" + h.prioridad + "</strong></td><td>" + (w.length ? esc(w.join(" ")) : "—") + '</td><td><button type="button" class="btn btn-secondary btn-small" data-del="' + idx + '">Quitar</button></td></tr>';
+          return "<tr><td>" + h.id + "</td><td>" + esc(h.tipo) + "</td><td>" + esc(h.area) + "</td><td>" + esc(h.problema) + "<br><span class=\"small muted\">" + esc(h.evidencia) + "</span></td><td>" + h.impacto + "·" + h.confianza + "·" + h.esfuerzo + "</td><td><strong>" + h.prioridad + "</strong></td><td>" + (w.length ? esc(w.join(" ")) : "—") + '</td><td><button type="button" class="btn btn-secondary btn-small" data-del="' + idx + '">Quitar</button></td></tr>';
         }).join("") + "</tbody></table></div>";
       mount.querySelectorAll("[data-del]").forEach(function (b) { b.addEventListener("click", function () { list.splice(Number(b.getAttribute("data-del")), 1); draw(); }); });
     }

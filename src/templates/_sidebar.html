@@ -44,5 +44,5 @@
     <li><a class="nav-link{% if section == key %} is-current{% endif %}" href="{{ root }}{{ href }}"{% if section == key %} aria-current="page"{% endif %}>{{ icon(ic)|safe }}<span>{{ label }}</span></a></li>
     {% endfor %}
   </ul>
-  <p class="nav-legend"><span class="pending-dot" aria-hidden="true"></span> Lección en preparación</p>
+  {% if S.modules|sum(attribute="available_count") < S.lessons|length %}<p class="nav-legend"><span class="pending-dot" aria-hidden="true"></span> Lección en preparación</p>{% endif %}
 </nav>

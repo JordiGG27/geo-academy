@@ -1,8 +1,8 @@
 # CONTENT_STATUS.md — Estado de los contenidos
 
 > Planificación de módulos y lecciones de GEO Academy y seguimiento de su desarrollo.
-> **Última actualización:** 2026-12-21
-> **Resumen:** 20 módulos y 158 lecciones planificadas. **112 lecciones completas: módulos 1 a 13 enteros, cada uno con examen de módulo.** Evaluaciones globales publicadas: inicial (diagnóstico, 12 preguntas) y acumulativas de los Bloques 1, 2 y 3 (16 preguntas cada una). Pendientes: M14–M20, evaluación acumulativa de B4 y evaluación final. La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las fichas de plataformas del M04 y las lecciones 5.9 y 5.11 tienen caducidad alta (revisión trimestral). Las tablas de este archivo se regeneran con `regen.sh`.
+> **Última actualización:** 2026-12-22
+> **Resumen:** 20 módulos y 158 lecciones. **158 lecciones completas (v1.0.0): los 20 módulos enteros, con examen en los módulos 1 a 19 y rúbrica del proyecto final en el 20.** Evaluaciones globales publicadas: inicial (12 preguntas), acumulativas de los Bloques 1 a 4 (16 preguntas cada una) y examen final (42 preguntas, 2 h). La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las fichas de plataformas del M04 y las lecciones 5.9, 5.11 y 16.2 tienen caducidad alta (revisión trimestral). Las tablas de este archivo se regeneran con `regen.sh`.
 
 ## Leyenda de estados
 
@@ -53,8 +53,8 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M16. Automatización, APIs y MCP | 7 | 7 | Publicada | Completo |
 | M17. Investigación científica y experimentación | 6 | 6 | Publicada | Completo |
 | M18. Auditoría GEO profesional | 8 | 8 | Publicada | Completo |
-| M19. Comercialización de servicios GEO | 6 | 0 | Planificada | Planificado |
-| M20. Proyecto final | 7 | 0 | Planificada | Planificado |
+| M19. Comercialización de servicios GEO | 6 | 6 | Publicada | Completo |
+| M20. Proyecto final | 7 | 7 | Planificada | En desarrollo |
 
 ## Planificación detallada de lecciones
 
@@ -242,21 +242,21 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 18.8 | Auditoría de ejemplo completa | 35 min | — | Completa | Sí | 26/26 | 2026-12-22 |
 | M18-EV | Evaluación del módulo 18 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M19** | **Comercialización de servicios GEO** | | | | | | |
-| 19.1 | Definición del servicio, alcance e integración con SEO | 30 min | — | Planificada | No | 0/26 | — |
-| 19.2 | Tres modalidades: auditoría inicial, servicio recurrente y SEO+GEO avanzado | 35 min | — | Planificada | No | 0/26 | — |
-| 19.3 | Estimación de horas, costes y presupuestos orientativos | 35 min | Sí | Planificada | No | 0/26 | — |
-| 19.4 | Equipo, procesos internos, documentación y entregables | 25 min | — | Planificada | No | 0/26 | — |
-| 19.5 | Propuesta comercial, argumentación, cliente adecuado y riesgos | 35 min | — | Planificada | No | 0/26 | — |
-| 19.6 | Reporting y retorno | 25 min | — | Planificada | No | 0/26 | — |
-| M19-EV | Evaluación del módulo 19 | 18 min | Sí | Planificada | No | — | — |
+| 19.1 | Definición del servicio, alcance e integración con SEO | 30 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 19.2 | Tres modalidades: auditoría inicial, servicio recurrente y SEO+GEO avanzado | 35 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 19.3 | Estimación de horas, costes y presupuestos orientativos | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-22 |
+| 19.4 | Equipo, procesos internos, documentación y entregables | 25 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 19.5 | Propuesta comercial, argumentación, cliente adecuado y riesgos | 35 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 19.6 | Reporting y retorno | 25 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| M19-EV | Evaluación del módulo 19 | 18 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M20** | **Proyecto final** | | | | | | |
-| 20.1 | Brief del proyecto, elección de empresa y reglas de trabajo | 25 min | — | Planificada | No | 0/26 | — |
-| 20.2 | Fase 1: diagnóstico, investigación de prompts y benchmark competitivo | 2 h 00 min | — | Planificada | No | 0/26 | — |
-| 20.3 | Fase 2: auditoría técnica, análisis semántico, entidades y datos estructurados | 2 h 00 min | — | Planificada | No | 0/26 | — |
-| 20.4 | Fase 3: optimización de contenidos y estrategia de autoridad | 1 h 35 min | — | Planificada | No | 0/26 | — |
-| 20.5 | Fase 4: medición, dashboard, automatización y experimentos | 1 h 35 min | — | Planificada | No | 0/26 | — |
-| 20.6 | Fase 5: roadmap 30/60/90/180, recursos y presentación ejecutiva | 1 h 35 min | — | Planificada | No | 0/26 | — |
-| 20.7 | Rúbrica de evaluación y solución orientativa | 50 min | Sí | Planificada | No | 0/26 | — |
+| 20.1 | Brief del proyecto, elección de empresa y reglas de trabajo | 25 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 20.2 | Fase 1: diagnóstico, investigación de prompts y benchmark competitivo | 2 h 00 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 20.3 | Fase 2: auditoría técnica, análisis semántico, entidades y datos estructurados | 2 h 00 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 20.4 | Fase 3: optimización de contenidos y estrategia de autoridad | 1 h 35 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 20.5 | Fase 4: medición, dashboard, automatización y experimentos | 1 h 35 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 20.6 | Fase 5: roadmap 30/60/90/180, recursos y presentación ejecutiva | 1 h 35 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 20.7 | Rúbrica de evaluación y solución orientativa | 50 min | Sí | Completa | Sí | 26/26 | 2026-12-22 |
 
 ## Evaluaciones acumulativas y examen final
 

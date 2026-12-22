@@ -1,40 +1,30 @@
 # PROJECT_STATUS.md: estado técnico
 
-**Última actualización:** 2026-12-21 · **Versión:** 0.14.0
+**Última actualización:** 2026-12-22 · **Versión:** 1.0.0
 
 ## Estado general
-Desarrollo por fases según la petición de Jordi (2026-12-21). Fases 1–5 (arquitectura, diseño, inicio/navegación/buscador, módulos y lecciones, ejercicios y evaluaciones) **hechas y probadas**. Fase 6 (primer módulo completo) **hecha y probada**: M01 con 7 lecciones y examen. **Fase 7 en curso**: M02–M13 terminados (Bloques 1, 2 y 3 completos), más la evaluación inicial y las evaluaciones acumulativas de los Bloques 1, 2 y 3 (v0.14.0). Siguiente: Bloque 4 (M15, M14, M17, M16) y su evaluación. Jordi pidió (2026-12-21 20:30) no publicar una versión parcial: el `geo-academy.zip` final se generará con `src/devtools/package.sh` cuando estén los 20 módulos y todo lo pendiente.
+**Versión 1.0.0 completa.** Las 13 fases de desarrollo están hechas y probadas. Los 20 módulos (158 lecciones, ≈ 119 h) están publicados con sus evaluaciones, simuladores, plantillas y proyecto final. El paquete `geo-academy.zip` se genera con `src/devtools/package.sh` (contenido de `dist/` más `publicacion/README.md` en la raíz).
 
 | Fase | Estado |
 |---|---|
 | 1–5 Plataforma | Hechas y probadas |
-| 6 Módulo 1 | Hecho y probado (7/7 lecciones, examen de 15 preguntas) |
-| 7 Resto de módulos | En curso: M01–M13 completos (112 de 158 lecciones). Quedan 46 lecciones (M14–M20) |
-| 8 Simuladores | 25 de 30 (los 24 anteriores + plan off-page) + 16 componentes interactivos ligeros |
-| 9 Biblioteca, glosario, plantillas | Biblioteca 210 fuentes, glosario 149 términos; plantillas pendientes |
-| 10 Proyecto final | Enunciado publicado; materiales pendientes |
-| 11–13 Revisión, pruebas finales, paquete | Pendientes. Paquete preparado y probado (`src/devtools/package.sh` + `publicacion/README.md`); se generará al final |
+| 6 Módulo 1 | Hecho y probado |
+| 7 Resto de módulos | Hecho y probado: M01–M20, 158 de 158 lecciones |
+| 8 Simuladores | 36 de 36 publicados + 18 componentes interactivos ligeros |
+| 9 Biblioteca, glosario, plantillas | Biblioteca 237 fuentes, glosario 187 términos, 17 plantillas descargables |
+| 10 Proyecto final | Hecho: 7 lecciones, solución orientativa (empresa ficticia) y rúbrica interactiva |
+| 11–13 Revisión, pruebas finales, paquete | Hechas: build estricto, enlaces, pruebas de navegador de todas las páginas; paquete generado |
 
 | Área | Estado |
 |---|---|
-| Programa formativo | Registrado en `GEO_CURRICULUM.md` y `data/curriculum.json` |
-| Generador estático (`src/build.py`) | Hecho y probado |
-| Diseño, tema claro por defecto y oscuro sin persistencia | Hecho y probado |
-| Inicio, Programa, páginas de bloque y módulo | Hechas y probadas |
-| Menú lateral con bloques, módulos y lecciones; página actual marcada | Hecho y probado |
-| Buscador interno (en el navegador) | Hecho y probado |
-| Plantilla de lección (26 secciones, índice lateral, anterior/siguiente) | Hecha y probada con la 3.2 |
-| Recuadros (concepto, ejemplo, advertencia, evidencia, error, hipótesis, aplicación, ejercicio, solución, mito, pista, FAQ…) | Hechos y probados |
+| Generador estático, diseño, tema claro/oscuro sin persistencia, menú, buscador | Hechos y probados |
+| Plantilla de lección (26 secciones) y recuadros | Hechos y probados en 158 lecciones |
 | «Profundizar con IA» (generador local de prompts, sin API) | Hecho y probado |
-| Motor de evaluaciones (8 tipos, nota sobre 10, repetir, sin guardar) | Hecho y probado en 112 lecciones (1.007 preguntas), 13 exámenes de módulo, la evaluación inicial y las de los Bloques 1 y 2 |
-| Componentes interactivos (`{{widget:id}}`: línea temporal, clasificador, barras, comparador, estimador) | Hechos y probados |
-| Glosario (149 términos) con búsqueda, filtro A–Z y definiciones emergentes | Hecho y probado |
-| Biblioteca (210 fuentes) con búsqueda y filtros | Hecha y probada |
-| Simuladores | 25 de 30 publicados (BM25, tokenización BPE, similitud/embeddings, atención, muestreo, índice invertido, búsqueda híbrida, chunking, transformación de consultas, reranking, pipeline RAG, robots.txt, renderizado, logs, checklist técnico, desambiguación, Knowledge Graph, mapa de entidades, visor de grafo JSON-LD, validador JSON-LD, generador JSON-LD, universo de prompts, priorización, analizador de fragmentos, plan off-page). Los 6 del M03 comparten `sim/ir-core.js` los de grafos `sim/graph-core.js` y los 3 del M07 `sim/jsonld-core.js`, declarados en `deps`. Los otros 5 se listan como «en preparación» |
-| Exámenes de módulo | M01–M13 hechos y probados; resto pendiente con sus módulos |
-| Evaluaciones inicial, acumulativas de bloque y final | Inicial (12 preguntas), Bloque 1 (16), Bloque 2 (16) y Bloque 3 (16) hechas y probadas; B4 y final pendientes |
-| Plantillas descargables | Página índice; archivos pendientes (F8) |
-| Proyecto final | Página con el enunciado; materiales pendientes (F8) |
+| Motor de evaluaciones (8 tipos, nota sobre 10, repetir, sin guardar) | Hecho y probado: bancos de las 158 lecciones, 19 exámenes de módulo, evaluación inicial, Bloques 1–4 y examen final (42 preguntas, 2 h) |
+| Componentes interactivos (`{{widget:id}}`) | 18, hechos y probados |
+| Glosario (187 términos) y biblioteca (237 fuentes) | Hechos y probados |
+| Simuladores | 36 de 36 publicados, cada uno con prueba funcional en `tests/browser_tests.mjs` |
+| Plantillas descargables | 17 archivos (CSV, Markdown, JSON) en `downloads/plantillas/` |
 | noindex, robots.txt, `.htaccess` | Hecho y probado |
 | Accesibilidad (axe-core, claro y oscuro) | Sin infracciones en las páginas probadas |
 
@@ -53,19 +43,19 @@ dist/            sitio generado, listo para publicar
 ```
 
 ## Métricas de la salida
-- 116 páginas HTML. Tamaño de `dist/` ≈ 15 MB en disco (sobre todo fuentes y Chart.js).
-- Página de lección ≈ 196 KB sin comprimir, de los que ≈ 60 KB son el menú lateral con las 158 lecciones. Con gzip del servidor baja mucho; si hiciera falta, el menú se puede cargar como JS compartido.
+- 253 páginas HTML. Tamaño de `dist/` ≈ 32 MB en disco (fuentes, Chart.js, diagramas y el índice de búsqueda).
+- El menú lateral con las 158 lecciones se incrusta en cada página; con gzip del servidor el peso baja mucho.
 
 ## Limitaciones conocidas
 - En `file://` las fuentes web se bloquean por CORS y se usa la tipografía del sistema.
-- Chart.js está incluido, pero todavía no lo usa ninguna página (se usará en simuladores de métricas).
-- No se ha probado en Safari ni en dispositivos iOS reales (solo Chrome de escritorio y emulación móvil).
+- Pruebas automáticas solo en Chrome (escritorio y emulación móvil). No probado en Safari, Firefox ni dispositivos reales.
+- Las fichas de plataformas del M04 y las lecciones 5.9, 5.11 y 16.2 describen servicios que cambian: revisar cada trimestre (próxima revisión antes del 2027-03-22).
+- Fuentes pendientes de verificación (P09, P14, P15, P16, P19, P20 en `SOURCES.md`): no se citan en el contenido.
 
-## Próximos pasos
-1. Fase 7: M10–M13 (Bloque 3) y su evaluación acumulativa. Revisar las fichas de plataformas del M04 y las lecciones 5.9 y 5.11 (caducidad alta) antes del 2027-03-21.
-2. Seguir con B3–B5 módulo a módulo, cada uno con fuentes verificadas, diagramas, preguntas y examen.
-3. Fase 8: 5 simuladores restantes a medida que los módulos los necesiten.
-4. Fases 9–13: plantillas, proyecto final, evaluación final, revisión científica, pruebas finales y ZIP definitivo.
+## Próximos pasos (mantenimiento)
+1. Publicar el paquete siguiendo `publicacion/README.md` y revisar la web en el servidor.
+2. Revisión trimestral de las lecciones con caducidad alta y de las fechas de consulta de las fuentes de plataformas.
+3. Retirar `noindex` cuando Jordi lo decida.
 
 ## Notas técnicas añadidas en 0.7.0
 - El build avisa (y `--strict` falla) si un texto contiene etiquetas HTML en bruto fuera de código, salvo `div`, `sub` y `sup` (fórmulas). Escribe `<a href>` entre comillas invertidas.

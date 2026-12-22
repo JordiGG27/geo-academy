@@ -1,5 +1,16 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-22: versión 1.0.0 (módulos 14 a 20, Bloque 4, examen final, plantillas y proyecto final)
+
+- `python3 src/build.py --strict`: 0 avisos; 158 lecciones disponibles, 675 entradas de búsqueda.
+- `python3 tests/check_links.py`: 253 páginas; enlaces internos y anclas correctos; ningún recurso externo cargado.
+- `node tests/browser_tests.mjs … dist` (todas las lecciones y exámenes): **1409/1409** con el M17, **1483/1483** con el M16 y el Bloque 4, **1553/1553** con el M18, **1609/1609** con el M19 y **1672 de 1672 comprobaciones superadas** con el M20, el examen final, la rúbrica y las plantillas (axe claro/oscuro, claves de respuesta de todos los bancos, sin almacenamiento ni cookies, sin peticiones externas, consola sin errores). Tras la última ejecución solo cambió el número de versión en `data/site.json`; se recompiló con `--strict` y se repitió `check_links.py`.
+- Pruebas funcionales nuevas: diseñador de experimentos (294 por grupo, Bonferroni, diferencia en diferencias), extractor de menciones, registro de hallazgos (prioridades 9, 6, 3, 2, 2, 1; avisos; alta y vaciado), calculadora de horas (74,3 h → 85,4 h → 5.978 €; 540 ejecuciones; ±7,3 puntos; 6 plataformas → 97,9 h; validación de entradas), rúbrica (75/100 notable; 68,3 con nivel 0 en presentación y aviso). Valores calculados antes en node con las mismas funciones y comprobados contra los fragmentos de Python.
+- Fragmentos de código de 14.1–20.7 ejecutados (Python 3.13) e insertados con su salida real. Cálculos de lecciones y preguntas comprobados (intervalos de Wilson 22,8 % [17,3–29,4], 9,4 % [6,0–14,6] frente a 22,2 % [16,8–28,8], 18,1 % [12,6–25,1]; 385 ejecuciones para ±5 puntos; ±8 puntos con 144; 100 ejecuciones por grupo para 10 % → 25 %; horas anuales 85/252/606; ratios de retorno 1,10/3,06/6,86).
+- Errores detectados y corregidos: tabla de reporting de 19.6 con intervalos que sí se solapaban (cambiada a 40/180); coste de 19.3 redondeado de forma distinta en Python y JS (5.981 → 5.978 €); margen del escenario básico de 19.3; referencias a lecciones (15.1 → 8.6 para el versionado de la batería, 15.6 → 15.5 para GA4, 16.6 → 16.7, 8.2 → 13.1, 8.5 → 9.5, 10.6 → 9.6); concepto inexistente en el glosario; columna I·C·E que se partía en vertical; etiquetas singulares de la calculadora; leyenda «en preparación» del menú y textos de estado de inicio y evaluación inicial, que se ocultan ya con el programa completo.
+- Revisión visual de los diagramas de los módulos 18 a 20 y de los simuladores de hallazgos, estimación y rúbrica.
+- No probado: Safari, Firefox y dispositivos móviles reales.
+
 ## 2026-12-21: versión 0.14.0 (módulos 11 y 12, Bloque 3)
 
 - `python3 src/build.py --strict`: 0 avisos; 112 lecciones disponibles, 545 entradas de búsqueda.

@@ -1,7 +1,15 @@
 # CHANGELOG.md
 
-## [Sin publicar] — Bloques 4 y 5 en curso
+## [1.0.0] — 2026-12-22 — Versión completa
 ### Añadido
+- Módulo 19 completo: lecciones 19.1–19.6 (definición y alcance del servicio GEO y su dependencia del SEO, tres modalidades, modelo de estimación de horas, equipo, RACI y procesos, propuesta comercial honesta y señales de cliente no adecuado, reporting y retorno con escenarios) con las 26 secciones, código ejecutado, 6 bancos de preguntas y examen del módulo. Simulador «Calculadora de estimación de horas». Seis diagramas (`diagrams_m19.py`).
+- Módulo 20 completo: lecciones 20.1–20.7 (brief y reglas del proyecto final, cinco fases con sus 17 entregables, solución orientativa sobre la empresa ficticia «Climatización Ejemplo», rúbrica de nueve criterios) con las 26 secciones, código ejecutado y 7 bancos de preguntas. Simulador «Rúbrica interactiva de autoevaluación». Dos diagramas (`diagrams_m20.py`).
+- Examen final: 42 preguntas (dos por módulo y dos casos integradores con rúbrica), 120 minutos.
+- 17 plantillas descargables en `static/downloads/plantillas/` (CSV, Markdown y JSON) enlazadas desde Plantillas; página del proyecto final con fases, entregables y recursos.
+### Cambiado
+- Inicio, menú lateral y evaluación inicial dejan de mostrar textos «en preparación» cuando todo el programa está publicado.
+- Registro de hallazgos: aviso de hipótesis solo con confianza 3; mensaje al exportar un registro vacío; columna I·C·E compacta.
+- `publicacion/README.md` actualizado a la versión 1.0.0.
 - Módulo 18 completo: lecciones 18.1–18.8 (fases y descubrimiento, línea base con intervalos, fase técnica con robots.txt por agente y registros, contenido, entidad y JSON-LD, autoridad, NAP y analítica, registro de hallazgos confirmados, oportunidades e hipótesis, priorización, roadmap 30/60/90 y KPIs, auditoría completa de una empresa ficticia) con las 26 secciones, fragmentos de código ejecutados y 8 bancos de preguntas; examen del módulo 18.
 - Simulador «Registro de hallazgos de auditoría» (fichas con prioridad impacto × confianza / esfuerzo, avisos de incoherencia, exportación CSV y Markdown). Ocho diagramas (`diagrams_m18.py`) y 3 términos de glosario nuevos (187).
 - Fuentes S235–S237 (guías de Google para contratar SEO y sobre servicios SEO/GEO de terceros, Operation AI Comply de la FTC).
