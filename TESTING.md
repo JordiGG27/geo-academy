@@ -12,6 +12,7 @@ Mismo entorno local que las anteriores.
 - La tabla `diplomas` creada por la 2.1.0 se amplía sola: comprobado en una base local con el esquema anterior.
 - Contenido comparado con la 1.1.0, sin contar el nombre de la academia: 158 lecciones y 25 exámenes sin diferencias; 187 términos, 237 fuentes y 17 plantillas.
 - Revisión visual en claro, oscuro y 390 px de portada, panel, bloque, simuladores, examen, resultado, diplomas y verificación.
+- **Publicación en https://geo.jordigomez.es** (por HTTP): 365 de 367 archivos idénticos a `dist/`; los otros dos son PNG que la red de Hostinger sirve recomprimidos, con los mismos píxeles. `geo-config.php`, `api/diplomas.php` y `api/examenes.php` no muestran nada. Con una cuenta de prueba ya eliminada: nota inventada rechazada, examen corregido, diploma emitido, verificado sin nombre y con nombre, y anulado al borrar la cuenta. La tabla se amplió sola. Copia de la 2.1.0 guardada antes de publicar.
 - No probado: Safari, Firefox, iPhone o Android reales, impresión en papel, Adobe Acrobat ni lectores de pantalla.
 
 ## 2026-12-22: versión 2.1.0 (GEOmez Academy, marca y diplomas)
