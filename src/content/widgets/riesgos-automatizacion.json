@@ -1,0 +1,22 @@
+{
+ "type": "classifier",
+ "title": "¿Qué riesgo tiene esta práctica?",
+ "badge": "Ejercicio",
+ "intro": "Clasifica cada práctica según el riesgo principal que introduce, o si es una medida adecuada, y pulsa «Comprobar».",
+ "options": [
+  {"id": "datos", "label": "Protección de datos"},
+  {"id": "credenciales", "label": "Credenciales"},
+  {"id": "inyeccion", "label": "Inyección de instrucciones"},
+  {"id": "ok", "label": "Medida adecuada"}
+ ],
+ "items": [
+  {"text": "Guardar la clave de la API en el script que se comparte con el equipo por correo.", "answer": "credenciales", "why": "Las claves van en variables de entorno o un gestor de secretos, nunca en el código."},
+  {"text": "Enviar reseñas con nombre, correo y teléfono del autor a una API de IA para clasificar temas.", "answer": "datos", "why": "Incumple la minimización: basta el texto; además hace falta contrato de encargo (S230)."},
+  {"text": "Un agente que resume páginas web puede también enviar correos sin aprobación.", "answer": "inyeccion", "why": "Una instrucción incrustada en una página podría convertirse en un envío (S228, S229)."},
+  {"text": "Validar con código que la salida del clasificador es un JSON con los valores permitidos.", "answer": "ok", "why": "Validar formatos con código determinista es una mitigación recomendada por OWASP (S228)."},
+  {"text": "Usar una única clave con todos los permisos para todos los clientes.", "answer": "credenciales", "why": "Viola el privilegio mínimo y complica revocar ante una filtración."},
+  {"text": "Seudonimizar correos y teléfonos antes de enviar comentarios a una API.", "answer": "ok", "why": "Reduce la exposición (S230); los nombres en texto libre requieren revisión adicional."},
+  {"text": "Instalar un servidor MCP local copiado de un foro sin revisar el comando.", "answer": "credenciales", "why": "Ejecuta código con tus permisos y puede leer tus claves; la especificación exige mostrar el comando completo y pedir aprobación (S227)."},
+  {"text": "Tratar las respuestas de los motores como contenido externo no fiable al resumirlas.", "answer": "ok", "why": "Contienen texto de terceros; separar y marcar el contenido no fiable es una mitigación de OWASP (S228)."}
+ ]
+}

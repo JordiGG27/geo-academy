@@ -290,6 +290,17 @@
   "intro": "Elige un ejemplo o pega dos versiones de un texto con sus encabezados («#», «##»), escribe la consulta de referencia y pulsa «Analizar». Compara las dos tablas sección a sección.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** los sistemas de recuperación trabajan con fragmentos y no con páginas enteras (S168, S058), y BM25 es una función de puntuación léxica documentada (S010). Las marcas de redacción siguen recomendaciones editoriales verificables: responder pronto, no depender del párrafo anterior, aportar cifras con su origen y evitar adjetivos promocionales.\n\n**Simplificado:** las reglas son heurísticas didácticas sobre el texto en castellano (por ejemplo, «autocontenida» solo mira si la sección empieza por «esto», «además», «por eso»…). Ningún motor generativo publica sus criterios de selección de fragmentos, y cumplir todas las marcas no garantiza ninguna cita. BM25 se calcula sin sinónimos: «180 grados» no coincide con «180 °C». Marcas y datos de ejemplo ficticios.\n:::"
  },
  {
+  "id": "extractor",
+  "title": "Extractor de menciones y citas",
+  "available": true,
+  "lessons": [
+   "16.5"
+  ],
+  "summary": "Convierte respuestas de texto en registros codificados: marcas mencionadas con alias y en orden, marca recomendada por regla heurística, dominios citados clasificados como propios, de competidores o de terceros, y avisos de revisión manual; genera filas para la calculadora de métricas y un JSON descargable.",
+  "deps": [],
+  "intro": "Define el diccionario de marcas (la primera es la propia) y pega respuestas, una por línea. Usa respuestas sin datos personales. Nada se envía ni se guarda: al recargar la página se pierde.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** las etapas son las de un pipeline de monitorización (16.5): normalización, alias con límites de palabra, clasificación de dominios y salida estructurada; las filas tienen el formato de la calculadora de métricas.\n\n**Simplificado:** la recomendación se detecta con una lista fija de expresiones por frase y la minúscula se usa como señal de palabra común; ambas reglas fallan con negaciones, comparaciones y redacciones variadas. En un sistema real las URL citadas se toman de los campos estructurados de la API (S222) y la extracción se valida con una muestra codificada a mano.\n:::"
+ },
+ {
   "id": "experimentos",
   "title": "Diseñador de experimentos",
   "available": true,

@@ -2,6 +2,9 @@
 
 ## [Sin publicar] — Bloque 4 en curso
 ### Añadido
+- Módulo 16 completo: lecciones 16.1–16.7 (arquitectura de monitorización, APIs de modelos con búsqueda, APIs de Search Console con ámbito generativeAi, GA4, Ahrefs, Semrush y WordPress, MCP y agentes, pipeline de extracción y clasificación, almacenamiento, series y alertas con n8n y Make, seguridad, RGPD e inyección de instrucciones) con las 26 secciones, fragmentos de código ejecutados (sin llamadas externas) y 7 bancos de preguntas; examen del módulo 16.
+- Simulador «Extractor de menciones y citas». Componentes interactivos «¿Automatizar, automatizar con revisión o mantener manual?» y «¿Qué riesgo tiene esta práctica?». Siete diagramas (`diagrams_m16.py`) y 9 términos de glosario nuevos (184).
+- Evaluación acumulativa del Bloque 4 (M14–M17, 16 preguntas, 30 min).
 - Módulo 17 completo: lecciones 17.1–17.6 (lectura crítica de la evidencia GEO, diseño de experimentos con grupo de control y asignación aleatoria estratificada, estadística aplicada: muestra, potencia, valor p y Bonferroni, correlación, causalidad, confusión y límites de los benchmarks, catálogo de experimentos y laboratorio) con las 26 secciones, fragmentos de código ejecutados y 6 bancos de preguntas; examen del módulo 17.
 - Simulador «Diseñador de experimentos» (muestra por grupo con Bonferroni, duración según capacidad, ficha descargable en Markdown para preregistro y análisis por diferencia en diferencias con intervalo). Seis diagramas (`diagrams_m17.py`), 10 términos de glosario nuevos (175) y fuentes S219–S221 (pruebas de sitios web de Google, Bonferroni en NIST, contaminación de benchmarks).
 - Fuentes S222–S234 para el módulo 16 (búsqueda web en la API de OpenAI, Search Console API con ámbito generativeAi, GA4 Data API, API Sonar de Perplexity, REST API de WordPress, seguridad en MCP, OWASP LLM01:2025, Greshake et al. 2023, RGPD, n8n, Make, APIs de Ahrefs y Semrush).

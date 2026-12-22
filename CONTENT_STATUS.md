@@ -50,7 +50,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M13. GEO para empresas B2B e industriales | 9 | 9 | Publicada | Completo |
 | M14. Análisis de competencia GEO | 4 | 4 | Publicada | Completo |
 | M15. Medición y analítica GEO | 8 | 8 | Publicada | Completo |
-| M16. Automatización, APIs y MCP | 7 | 0 | Planificada | Planificado |
+| M16. Automatización, APIs y MCP | 7 | 7 | Publicada | Completo |
 | M17. Investigación científica y experimentación | 6 | 6 | Publicada | Completo |
 | M18. Auditoría GEO profesional | 8 | 0 | Planificada | Planificado |
 | M19. Comercialización de servicios GEO | 6 | 0 | Planificada | Planificado |
@@ -215,14 +215,14 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 15.8 | Dashboards en Looker Studio y reporting | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
 | M15-EV | Evaluación del módulo 15 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M16** | **Automatización, APIs y MCP** | | | | | | |
-| 16.1 | Arquitecturas de automatización GEO | 35 min | Sí | Planificada | No | 0/26 | — |
-| 16.2 | APIs de modelos de lenguaje y de búsqueda | 40 min | — | Planificada | No | 0/26 | — |
-| 16.3 | APIs de herramientas SEO y analítica | 35 min | — | Planificada | No | 0/26 | — |
-| 16.4 | Model Context Protocol y agentes | 40 min | — | Planificada | No | 0/26 | — |
-| 16.5 | Pipeline de monitorización: extracción de menciones y citaciones y clasificación | 45 min | — | Planificada | No | 0/26 | — |
-| 16.6 | Almacenamiento, comparación histórica e informes; n8n y Make | 35 min | — | Planificada | No | 0/26 | — |
-| 16.7 | Seguridad, protección de datos y prompt injection | 30 min | — | Planificada | No | 0/26 | — |
-| M16-EV | Evaluación del módulo 16 | 24 min | Sí | Planificada | No | — | — |
+| 16.1 | Arquitecturas de automatización GEO | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-22 |
+| 16.2 | APIs de modelos de lenguaje y de búsqueda | 40 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 16.3 | APIs de herramientas SEO y analítica | 35 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 16.4 | Model Context Protocol y agentes | 40 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 16.5 | Pipeline de monitorización: extracción de menciones y citaciones y clasificación | 45 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 16.6 | Almacenamiento, comparación histórica e informes; n8n y Make | 35 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| 16.7 | Seguridad, protección de datos y prompt injection | 30 min | — | Completa | Sí | 26/26 | 2026-12-22 |
+| M16-EV | Evaluación del módulo 16 | 24 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M17** | **Investigación científica y experimentación** | | | | | | |
 | 17.1 | Lectura crítica de la investigación sobre GEO | 45 min | — | Completa | Sí | 26/26 | 2026-12-21 |
 | 17.2 | Diseño experimental: hipótesis, variables y grupos de control | 45 min | — | Completa | Sí | 26/26 | 2026-12-21 |

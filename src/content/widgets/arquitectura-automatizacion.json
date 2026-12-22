@@ -1,0 +1,21 @@
+{
+ "type": "classifier",
+ "title": "¿Automatizar, automatizar con revisión o mantener manual?",
+ "badge": "Ejercicio",
+ "intro": "Clasifica cada tarea de un sistema de monitorización GEO y pulsa «Comprobar». La respuesta depende del riesgo de error y de quién debe responder del resultado.",
+ "options": [
+  {"id": "auto", "label": "Automatizar"},
+  {"id": "revision", "label": "Automatizar con revisión humana"},
+  {"id": "manual", "label": "Mantener manual"}
+ ],
+ "items": [
+  {"text": "Ejecutar cada semana la batería de prompts en dos APIs con búsqueda.", "answer": "auto", "why": "Es repetitiva y el protocolo está fijado; se registran fallos y versiones (16.1)."},
+  {"text": "Extraer las URL citadas de los campos estructurados de la respuesta.", "answer": "auto", "why": "La API las da estructuradas (S222); no hay interpretación."},
+  {"text": "Detectar qué marca se recomienda en cada respuesta.", "answer": "revision", "why": "La regla es heurística: negaciones y comparaciones la engañan (16.5); se valida con una muestra manual."},
+  {"text": "Decidir qué prompts forman la batería del cliente.", "answer": "manual", "why": "Es una decisión de negocio y de método (módulo 8 y 15.1)."},
+  {"text": "Generar una alerta cuando el intervalo de una semana no se solapa con el anterior.", "answer": "revision", "why": "La alerta se automatiza, pero una persona comprueba versiones y fallos antes de interpretarla (16.6)."},
+  {"text": "Publicar en WordPress los nuevos títulos propuestos por un asistente.", "answer": "revision", "why": "Es una escritura en un sistema del cliente: aprobación humana por acción y registro (16.4)."},
+  {"text": "Explicar al cliente por qué ha subido su tasa de mención.", "answer": "manual", "why": "Requiere interpretación, contexto y prudencia causal (17.4)."},
+  {"text": "Calcular las tasas semanales con su intervalo de Wilson.", "answer": "auto", "why": "Es un cálculo determinista sobre los registros codificados (15.3)."}
+ ]
+}
