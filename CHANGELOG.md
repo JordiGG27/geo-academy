@@ -1,5 +1,12 @@
 # CHANGELOG.md
 
+## [Sin publicar] — Bloque 4 en curso
+### Añadido
+- Módulo 15 completo: lecciones 15.1–15.8 (marco de métricas, desagregación con orden, sentimiento y precisión, intervalos de Wilson y tamaño de muestra, variables de contexto y sesgos, tráfico de asistentes en GA4 con grupos de canales y regex, Search Console, Bing y registros, herramientas de seguimiento, cuadros de mando en Looker Studio) con las 26 secciones, fragmentos de código ejecutados y 8 bancos de preguntas; examen del módulo 15.
+- Simuladores «Calculadora de métricas GEO», «Calculadora de Share of Voice», «Laboratorio GEO manual», «Probador de regex de referentes» (nuevo) y «Maqueta de cuadro de mando GEO» (nuevo, primer uso de Chart.js). Las dependencias de simuladores admiten ahora librerías de `assets/vendor/` (`deps: ["vendor/chart.umd.min"]`).
+- Siete diagramas SVG (`src/devtools/diagrams_m15.py`).
+- Fuentes S211–S218 (metodología de Ahrefs Brand Radar, métricas de IA de Semrush, regex en Google Analytics, grupos de canales personalizados de GA4, sintaxis RE2, conector y muestreo de GA4 en Looker Studio, FAQ de OpenAI para editores con utm_source=chatgpt.com) y 13 términos de glosario nuevos (162).
+
 ## [0.14.0] — 2026-12-21
 ### Añadido
 - Módulo 11 completo: lecciones 11.1–11.6 (SEO local y motores generativos, perfiles en Google, Bing y Apple, NAP, páginas de ubicación y LocalBusiness, reseñas y personalización, medición por zonas, cuatro casos hipotéticos) con las 26 secciones, fragmentos de código ejecutados y 6 bancos de preguntas; examen del módulo 11.

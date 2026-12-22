@@ -1,0 +1,323 @@
+{
+ "id": "l15-5",
+ "title": "Evaluación de la lección 15.5",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué tráfico excluye expresamente el canal AI Assistant de GA4?",
+   "options": [
+    {
+     "id": "a",
+     "text": "AI Overviews y AI Mode de Google.",
+     "correct": true,
+     "why": "S190."
+    },
+    {
+     "id": "b",
+     "text": "ChatGPT.",
+     "correct": false,
+     "why": "Lo incluye."
+    },
+    {
+     "id": "c",
+     "text": "Copilot.",
+     "correct": false,
+     "why": "Lo incluye."
+    },
+    {
+     "id": "d",
+     "text": "Gemini.",
+     "correct": false,
+     "why": "Lo incluye."
+    }
+   ],
+   "explanation": "S190 (A).",
+   "concepts": [
+    "grupo-canales"
+   ],
+   "lessons": [
+    "15.5"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué parámetro añade ChatGPT a las URL de referencia según OpenAI?",
+   "options": [
+    {
+     "id": "a",
+     "text": "utm_source=chatgpt.com",
+     "correct": true,
+     "why": "S218."
+    },
+    {
+     "id": "b",
+     "text": "utm_medium=ai",
+     "correct": false,
+     "why": "No documentado."
+    },
+    {
+     "id": "c",
+     "text": "ref=openai",
+     "correct": false,
+     "why": "No documentado."
+    },
+    {
+     "id": "d",
+     "text": "Ninguno.",
+     "correct": false,
+     "why": "Sí añade uno."
+    }
+   ],
+   "explanation": "S218 (A).",
+   "concepts": [
+    "referente"
+   ],
+   "lessons": [
+    "15.5"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "single",
+   "label": "Detección de errores",
+   "prompt": "Creas el canal «Asistentes IA» al final del grupo y queda vacío. ¿Por qué?",
+   "options": [
+    {
+     "id": "a",
+     "text": "El tráfico entra en el primer canal cuya regla cumple; Referral, situado antes, ya lo captura.",
+     "correct": true,
+     "why": "S214."
+    },
+    {
+     "id": "b",
+     "text": "Porque los grupos no son retroactivos.",
+     "correct": false,
+     "why": "Sí lo son."
+    },
+    {
+     "id": "c",
+     "text": "Porque la regex distingue mayúsculas.",
+     "correct": false,
+     "why": "Las condiciones de canales no distinguen."
+    },
+    {
+     "id": "d",
+     "text": "Porque GA4 bloquea el tráfico de IA.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "S214.",
+   "concepts": [
+    "grupo-canales"
+   ],
+   "lessons": [
+    "15.5"
+   ],
+   "kind": "error"
+  },
+  {
+   "id": "q4",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué es cierto de las regex en Google Analytics? Marca todas las correctas.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Por defecto son de coincidencia completa.",
+     "correct": true,
+     "why": "S213."
+    },
+    {
+     "id": "b",
+     "text": "Para coincidencias parciales hace falta .*",
+     "correct": true,
+     "why": "S213."
+    },
+    {
+     "id": "c",
+     "text": "La sintaxis enlazada es RE2, sin lookahead.",
+     "correct": true,
+     "why": "S215."
+    },
+    {
+     "id": "d",
+     "text": "Admiten referencias hacia atrás \\1.",
+     "correct": false,
+     "why": "RE2 no las admite."
+    }
+   ],
+   "explanation": "S213, S215.",
+   "concepts": [
+    "expresion-regular"
+   ],
+   "lessons": [
+    "15.5"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "En el fragmento, ¿qué fuente clasifica mal la regex ingenua?",
+   "options": [
+    {
+     "id": "a",
+     "text": "chatgpt.com.example",
+     "correct": true,
+     "why": "Falso positivo: contiene el nombre."
+    },
+    {
+     "id": "b",
+     "text": "chatgpt.com",
+     "correct": false,
+     "why": "Es correcta."
+    },
+    {
+     "id": "c",
+     "text": "google",
+     "correct": false,
+     "why": "No coincide con ninguna."
+    },
+    {
+     "id": "d",
+     "text": "www.perplexity.ai",
+     "correct": false,
+     "why": "Es correcta."
+    }
+   ],
+   "explanation": "Fragmento.",
+   "concepts": [
+    "expresion-regular"
+   ],
+   "lessons": [
+    "15.5"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q6",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "La cifra del canal de asistentes en GA4 es una cota inferior del tráfico procedente de asistentes.",
+   "options": [
+    {
+     "id": "v",
+     "text": "Verdadero",
+     "correct": true,
+     "why": "Correcto: falta el tráfico sin referente y el de AI Overviews y AI Mode."
+    },
+    {
+     "id": "f",
+     "text": "Falso",
+     "correct": false,
+     "why": "No: hay tráfico que no llega al canal."
+    }
+   ],
+   "explanation": "Lección.",
+   "concepts": [
+    "trafico-sin-referente"
+   ],
+   "lessons": [
+    "15.5"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada situación con dónde se mide.",
+   "pairs": [
+    {
+     "left": "Clic desde ChatGPT con referente",
+     "right": "Canal de asistentes en GA4"
+    },
+    {
+     "left": "Clic desde AI Overviews",
+     "right": "Search Console (IA generativa)"
+    },
+    {
+     "left": "Enlace copiado y pegado",
+     "right": "Directo (sin referente)"
+    },
+    {
+     "left": "Búsqueda de marca días después",
+     "right": "Orgánico de marca"
+    }
+   ],
+   "explanation": "Lección.",
+   "concepts": [
+    "referente",
+    "trafico-sin-referente"
+   ],
+   "lessons": [
+    "15.5"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "prompt": "¿Cuántos grupos de canales personalizados admite una propiedad estándar de GA4?",
+   "options": [
+    {
+     "id": "a",
+     "text": "2 (5 en 360), con hasta 50 canales cada uno.",
+     "correct": true,
+     "why": "S214."
+    },
+    {
+     "id": "b",
+     "text": "Ilimitados.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "c",
+     "text": "1.",
+     "correct": false,
+     "why": "No."
+    },
+    {
+     "id": "d",
+     "text": "10.",
+     "correct": false,
+     "why": "No."
+    }
+   ],
+   "explanation": "S214.",
+   "concepts": [
+    "grupo-canales"
+   ],
+   "lessons": [
+    "15.5"
+   ],
+   "kind": "data"
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "En 80–120 palabras, redacta la nota que acompañará la cifra de tráfico de asistentes en el informe y justifícala.",
+   "model": "Nota: «Sesiones cuya fuente se identifica como asistente de IA mediante el canal propio (regex revisada el [fecha]). Es una cifra mínima: no incluye las visitas desde AI Overviews y AI Mode, que llegan como orgánico y se miden en Search Console, ni las visitas sin referente, que aparecen como directas». Justificación: GA4 excluye AI Overviews y AI Mode de su canal de asistentes (S190), parte del tráfico llega sin referente y la regex define qué fuentes se cuentan.",
+   "rubric": [
+    "Indica cota inferior",
+    "Menciona AI Overviews y AI Mode en Search Console",
+    "Menciona tráfico sin referente",
+    "Fecha y regla del canal"
+   ],
+   "explanation": "Lección.",
+   "concepts": [
+    "grupo-canales",
+    "trafico-sin-referente"
+   ],
+   "lessons": [
+    "15.5"
+   ]
+  }
+ ]
+}

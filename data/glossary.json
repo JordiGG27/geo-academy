@@ -1637,7 +1637,8 @@
   ],
   "lessons": [
    "4.2",
-   "4.9"
+   "4.9",
+   "15.1"
   ],
   "sources": [
    "S080"
@@ -2591,7 +2592,8 @@
    "muestreo-estratificado"
   ],
   "lessons": [
-   "8.6"
+   "8.6",
+   "15.1"
   ],
   "sources": [
    "S160",
@@ -3546,5 +3548,299 @@
    "S205",
    "S136"
   ]
+ },
+ {
+  "id": "share-of-voice",
+  "term": "Share of Voice (en motores generativos)",
+  "en": "Share of Voice, SOV",
+  "aliases": [
+   "SOV",
+   "cuota de voz"
+  ],
+  "simple": "Porcentaje que representan las menciones (o citas) de una marca sobre el total de menciones de un conjunto de marcas competidoras en las mismas respuestas.",
+  "technical": "Depende de qué se cuenta (menciones, citas, recomendaciones), de qué competidores forman el conjunto y de la batería de prompts. Las herramientas lo calculan de formas distintas: Semrush lo define como porcentaje de menciones frente a competidores y Ahrefs lo basa en menciones o citas. Cambiar el conjunto de competidores cambia el SOV aunque nada haya cambiado en las respuestas.",
+  "example": "En 40 respuestas aparecen 30 menciones de la marca A, 20 de B y 10 de C: SOV de A = 30 / 60 = 50 %.",
+  "application": "Fija y documenta el conjunto competitivo antes de medir y no compares SOV de herramientas distintas.",
+  "related": [
+   "tasa-aparicion",
+   "cuota-citas",
+   "bateria-prompts"
+  ],
+  "lessons": [
+   "15.1",
+   "15.7"
+  ],
+  "sources": [
+   "S212",
+   "S211"
+  ]
+ },
+ {
+  "id": "tasa-citacion",
+  "term": "Tasa de citación",
+  "en": "Citation rate",
+  "aliases": [
+   "citation rate"
+  ],
+  "simple": "Porcentaje de respuestas en las que aparece al menos una URL del dominio como fuente citada.",
+  "technical": "Se calcula sobre respuestas con fuentes visibles; conviene separar las plataformas que muestran citas de las que no y declarar cómo se cuentan varias URL del mismo dominio en una respuesta (una o varias). Es distinta de la tasa de mención: una marca puede mencionarse sin que se cite su web.",
+  "example": "El dominio aparece como fuente en 9 de 60 respuestas: tasa de citación del 15 %.",
+  "application": "Mídela junto a la de mención: una mención sin cita no genera visita y una cita sin mención puede no reforzar la marca.",
+  "related": [
+   "citacion",
+   "tasa-aparicion",
+   "cuota-citas"
+  ],
+  "lessons": [
+   "15.1"
+  ],
+  "sources": [
+   "S073"
+  ]
+ },
+ {
+  "id": "tasa-recomendacion",
+  "term": "Tasa de recomendación",
+  "en": "Recommendation rate",
+  "aliases": [],
+  "simple": "Porcentaje de respuestas, normalmente a prompts de recomendación o comparación, en las que la marca aparece como opción aconsejada y no solo mencionada.",
+  "technical": "Exige un criterio de codificación explícito (por ejemplo: aparece en la lista de opciones sugeridas o el texto la recomienda para el caso) y, si se codifica a mano, comprobar el acuerdo entre dos codificadores. Es una métrica definida por quien mide, no un estándar.",
+  "example": "En 30 respuestas a «mejor proveedor de válvulas ATEX», la marca aparece como opción recomendada en 6: 20 %.",
+  "application": "Restringe el denominador a los prompts de intención comercial o de recomendación para que la métrica tenga sentido.",
+  "related": [
+   "tasa-aparicion",
+   "share-of-voice"
+  ],
+  "lessons": [
+   "15.1",
+   "15.2"
+  ],
+  "sources": []
+ },
+ {
+  "id": "cuota-citas",
+  "term": "Cuota de citas",
+  "en": "Citation share",
+  "aliases": [
+   "citation share"
+  ],
+  "simple": "Porcentaje de las citas mostradas para una consulta que corresponden a un sitio.",
+  "technical": "Bing Webmaster Tools la define como el porcentaje de citas atribuidas al sitio sobre todas las citas mostradas para la misma consulta de grounding, y Microsoft la describe como métrica observacional, no un ranking.",
+  "example": "Para una consulta se muestran 8 citas y 2 son del sitio: cuota del 25 %.",
+  "application": "Útil para comparar periodos dentro de la misma plataforma; no muestra qué dominios ocupan el resto.",
+  "related": [
+   "tasa-citacion",
+   "share-of-voice"
+  ],
+  "lessons": [
+   "15.1",
+   "15.6"
+  ],
+  "sources": [
+   "S087"
+  ]
+ },
+ {
+  "id": "intervalo-confianza",
+  "term": "Intervalo de confianza",
+  "en": "Confidence interval",
+  "aliases": [
+   "IC"
+  ],
+  "simple": "Rango de valores compatible con los datos observados para una magnitud desconocida, como la tasa real de aparición de una marca.",
+  "technical": "Con un nivel del 95 %, el procedimiento produce intervalos que contienen el valor real en el 95 % de las muestras repetidas, si se cumplen sus supuestos (ejecuciones independientes y con la misma probabilidad). Para proporciones con muestras pequeñas se prefiere el intervalo de Wilson al normal simple.",
+  "example": "14 apariciones en 20 ejecuciones: 70 %, intervalo de Wilson del 95 % entre 48,1 % y 85,5 %.",
+  "application": "Publica siempre el intervalo junto a la tasa; si los intervalos de dos meses se solapan mucho, no anuncies una mejora.",
+  "related": [
+   "intervalo-wilson",
+   "margen-error",
+   "tasa-aparicion"
+  ],
+  "lessons": [
+   "15.3",
+   "17.3"
+  ],
+  "sources": [
+   "S082"
+  ]
+ },
+ {
+  "id": "intervalo-wilson",
+  "term": "Intervalo de Wilson",
+  "en": "Wilson score interval",
+  "aliases": [
+   "intervalo de puntuación de Wilson"
+  ],
+  "simple": "Intervalo de confianza para una proporción que funciona bien con pocas ejecuciones o con tasas cercanas a 0 % o 100 %.",
+  "technical": "Para x éxitos en n ensayos, p = x/n y z = 1,96 (95 %): centro = (p + z²/2n) / (1 + z²/n); semiamplitud = z·√(p(1−p)/n + z²/4n²) / (1 + z²/n). A diferencia del intervalo normal, nunca sale de [0, 1] y no colapsa en 0 cuando x = 0.",
+  "example": "0 apariciones en 10 ejecuciones: el intervalo normal da 0 %–0 %; el de Wilson, 0 %–27,8 %.",
+  "application": "Es el intervalo que usan las calculadoras de este curso para tasas de mención y citación.",
+  "related": [
+   "intervalo-confianza",
+   "margen-error"
+  ],
+  "lessons": [
+   "15.3",
+   "4.9"
+  ],
+  "sources": [
+   "S082"
+  ]
+ },
+ {
+  "id": "margen-error",
+  "term": "Margen de error",
+  "en": "Margin of error",
+  "aliases": [],
+  "simple": "Mitad de la amplitud de un intervalo de confianza: cuánto puede alejarse la estimación del valor real con el nivel de confianza elegido.",
+  "technical": "Para una proporción, con aproximación normal, n ≈ z²·p(1−p)/E²; con p = 0,5 (el caso más desfavorable) y E = 10 puntos al 95 %, n ≈ 97 ejecuciones. Reducir el margen a la mitad exige unas cuatro veces más ejecuciones.",
+  "example": "Con 97 ejecuciones y una tasa cercana al 50 %, el margen es de unos ±10 puntos.",
+  "application": "Calcula el número de ejecuciones a partir del margen que el cliente necesita para decidir, no al revés.",
+  "related": [
+   "intervalo-confianza",
+   "intervalo-wilson"
+  ],
+  "lessons": [
+   "15.3"
+  ],
+  "sources": [
+   "S082"
+  ]
+ },
+ {
+  "id": "referente",
+  "term": "Referente (referrer)",
+  "en": "Referrer",
+  "aliases": [
+   "referrer",
+   "referer",
+   "sitio de referencia"
+  ],
+  "simple": "Dirección de la página desde la que llega una visita, que el navegador puede enviar al sitio de destino.",
+  "technical": "Se transmite en la cabecera HTTP Referer y la política de referente del sitio de origen puede recortarla o suprimirla. Las herramientas de analítica la usan, junto a los parámetros UTM, para asignar fuente, medio y canal. Las visitas desde apps o con el referente suprimido llegan como directas.",
+  "example": "Una visita desde chatgpt.com con utm_source=chatgpt.com aparece en GA4 con esa fuente.",
+  "application": "Combina el referente con los UTM y asume que parte del tráfico de asistentes llega sin referente.",
+  "related": [
+   "grupo-canales",
+   "trafico-sin-referente",
+   "expresion-regular"
+  ],
+  "lessons": [
+   "15.5"
+  ],
+  "sources": [
+   "S190",
+   "S218"
+  ]
+ },
+ {
+  "id": "grupo-canales",
+  "term": "Grupo de canales personalizado",
+  "en": "Custom channel group",
+  "aliases": [
+   "agrupación de canales personalizada"
+  ],
+  "simple": "Agrupación de canales de GA4 definida por el usuario, con reglas propias para clasificar el tráfico.",
+  "technical": "Se crea copiando la agrupación predeterminada; una propiedad estándar admite 2 grupos personalizados (5 en 360) con hasta 50 canales; se aplica de forma retroactiva y el tráfico entra en el primer canal cuya regla cumple, según el orden. Las condiciones admiten expresiones regulares.",
+  "example": "Un canal «Asistentes IA» con la regla «fuente de la sesión coincide con la regex …», colocado antes de «Referral».",
+  "application": "Permite separar el tráfico de asistentes aunque la agrupación predeterminada ya tenga un canal AI Assistant, y adaptar la lista a los asistentes que importan al cliente.",
+  "related": [
+   "referente",
+   "expresion-regular"
+  ],
+  "lessons": [
+   "15.5"
+  ],
+  "sources": [
+   "S214",
+   "S190"
+  ]
+ },
+ {
+  "id": "expresion-regular",
+  "term": "Expresión regular (regex)",
+  "en": "Regular expression, regex",
+  "aliases": [
+   "regex"
+  ],
+  "simple": "Patrón de texto que describe un conjunto de cadenas, usado para filtrar o clasificar valores como fuentes, URL o consultas.",
+  "technical": "En Google Analytics las regex son de coincidencia completa y distinguen mayúsculas por defecto (para coincidencias parciales hace falta .*), aunque las condiciones de los grupos de canales no distinguen mayúsculas; la sintaxis enlazada es RE2, que no admite lookahead, lookbehind ni referencias hacia atrás.",
+  "example": "^(chatgpt\\.com|perplexity\\.ai)$ coincide con esas dos fuentes y no con «chatgpt.com.example».",
+  "application": "Prueba la regex con una lista real de fuentes antes de guardar un canal y escapa los puntos.",
+  "related": [
+   "grupo-canales",
+   "referente"
+  ],
+  "lessons": [
+   "15.5",
+   "15.6"
+  ],
+  "sources": [
+   "S213",
+   "S215"
+  ]
+ },
+ {
+  "id": "trafico-sin-referente",
+  "term": "Tráfico sin referente",
+  "en": "Dark traffic, direct traffic without referrer",
+  "aliases": [
+   "dark traffic",
+   "tráfico oscuro"
+  ],
+  "simple": "Visitas que llegan sin información de origen y que la analítica clasifica como directas aunque procedan de otro sitio o aplicación.",
+  "technical": "Se produce cuando la app o el navegador no envían el referente, cuando la política de referente lo suprime o cuando el usuario copia y pega un enlace. Parte del tráfico de asistentes puede llegar así, por lo que el canal de IA de la analítica es un mínimo, no el total.",
+  "example": "Un usuario copia la URL que le dio un asistente y la pega en el navegador: la visita aparece como directa.",
+  "application": "Presenta el tráfico de asistentes como cota inferior y busca señales indirectas (picos en páginas de destino poco habituales para tráfico directo).",
+  "related": [
+   "referente",
+   "grupo-canales"
+  ],
+  "lessons": [
+   "15.5"
+  ],
+  "sources": []
+ },
+ {
+  "id": "muestreo-datos",
+  "term": "Muestreo de datos (analítica)",
+  "en": "Data sampling",
+  "aliases": [
+   "sampling"
+  ],
+  "simple": "Cálculo de un informe a partir de una parte de los datos en lugar de todos, que la herramienta escala para estimar el total.",
+  "technical": "En GA4 lo decide la plataforma en cada solicitud; Looker Studio aplica las mismas reglas y no indica si un gráfico está muestreado. Las propiedades 360 tienen umbrales más altos. Excluir el día actual y comparar exactamente el mismo intervalo ayuda a explicar diferencias.",
+  "example": "Una exploración con muchos segmentos sobre un año entero muestra un aviso de muestreo; el informe estándar del mismo periodo, no.",
+  "application": "Para cifras de tráfico de asistentes, pequeñas por naturaleza, comprueba en GA4 los valores de los gráficos clave antes de presentarlos.",
+  "related": [
+   "intervalo-confianza"
+  ],
+  "lessons": [
+   "15.8"
+  ],
+  "sources": [
+   "S217"
+  ]
+ },
+ {
+  "id": "precision-respuesta",
+  "term": "Precisión de la respuesta (sobre la marca)",
+  "en": "Answer accuracy",
+  "aliases": [
+   "exactitud",
+   "accuracy"
+  ],
+  "simple": "Grado en que lo que dice una respuesta generada sobre una marca (precios, sedes, productos, datos de contacto) coincide con la información verificada.",
+  "technical": "Se mide comparando cada afirmación sobre la marca con una ficha de hechos verificados y clasificándola como correcta, incorrecta, desactualizada o no verificable. Es una métrica definida por quien mide y requiere criterios de codificación explícitos.",
+  "example": "De 40 afirmaciones sobre la marca en un mes, 31 correctas, 5 desactualizadas y 4 incorrectas: precisión del 77,5 %.",
+  "application": "Las afirmaciones incorrectas apuntan a fuentes que corregir (web propia, fichas externas, Wikidata).",
+  "related": [
+   "alucinacion",
+   "tasa-aparicion"
+  ],
+  "lessons": [
+   "15.2"
+  ],
+  "sources": []
  }
 ]

@@ -127,5 +127,5 @@
 {% if quiz %}<script src="{{ root }}assets/js/quiz.js" defer></script>{% endif %}
 <script src="{{ root }}assets/js/ai-prompt.js" defer></script>
 {% if 'widgets' in flags %}<script src="{{ root }}assets/js/widgets.js" defer></script>{% endif %}
-{% for js in sim_scripts %}<script src="{{ root }}assets/js/sim/{{ js }}.js" defer></script>{% endfor %}
+{% for js in sim_scripts %}<script src="{{ root }}assets/{% if js.startswith('vendor/') %}{{ js }}{% else %}js/sim/{{ js }}{% endif %}.js" defer></script>{% endfor %}
 {% endblock %}

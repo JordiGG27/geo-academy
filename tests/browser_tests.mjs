@@ -12,7 +12,7 @@ const results = []; let failed = 0;
 function ok(name, cond, detail = "") { results.push(`${cond ? "PASA" : "FALLA"} · ${name}${detail ? " · " + detail : ""}`); if (!cond) failed++; }
 
 const LESSON = "modulos/m03-recuperacion-informacion-rag/3-2-busqueda-lexica-tf-idf-bm25/";
-const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "simuladores/jsonld/", "simuladores/jsonld-grafo/", "simuladores/jsonld-validador/", "simuladores/universo/", "simuladores/priorizacion/", "simuladores/fragmentos/", "simuladores/offpage/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
+const PAGES = ["", "programa/", "bloques/b1-fundamentos-geo/", "modulos/m03-recuperacion-informacion-rag/", LESSON, "glosario/", "biblioteca/", "simuladores/", "simuladores/bm25/", "simuladores/tokenizacion/", "simuladores/similitud/", "simuladores/atencion/", "simuladores/muestreo/", "simuladores/indice-invertido/", "simuladores/recuperacion/", "simuladores/chunking/", "simuladores/consultas/", "simuladores/reranking/", "simuladores/rag/", "simuladores/robots/", "simuladores/renderizado/", "simuladores/logs/", "simuladores/checklist/", "simuladores/desambiguacion/", "simuladores/knowledge-graph/", "simuladores/entidades/", "simuladores/jsonld/", "simuladores/jsonld-grafo/", "simuladores/jsonld-validador/", "simuladores/universo/", "simuladores/priorizacion/", "simuladores/fragmentos/", "simuladores/offpage/", "simuladores/metricas/", "simuladores/share-of-voice/", "simuladores/laboratorio/", "simuladores/referentes/", "simuladores/dashboard/", "evaluaciones/", "plantillas/", "proyecto-final/", "acerca/"];
 // Descubrir lecciones y exámenes publicados
 const QUIZ_PAGES = [];
 if (DIST) {
@@ -360,6 +360,27 @@ ok("Fragmentos: BM25, respuesta al principio, lenguaje promocional, dependencia 
 let r10 = await m3("offpage", () => { const O = window.GeoOffpage, r = O.plan(O.EXAMPLE);
   return [r.rows.map(x => x.score).join(), r.rows[0].source, r.rows.filter(x => x.tier === "Alta").length, O.parse("x | rara | si | 1 | 1 | 3\ny | medio | quizas | 1 | 1 | 3\nz | medio | no | 1 | 1 | 9").errors.length, O.toMarkdown(r, "Cliente").split("\n")[0], document.querySelectorAll(".sim .op-table tbody tr").length]; });
 ok("Plan off-page: puntuaciones, orden, prioridades, validación, Markdown y tabla", JSON.stringify(r10) === '["40,30,24,24,16,12.5,10,6,4.5,2","directorio-industrial.example",4,3,"# Plan off-page GEO: Cliente",10]', JSON.stringify(r10));
+
+// 5l. Simuladores del módulo 15 (valores comprobados en node y en los fragmentos de código de las lecciones)
+let r15a = await m3("metricas", () => { const M = window.GeoMetricas, r = M.compute(M.EXAMPLE, { aliases: "Ejemplo", domain: "ejemplo.example", recPrompts: "P1, P2", threshold: 0.5 });
+  return [r.n, r.mention.x, r.citation.x, r.recommendation.x + "/" + r.recommendation.n, r.coverage.x, (r.mention.lo * 100).toFixed(1), M.parse("a | b | c").errors.length, document.querySelectorAll(".sim .bar-row").length]; });
+ok("Métricas GEO: tasas, recomendación sobre prompts comerciales, cobertura, Wilson y validación", JSON.stringify(r15a) === '[18,10,7,"4/12",2,"33.7",1,3]', JSON.stringify(r15a));
+let r15b = await m3("share-of-voice", () => { const S = window.GeoShareOfVoice, rows = S.parse(S.EXAMPLE), all = S.brandsOf(rows), a = S.compute(rows, all, ""), b = S.compute(rows, all.filter(x => x !== "Omega"), "");
+  const box = document.querySelector('.sim-mount[data-sim="share-of-voice"] input[data-b="Omega"]'); box.click();
+  return [all.join(), a.brands.map(x => (x.sov * 100).toFixed(1)).join(), b.brands.map(x => (x.sov * 100).toFixed(1)).join(), S.compute(rows, all, "perplexity").responses, document.querySelectorAll('.sim-mount[data-sim="share-of-voice"] tbody tr').length]; });
+ok("Share of Voice: cuotas, dependencia del conjunto competitivo y filtro por plataforma", JSON.stringify(r15b) === '["Delta,Ejemplo,Norte,Omega","33.3,33.3,25.0,8.3","36.4,36.4,27.3",6,3]', JSON.stringify(r15b));
+let r15c = await m3("laboratorio", () => { const L = window.GeoLaboratorio, m = document.querySelector('.sim-mount[data-sim="laboratorio"]');
+  ["yes", "yes", "no", "yes"].forEach(k => m.querySelector("#lab-0-" + k).click());
+  const c = L.compare(42, 120, 54, 120), w = L.wilson(14, 20);
+  return [(w[0] * 100).toFixed(1), (w[1] * 100).toFixed(1), L.sampleSize(0.1), L.sampleSize(0.05), c.p.toFixed(3), c.significant, m.querySelector("#lab-0-log strong").textContent]; });
+ok("Laboratorio: Wilson, tamaño de muestra, prueba de dos proporciones y registro manual", JSON.stringify(r15c) === '["48.1","85.5",97,385,"0.114",false,"3/4"]', JSON.stringify(r15c));
+let r15d = await m3("referentes", () => { const R = window.GeoReferentes, v = R.EXAMPLE.split("\n");
+  return [R.test(R.DEFAULT_RE, v).matches, R.test(R.NAIVE_RE, v).matches, R.test("(?=a)b", v).warnings.length, R.test("chatgpt.com", v).warnings.length, !!R.test("(", v).error, document.querySelectorAll('.sim-mount[data-sim="referentes"] td.ok').length]; });
+ok("Regex de referentes: estricta frente a ingenua, avisos RE2 y puntos sin escapar, errores", JSON.stringify(r15d) === '[6,10,1,1,true,6]', JSON.stringify(r15d));
+let r15e = await m3("dashboard", () => { const D = window.GeoDashboard, m = document.querySelector('.sim-mount[data-sim="dashboard"]');
+  const sel = m.querySelector("select"); sel.value = "AI Mode"; sel.dispatchEvent(new Event("change"));
+  return [typeof window.Chart, D.lastChange("ChatGPT").p.toFixed(3), D.sov("Perplexity")[0].brand, m.querySelectorAll("canvas").length, m.querySelector("#db-0-c3").parentNode.hidden, !!window.Chart.getChart(m.querySelector("#db-0-c1"))]; });
+ok("Cuadro de mando: Chart.js cargado, prueba de dos proporciones, SOV y bloque de GA4 oculto para AI Mode", JSON.stringify(r15e) === '["function","0.114","Ejemplo",3,true,true]', JSON.stringify(r15e));
 
 // 6. Sin almacenamiento ni cookies
 const writes = await page.evaluate(() => window.__storageWrites);

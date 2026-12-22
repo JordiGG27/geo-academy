@@ -49,7 +49,7 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | M12. GEO para comercio electrónico | 7 | 7 | Publicada | Completo |
 | M13. GEO para empresas B2B e industriales | 9 | 9 | Publicada | Completo |
 | M14. Análisis de competencia GEO | 4 | 0 | Planificada | Planificado |
-| M15. Medición y analítica GEO | 8 | 0 | Planificada | Planificado |
+| M15. Medición y analítica GEO | 8 | 8 | Publicada | Completo |
 | M16. Automatización, APIs y MCP | 7 | 0 | Planificada | Planificado |
 | M17. Investigación científica y experimentación | 6 | 0 | Planificada | Planificado |
 | M18. Auditoría GEO profesional | 8 | 0 | Planificada | Planificado |
@@ -205,15 +205,15 @@ Regla: una lección no se marca como «Completa» ni se publica en la navegació
 | 14.4 | Matrices competitivas, oportunidades y priorización | 50 min | Sí | Planificada | No | 0/26 | — |
 | M14-EV | Evaluación del módulo 14 | 24 min | Sí | Planificada | No | — | — |
 | **M15** | **Medición y analítica GEO** | | | | | | |
-| 15.1 | Marco de métricas: AI Visibility, Mention Rate, Citation Rate, Recommendation Rate y Share of Voice | 45 min | Sí | Planificada | No | 0/26 | — |
-| 15.2 | Presencia por plataforma, intención y temática; orden, sentimiento y precisión | 40 min | — | Planificada | No | 0/26 | — |
-| 15.3 | Variabilidad y muestreo: repeticiones, tamaño de muestra e intervalos | 55 min | Sí | Planificada | No | 0/26 | — |
-| 15.4 | Variables de contexto y sesgos | 35 min | — | Planificada | No | 0/26 | — |
-| 15.5 | Tráfico procedente de IA en GA4 | 45 min | Sí | Planificada | No | 0/26 | — |
-| 15.6 | Search Console y análisis de logs para medición | 35 min | — | Planificada | No | 0/26 | — |
-| 15.7 | Herramientas de seguimiento: Ahrefs Brand Radar y alternativas | 30 min | — | Planificada | No | 0/26 | — |
-| 15.8 | Dashboards en Looker Studio y reporting | 35 min | Sí | Planificada | No | 0/26 | — |
-| M15-EV | Evaluación del módulo 15 | 30 min | Sí | Planificada | No | — | — |
+| 15.1 | Marco de métricas: AI Visibility, Mention Rate, Citation Rate, Recommendation Rate y Share of Voice | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 15.2 | Presencia por plataforma, intención y temática; orden, sentimiento y precisión | 40 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 15.3 | Variabilidad y muestreo: repeticiones, tamaño de muestra e intervalos | 55 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 15.4 | Variables de contexto y sesgos | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 15.5 | Tráfico procedente de IA en GA4 | 45 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| 15.6 | Search Console y análisis de logs para medición | 35 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 15.7 | Herramientas de seguimiento: Ahrefs Brand Radar y alternativas | 30 min | — | Completa | Sí | 26/26 | 2026-12-21 |
+| 15.8 | Dashboards en Looker Studio y reporting | 35 min | Sí | Completa | Sí | 26/26 | 2026-12-21 |
+| M15-EV | Evaluación del módulo 15 | 30 min | Sí | Completa | Sí | — | 2026-12-21 |
 | **M16** | **Automatización, APIs y MCP** | | | | | | |
 | 16.1 | Arquitecturas de automatización GEO | 35 min | Sí | Planificada | No | 0/26 | — |
 | 16.2 | APIs de modelos de lenguaje y de búsqueda | 40 min | — | Planificada | No | 0/26 | — |

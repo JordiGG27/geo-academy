@@ -222,20 +222,25 @@
  {
   "id": "metricas",
   "title": "Calculadora de métricas GEO",
-  "available": false,
+  "available": true,
   "lessons": [
    "15.1"
   ],
-  "summary": "Tasas de mención, citación, recomendación y cobertura de prompts."
+  "summary": "Calcula tasa de mención, de citación y de recomendación con intervalo de Wilson, cobertura de prompts y desglose por plataforma a partir de una tabla de respuestas codificadas.",
+  "deps": [],
+  "intro": "Pega una respuesta por línea con el formato indicado (o carga el ejemplo), indica la marca con sus alias, el dominio propio y qué prompts piden una recomendación, y pulsa «Calcular». Los datos salen de la ficha de codificación de las lecciones 15.1 y 15.2.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** las fórmulas de las tasas son proporciones sobre respuestas y el intervalo de Wilson es el estándar para proporciones con muestras pequeñas (S082). La variabilidad entre ejecuciones que obliga a usar intervalos está documentada (S080).\n\n**Simplificado:** el umbral de cobertura y la elección del denominador de la recomendación son convenciones que debe fijar quien mide. El intervalo supone ejecuciones independientes con la misma probabilidad, algo que en los motores generativos puede no cumplirse (15.3). Datos de ejemplo ficticios (.example).\n:::"
  },
  {
   "id": "share-of-voice",
   "title": "Calculadora de Share of Voice",
-  "available": false,
+  "available": true,
   "lessons": [
-   "15.1"
+   "15.1",
+   "14.2"
   ],
-  "summary": "Presencia comparada de competidores con fórmula documentada."
+  "summary": "Calcula el Share of Voice por menciones, la presencia en respuestas, la cuota de primeras menciones y una cuota ponderada por posición, y muestra cómo cambian todas al quitar o añadir marcas del conjunto competitivo.",
+  "deps": [],
+  "intro": "Escribe una respuesta por línea con las marcas en el orden en que aparecen (o carga el ejemplo), filtra por plataforma y desmarca marcas del conjunto competitivo para ver cómo cambian las cuotas.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** las herramientas definen el Share of Voice a partir de menciones o citas frente a competidores (S211, S212), y la cifra depende de qué marcas forman el conjunto.\n\n**Simplificado:** la cuota ponderada por 1/posición es una convención didáctica, no la fórmula de ninguna herramienta; la posición es además la variable menos estable entre ejecuciones (S080). Marcas y datos ficticios.\n:::"
  },
  {
   "id": "competidores",
@@ -294,12 +299,15 @@
  {
   "id": "laboratorio",
   "title": "Laboratorio GEO manual",
-  "available": false,
+  "available": true,
   "lessons": [
    "15.3",
-   "18.2"
+   "18.2",
+   "17.3"
   ],
-  "summary": "Introduce resultados de prompts, calcula métricas, genera gráficos y exporta a CSV."
+  "summary": "Registro manual de ejecuciones con intervalo de Wilson acumulado, comparación de Wilson con el intervalo normal, cálculo de ejecuciones necesarias para un margen de error y comparación de dos periodos con la prueba z de dos proporciones.",
+  "deps": [],
+  "intro": "Usa el registro mientras ejecutas un prompt a mano en conversaciones nuevas, o introduce tus recuentos en las calculadoras. Nada se guarda: al recargar la página se pierde.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** el intervalo de Wilson (S082), la fórmula de tamaño de muestra por aproximación normal y la prueba z de dos proporciones son procedimientos estadísticos estándar; los resultados coinciden con los del fragmento de código de la lección 15.3.\n\n**Simplificado:** todos suponen ejecuciones independientes con la misma probabilidad; caché, sesión, personalización y cambios del motor pueden incumplirlo (15.4). El tamaño de muestra usa la aproximación normal. El valor p se calcula con una aproximación numérica de la función de error.\n:::"
  },
  {
   "id": "renderizado",
@@ -343,5 +351,29 @@
   "deps": [],
   "summary": "Prioriza fuentes externas (medios, asociaciones, directorios, reseñas, foros, vídeo, comparadores, Wikipedia/Wikidata) según cuántas veces aparecen en las respuestas de la batería de prompts, si la marca ya está, si están los competidores y la viabilidad; propone la acción legítima de cada tipo y descarga el plan en Markdown.",
   "intro": "Pega una fuente por línea con el formato indicado (o carga el ejemplo) y pulsa «Priorizar fuentes». Los datos de entrada salen del análisis de fuentes citadas de la lección 10.7. Descarga el plan para completarlo con responsables y fechas.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** los motores generativos citan fuentes externas a la marca y un estudio académico observa un sesgo sistemático hacia medios ganados (earned media) en varios motores (S008). Las acciones propuestas siguen las políticas publicadas: enlaces pagados marcados (S176), prohibición de reseñas falsas o incentivadas (S177, S178, S179) y conflicto de interés en Wikipedia (S118).\n\n**Simplificado:** la fórmula de puntuación y los umbrales son una convención didáctica, no un modelo de ningún motor. No mide la autoridad real de cada fuente ni la probabilidad de cita, y conseguir presencia en una fuente prioritaria no garantiza ninguna mención en respuestas generativas. Fuentes y datos de ejemplo ficticios (.example).\n:::"
+ },
+ {
+  "id": "referentes",
+  "title": "Probador de regex de referentes",
+  "available": true,
+  "lessons": [
+   "15.5"
+  ],
+  "deps": [],
+  "summary": "Prueba una expresión regular contra una lista de fuentes de sesión con coincidencia completa y sin distinguir mayúsculas, como una condición de grupo de canales de GA4, y avisa de construcciones que RE2 no admite y de puntos sin escapar.",
+  "intro": "Escribe o carga una expresión regular, pega los valores de «fuente de la sesión» de tu propiedad (o carga el ejemplo) y comprueba cuáles entrarían en el canal. Compara la regex estricta con la ingenua.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** las regex de Google Analytics son de coincidencia completa por defecto (S213); las condiciones de los grupos de canales no distinguen mayúsculas y el tráfico entra en el primer canal que cumple (S214); RE2 no admite lookahead, lookbehind ni referencias hacia atrás (S215).\n\n**Simplificado:** el probador usa el motor de expresiones de JavaScript, no RE2: solo avisa de las construcciones incompatibles más comunes. La lista de dominios de asistentes es un ejemplo que hay que contrastar con las fuentes reales de cada propiedad; no reproduce la lista interna del canal AI Assistant de GA4 (S190).\n:::"
+ },
+ {
+  "id": "dashboard",
+  "title": "Maqueta de cuadro de mando GEO",
+  "available": true,
+  "lessons": [
+   "15.8"
+  ],
+  "deps": [
+   "vendor/chart.umd.min"
+  ],
+  "summary": "Cuadro de mando con datos ficticios dibujado con Chart.js: tasa de mención mensual con bandas de Wilson, indicador de si la variación es concluyente, Share of Voice y sesiones del canal de asistentes, por plataforma.",
+  "intro": "Cambia de plataforma para ver cómo cambia la lectura. Cada bloque procede de una fuente distinta y no se suman entre sí.\n\n:::simulacion Qué es real y qué es simplificado\n**Real:** la estructura (tasas con intervalo, prueba de dos proporciones, SOV con conjunto fijado, tráfico de asistentes como cota inferior) sigue las lecciones 15.1–15.8; las visitas desde AI Mode no llegan al canal de asistentes de GA4 (S190) y se miden en Search Console (S068).\n\n**Simplificado:** todos los datos son ficticios; no conecta con GA4, Search Console ni ninguna herramienta. Looker Studio no tiene exactamente estos gráficos: la maqueta muestra el criterio de diseño, no un informe exportable.\n:::"
  }
 ]

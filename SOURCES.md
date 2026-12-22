@@ -1922,6 +1922,80 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Limitaciones:** Técnica adversaria, no una práctica legítima; entorno experimental con modelos de 2024; los proveedores trabajan para neutralizar estas inyecciones.
 - **Nivel:** B. **Consulta:** 2026-12-21.
 
+### Añadidas para el módulo 15
+
+### S211 — Ahrefs Brand Radar Methodology: How we collect and model AI visibility data
+- **Autores:** Rebekah Bek
+- **Organización:** Ahrefs
+- **Fecha:** 2025-10-29 (actualizado 2026-02-26)
+- **URL:** https://ahrefs.com/blog/brand-radar-methodology/
+- **Respalda:** Los prompts proceden del corpus de People Also Ask de Google y de la base de palabras clave de Ahrefs, ampliados con un sistema de expansión semántica; se ejecutan en las interfaces web gratuitas de ChatGPT, Perplexity, Gemini, Copilot, AI Overviews y AI Mode (también Grok); actualización mensual con ventana de 90 días en los chatbots y continua en AI Overviews y AI Mode; la distribución por país e idioma sigue la de su base de palabras clave; las impresiones estimadas ponderan menciones por volumen de búsqueda de Google, «una decisión de modelado, no una relación medida»; el Share of Voice se basa en la frecuencia de menciones o citas.
+- **Limitaciones:** Metodología de un proveedor comercial; cobertura mayor en inglés; no refleja la personalización ni la cola larga; no filtra enlaces alucinados; según la propia Ahrefs, no sustituye a la medición de audiencias ni a la analítica.
+- **Nivel:** C (fuente comercial). **Consulta:** 2026-12-21.
+
+### S212 — AI SEO metrics
+- **Autores:** Semrush
+- **Organización:** Semrush
+- **Fecha:** Sin fecha visible (consulta 2026-12-21)
+- **URL:** https://www.semrush.com/kb/1594-ai-seo-metrics
+- **Respalda:** Define AI Visibility (0–100, presencia de la marca frente a competidores), Mentions (número de prompts con la marca), Cited pages, Share of voice (porcentaje de menciones frente a los competidores), Average position (posición típica de la cita del dominio) y Sentiment; el seguimiento de prompts es diario en ChatGPT y AI Mode y su visibilidad es la cuota del dominio en las primeras citas de los prompts de la campaña.
+- **Limitaciones:** Métricas propietarias con fórmulas no publicadas en detalle; documentación sin fecha; plataformas y métodos cambiantes.
+- **Nivel:** C (fuente comercial). **Consulta:** 2026-12-21.
+
+### S213 — About regular expressions (regex)
+- **Autores:** Google
+- **Organización:** Ayuda de Google Analytics
+- **Fecha:** Sin fecha visible (consulta 2026-12-21)
+- **URL:** https://support.google.com/analytics/answer/1034324
+- **Respalda:** Por defecto, las expresiones regulares de Google Analytics son de coincidencia completa y distinguen mayúsculas y minúsculas: sin metacaracteres solo devuelven valores idénticos; para coincidencias parciales hacen falta comodines como .*; enlaza a la sintaxis RE2 de Google.
+- **Limitaciones:** No detalla el motor de expresiones ni sus límites; la sintaxis RE2 enlazada no admite lookahead, lookbehind ni referencias hacia atrás (S215); el comportamiento puede variar entre informes, audiencias y grupos de canales.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S214 — [GA4] Traffic-source dimensions / Custom channel groups
+- **Autores:** Google
+- **Organización:** Ayuda de Google Analytics
+- **Fecha:** Sin fecha visible (consulta 2026-12-21)
+- **URL:** https://support.google.com/analytics/answer/13051316
+- **Respalda:** Los grupos de canales personalizados se crean copiando uno existente; las propiedades estándar admiten 2 grupos personalizados (5 en 360), con hasta 50 canales cada uno; se aplican a los informes de forma retroactiva; el tráfico se asigna al primer canal cuya definición cumple según el orden del grupo; las condiciones admiten «matches regex» y coincidencia exacta y no distinguen mayúsculas y minúsculas.
+- **Limitaciones:** Las cifras de límites pueden cambiar; no lista los referentes de asistentes (para eso, S190).
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S215 — RE2 Syntax
+- **Autores:** Google (proyecto RE2)
+- **Organización:** Google / GitHub
+- **Fecha:** Wiki vigente (consulta 2026-12-21)
+- **URL:** https://github.com/google/re2/wiki/Syntax
+- **Respalda:** Referencia de la sintaxis de RE2: lookahead (?=re) y (?!re), lookbehind (?<=re) y (?<!re) y referencias hacia atrás (\1) aparecen como NOT SUPPORTED.
+- **Limitaciones:** Documenta RE2, no la implementación concreta de cada informe de Google Analytics.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S216 — Connect to Google Analytics (Looker Studio)
+- **Autores:** Google
+- **Organización:** Documentación de Looker Studio (Google Cloud)
+- **Fecha:** 2026-11-11 (última actualización)
+- **URL:** https://docs.cloud.google.com/looker/docs/studio/connect-to-google-analytics
+- **Respalda:** Para conectar una propiedad de GA4 hace falta al menos el permiso de lectura y análisis; la fuente de datos se crea con el conector de Google Analytics; los informes que superan las cuotas de la API de datos de GA4 pueden mostrar errores; los segmentos y comparaciones de GA4 no están disponibles en el conector; Looker Studio coincide con los informes de GA4, no con las exploraciones; las tablas filtradas por campos calculados o grupos personalizados pueden no mostrar totales.
+- **Limitaciones:** No detalla las cifras de cuota (remite a la documentación de la API de datos); comportamiento sujeto a cambios.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S217 — Google Analytics 4 sampling (Looker Studio)
+- **Autores:** Google
+- **Organización:** Documentación de Looker Studio (Google Cloud)
+- **Fecha:** 2026-12-11 (última actualización)
+- **URL:** https://docs.cloud.google.com/looker/docs/studio/google-analytics-4-sampling
+- **Respalda:** Looker Studio aplica las mismas reglas de muestreo que Google Analytics; el nivel de muestreo lo decide GA en cada solicitud y no se puede cambiar desde Looker Studio; Looker Studio no indica si los datos están muestreados; excluir el día actual del intervalo y comparar exactamente el mismo intervalo ayudan a explicar diferencias; GA4 360 tiene umbrales más altos.
+- **Limitaciones:** No da umbrales numéricos de muestreo.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
+### S218 — Publishers and Developers - FAQ
+- **Autores:** OpenAI
+- **Organización:** Centro de ayuda de OpenAI
+- **Fecha:** Sin fecha visible (consulta 2026-12-21)
+- **URL:** https://help.openai.com/en/articles/12627856-publishers-and-developers-faq
+- **Respalda:** ChatGPT incluye automáticamente el parámetro utm_source=chatgpt.com en las URL de referencia, lo que permite seguir ese tráfico en herramientas como Google Analytics; para aparecer en resúmenes y fragmentos de ChatGPT conviene no bloquear OAI-SearchBot.
+- **Limitaciones:** No indica si el parámetro se añade en todos los clientes (apps, escritorio, integraciones) ni cómo se trata el tráfico sin referente; documentación cambiante.
+- **Nivel:** A. **Consulta:** 2026-12-21.
+
 ## Pendientes de verificación (no usar hasta verificar)
 
 Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL, fecha y contenido en esta sesión.
@@ -1949,6 +2023,6 @@ Fuentes previstas para el desarrollo. Se conocen, pero no se han comprobado URL,
 | P19 | Documentación de Google Merchant Center | M12 |
 | P20 | Protocolos de agentic commerce vigentes (verificar estado a fecha de redacción) | M12 |
 | P21 | ~~Wikidata: políticas de notabilidad; Wikipedia: conflicto de interés~~ → verificadas como S117 y S118 (la guía de notabilidad de organizaciones de Wikipedia no se pudo consultar) | M06, M10 |
-| P22 | Ahrefs Brand Radar: documentación de metodología | M15 |
+| P22 | ~~Ahrefs Brand Radar: documentación de metodología~~ → verificada como S211 | M15 |
 | P23 | ~~Search Console: documentación del informe de IA generativa~~ → verificada como S068 | M15 |
 | P24 | ~~Wilson (1927) intervalo de puntuación para proporciones~~ → verificada como S082 | M15, M17 |
