@@ -4,6 +4,10 @@
 > Los datos estructurados de las fuentes que usa la plataforma están en `data/sources.json` (la biblioteca se genera desde ahí).
 > **Regla:** una fuente solo se usa en una lección publicada si aparece en la sección «Verificadas».
 
+## Datos del autor (página «Sobre mí»)
+
+Consultados el 2026-12-22: web personal del autor (https://jordigomez.es) y captura de su perfil de LinkedIn facilitada por él. No son fuentes del curso ni respaldan afirmaciones sobre GEO. Solo se publica lo que aparece en ellas.
+
 ## Verificadas
 
 Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos mediante copia almacenada del rastreador web; se indica la fecha de esa copia).

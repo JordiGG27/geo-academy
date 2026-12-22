@@ -1,6 +1,6 @@
-/* GEO Academy — motor de evaluaciones.
-   Todo el estado vive en memoria (variables de esta función). No se usa ningún
-   tipo de almacenamiento: al recargar o abandonar la página, todo se pierde. */
+/* GEO Academy: motor de evaluaciones.
+   Las respuestas viven en memoria. Al ver el resultado con todas las preguntas comprobadas se emite
+   el evento geo:resultado; progress.js lo guarda en el historial si hay una sesión iniciada. */
 (function () {
   "use strict";
   var dataEl = document.getElementById("quiz-data");
@@ -8,6 +8,7 @@
   if (!dataEl || !mount) return;
   var QUIZ = JSON.parse(dataEl.textContent);
   var TYPE_LABEL = { single: "Respuesta única", multiple: "Respuesta múltiple", truefalse: "Verdadero o falso", match: "Asociación de conceptos", order: "Ordenación de procesos", open: "Pregunta abierta" };
+  var EVAL = document.body.getAttribute("data-eval") || QUIZ.id;
   var state;
 
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -15,12 +16,12 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function start() {
-    state = { results: {}, order: shuffle(QUIZ.questions.map(function (q, i) { return i; })) };
+    state = { intento: "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), results: {}, order: shuffle(QUIZ.questions.map(function (q, i) { return i; })) };
     mount.innerHTML = "";
     var wrap = el("div", "quiz");
     var gradable = QUIZ.questions.filter(function (q) { return q.type !== "open"; }).length;
     var bar = el("div", "quiz-bar");
-    bar.innerHTML = "<span><strong>" + esc(QUIZ.title) + "</strong> · " + QUIZ.questions.length + " preguntas (" + gradable + " autocorregibles)</span><span class=\"quiz-progress\" aria-live=\"polite\">0 de " + gradable + " comprobadas</span>";
+    bar.innerHTML = "<span><strong>" + esc(QUIZ.title) + "</strong><br>" + QUIZ.questions.length + " preguntas (" + gradable + " autocorregibles)</span><span class=\"quiz-progress\" aria-live=\"polite\">0 de " + gradable + " comprobadas</span>";
     wrap.appendChild(bar);
     state.order.forEach(function (qi, n) { wrap.appendChild(renderQuestion(QUIZ.questions[qi], qi, n + 1)); });
     var fin = el("div", "q-actions");
@@ -91,7 +92,7 @@
     } else if (q.type === "open") {
       var lab2 = el("label", "visually-hidden", "Tu respuesta"); lab2.setAttribute("for", name + "-ta");
       var ta = document.createElement("textarea"); ta.className = "input"; ta.id = name + "-ta"; ta.rows = 5;
-      ta.placeholder = "Escribe tu respuesta. No se guarda ni se envía: sirve para que la compares con la solución orientativa.";
+      ta.placeholder = "Escribe tu respuesta. Este texto no se guarda ni se envía: sirve para que la compares con la solución orientativa.";
       var w = el("div", "q-open"); w.appendChild(lab2); w.appendChild(ta); body.appendChild(w);
     }
 
@@ -134,7 +135,7 @@
           var picked = chosen.indexOf(o.id) >= 0;
           if (o.correct) li.classList.add("is-right"); else if (picked) li.classList.add("is-wrong");
           if (o.why) {
-            var why = el("p", "q-option-why", "<strong>" + (o.correct ? "Correcta" : "Incorrecta") + (picked ? " · la marcaste" : "") + ":</strong> " + o.why);
+            var why = el("p", "q-option-why", "<strong>" + (o.correct ? "Correcta" : "Incorrecta") + (picked ? ", la marcaste" : "") + ":</strong> " + o.why);
             li.appendChild(why);
           }
         });
@@ -238,16 +239,17 @@
       "<li><strong>" + grade + "</strong><span>nota sobre 10</span></li></ul>" +
       "<h4>Recomendación de repaso</h4><p>" + reco + "</p>";
     var rk = Object.keys(review);
-    if (rk.length) html += "<p><strong>Conceptos:</strong> " + rk.map(function (u) { return "<a href=\"" + u + "\">" + esc(review[u]) + "</a>"; }).join(" · ") + "</p>";
+    if (rk.length) html += "<p><strong>Conceptos:</strong> " + rk.map(function (u) { return "<a href=\"" + u + "\">" + esc(review[u]) + "</a>"; }).join(", ") + "</p>";
     var lk = Object.keys(lessons);
-    if (lk.length) html += "<p><strong>Lecciones:</strong> " + lk.map(function (u) { var l = lessons[u]; return l.available ? "<a href=\"" + u + "\">" + esc(l.title) + "</a>" : esc(l.title); }).join(" · ") + "</p>";
+    if (lk.length) html += "<p><strong>Lecciones:</strong> " + lk.map(function (u) { var l = lessons[u]; return l.available ? "<a href=\"" + u + "\">" + esc(l.title) + "</a>" : esc(l.title); }).join(", ") + "</p>";
     if (QUIZ.questions.some(function (q) { return q.type === "open"; })) html += "<p class=\"small\">Las preguntas abiertas no se puntúan: compáralas con su solución orientativa y su rúbrica.</p>";
-    html += "<p class=\"small muted\">Este resultado no se guarda. Al recargar la página desaparece.</p>" +
+    html += "<p class=\"q-guardado\">" + (pending ? "Comprueba todas las preguntas para que el resultado pueda guardarse en tu historial." : "") + "</p>" +
       "<div class=\"q-actions\"><button type=\"button\" class=\"btn btn-primary repeat-btn\">Repetir la evaluación</button></div></div>";
     var sm = mount.querySelector(".q-summary-mount");
     sm.innerHTML = html;
     sm.querySelector(".repeat-btn").addEventListener("click", function () { start(); mount.scrollIntoView({ behavior: "smooth", block: "start" }); });
     var box = sm.querySelector(".q-summary"); box.focus();
+    if (total && !pending) document.dispatchEvent(new CustomEvent("geo:resultado", { detail: { intento: state.intento, e: EVAL, n: ok, d: total } }));
   }
 
   start();

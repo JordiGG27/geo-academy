@@ -1,5 +1,22 @@
 # CHANGELOG.md
 
+## [2.0.0] — 2026-12-22 — Cuentas, progreso y rediseño
+### Añadido
+- Cuentas opcionales con correo y contraseña: crear, entrar, salir, recuperar el acceso por correo, cambiar la contraseña, cerrar sesión en todos los dispositivos, descargar los datos y eliminar la cuenta. API propia en PHP y MySQL (`server/api/index.php`), sin dependencias ni servicios externos.
+- Progreso sincronizado entre dispositivos: lecciones completadas, última lección y sección, notas con historial, marcadores, estado de ejercicios y entregables, y preferencias de lectura. Funciona sin conexión y combina los cambios de varios dispositivos.
+- «Mi aprendizaje», con el punto exacto para continuar, mapa del curso, historial de evaluaciones, marcadores, ejercicios y proyecto.
+- «Sobre mí» (autor, trayectoria, cómo se ha hecho el curso y contacto, con datos estructurados `ProfilePage` y `Person`) y «Privacidad».
+- Modo lectura, tipo y tamaño de letra, tema según el dispositivo y atajo de teclado desactivable.
+- `data/ids.json`: identificadores estables de las 158 lecciones.
+- Pruebas `tests/api_tests.mjs`, `tests/account_tests.mjs` y `tests/cuentas.sh`; `docs/ARQUITECTURA.md` y `docs/DISENO.md`.
+### Cambiado
+- Rediseño completo de todas las páginas: identidad, paleta, tipografías (Schibsted Grotesk y Literata sustituyen a Inter), menú con marcas de progreso, índice de lección también en móvil y tableta, evaluaciones, biblioteca, glosario y estados vacíos, de carga y de error.
+- Los textos que decían que no se guarda nada describen ahora el funcionamiento real. El tema elegido se recuerda.
+- `.htaccess` añade cabeceras de seguridad y evita que el navegador guarde páginas HTML antiguas. CSS y JS llevan huella de versión.
+- El menú móvil oculto ya no recibe el foco del teclado.
+### Sin cambios
+- El cuerpo de las 158 lecciones, las preguntas de los 183 bancos, el glosario, la biblioteca y las plantillas son idénticos a los de la 1.1.0 (comparación automática). Sigue `noindex`.
+
 ## [1.1.0] — 2026-12-22 — Auditoría independiente
 ### Corregido
 - Exámenes y bancos de preguntas: en 843 de 1.036 preguntas de opción única la respuesta correcta se distinguía por ser la más larga, y la mayoría de las explicaciones tenían cuatro palabras o menos. Reescritas 1.527 preguntas y ampliadas 82 explicaciones más.

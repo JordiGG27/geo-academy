@@ -1,10 +1,11 @@
 {% extends "base.html" %}
+{% import "_macros.html" as u with context %}
 {% block main %}
 <div class="page-wrap">
   <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li aria-current="page">Biblioteca</li></ol></nav>
   <h1>Biblioteca de fuentes</h1>
   <p class="lead">Documentación oficial, investigaciones y estudios verificados. Cada recurso indica qué afirmación respalda, su nivel de evidencia, sus limitaciones y la fecha en que se consultó.</p>
-  <p class="muted small">Solo se incluyen fuentes comprobadas. Los estudios de proveedores comerciales se identifican como tales. La biblioteca crece con cada lección publicada ({{ items|length }} recursos actualmente).</p>
+  <p class="muted small">Solo se incluyen fuentes comprobadas. Los estudios de proveedores comerciales se identifican como tales. {{ items|length }} recursos.</p>
   <div class="filter-bar">
     <label for="lib-filter" class="visually-hidden">Buscar en la biblioteca</label>
     <input type="search" id="lib-filter" class="input" placeholder="Buscar por título, autor, organización…" autocomplete="off" data-filter-target="#lib-list" data-filter-items=".lib-item">
@@ -23,10 +24,11 @@
   </div>
   <ol id="lib-list" class="lib-list">
     {% for x in items %}
-    <li class="lib-item" id="{{ x.id }}" data-category="{{ x.category }}" data-evidence="{{ x.evidence }}" data-search="{{ x.title }} {{ x.authors }} {{ x.organization }} {{ x.summary }}">
-      <p class="lib-cat">{{ x.category }} · <span class="evidence-badge ev-{{ x.evidence }}" title="Nivel de evidencia">{{ x.evidence }}</span>{% if x.commercial %} · <span class="tag tag-warn">Proveedor comercial</span>{% endif %}</p>
+    <li class="lib-item con-bm" id="{{ x.id }}" data-category="{{ x.category }}" data-evidence="{{ x.evidence }}" data-search="{{ x.title }} {{ x.authors }} {{ x.organization }} {{ x.summary }}">
+      {{ u.marcador("s:" ~ x.id, x.title, false) }}
+      <p class="lib-cat">{{ x.category }} <span class="evidence-badge ev-{{ x.evidence }}" title="Nivel de evidencia">{{ x.evidence }}</span>{% if x.commercial %} <span class="tag tag-warn">Proveedor comercial</span>{% endif %}</p>
       <h2 class="lib-title"><a href="{{ x.url }}" rel="noopener noreferrer" target="_blank">{{ x.title }}{{ icon('external-link', 'icon icon-xs')|safe }}</a></h2>
-      <p class="lib-meta">{{ x.authors }} · {{ x.organization }} · {{ x.date }}</p>
+      <p class="lib-meta">{{ x.authors }}. {{ x.organization }}, {{ x.date }}</p>
       <p>{{ x.summary|cites(root) }}</p>
       <dl class="lib-fields">
         <dt>Respalda</dt><dd>{{ x.supports|cites(root) }}</dd>
@@ -39,4 +41,4 @@
   </ol>
 </div>
 {% endblock %}
-{% block scripts %}<script src="{{ root }}assets/js/filter.js" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ root }}assets/js/filter.js?v={{ v }}" defer></script>{% endblock %}

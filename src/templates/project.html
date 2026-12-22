@@ -10,15 +10,17 @@
     <li>Puedes usar cualquier empresa real: un cliente (con permiso escrito para usar sus datos), tu agencia o una marca que conozcas.</li>
     <li>Trabaja solo con información pública o con información que estés autorizado a usar. No introduzcas información confidencial de clientes en ninguna herramienta externa.</li>
     <li>La solución orientativa se desarrolla sobre una empresa ficticia, «Climatización Ejemplo», claramente identificada como simulación educativa.</li>
-    <li>Te autoevalúas con una rúbrica interactiva de nueve criterios. Nada se guarda: exporta el resultado si quieres conservarlo.</li>
+    <li>Te autoevalúas con una rúbrica interactiva de nueve criterios. La rúbrica no guarda lo que escribes: exporta el resultado si quieres conservarlo.</li>
   </ul>
   <h2>Fases y lecciones</h2>
   <ol class="plain-list">
-    {% for l in m20.lessons %}<li>{% if l.available %}<a href="{{ root }}{{ l.url }}">{{ l.code }} {{ l.title }}</a>{% else %}{{ l.code }} {{ l.title }} <span class="tag tag-muted">en preparación</span>{% endif %} <span class="small muted">· {{ fmt_minutes(l.minutes) }}</span></li>{% endfor %}
+    {% for l in m20.lessons %}<li>{% if l.available %}<a href="{{ root }}{{ l.url }}">{{ l.code }} {{ l.title }}</a>{% else %}{{ l.code }} {{ l.title }} <span class="tag tag-muted">en preparación</span>{% endif %} <span class="small muted">{{ fmt_minutes(l.minutes) }}</span></li>{% endfor %}
   </ol>
-  <h2>Los 17 entregables</h2>
-  <ol class="plain-list">
-    <li>Diagnóstico inicial</li><li>Investigación de prompts</li><li>Benchmark competitivo</li><li>Auditoría técnica</li><li>Análisis semántico</li><li>Estrategia de entidades</li><li>Propuesta de datos estructurados</li><li>Optimización de contenidos</li><li>Estrategia de autoridad</li><li>Sistema de medición</li><li>Dashboard</li><li>Plan de automatización</li><li>Diseño de experimentos</li><li>Roadmap a 30, 60, 90 y 180 días</li><li>Estimación de recursos</li><li>Plan de seguimiento</li><li>Presentación ejecutiva</li>
+  <h2 id="entregables">Los {{ S.project|length }} entregables</h2>
+  <p class="solo-sesion">Marca el estado de cada uno. Los documentos los guardas tú: aquí solo queda el estado.</p>
+  <p class="solo-invitado"><a href="{{ root }}cuenta/" data-guardar-vuelta>Inicia sesión</a> para llevar la cuenta de lo que tienes hecho.</p>
+  <ol class="entregables">
+    {% for e in S.project %}<li><span class="ent-t">{{ e.title }}</span><span class="solo-sesion"><span data-segmentado="proyecto:{{ e.id }}">{{ e.title }}</span></span></li>{% endfor %}
   </ol>
   <h2>Recursos</h2>
   <ul class="plain-list">

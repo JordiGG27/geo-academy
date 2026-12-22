@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% import "_macros.html" as u with context %}
+{% block main %}
+<div class="page-wrap ancho panel">
+  <h1>Mi aprendizaje</h1>
+  <noscript><p>Esta página necesita JavaScript para mostrar tu progreso.</p></noscript>
+
+  <section class="panel-invitado solo-invitado" aria-labelledby="h-invitado">
+    <h2 id="h-invitado">Entra para ver tu progreso</h2>
+    <p>Con una cuenta gratuita, la plataforma recuerda qué lecciones has completado, por dónde ibas, tus notas, tus marcadores y el estado de tu proyecto, y lo tienes en cualquier dispositivo.</p>
+    <p class="hero-actions"><a class="btn btn-primary" href="{{ root }}cuenta/#crear" data-guardar-vuelta>Crear cuenta</a><a class="btn btn-secondary" href="{{ root }}cuenta/#entrar" data-guardar-vuelta>Entrar</a></p>
+    <p class="muted">Todo el contenido está abierto: también puedes <a href="{{ root }}programa/">seguir el curso sin cuenta</a>.</p>
+  </section>
+
+  <div class="solo-sesion">
+    <p class="panel-estado" id="panel-estado" role="status">Cargando tu progreso…</p>
+    <div id="panel-datos" hidden>
+      <section class="continuar" aria-labelledby="h-continuar">
+        <div>
+          <h2 id="h-continuar">Continúa donde lo dejaste</h2>
+          <p class="continuar-titulo" id="c-titulo"></p>
+          <p class="muted" id="c-detalle"></p>
+          <a class="btn btn-primary" id="c-enlace" href="{{ root }}programa/">Continuar</a>
+        </div>
+        <dl class="cifras">
+          <div><dt>Curso completado</dt><dd id="k-pct"></dd></div>
+          <div><dt>Lecciones</dt><dd id="k-lec"></dd></div>
+          <div><dt>Módulos completos</dt><dd id="k-mod"></dd></div>
+          <div><dt>Horas de lecciones</dt><dd id="k-horas"></dd></div>
+        </dl>
+      </section>
+
+      <section id="modulos" aria-labelledby="h-modulos">
+        <h2 id="h-modulos">Módulos</h2>
+        <p class="mapa-leyenda"><span class="ll-hecho">Completada</span><span class="ll-aqui">Última lección visitada</span><span class="ll-no">Pendiente</span></p>
+        {{ u.mapa(S.blocks, S.modules) }}
+      </section>
+
+      <section id="evaluaciones" aria-labelledby="h-eval"><h2 id="h-eval">Evaluaciones</h2><div id="p-eval"></div></section>
+      <section id="marcadores" aria-labelledby="h-marc"><h2 id="h-marc" tabindex="-1">Marcadores</h2><div id="p-marc"></div></section>
+      <section id="ejercicios" aria-labelledby="h-ejer"><h2 id="h-ejer">Ejercicios prácticos</h2><div id="p-ejer"></div></section>
+      <section id="proyecto" aria-labelledby="h-proy">
+        <h2 id="h-proy">Proyecto final</h2><p id="p-proy"></p>
+        <p><a href="{{ root }}proyecto-final/">Ver y actualizar los {{ S.project|length }} entregables</a></p>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}assets/js/panel.js?v={{ v }}" defer></script>{% endblock %}

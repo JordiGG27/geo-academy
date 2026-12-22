@@ -8,8 +8,10 @@ El resultado (dist/) es HTML/CSS/JS/JSON estático y no necesita nada en el serv
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
+import os
 import re
 import shutil
 import sys
@@ -26,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 DATA = ROOT / "data"
 STATIC = ROOT / "static"
-DIST = ROOT / "dist"
+DIST = Path(os.environ.get("GEO_DIST", ROOT / "dist"))   # GEO_DIST: salida alternativa (pruebas)
 
 WARNINGS: list[str] = []
 SIMS: list[dict] = json.loads((DATA / "simulators.json").read_text(encoding="utf-8"))
@@ -359,6 +361,8 @@ class Site:
                     l["available"] = l["src"] is not None
                     self.lessons.append(l)
                 m["available_count"] = sum(1 for l in m["lessons"] if l["available"])
+        self.assign_ids()
+        self.project = load_json("project.json")
         avail = [l for l in self.lessons if l["available"]]
         for i, l in enumerate(avail):
             l["prev"] = avail[i - 1] if i > 0 else None
@@ -383,7 +387,38 @@ class Site:
         self.final_exam = self.exams.get("final")
 
 
+    def assign_ids(self) -> None:
+        """Asigna a cada lección el identificador estable de data/ids.json (clave del progreso de los alumnos)."""
+        reg = load_json("ids.json")
+        by_code = {r["code"]: r for r in reg["lessons"]}
+        all_ids = [r["id"] for r in reg["lessons"]] + [r["id"] for r in reg["retired"]]
+        if len(set(all_ids)) != len(all_ids) or len(by_code) != len(reg["lessons"]):
+            raise SystemExit("data/ids.json: hay identificadores o códigos repetidos")
+        for l in self.lessons:
+            r = by_code.pop(l["code"], None)
+            if not r:
+                raise SystemExit(f"data/ids.json: la lección {l['code']} no tiene id. Añade uno nuevo, sin reutilizar ninguno.")
+            if r["title"] != l["title"]:
+                warn(f"data/ids.json: la lección {l['code']} ha cambiado de título. Comprueba que {r['id']} sigue siendo la misma lección y actualiza su título.")
+            l["id"] = r["id"]
+        if by_code:
+            raise SystemExit(f"data/ids.json: códigos sin lección {sorted(by_code)}. Si se han retirado, pásalos a 'retired'.")
+
+
 # ----------------------------------------------------------------- render
+# Política de seguridad de todas las páginas: solo archivos y peticiones (API de cuentas) del propio sitio
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; "
+       "connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'")
+
+
+def assets_version() -> str:
+    """Huella de los CSS y JS: se añade a sus URL para que el navegador no mezcle versiones tras una publicación."""
+    h = hashlib.sha256()
+    for f in sorted([*(STATIC / "assets").rglob("*.css"), *(STATIC / "assets").rglob("*.js"), *DATA.glob("*.json"), *SRC.rglob("*.md"), *SRC.rglob("*.json")]):
+        h.update(f.read_bytes())
+    return h.hexdigest()[:10]
+
+
 def rel_root(url: str) -> str:
     depth = url.strip("/").count("/") + 1 if url.strip("/") else 0
     return "../" * depth
@@ -402,6 +437,8 @@ def main() -> int:
     env.filters["cites"] = lambda t, root: Markup(link_cites(html.escape(t or ""), s.sources, root))
     sprite = (STATIC / "assets" / "icons" / "sprite.svg").read_text(encoding="utf-8")
 
+    version = assets_version()
+
     # CSS de resaltado de código (claro + oscuro). Estilos elegidos por contraste ≥ 4,5:1 sobre el fondo de código
     light = HtmlFormatter(style="xcode").get_style_defs(":root .hl")
     dark = HtmlFormatter(style="lightbulb").get_style_defs('[data-theme="dark"] .hl')
@@ -410,7 +447,7 @@ def main() -> int:
     def render(url: str, template: str, title: str, section: str, search: dict | None = None, **ctx) -> None:
         root = rel_root(url)
         tpl = env.get_template(template)
-        page = tpl.render(site=s.site, S=s, root=root, url=url, title=title, section=section, sprite=sprite, **ctx)
+        page = tpl.render(site=s.site, S=s, root=root, url=url, title=title, section=section, sprite=sprite, csp=CSP, v=version, **ctx)
         out = DIST / url / "index.html" if url else DIST / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
@@ -536,7 +573,28 @@ def main() -> int:
            search={"t": "Evaluaciones", "k": "Página", "x": "exámenes evaluación inicial módulo bloque acumulativa examen final"})
     render("plantillas/", "templates.html", "Plantillas", "templates", search={"t": "Plantillas", "k": "Página", "x": "plantillas descargables auditoría csv"})
     render("proyecto-final/", "project.html", "Proyecto final", "project", search={"t": "Proyecto final", "k": "Página", "x": "proyecto final rúbrica entregables"})
-    render("acerca/", "about.html", "Acerca de esta formación", "about", search={"t": "Acerca de esta formación", "k": "Página", "x": "privacidad noindex evidencia metodología"})
+    render("acerca/", "about.html", "Metodología y evidencia", "about", search={"t": "Metodología y evidencia", "k": "Página", "x": "privacidad noindex evidencia metodología"})
+
+    render("sobre-mi/", "author.html", "Sobre mí", "author", author=load_json("author.json"), search={"t": "Sobre mí: Jordi Gómez García", "k": "Página", "x": "autor Jordi Gómez García consultor SEO GEO contacto experiencia"})
+    render("mi-aprendizaje/", "dashboard.html", "Mi aprendizaje", "dashboard")
+    render("cuenta/", "account.html", "Cuenta y ajustes", "account")
+    render("privacidad/", "privacy.html", "Privacidad", "privacy", search={"t": "Privacidad", "k": "Página", "x": "privacidad datos personales cuenta borrar exportar cookies"})
+
+    # --- catálogo compacto del curso (lo usa el seguimiento del progreso)
+    course = {
+        "blocks": [{"n": b["num"], "t": b["title"], "u": b["url"]} for b in s.blocks],
+        "modules": [{"n": m["id"], "b": m["block"]["num"], "t": m["title"], "u": m["url"], "min": m["minutes"], "e": m["exam"]["id"] if m["exam"] else None} for m in s.modules],
+        "lessons": [{"id": l["id"], "c": l["code"], "t": l["title"], "u": l["url"], "m": l["module"]["id"], "min": l["minutes"]} for l in s.lessons if l["available"]],
+        "exams": [{"id": e["id"], "t": e["title"], "u": e["url"]} for e in s.exams.values()],
+        "terms": {g["id"]: g["term"] for g in s.glossary.values()},
+        "sources": {x["id"]: x["title"] for x in s.sources.values()},
+        "project": s.project,
+    }
+    js = DIST / "assets" / "js"
+    (js / "course.js").write_text("window.GEO_CURSO=" + json.dumps(course, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+
+    # --- API de cuentas (PHP): se publica junto a la web; sus credenciales nunca pasan por aquí
+    shutil.copytree(ROOT / "server" / "api", DIST / "api")
 
     # --- índice de búsqueda (JS, para que funcione también abriendo los archivos en local)
     for p in s.pages:
@@ -549,8 +607,7 @@ def main() -> int:
     (DIST / "robots.txt").write_text(robots, encoding="utf-8")
     if not s.site.get("noindex"):
         ht = DIST / ".htaccess"
-        if ht.exists():
-            ht.unlink()
+        ht.write_text(re.sub(r"  # noindex:.*\n.*X-Robots-Tag.*\n", "", ht.read_text(encoding="utf-8")), encoding="utf-8")
 
     for w in WARNINGS:
         print("AVISO:", w)

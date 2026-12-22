@@ -1,83 +1,60 @@
 {% extends "base.html" %}
+{% import "_macros.html" as u with context %}
 {% block main %}
-<div class="page-wrap home">
+<div class="page-wrap ancho home">
   <section class="hero" aria-labelledby="hero-title">
-    <p class="eyebrow">Formación profesional · unas {{ (S.total_minutes / 60)|round|int }} horas · Acceso abierto</p>
-    <h1 id="hero-title">GEO Academy</h1>
-    <p class="hero-sub">{{ site.subtitle }}</p>
-    <p class="lead">Una formación técnica y rigurosa para profesionales SEO que necesitan entender cómo los motores generativos (ChatGPT, Google AI Overviews y AI Mode, Gemini, Claude, Perplexity, Copilot) recuperan información, seleccionan fuentes y construyen respuestas, y cómo convertir ese conocimiento en metodologías aplicables a clientes reales.</p>
+    <h1 id="hero-title">Aprende cómo los motores generativos eligen qué citar</h1>
+    <p class="lead">Formación técnica de unas {{ (S.total_minutes / 60)|round|int }} horas para profesionales SEO. Estudia cómo ChatGPT, Google AI Overviews, Gemini, Claude, Perplexity y Copilot recuperan información y construyen respuestas, y aprende a auditar, optimizar y medir proyectos reales.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="{{ root }}{{ S.modules[0].url }}">Empezar por el Módulo 1 {{ icon('arrow-right')|safe }}</a>
-      <a class="btn btn-secondary" href="{{ root }}programa/">Ver el programa completo</a>
+      <a class="btn btn-primary" data-continuar href="{{ root }}{{ S.modules[0].lessons[0].url }}">Empezar por la lección 1.1</a>
+      <a class="btn btn-secondary" href="{{ root }}programa/">Ver el programa</a>
     </div>
-    <ul class="stat-row" aria-label="La formación en cifras">
-      <li><strong>≈ {{ (S.total_minutes / 60)|round|int }} h</strong><span>de teoría, práctica y evaluación</span></li>
-      <li><strong>5</strong><span>bloques</span></li>
-      <li><strong>{{ S.modules|length }}</strong><span>módulos</span></li>
-      <li><strong>{{ S.lessons|length }}</strong><span>lecciones</span></li>
+    <p class="small muted solo-invitado">Todo el contenido es abierto. <a href="{{ root }}cuenta/#crear">Crea una cuenta</a> si quieres guardar tu progreso y seguir en otro dispositivo.</p>
+  </section>
+
+  <section aria-labelledby="h-mapa">
+    <div class="cab-seccion"><h2 id="h-mapa">El curso, lección a lección</h2>
+    <p class="muted">{{ S.modules|length }} módulos y {{ S.lessons|length }} lecciones. Cada tramo es una lección; cuanto más largo, más tiempo de estudio.</p></div>
+    {{ u.mapa(S.blocks, S.modules) }}
+    <p class="mapa-leyenda solo-sesion"><span class="ll-hecho">Completada</span><span class="ll-aqui">Última lección visitada</span><span class="ll-no">Pendiente</span></p>
+  </section>
+
+  <section aria-labelledby="h-sabras">
+    <h2 id="h-sabras">Qué sabrás hacer</h2>
+    <dl class="competencias">
+      <div><dt>Explicar la tecnología</dt><dd>Cómo funcionan los LLM, la recuperación de información (BM25, dense retrieval, RAG) y la citación de fuentes.</dd></div>
+      <div><dt>Optimizar técnicamente</dt><dd>Acceso de crawlers de búsqueda y de IA, renderizado, controles de snippet, logs y llms.txt en su justa medida.</dd></div>
+      <div><dt>Trabajar entidades</dt><dd>Mapas de entidades, Knowledge Graphs y grafos de datos estructurados JSON-LD.</dd></div>
+      <div><dt>Investigar prompts</dt><dd>Universos de consultas conversacionales priorizados por valor comercial.</dd></div>
+      <div><dt>Crear contenido citable</dt><dd>Contenidos recuperables y presencia editorial legítima en fuentes externas.</dd></div>
+      <div><dt>Adaptarlo a cada sector</dt><dd>Negocio local, comercio electrónico y empresas B2B e industriales.</dd></div>
+      <div><dt>Medir y experimentar</dt><dd>Métricas GEO con muestreo adecuado, GA4, Search Console y diseño de experimentos.</dd></div>
+      <div><dt>Vender el servicio</dt><dd>Auditorías GEO, roadmaps, propuestas comerciales e informes.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="h-practica">
+    <h2 id="h-practica">Con qué vas a practicar</h2>
+    <ul class="indice">
+      <li><a href="{{ root }}simuladores/">Simuladores</a><span>{{ S.sims|length }} modelos educativos que funcionan en tu navegador: BM25, RAG, similitud semántica, robots.txt, métricas GEO.</span></li>
+      <li><a href="{{ root }}evaluaciones/">Evaluaciones</a><span>{{ S.exams|length }} exámenes y preguntas en cada lección, con el motivo de cada respuesta. Puedes repetirlas sin límite.</span></li>
+      <li><a href="{{ root }}proyecto-final/">Proyecto final</a><span>La metodología completa aplicada a una empresa real, con {{ S.project|length }} entregables y una rúbrica.</span></li>
+      <li><a href="{{ root }}plantillas/">Plantillas</a><span>Auditoría, investigación de prompts, medición, roadmap y propuestas, en formatos abiertos.</span></li>
+      <li><a href="{{ root }}biblioteca/">Biblioteca</a><span>{{ S.sources|length }} fuentes con lo que respaldan, sus limitaciones y su fecha de consulta.</span></li>
+      <li><a href="{{ root }}glosario/">Glosario</a><span>{{ S.glossary|length }} términos con definición sencilla, explicación técnica y ejemplo.</span></li>
     </ul>
-    <p class="muted small">{% if S.avail_count < S.lessons|length %}Estado actual: {{ S.avail_count }} de {{ S.lessons|length }} lecciones publicadas. El resto se activan a medida que se completan y revisan; las lecciones en preparación aparecen marcadas.{% else %}Programa completo: las {{ S.lessons|length }} lecciones, los exámenes, los simuladores y el proyecto final están publicados.{% endif %}</p>
   </section>
 
-  <section aria-labelledby="h-para-quien">
-    <h2 id="h-para-quien">A quién va dirigida</h2>
-    <div class="two-col">
-      <div>
-        <p>A profesionales de agencias y consultores con experiencia previa en SEO que ya trabajan con Google Search Console, GA4, Tag Manager, Looker Studio, Ahrefs, Semrush, Screaming Frog, WordPress y plataformas de comercio electrónico, datos estructurados, APIs y automatización.</p>
-        <p>No es una introducción al marketing digital: parte de ese nivel y profundiza en recuperación de información, modelos de lenguaje, entidades, medición y experimentación.</p>
-      </div>
-      <aside class="callout callout-evidencia"><p class="callout-label">{{ icon('microscope')|safe }}<span>Compromiso de rigor</span></p>
-        <p>Cada afirmación relevante se clasifica con un nivel de evidencia: <span class="evidence-badge ev-A">A</span> confirmado oficialmente, <span class="evidence-badge ev-B">B</span> respaldado empíricamente, <span class="evidence-badge ev-C">C</span> hipótesis razonable, <span class="evidence-badge ev-D">D</span> especulación. Ninguna técnica garantiza aparecer en un motor generativo, y aquí no se afirma lo contrario.</p>
-      </aside>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-objetivos">
-    <h2 id="h-objetivos">Competencias que adquirirás</h2>
-    <ul class="competency-grid">
-      <li><strong>Fundamentos técnicos</strong><span>Cómo funcionan los LLM, la recuperación de información (BM25, dense retrieval, RAG) y la citación de fuentes.</span></li>
-      <li><strong>Optimización técnica</strong><span>Acceso de crawlers de búsqueda y de IA, renderizado, controles de snippet, logs y llms.txt en su justa medida.</span></li>
-      <li><strong>Semántica y entidades</strong><span>Mapas de entidades, Knowledge Graphs y grafos de datos estructurados JSON-LD.</span></li>
-      <li><strong>Investigación de prompts</strong><span>Universos de consultas conversacionales priorizados por valor comercial.</span></li>
-      <li><strong>Contenidos y autoridad</strong><span>Contenidos recuperables y citables, y presencia editorial legítima en fuentes externas.</span></li>
-      <li><strong>Aplicación sectorial</strong><span>Negocio local, comercio electrónico y empresas B2B e industriales.</span></li>
-      <li><strong>Medición y experimentación</strong><span>Métricas GEO con muestreo adecuado, GA4, Search Console y diseño de experimentos.</span></li>
-      <li><strong>Servicio profesional</strong><span>Auditorías GEO, roadmaps, propuestas comerciales y reporting.</span></li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="h-itinerario">
-    <h2 id="h-itinerario">Itinerario formativo</h2>
-    <ol class="itinerary">
-      {% for b in S.blocks %}
-      <li>
-        <a class="it-block" href="{{ root }}{{ b.url }}"><span class="it-num">{{ b.num }}</span><span class="it-body"><strong>{{ b.title }}</strong><span>{{ hours(b.minutes) }} h · Módulos {{ b.modules[0].id }}–{{ b.modules[-1].id }}</span></span></a>
-        <ul class="it-modules">{% for m in b.modules %}<li><a href="{{ root }}{{ m.url }}">M{{ m.id }}. {{ m.title }}</a></li>{% endfor %}</ul>
-      </li>
-      {% endfor %}
-    </ol>
-  </section>
-
-  <section aria-labelledby="h-recursos">
-    <h2 id="h-recursos">Recursos de la formación</h2>
-    <div class="card-grid">
-      <a class="card card-link" href="{{ root }}simuladores/">{{ icon('flask-conical', 'icon card-icon')|safe }}<span class="card-title">Simuladores</span><span class="card-text">BM25, RAG, tokenización, similitud semántica, robots.txt, métricas GEO y más. Funcionan en tu navegador.</span></a>
-      <a class="card card-link" href="{{ root }}evaluaciones/">{{ icon('clipboard-check', 'icon card-icon')|safe }}<span class="card-title">Evaluaciones</span><span class="card-text">Preguntas con explicación razonada de cada respuesta. Repetibles y sin registro.</span></a>
-      <a class="card card-link" href="{{ root }}glosario/">{{ icon('book-a', 'icon card-icon')|safe }}<span class="card-title">Glosario</span><span class="card-text">Definición sencilla, explicación técnica, ejemplo y aplicación profesional de cada término.</span></a>
-      <a class="card card-link" href="{{ root }}biblioteca/">{{ icon('library', 'icon card-icon')|safe }}<span class="card-title">Biblioteca</span><span class="card-text">Documentación oficial e investigaciones verificadas, con nivel de evidencia y limitaciones.</span></a>
-      <a class="card card-link" href="{{ root }}plantillas/">{{ icon('file-down', 'icon card-icon')|safe }}<span class="card-title">Plantillas</span><span class="card-text">Auditoría, prompt research, análisis competitivo, medición, roadmap y propuestas.</span></a>
-      <a class="card card-link" href="{{ root }}proyecto-final/">{{ icon('target', 'icon card-icon')|safe }}<span class="card-title">Proyecto final</span><span class="card-text">Aplica la metodología completa a una empresa real con rúbrica y solución orientativa.</span></a>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-como">
-    <h2 id="h-como">Cómo funciona</h2>
-    <ul class="plain-list">
-      <li>Acceso libre a todos los contenidos, sin registro ni contraseña.</li>
-      <li>No se guarda ningún dato: ni progreso, ni respuestas, ni resultados. Puedes repetir cualquier evaluación cuantas veces quieras.</li>
-      <li>Los simuladores son modelos educativos que funcionan en tu navegador; se indica en cada uno qué simplifican.</li>
-      <li>La herramienta «Profundizar con IA» solo prepara un prompt para que lo copies en el asistente que prefieras; la plataforma no se conecta a ningún servicio.</li>
-    </ul>
+  <section class="rigor" aria-labelledby="h-rigor">
+    <h2 id="h-rigor">Qué está demostrado y qué no</h2>
+    <p>En GEO abundan las afirmaciones comerciales sin pruebas. Aquí cada afirmación relevante lleva su nivel de evidencia y su fuente, y ninguna técnica se presenta como garantía de aparecer en un motor generativo.</p>
+    <dl class="niveles">
+      <div><dt><span class="evidence-badge ev-A">A</span></dt><dd>Confirmado oficialmente</dd></div>
+      <div><dt><span class="evidence-badge ev-B">B</span></dt><dd>Respaldado por evidencia empírica</dd></div>
+      <div><dt><span class="evidence-badge ev-C">C</span></dt><dd>Hipótesis razonable, pendiente de validar</dd></div>
+      <div><dt><span class="evidence-badge ev-D">D</span></dt><dd>Especulación o evidencia insuficiente</dd></div>
+    </dl>
+    <p>Si ya trabajas en SEO, puedes empezar por la <a href="{{ root }}{{ S.initial_exam.url }}">evaluación inicial</a>: dura {{ S.initial_exam.minutes }} minutos y te dice qué módulos necesitas más. <a href="{{ root }}sobre-mi/">Quién ha creado este curso</a>.</p>
   </section>
 </div>
 {% endblock %}

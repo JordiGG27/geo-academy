@@ -1,5 +1,18 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-22: versión 2.0.0 (cuentas, progreso y rediseño)
+
+Entorno local: PHP con servidor integrado, MariaDB, Chromium con Playwright y axe-core.
+
+- `python3 src/build.py --strict`: 0 avisos, 158 lecciones, 677 entradas de búsqueda.
+- `python3 tests/check_links.py`: 257 páginas y 75.495 enlaces internos correctos.
+- `sh tests/run_all.sh` (todas las páginas): **1.933 de 1.933**. Incluye axe en claro y oscuro, 360 px, claves de respuesta de todos los bancos, simuladores y consola. Después de esta ejecución cambiaron las anclas de la página de cuenta, el número de versión y la ruta de `geo-config.php`; se repitieron el build, los enlaces y las pruebas de cuentas.
+- `sh tests/cuentas.sh`: API **67 de 67** y cuentas en el navegador **80 de 80**. Cubre registro, entrada, salida, recuperación con código, cambio de contraseña, sincronización entre dos dispositivos, trabajo sin conexión, aislamiento entre dos cuentas, notas e historial, uso sin cuenta, descarga y eliminación de datos, límites de uso y rechazo de otros orígenes.
+- `node tests/sim_tests.cjs`: 46 de 46.
+- Contenido comparado con la 1.1.0: 158 lecciones sin diferencias en cuerpo, preguntas ni términos; 25 exámenes, 187 términos, 237 fuentes, 17 plantillas y descargas iguales.
+- **Publicación:** pendiente. No se ha probado todavía en el servidor de Hostinger ni el envío real del correo de recuperación.
+- No probado: Safari, Firefox, dispositivos móviles reales ni lectores de pantalla.
+
 ## 2026-12-22: versión 1.1.0 (auditoría independiente)
 
 - `python3 src/build.py --strict`: 0 avisos, 158 lecciones.

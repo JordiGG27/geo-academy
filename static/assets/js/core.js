@@ -1,24 +1,28 @@
-/* GEO Academy — funciones comunes.
-   No usa cookies, localStorage ni sessionStorage, y no realiza peticiones de red
-   (salvo cargar archivos del propio sitio). */
+/* GEO Academy: funciones comunes (tema, menú, modo lectura, copiar, índice lateral y buscador).
+   No hace peticiones de red salvo cargar archivos del propio sitio. */
 (function () {
   "use strict";
   var doc = document.documentElement;
   var root = document.body.getAttribute("data-root") || "";
 
-  /* ---------- tema claro / oscuro (claro por defecto; la elección no se guarda) */
-  var themeBtn = document.querySelector(".theme-toggle");
-  function setTheme(t) {
-    doc.setAttribute("data-theme", t);
-    if (themeBtn) {
-      themeBtn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
-      themeBtn.setAttribute("aria-label", t === "dark" ? "Activar modo claro" : "Activar modo oscuro");
-    }
-    document.dispatchEvent(new CustomEvent("geo:theme", { detail: t }));
+  /* ---------- tema claro / oscuro y modo lectura (las preferencias las gestiona boot.js) */
+  var themeBtn = document.querySelector(".theme-toggle"), focoBtn = document.querySelector(".foco-toggle");
+  function pintarAjustes() {
+    var o = doc.getAttribute("data-theme") === "dark", f = doc.hasAttribute("data-foco");
+    if (themeBtn) { themeBtn.setAttribute("aria-pressed", o ? "true" : "false"); themeBtn.setAttribute("aria-label", o ? "Activar modo claro" : "Activar modo oscuro"); themeBtn.title = o ? "Modo claro" : "Modo oscuro"; }
+    if (focoBtn) { focoBtn.setAttribute("aria-pressed", f ? "true" : "false"); focoBtn.setAttribute("aria-label", f ? "Salir del modo lectura" : "Activar modo lectura"); focoBtn.title = f ? "Salir del modo lectura" : "Modo lectura: oculta el menú y el índice"; }
   }
-  if (themeBtn) themeBtn.addEventListener("click", function () {
-    setTheme(doc.getAttribute("data-theme") === "dark" ? "light" : "dark");
-  });
+  if (themeBtn) themeBtn.addEventListener("click", function () { window.GEO.ajustar("tema", doc.getAttribute("data-theme") === "dark" ? "claro" : "oscuro"); });
+  if (focoBtn) focoBtn.addEventListener("click", function () { window.GEO.ajustar("foco", !doc.hasAttribute("data-foco")); });
+  document.addEventListener("geo:ajustes", pintarAjustes);
+  pintarAjustes();
+
+  /* ---------- menú de cuenta: se cierra con Escape o al pulsar fuera */
+  var cuenta = document.querySelector("details.cuenta");
+  if (cuenta) {
+    document.addEventListener("click", function (e) { if (cuenta.open && !cuenta.contains(e.target)) cuenta.open = false; });
+    cuenta.addEventListener("keydown", function (e) { if (e.key === "Escape" && cuenta.open) { cuenta.open = false; cuenta.querySelector("summary").focus(); } });
+  }
 
   /* ---------- menú lateral en móvil */
   var navBtn = document.querySelector(".nav-toggle");
@@ -31,8 +35,11 @@
     }
     if (backdrop) backdrop.hidden = !open;
   }
-  if (navBtn) navBtn.addEventListener("click", function () { setNav(!document.body.classList.contains("nav-open")); });
-  if (backdrop) backdrop.addEventListener("click", function () { setNav(false); });
+  function cerrarNav() { setNav(false); if (navBtn) navBtn.focus(); }
+  var navClose = document.querySelector(".nav-close");
+  if (navBtn) navBtn.addEventListener("click", function () { setNav(true); if (navClose) navClose.focus(); });
+  if (navClose) navClose.addEventListener("click", cerrarNav);
+  if (backdrop) backdrop.addEventListener("click", cerrarNav);
 
   // desplazar el menú hasta la página actual
   var cur = document.querySelector(".sidebar .is-current");
@@ -63,7 +70,6 @@
       document.body.removeChild(ta); done(ok);
     }
   }
-  window.GEO = window.GEO || {};
   window.GEO.copyText = copyText;
   window.GEO.root = root;
   document.addEventListener("click", function (e) {
@@ -109,7 +115,7 @@
     if (loading) return;
     loading = true;
     var s = document.createElement("script");
-    s.src = root + "assets/js/search-index.js";
+    s.src = root + "assets/js/search-index.js?v=" + document.body.getAttribute("data-v");
     s.onload = function () {
       window.GEO_SEARCH_INDEX.forEach(function (p) { p._t = norm(p.t); p._x = norm(p.x); p._k = norm(p.k); });
       cb();
@@ -211,9 +217,9 @@
   document.addEventListener("keydown", function (e) {
     var tag = (e.target.tagName || "").toLowerCase();
     var typing = tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable;
-    if (!typing && (e.key === "/" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"))) {
+    if (!typing && ((e.key === "/" && window.GEO.ajustes.atajos !== false) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"))) {
       if (dialog && dialog.hidden) { e.preventDefault(); openSearch(); }
     }
-    if (e.key === "Escape" && document.body.classList.contains("nav-open")) setNav(false);
+    if (e.key === "Escape" && document.body.classList.contains("nav-open")) cerrarNav();
   });
 })();

@@ -1,21 +1,23 @@
 {% extends "base.html" %}
+{% import "_macros.html" as u with context %}
 {% block main %}
 <div class="page-wrap">
-  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li><a href="{{ root }}programa/">Programa</a></li><li aria-current="page">Bloque {{ block.num }}</li></ol></nav>
-  <p class="eyebrow">Bloque {{ block.num }} de 5</p>
-  <h1>{{ block.title }}</h1>
-  <ul class="meta-chips"><li>{{ icon('clock')|safe }}<span><strong>{{ hours(block.minutes) }} h</strong> · {{ block.modules|length }} módulos</span></li></ul>
-  <div class="card-grid">
+  {{ u.migas([('Programa', 'programa/'), ('Bloque ' ~ block.num, '')]) }}
+  <h1>Bloque {{ block.num }}. {{ block.title }}</h1>
+  <ul class="meta-chips"><li>{{ icon('clock')|safe }}<span>{{ hours(block.minutes) }} h</span></li><li>{{ icon('layers')|safe }}<span>{{ block.modules|length }} módulos</span></li></ul>
+  <ol class="modulos">
     {% for m in block.modules %}
-    <a class="card card-link" href="{{ root }}{{ m.url }}">
-      <span class="card-kicker">Módulo {{ m.id }}</span>
-      <span class="card-title">{{ m.title }}</span>
-      <span class="card-text">{{ m.goal }}</span>
-      <span class="card-meta">{{ hours(m.minutes) }} h · {{ m.lessons|length }} lecciones · {{ m.available_count }} disponibles</span>
-    </a>
+    <li>
+      <span class="modulos-num" aria-hidden="true">{{ m.id }}</span>
+      <div><h2><a href="{{ root }}{{ m.url }}">{{ m.title }}</a></h2>
+      <p>{{ m.goal }}</p>
+      <p class="lc-meta"><span>{{ hours(m.minutes) }} h</span><span>{{ m.lessons|length }} lecciones</span></p>
+      <p class="barra" data-barra="{{ u.ids(m.lessons) }}" hidden><progress value="0" max="{{ m.lessons|length }}" aria-label="Progreso del módulo {{ m.id }}"></progress><span></span></p></div>
+    </li>
     {% endfor %}
-  </div>
+  </ol>
   <h2>Evaluación acumulativa</h2>
-  {% if block.num < 5 %}<p>Al terminar el bloque, una evaluación de 30 minutos integra los módulos con casos profesionales. {% if block.exam %}<a href="{{ root }}{{ block.exam.url }}">Hacer la evaluación acumulativa del Bloque {{ block.num }}</a> ({{ block.exam.n }} preguntas).{% else %}<span class="tag tag-muted">en preparación</span>{% endif %}</p>{% else %}<p>Este bloque culmina con el examen final y el proyecto final.</p>{% endif %}
+  {% if block.exam %}<p>Al terminar el bloque, una evaluación de {{ block.exam.minutes }} minutos y {{ block.exam.n }} preguntas integra sus módulos con casos profesionales.</p>
+  <p class="eval-linea"><a class="btn btn-primary" href="{{ root }}{{ block.exam.url }}">Hacer la evaluación del bloque {{ block.num }}</a><span class="solo-sesion">Mejor nota: <strong data-e="{{ block.exam.id }}" data-def="sin hacer">sin hacer</strong></span></p>{% else %}<p>Este bloque culmina con el <a href="{{ root }}{{ S.final_exam.url }}">examen final</a> y el <a href="{{ root }}proyecto-final/">proyecto final</a>.</p>{% endif %}
 </div>
 {% endblock %}

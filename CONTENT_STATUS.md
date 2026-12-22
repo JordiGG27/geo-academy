@@ -2,6 +2,7 @@
 
 > Planificación de módulos y lecciones de GEO Academy y seguimiento de su desarrollo.
 > **Última actualización:** 2026-12-22
+> **Versión 2.0.0:** el contenido no cambia respecto a la 1.1.0; se añaden «Sobre mí», «Privacidad» y los identificadores estables de `data/ids.json`.
 > **Resumen:** 20 módulos y 158 lecciones. **158 lecciones completas (v1.1.0): los 20 módulos enteros, con examen en los módulos 1 a 19 y rúbrica del proyecto final en el 20.** Evaluaciones globales publicadas: inicial (12 preguntas), acumulativas de los Bloques 1 a 4 (16 preguntas cada una) y examen final (42 preguntas, 2 h). La 3.2 (piloto) sigue pendiente de revisión de Jordi. Las fichas de plataformas del M04 y las lecciones 5.9, 5.11 y 16.2 tienen caducidad alta (revisión trimestral). Las tablas de este archivo se regeneran con `regen.sh`.
 
 ## Leyenda de estados
