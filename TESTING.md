@@ -10,7 +10,10 @@ Entorno local: PHP con servidor integrado, MariaDB, Chromium con Playwright y ax
 - `sh tests/cuentas.sh`: API **67 de 67** y cuentas en el navegador **80 de 80**. Cubre registro, entrada, salida, recuperación con código, cambio de contraseña, sincronización entre dos dispositivos, trabajo sin conexión, aislamiento entre dos cuentas, notas e historial, uso sin cuenta, descarga y eliminación de datos, límites de uso y rechazo de otros orígenes.
 - `node tests/sim_tests.cjs`: 46 de 46.
 - Contenido comparado con la 1.1.0: 158 lecciones sin diferencias en cuerpo, preguntas ni términos; 25 exámenes, 187 términos, 237 fuentes, 17 plantillas y descargas iguales.
-- **Publicación:** pendiente. No se ha probado todavía en el servidor de Hostinger ni el envío real del correo de recuperación.
+- **Publicación en https://geo.jordigomez.es:** los 342 archivos estáticos servidos coinciden byte a byte con `dist/`; `geo-config.php` no es accesible desde internet; cabeceras de seguridad y `noindex` presentes; la API responde `no-store`.
+- **Cuentas en la web publicada:** en el navegador se comprobaron registro, persistencia al recargar, nota de examen, marcador, segundo dispositivo, sincronización de vuelta, aislamiento de lectura y escritura entre dos cuentas, rechazo de otros orígenes, cierre y nueva entrada, y ausencia de peticiones externas. Por HTTP, 10 de 10: cookie segura, contraseña errónea, cierre de una sola sesión y eliminación de la cuenta.
+- La red de Hostinger muestra a los navegadores automatizados una comprobación previa (403 y cookie `hcdn`) que hizo fallar tres comprobaciones del guion de navegador (primera carga, recuento de cookies y consola); no son errores de la aplicación. No se ha intentado evitar esa comprobación.
+- Sin probar en la web publicada: la recepción real del correo de recuperación.
 - No probado: Safari, Firefox, dispositivos móviles reales ni lectores de pantalla.
 
 ## 2026-12-22: versión 1.1.0 (auditoría independiente)

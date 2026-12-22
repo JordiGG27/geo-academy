@@ -28,7 +28,7 @@ Mientras `data/site.json` tenga `"noindex": true`:
 **Para permitir la indexación:** cambia `"noindex": true` por `"noindex": false` en `data/site.json`, ejecuta `python3 src/build.py` y vuelve a publicar `dist/`. El build quita la meta etiqueta y la cabecera `noindex` de `.htaccess`.
 
 ## Privacidad
-El curso se puede seguir sin cuenta y sin que se guarde nada en el servidor. Con cuenta se guardan correo, nombre opcional, hash de la contraseña y progreso, en el alojamiento de Jordi. Una sola cookie, la de sesión. Sin analítica, publicidad ni recursos de otros dominios (la política de seguridad de contenido lo impide). El detalle para los alumnos está en la página `privacidad/`.
+El curso se puede seguir sin cuenta y sin que se guarde nada en el servidor. Con cuenta se guardan correo, nombre opcional, hash de la contraseña y progreso, en el alojamiento de Jordi. Una sola cookie propia, la de sesión; la red de Hostinger puede añadir la suya, `hcdn`, al comprobar que la visita no es automática. Sin analítica, publicidad ni recursos de otros dominios (la política de seguridad de contenido lo impide). El detalle para los alumnos está en la página `privacidad/`.
 
 ## Desarrollo
 Requisitos solo en el equipo de desarrollo: Python 3.10+ y `pip install -r requirements-dev.txt`.

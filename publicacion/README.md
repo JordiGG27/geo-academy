@@ -28,7 +28,7 @@ bloques/, programa/, glosario/, biblioteca/, plantillas/, proyecto-final/, acerc
 README.md         este archivo
 ```
 
-Ningún archivo carga recursos de otros dominios. No hay analítica ni publicidad. La única cookie es la de sesión.
+Ningún archivo carga recursos de otros dominios. No hay analítica ni publicidad. La única cookie propia es la de sesión; la red de Hostinger puede añadir `hcdn`, técnica y de sesión, cuando comprueba que la visita no es automática.
 
 ## 1. Crear el subdominio geo.jordigomez.es
 

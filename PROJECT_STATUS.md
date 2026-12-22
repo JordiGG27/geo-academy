@@ -11,7 +11,7 @@
 | Cliente, copia local, cola sin conexión y sincronización | Hechos y probados |
 | «Mi aprendizaje», «Cuenta y ajustes», «Sobre mí», «Privacidad» | Hechas y probadas |
 | Sistema de diseño y rediseño de todas las plantillas | Hechos y probados |
-| Publicación en geo.jordigomez.es | Ver la entrada 2.0.0 de `TESTING.md` |
+| Publicación en geo.jordigomez.es | Publicada y probada el 2026-12-22 (detalle en `TESTING.md`) |
 | Acceso con Google | No incluido: necesita que Jordi cree una credencial en Google Cloud |
 
 **Versión 1.1.0: contenido completo y auditado** (informe en `AUDITORIA.md`). Las 13 fases de desarrollo están hechas y probadas. Los 20 módulos (158 lecciones, ≈ 119 h) están publicados con sus evaluaciones, simuladores, plantillas y proyecto final. El paquete `geo-academy.zip` se genera con `src/devtools/package.sh` (contenido de `dist/` más `publicacion/README.md` en la raíz).
