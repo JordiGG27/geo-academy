@@ -1,46 +1,187 @@
-{"id": "l2-8", "title": "Evaluación de la lección 2.8", "questions": [
-{"id": "q1", "type": "single", "label": "Concepto", "prompt": "¿Qué es el conocimiento paramétrico?", "options": [
- {"id": "a", "text": "Lo que el modelo almacena en sus parámetros tras el entrenamiento.", "correct": true, "why": "Memoria paramétrica en Lewis et al."},
- {"id": "b", "text": "Los parámetros de temperatura y top-p.", "correct": false, "why": "Son parámetros de decodificación, no conocimiento."},
- {"id": "c", "text": "Las páginas que el producto recupera al buscar.", "correct": false, "why": "Eso es conocimiento recuperado (no paramétrico)."},
- {"id": "d", "text": "Los datos estructurados de una web.", "correct": false, "why": "No guarda relación directa."}],
- "explanation": "Se opone a la memoria no paramétrica (índice recuperable).", "concepts": ["conocimiento-parametrico"], "lessons": ["2.8"]},
-{"id": "q2", "type": "single", "label": "Interpretación de datos", "kind": "data", "prompt": "¿Qué concluyeron Mallen et al. (2023) sobre la popularidad de las entidades?", "options": [
- {"id": "a", "text": "Los modelos fallan más con entidades poco populares, escalar apenas lo corrige y la recuperación ayuda sobre todo en ellas.", "correct": true, "why": "Resultado principal con PopQA."},
- {"id": "b", "text": "La popularidad no influye en la exactitud.", "correct": false, "why": "Influye mucho."},
- {"id": "c", "text": "La recuperación empeora siempre las respuestas sobre entidades populares.", "correct": false, "why": "Con entidades populares los modelos sin ayuda eran competitivos, pero no se afirma que la recuperación empeore siempre."},
- {"id": "d", "text": "Basta con usar un modelo más grande para conocer cualquier empresa.", "correct": false, "why": "Escalar apenas mejora la cola larga."}],
- "explanation": "Para pymes, las respuestas con búsqueda son la vía principal.", "concepts": ["conocimiento-parametrico", "rag"], "lessons": ["2.8"]},
-{"id": "q3", "type": "multiple", "label": "Respuesta múltiple", "prompt": "Según Kalai et al. (2025), ¿qué contribuye a las alucinaciones? Marca todas las correctas.", "options": [
- {"id": "a", "text": "La presión estadística del preentrenamiento cuando no se pueden distinguir enunciados verdaderos de falsos.", "correct": true, "why": "Errores de clasificación binaria."},
- {"id": "b", "text": "Evaluaciones que puntúan acierto o error sin premiar el «no lo sé».", "correct": true, "why": "Premian adivinar."},
- {"id": "c", "text": "Que las webs no tengan llms.txt.", "correct": false, "why": "No forma parte de su explicación."},
- {"id": "d", "text": "La temperatura siempre igual a 0.", "correct": false, "why": "No es su explicación."}],
- "explanation": "Proponen cambiar cómo se puntúan las evaluaciones.", "concepts": ["alucinacion"], "lessons": ["2.8"]},
-{"id": "q4", "type": "truefalse", "label": "Verdadero o falso", "prompt": "«Si una respuesta cita una página, todas las afirmaciones de esa respuesta proceden de la página citada.»", "options": [
- {"id": "v", "text": "Verdadero", "correct": false, "why": "Puede mezclar fuentes, memoria o leer mal."},
- {"id": "f", "text": "Falso", "correct": true, "why": "La cita no garantiza que cada frase esté respaldada."}],
- "explanation": "Verifica afirmación por afirmación.", "concepts": ["grounding", "citacion"], "lessons": ["2.8"]},
-{"id": "q5", "type": "match", "label": "Asociación de conceptos", "prompt": "Asocia cada síntoma con su causa más probable.", "pairs": [
- {"left": "Usa el nombre comercial antiguo sin búsqueda", "right": "Fecha de corte"},
- {"left": "Atribuye a una pyme un servicio verosímil que no ofrece", "right": "Cola larga y tendencia a adivinar"},
- {"left": "Mezcla datos con una empresa homónima", "right": "Confusión de entidades"},
- {"left": "Cita un directorio con la dirección antigua", "right": "Fuente de terceros errónea"}],
- "explanation": "Cada causa tiene una acción distinta.", "concepts": ["alucinacion", "fecha-corte"], "lessons": ["2.8"]},
-{"id": "q6", "type": "order", "label": "Ordenación de procesos", "prompt": "Ordena el protocolo de diagnóstico de un error de marca.", "items": ["Reproducir la pregunta varias veces", "Probar sin búsqueda y con búsqueda", "Revisar las fuentes citadas", "Buscar el dato erróneo en la web", "Corregir lo corregible", "Volver a medir con el mismo protocolo"],
- "explanation": "Primero se confirma y se localiza el origen; después se actúa y se mide.", "concepts": ["alucinacion"], "lessons": ["2.8"]},
-{"id": "q7", "type": "single", "label": "Caso práctico", "kind": "case", "prompt": "Un hotel rural pequeño aparece con servicios inventados en respuestas sin búsqueda, pero bien descrito cuando el asistente busca. ¿Qué priorizas?", "options": [
- {"id": "a", "text": "Que las páginas recuperables (web y perfiles de terceros) sean claras, completas y coherentes; explicar que la memoria del modelo no se corrige a corto plazo.", "correct": true, "why": "Actúa donde hay influencia y gestiona expectativas."},
- {"id": "b", "text": "Publicar cien artículos repitiendo los servicios reales.", "correct": false, "why": "No cambia el modelo actual y añade ruido."},
- {"id": "c", "text": "Pedir al proveedor que reentrene el modelo.", "correct": false, "why": "No es un mecanismo disponible."},
- {"id": "d", "text": "Bloquear los rastreadores de búsqueda.", "correct": false, "why": "Empeoraría las respuestas con búsqueda, que son las correctas."}],
- "explanation": "La recuperación es la vía práctica para la cola larga.", "concepts": ["conocimiento-parametrico", "grounding"], "lessons": ["2.8"]},
-{"id": "q8", "type": "single", "label": "Identificación de errores", "kind": "error", "prompt": "El verificador por palabras de la lección marca «Ofrece» como no encontrada. ¿Qué enseña esto?", "options": [
- {"id": "a", "text": "Que las comprobaciones automáticas por palabras dan falsos positivos y negativos; la revisión humana es imprescindible.", "correct": true, "why": "El problema real era «90»."},
- {"id": "b", "text": "Que la fuente debería incluir la palabra «Ofrece».", "correct": false, "why": "Sería adaptar el texto a una herramienta ingenua."},
- {"id": "c", "text": "Que la afirmación es correcta.", "correct": false, "why": "No lo es: EI2 90 no está en la fuente."},
- {"id": "d", "text": "Que el código tiene un error de sintaxis.", "correct": false, "why": "Funciona; su limitación es de método."}],
- "explanation": "Usa la automatización para priorizar, no para decidir.", "concepts": ["grounding"], "lessons": ["2.8"]},
-{"id": "q9", "type": "open", "label": "Pregunta abierta", "prompt": "Un cliente pregunta por qué el asistente describe perfectamente a su competidor multinacional y se inventa datos de su empresa. Responde en 6 a 10 líneas citando la evidencia.", "model": "Respuesta orientativa: «Los modelos aprenden mejor lo que aparece muchas veces en sus datos. Los estudios de Mallen et al. y Kandpal et al. (2023) muestran que la exactitud cae con entidades poco populares y que hacer el modelo más grande apenas lo corrige. Además, cuando no sabe, el modelo tiende a adivinar (Kalai et al., 2025). Su competidor aparece en miles de documentos; su empresa, en pocos. La vía práctica es que cuando el asistente busca encuentre información clara y coherente sobre ustedes en su web y en fuentes de terceros fiables, y medir la exactitud periódicamente.»", "rubric": ["Explica la relación entre presencia en datos y exactitud.", "Cita al menos uno de los estudios correctamente.", "Menciona la tendencia a adivinar.", "Propone actuar sobre las fuentes recuperables.", "No promete corregir la memoria del modelo."],
- "explanation": "Explicación basada en evidencia para un problema frecuente.", "concepts": ["conocimiento-parametrico", "alucinacion"], "lessons": ["2.8"]}
-]}
+{
+ "id": "l2-8",
+ "title": "Evaluación de la lección 2.8",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué es el conocimiento paramétrico?",
+   "options": [
+    {"id": "a", "text": "Lo aprendido y guardado en sus parámetros.", "correct": true},
+    {"id": "b", "text": "Los parámetros de temperatura y top-p.", "correct": false, "why": "Son parámetros de decodificación, no conocimiento."},
+    {"id": "c", "text": "Las páginas que el producto recupera al buscar.", "correct": false, "why": "Eso es conocimiento recuperado (no paramétrico)."},
+    {"id": "d", "text": "Los datos estructurados de una web.", "correct": false, "why": "No guarda relación directa."}
+   ],
+   "explanation": "Se fija al entrenar y no cambia al conversar. Se opone al conocimiento recuperado, que se busca en el momento y puede llevar una cita.",
+   "concepts": [
+    "conocimiento-parametrico"
+   ],
+   "lessons": [
+    "2.8"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "kind": "data",
+   "prompt": "¿Qué concluyeron Mallen et al. (2023) sobre la popularidad de las entidades?",
+   "options": [
+    {"id": "a", "text": "Fallan más con las poco populares; recuperar ayuda.", "correct": true},
+    {"id": "b", "text": "La popularidad de la entidad no influye en nada.", "correct": false, "why": "Influye mucho."},
+    {"id": "c", "text": "La recuperación empeora siempre las respuestas sobre entidades populares.", "correct": false, "why": "Con entidades populares los modelos sin ayuda eran competitivos, pero no se afirma que la recuperación empeore siempre."},
+    {"id": "d", "text": "Basta con usar un modelo más grande para conocer cualquier empresa.", "correct": false, "why": "Escalar apenas mejora la cola larga."}
+   ],
+   "explanation": "Y usar un modelo mayor apenas corrige esa cola larga. Para una pyme, lo que se dice de ella depende sobre todo de lo que se encuentra al buscar.",
+   "concepts": [
+    "conocimiento-parametrico",
+    "rag"
+   ],
+   "lessons": [
+    "2.8"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "Según Kalai et al. (2025), ¿qué contribuye a las alucinaciones? Marca todas las correctas.",
+   "options": [
+    {"id": "a", "text": "La presión estadística del preentrenamiento cuando no se pueden distinguir enunciados verdaderos de falsos.", "correct": true, "why": "Errores de clasificación binaria."},
+    {"id": "b", "text": "Evaluaciones que puntúan acierto o error sin premiar el «no lo sé».", "correct": true, "why": "Premian adivinar."},
+    {"id": "c", "text": "Que las webs no tengan llms.txt.", "correct": false, "why": "No forma parte de su explicación."},
+    {"id": "d", "text": "La temperatura siempre igual a 0.", "correct": false, "why": "No es su explicación."}
+   ],
+   "explanation": "Proponen cambiar cómo se puntúan las evaluaciones.",
+   "concepts": [
+    "alucinacion"
+   ],
+   "lessons": [
+    "2.8"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "«Si una respuesta cita una página, todas las afirmaciones de esa respuesta proceden de la página citada.»",
+   "options": [
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "Puede mezclar fuentes, memoria o leer mal."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "La cita no garantiza que cada frase esté respaldada."}
+   ],
+   "explanation": "La respuesta puede mezclar varias fuentes, usar la memoria del modelo o leer mal. La cita indica un origen posible, no una garantía.",
+   "concepts": [
+    "grounding",
+    "citacion"
+   ],
+   "lessons": [
+    "2.8"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada síntoma con su causa más probable.",
+   "pairs": [
+    {"left": "Usa el nombre comercial antiguo sin búsqueda", "right": "Fecha de corte"},
+    {"left": "Atribuye a una pyme un servicio verosímil que no ofrece", "right": "Cola larga y tendencia a adivinar"},
+    {"left": "Mezcla datos con una empresa homónima", "right": "Confusión de entidades"},
+    {"left": "Cita un directorio con la dirección antigua", "right": "Fuente de terceros errónea"}
+   ],
+   "explanation": "Cada causa tiene una acción distinta.",
+   "concepts": [
+    "alucinacion",
+    "fecha-corte"
+   ],
+   "lessons": [
+    "2.8"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena el protocolo de diagnóstico de un error de marca.",
+   "items": [
+    "Reproducir la pregunta varias veces",
+    "Probar sin búsqueda y con búsqueda",
+    "Revisar las fuentes citadas",
+    "Buscar el dato erróneo en la web",
+    "Corregir lo corregible",
+    "Volver a medir con el mismo protocolo"
+   ],
+   "explanation": "Primero se confirma y se localiza el origen; después se actúa y se mide.",
+   "concepts": [
+    "alucinacion"
+   ],
+   "lessons": [
+    "2.8"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Caso práctico",
+   "kind": "case",
+   "prompt": "Un hotel rural pequeño aparece con servicios inventados en respuestas sin búsqueda, pero bien descrito cuando el asistente busca. ¿Qué priorizas?",
+   "options": [
+    {"id": "a", "text": "Cuidar las páginas que el asistente puede recuperar.", "correct": true},
+    {"id": "b", "text": "Publicar cien artículos que repitan los servicios.", "correct": false, "why": "No cambia el modelo actual."},
+    {"id": "c", "text": "Pedir al proveedor que reentrene el modelo.", "correct": false, "why": "No es un mecanismo disponible."},
+    {"id": "d", "text": "Bloquear los rastreadores de búsqueda.", "correct": false, "why": "Empeoraría las respuestas con búsqueda, que son las correctas."}
+   ],
+   "explanation": "Con búsqueda la descripción es correcta, así que ahí está la influencia real. Al cliente se le explica que la memoria del modelo no se corrige a corto plazo.",
+   "concepts": [
+    "conocimiento-parametrico",
+    "grounding"
+   ],
+   "lessons": [
+    "2.8"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Identificación de errores",
+   "kind": "error",
+   "prompt": "El verificador por palabras de la lección marca «Ofrece» como no encontrada. ¿Qué enseña esto?",
+   "options": [
+    {"id": "a", "text": "Que contar palabras no basta para verificar.", "correct": true},
+    {"id": "b", "text": "Que la fuente debería incluir la palabra «Ofrece».", "correct": false, "why": "Sería adaptar el texto a la herramienta."},
+    {"id": "c", "text": "Que la afirmación es correcta.", "correct": false, "why": "No lo es: EI2 90 no está en la fuente."},
+    {"id": "d", "text": "Que el código tiene un error de sintaxis.", "correct": false, "why": "Funciona; su limitación es de método."}
+   ],
+   "explanation": "Marca una palabra irrelevante, mientras que el error importante es el «90». La automatización ayuda a priorizar; la decisión es de una persona.",
+   "concepts": [
+    "grounding"
+   ],
+   "lessons": [
+    "2.8"
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Un cliente pregunta por qué el asistente describe perfectamente a su competidor multinacional y se inventa datos de su empresa. Responde en 6 a 10 líneas citando la evidencia.",
+   "model": "Respuesta orientativa: «Los modelos aprenden mejor lo que aparece muchas veces en sus datos. Los estudios de Mallen et al. y Kandpal et al. (2023) muestran que la exactitud cae con entidades poco populares y que hacer el modelo más grande apenas lo corrige. Además, cuando no sabe, el modelo tiende a adivinar (Kalai et al., 2025). Su competidor aparece en miles de documentos; su empresa, en pocos. La vía práctica es que cuando el asistente busca encuentre información clara y coherente sobre ustedes en su web y en fuentes de terceros fiables, y medir la exactitud periódicamente.»",
+   "rubric": [
+    "Explica la relación entre presencia en datos y exactitud.",
+    "Cita al menos uno de los estudios correctamente.",
+    "Menciona la tendencia a adivinar.",
+    "Propone actuar sobre las fuentes recuperables.",
+    "No promete corregir la memoria del modelo."
+   ],
+   "explanation": "Explicación basada en evidencia para un problema frecuente.",
+   "concepts": [
+    "conocimiento-parametrico",
+    "alucinacion"
+   ],
+   "lessons": [
+    "2.8"
+   ]
+  }
+ ]
+}

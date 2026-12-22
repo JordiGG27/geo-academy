@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué distingue una ficha de comerciante de un fragmento de producto?",
    "options": [
-    {
-     "id": "a",
-     "text": "En la ficha de comerciante el producto se compra en la página; en el fragmento de producto no.",
-     "correct": true,
-     "why": "S136."
-    },
-    {
-     "id": "b",
-     "text": "La ficha de comerciante no admite reseñas.",
-     "correct": false,
-     "why": "Las admite."
-    },
-    {
-     "id": "c",
-     "text": "El fragmento de producto requiere Merchant Center.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Son la misma función con otro nombre.",
-     "correct": false,
-     "why": "Son distintas."
-    }
+    {"id": "a", "text": "Que el producto se puede comprar en la página.", "correct": true},
+    {"id": "b", "text": "Que no admite las reseñas de los clientes.", "correct": false, "why": "Las admite."},
+    {"id": "c", "text": "Que necesita una cuenta de Merchant Center.", "correct": false, "why": "El marcado no la exige."},
+    {"id": "d", "text": "Ninguna: son dos nombres de lo mismo.", "correct": false, "why": "Son funciones distintas."}
    ],
-   "explanation": "S136.",
+   "explanation": "El fragmento de producto sirve para páginas que informan o analizan. La ficha de comerciante exige imagen y una oferta con precio real.",
    "concepts": [
     "ficha-comerciante"
    ],
@@ -47,32 +27,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué es obligatorio en una ficha de comerciante? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "name",
-     "correct": true,
-     "why": "S137."
-    },
-    {
-     "id": "b",
-     "text": "image",
-     "correct": true,
-     "why": "S137."
-    },
-    {
-     "id": "c",
-     "text": "Offer con precio mayor que cero y priceCurrency ISO 4217",
-     "correct": true,
-     "why": "S137."
-    },
-    {
-     "id": "d",
-     "text": "gtin",
-     "correct": false,
-     "why": "Recomendado."
-    }
+    {"id": "a", "text": "name", "correct": true, "why": "S137."},
+    {"id": "b", "text": "image", "correct": true, "why": "S137."},
+    {"id": "c", "text": "Offer con precio mayor que cero y priceCurrency ISO 4217", "correct": true, "why": "S137."},
+    {"id": "d", "text": "gtin", "correct": false, "why": "Recomendado."}
    ],
-   "explanation": "S137.",
+   "explanation": "Sin nombre, imagen y oferta válida no hay ficha de comerciante. El GTIN se recomienda porque ayuda a identificar el producto.",
    "concepts": [
     "ficha-comerciante"
    ],
@@ -86,32 +46,12 @@
    "label": "Interpretación de datos",
    "prompt": "El fragmento muestra «KIT1 … falta image; priceCurrency «€» no es ISO 4217». ¿Qué corrección aplicas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Añadir la imagen del producto y usar «EUR» como moneda.",
-     "correct": true,
-     "why": "S137."
-    },
-    {
-     "id": "b",
-     "text": "Cambiar el precio a cero.",
-     "correct": false,
-     "why": "Incumple."
-    },
-    {
-     "id": "c",
-     "text": "Usar AggregateOffer.",
-     "correct": false,
-     "why": "No admitido en fichas de comerciante."
-    },
-    {
-     "id": "d",
-     "text": "Eliminar priceCurrency.",
-     "correct": false,
-     "why": "Es obligatoria."
-    }
+    {"id": "a", "text": "Añadir la imagen y usar «EUR».", "correct": true},
+    {"id": "b", "text": "Poner el precio a cero hasta corregirlo.", "correct": false, "why": "Debe ser mayor que cero."},
+    {"id": "c", "text": "Cambiar la oferta a AggregateOffer.", "correct": false, "why": "No se admite en estas fichas."},
+    {"id": "d", "text": "Quitar la propiedad priceCurrency.", "correct": false, "why": "Es obligatoria."}
    ],
-   "explanation": "Lee el código.",
+   "explanation": "La moneda se indica con su código ISO 4217 de tres letras. El símbolo es para las personas, y va en el texto visible.",
    "concepts": [
     "ficha-comerciante"
    ],
@@ -126,32 +66,12 @@
    "label": "Caso práctico",
    "prompt": "Una clínica marca AggregateRating en su Dentist con opiniones recogidas en su propia web. ¿Es elegible para estrellas?",
    "options": [
-    {
-     "id": "a",
-     "text": "No: son reseñas autoatribuidas, no elegibles en LocalBusiness u Organization.",
-     "correct": true,
-     "why": "S138."
-    },
-    {
-     "id": "b",
-     "text": "Sí, si tiene más de diez opiniones.",
-     "correct": false,
-     "why": "No es una cuestión de número."
-    },
-    {
-     "id": "c",
-     "text": "Sí, si usa JSON-LD.",
-     "correct": false,
-     "why": "El formato no importa."
-    },
-    {
-     "id": "d",
-     "text": "Solo en AI Mode.",
-     "correct": false,
-     "why": "No documentado."
-    }
+    {"id": "a", "text": "No: son reseñas sobre sí misma en su web.", "correct": true},
+    {"id": "b", "text": "Sí, si reúne más de diez opiniones.", "correct": false, "why": "El número no cambia nada."},
+    {"id": "c", "text": "Sí, siempre que use JSON-LD.", "correct": false, "why": "El formato no cambia nada."},
+    {"id": "d", "text": "Sí, pero solo dentro de AI Mode.", "correct": false, "why": "No está documentado."}
    ],
-   "explanation": "S138.",
+   "explanation": "Google no muestra estrellas cuando el negocio controla las opiniones sobre él. Puede enseñarlas en la página, sin marcarlas para ese fin.",
    "concepts": [
     "resena-autoatribuida"
    ],
@@ -166,20 +86,10 @@
    "label": "Verdadero o falso",
    "prompt": "Service tiene un resultado enriquecido documentado en la Búsqueda de Google.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No lo tiene."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: su utilidad es describir el servicio en el grafo."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No lo tiene."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: su utilidad es describir el servicio en el grafo."}
    ],
-   "explanation": "Lección 7.5.",
+   "explanation": "Google no documenta ninguno para Service. Sigue siendo válido para describir qué se ofrece y relacionarlo con la empresa.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -193,32 +103,12 @@
    "label": "Concepto",
    "prompt": "¿Qué exige Google para SoftwareApplication?",
    "options": [
-    {
-     "id": "a",
-     "text": "name, offers.price (0 si es gratuita) y aggregateRating o review.",
-     "correct": true,
-     "why": "S141."
-    },
-    {
-     "id": "b",
-     "text": "Solo name.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "operatingSystem obligatorio.",
-     "correct": false,
-     "why": "Recomendado."
-    },
-    {
-     "id": "d",
-     "text": "Un GTIN.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "name, el precio y una valoración o reseña.", "correct": true},
+    {"id": "b", "text": "Solo name, porque el resto es opcional.", "correct": false, "why": "Faltan dos requisitos."},
+    {"id": "c", "text": "operatingSystem y la versión mínima.", "correct": false, "why": "Son recomendadas."},
+    {"id": "d", "text": "Un GTIN que identifique el programa.", "correct": false, "why": "No se exige."}
    ],
-   "explanation": "S141.",
+   "explanation": "Si es gratuita, el precio se marca con 0. La valoración tiene que ser real y verse en la página.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -232,32 +122,12 @@
    "label": "Identificación de errores",
    "prompt": "Identifica los errores. Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "\"price\": \"149,90\"",
-     "correct": true,
-     "why": "Punto decimal."
-    },
-    {
-     "id": "b",
-     "text": "\"offers\": {\"@type\": \"AggregateOffer\"} en una página con botón de compra y un solo precio",
-     "correct": true,
-     "why": "S137."
-    },
-    {
-     "id": "c",
-     "text": "availability InStock en un producto agotado",
-     "correct": true,
-     "why": "S133."
-    },
-    {
-     "id": "d",
-     "text": "\"priceCurrency\": \"EUR\"",
-     "correct": false,
-     "why": "Correcto."
-    }
+    {"id": "a", "text": "\"price\": \"149,90\"", "correct": true, "why": "Punto decimal."},
+    {"id": "b", "text": "\"offers\": {\"@type\": \"AggregateOffer\"} en una página con botón de compra y un solo precio", "correct": true, "why": "S137."},
+    {"id": "c", "text": "availability InStock en un producto agotado", "correct": true, "why": "S133."},
+    {"id": "d", "text": "\"priceCurrency\": \"EUR\"", "correct": false, "why": "Correcto."}
    ],
-   "explanation": "Errores de catálogo.",
+   "explanation": "El precio usa punto decimal, una oferta única es Offer y la disponibilidad debe ser cierta. «EUR» es el código correcto.",
    "concepts": [
     "ficha-comerciante"
    ],
@@ -272,32 +142,12 @@
    "label": "Caso práctico",
    "prompt": "Un fabricante sin tienda online publica fichas técnicas sin precio. ¿Qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Product sin oferta inventada; función de fragmento de producto si procede; datos coherentes con lo visible.",
-     "correct": true,
-     "why": "S136."
-    },
-    {
-     "id": "b",
-     "text": "Offer con precio 0.",
-     "correct": false,
-     "why": "Incumple S137 y no es real."
-    },
-    {
-     "id": "c",
-     "text": "Inventar un precio orientativo.",
-     "correct": false,
-     "why": "No refleja lo visible."
-    },
-    {
-     "id": "d",
-     "text": "No marcar nada nunca.",
-     "correct": false,
-     "why": "Product sigue siendo útil."
-    }
+    {"id": "a", "text": "Product sin oferta, con los datos que se ven.", "correct": true},
+    {"id": "b", "text": "Offer con precio 0 para que se valide.", "correct": false, "why": "Incumple los requisitos y es falso."},
+    {"id": "c", "text": "Offer con un precio orientativo inventado.", "correct": false, "why": "No coincide con lo visible."},
+    {"id": "d", "text": "Ningún marcado, porque no hay tienda.", "correct": false, "why": "Product sigue siendo útil."}
    ],
-   "explanation": "Fabricantes B2B.",
+   "explanation": "Describir el producto con marca, referencia y características es correcto aunque no se venda en línea. Lo que no existe no se marca.",
    "concepts": [
     "ficha-comerciante"
    ],

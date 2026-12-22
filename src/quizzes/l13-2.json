@@ -8,24 +8,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada consulta con su tipo.",
    "pairs": [
-    {
-     "left": "fabricantes de válvulas en Navarra",
-     "right": "Proveedor"
-    },
-    {
-     "left": "mecanizado de piezas a medida en series cortas",
-     "right": "Capacidad"
-    },
-    {
-     "left": "válvula de bola DN50 PN40 para vapor",
-     "right": "Especificación"
-    },
-    {
-     "left": "diferencia entre bola y mariposa",
-     "right": "Comparación"
-    }
+    {"left": "fabricantes de válvulas en Navarra", "right": "Proveedor"},
+    {"left": "mecanizado de piezas a medida en series cortas", "right": "Capacidad"},
+    {"left": "válvula de bola DN50 PN40 para vapor", "right": "Especificación"},
+    {"left": "diferencia entre bola y mariposa", "right": "Comparación"}
    ],
-   "explanation": "Lección.",
+   "explanation": "Proveedor pide quién; capacidad, qué sabe hacer; especificación, un producto con datos concretos, y comparación, ayuda para elegir. Cada tipo se responde con una página distinta.",
    "concepts": [
     "universo-prompts"
    ],
@@ -39,32 +27,12 @@
    "label": "Concepto",
    "prompt": "¿Qué necesita un motor con recuperación para responder «fabricantes de X en España»?",
    "options": [
-    {
-     "id": "a",
-     "text": "Documentos que enumeren proveedores o que describan a un proveedor con los atributos de la consulta.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Solo el nombre de la empresa.",
-     "correct": false,
-     "why": "No basta."
-    },
-    {
-     "id": "c",
-     "text": "Anuncios.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Un llms.txt.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Documentos con proveedores y sus atributos.", "correct": true},
+    {"id": "b", "text": "El nombre de la empresa, aunque no haya más datos.", "correct": false, "why": "Faltan producto y zona."},
+    {"id": "c", "text": "Anuncios activos con esa misma palabra clave.", "correct": false, "why": "No son la base de la respuesta."},
+    {"id": "d", "text": "Un archivo llms.txt en la raíz del dominio.", "correct": false, "why": "No sustituye a la información."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Puede encontrarlos en directorios, asociaciones o en la propia web. Si nadie dice que fabricas X en España, el sistema no tiene de dónde deducirlo.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -78,32 +46,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, «precio válvula de retención» queda sin clasificar. ¿Qué indica?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que las reglas no cubren consultas transaccionales de precio y deben ampliarse o revisarse a mano.",
-     "correct": true,
-     "why": "Fragmento."
-    },
-    {
-     "id": "b",
-     "text": "Que la consulta no existe.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Que es spam.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Que el código falla.",
-     "correct": false,
-     "why": "Funciona según sus reglas."
-    }
+    {"id": "a", "text": "Las reglas no cubren precio: hay que ampliarlas.", "correct": true},
+    {"id": "b", "text": "Es una consulta que nadie hace en la práctica.", "correct": false, "why": "Es muy habitual."},
+    {"id": "c", "text": "Es una consulta de spam y se debe descartar.", "correct": false, "why": "Es legítima."},
+    {"id": "d", "text": "El código tiene un error de programación.", "correct": false, "why": "Funciona según sus reglas."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "«Sin clasificar» es información útil: señala consultas que tu esquema no había previsto. Se añade la categoría o se revisa a mano.",
    "concepts": [
     "universo-prompts"
    ],
@@ -118,32 +66,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué registras de cada respuesta a una consulta de proveedor? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Marcas mencionadas y su orden.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "b",
-     "text": "Atributos asociados a cada marca.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Fuentes citadas.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "d",
-     "text": "El color de la interfaz del motor.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Marcas mencionadas y su orden.", "correct": true, "why": "Sí."},
+    {"id": "b", "text": "Atributos asociados a cada marca.", "correct": true, "why": "Sí."},
+    {"id": "c", "text": "Fuentes citadas.", "correct": true, "why": "Sí."},
+    {"id": "d", "text": "El color de la interfaz del motor.", "correct": false, "why": "No."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Con marcas, atributos y fuentes puedes saber si estás, cómo te describen y de dónde sale. El aspecto de la interfaz no ayuda a decidir nada.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -157,32 +85,12 @@
    "label": "Caso práctico",
    "prompt": "Dos motores describen a un fabricante como «distribuidor». ¿Qué haces primero?",
    "options": [
-    {
-     "id": "a",
-     "text": "Buscar qué fuente lo dice y corregirla, y reforzar en la web que fabrica.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Ignorarlo.",
-     "correct": false,
-     "why": "Es una oportunidad."
-    },
-    {
-     "id": "c",
-     "text": "Escribir al motor.",
-     "correct": false,
-     "why": "No es lo primero."
-    },
-    {
-     "id": "d",
-     "text": "Repetir «fabricante» 50 veces.",
-     "correct": false,
-     "why": "Sobreoptimización."
-    }
+    {"id": "a", "text": "Buscar la fuente del error, corregirla y aclararlo en la web.", "correct": true},
+    {"id": "b", "text": "Dejarlo pasar, porque la diferencia es solo de matiz.", "correct": false, "why": "Afecta a consultas de «fabricantes»."},
+    {"id": "c", "text": "Escribir directamente al soporte de los dos motores.", "correct": false, "why": "No es lo primero."},
+    {"id": "d", "text": "Repetir la palabra «fabricante» cincuenta veces en la portada.", "correct": false, "why": "Es keyword stuffing."}
    ],
-   "explanation": "Ejemplo.",
+   "explanation": "Que coincidan dos motores sugiere una fuente común, como un directorio desactualizado. Corregirla actúa sobre el origen y no solo sobre un síntoma.",
    "concepts": [
     "corroboracion"
    ],
@@ -197,20 +105,10 @@
    "label": "Verdadero o falso",
    "prompt": "El orden de la lista de proveedores refleja la calidad real de cada uno.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: refleja lo que el motor encuentra en sus fuentes; no hay evidencia de que evalúe la calidad (D)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: refleja lo que el motor encuentra en sus fuentes; no hay evidencia de que evalúe la calidad (D)."}
    ],
-   "explanation": "Lección.",
+   "explanation": "El orden depende de la información encontrada y cambia entre ejecuciones. No hay evidencia de que los motores evalúen la calidad industrial de los proveedores.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -224,32 +122,12 @@
    "label": "Concepto",
    "prompt": "¿Qué debe incluir la página de capacidades de un taller?",
    "options": [
-    {
-     "id": "a",
-     "text": "Procesos, máquinas, materiales, dimensiones máximas, tolerancias y series habituales.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Adjetivos de calidad.",
-     "correct": false,
-     "why": "No responden consultas."
-    },
-    {
-     "id": "c",
-     "text": "Solo fotos.",
-     "correct": false,
-     "why": "Sin texto no hay datos."
-    },
-    {
-     "id": "d",
-     "text": "Precios exactos.",
-     "correct": false,
-     "why": "No es lo esencial."
-    }
+    {"id": "a", "text": "Procesos, máquinas, materiales, medidas y tolerancias.", "correct": true},
+    {"id": "b", "text": "Adjetivos sobre la calidad y el compromiso del taller.", "correct": false, "why": "No aportan datos."},
+    {"id": "c", "text": "Solo fotografías de la nave y de las máquinas.", "correct": false, "why": "Sin texto no hay datos que extraer."},
+    {"id": "d", "text": "Precios exactos de cada tipo de pieza posible.", "correct": false, "why": "Rara vez es viable y no es lo esencial."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Añade las series habituales. Son los datos con los que un comprador técnico descarta o acepta un proveedor, y los que un sistema puede comparar con la consulta.",
    "concepts": [
     "universo-prompts"
    ],
@@ -263,32 +141,12 @@
    "label": "Concepto",
    "prompt": "Una marca aparece en 2 de 10 repeticiones de una consulta. ¿Cómo lo interpretas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Tiene presencia, pero no estable; mide tasas por consulta y motor.",
-     "correct": true,
-     "why": "Variabilidad."
-    },
-    {
-     "id": "b",
-     "text": "Está en el top.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "No aparece.",
-     "correct": false,
-     "why": "Sí aparece."
-    },
-    {
-     "id": "d",
-     "text": "Es un error.",
-     "correct": false,
-     "why": "Es variabilidad."
-    }
+    {"id": "a", "text": "Tiene presencia, pero poco estable.", "correct": true},
+    {"id": "b", "text": "Está entre las primeras del sector.", "correct": false, "why": "Un 20 % no lo indica."},
+    {"id": "c", "text": "No aparece en las respuestas.", "correct": false, "why": "Aparece dos veces."},
+    {"id": "d", "text": "Es un error de medición.", "correct": false, "why": "La variación es normal."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Con 2 de 10, el intervalo de Wilson va aproximadamente del 6 al 51 %. Se necesita más muestra, separada por consulta y motor.",
    "concepts": [
     "bateria-prompts"
    ],

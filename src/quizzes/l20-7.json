@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Cómo se calcula la puntuación de la rúbrica?",
    "options": [
-    {
-     "id": "a",
-     "text": "Σ peso × nivel / 3, sobre 100.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Media de niveles.",
-     "correct": false,
-     "why": "No pondera."
-    },
-    {
-     "id": "c",
-     "text": "Suma de niveles.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Peso máximo.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Σ peso × nivel / 3, sobre 100.", "correct": true},
+    {"id": "b", "text": "La media simple de los niveles.", "correct": false, "why": "Ignora los pesos."},
+    {"id": "c", "text": "La suma directa de los niveles.", "correct": false, "why": "No llega a 100."},
+    {"id": "d", "text": "El peso del criterio más alto.", "correct": false, "why": "No refleja el conjunto."}
    ],
-   "explanation": "Lección 20.7.",
+   "explanation": "Cada criterio aporta su peso multiplicado por el nivel sobre 3. Con nivel 3 en todos, la suma es 100; un nivel 1 aporta un tercio del peso.",
    "concepts": [
     "kpi"
    ],
@@ -47,32 +27,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué puntuación obtiene el borrador?",
    "options": [
-    {
-     "id": "a",
-     "text": "75/100, notable.",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "85/100.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "50/100.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "100/100.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "75/100, notable.", "correct": true},
+    {"id": "b", "text": "85/100, sobresaliente.", "correct": false, "why": "El fragmento no llega a esa cifra."},
+    {"id": "c", "text": "50/100, aprobado.", "correct": false, "why": "Es inferior a la obtenida."},
+    {"id": "d", "text": "100/100, excelente.", "correct": false, "why": "Exigiría nivel 3 en todo."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Al aplicar pesos y niveles del borrador resultan 75 puntos. Es un trabajo sólido con un criterio claramente más débil que los demás.",
    "concepts": [
     "kpi"
    ],
@@ -87,32 +47,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Qué criterio debe reforzar el borrador?",
    "options": [
-    {
-     "id": "a",
-     "text": "Medición, dashboard y automatización.",
-     "correct": true,
-     "why": "Nivel 1."
-    },
-    {
-     "id": "b",
-     "text": "Auditoría técnica.",
-     "correct": false,
-     "why": "Nivel 3."
-    },
-    {
-     "id": "c",
-     "text": "Roadmap.",
-     "correct": false,
-     "why": "Nivel 3."
-    },
-    {
-     "id": "d",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Hay uno."
-    }
+    {"id": "a", "text": "Medición, dashboard y automatización.", "correct": true},
+    {"id": "b", "text": "Auditoría técnica y de crawlers.", "correct": false, "why": "Tiene un nivel superior."},
+    {"id": "c", "text": "Roadmap, recursos y coste.", "correct": false, "why": "Tiene un nivel superior."},
+    {"id": "d", "text": "Ninguno: todos están equilibrados.", "correct": false, "why": "Hay uno en nivel bajo."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Es el criterio con nivel 1. Mejorarlo exige intervalos en los KPIs, criterio de cambio y revisión de una muestra de la extracción.",
    "concepts": [
     "kpi"
    ],
@@ -127,20 +67,10 @@
    "label": "Verdadero o falso",
    "prompt": "Una presentación que promete aparecer en ChatGPT recibe nivel 0 en «Presentación y rigor de la evidencia».",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "Sí: contradice el método."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Sí: contradice el método."}
    ],
-   "explanation": "Lección 20.7.",
+   "explanation": "La rúbrica valora el rigor: prometer aparición contradice todo lo que el proyecto debe demostrar, por bueno que sea el diseño de las diapositivas.",
    "concepts": [
     "geo"
    ],
@@ -154,20 +84,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada nivel con su significado.",
    "pairs": [
-    {
-     "left": "3",
-     "right": "Excelente, trazable y reutilizable"
-    },
-    {
-     "left": "1",
-     "right": "Parcial o con errores de método"
-    },
-    {
-     "left": "0",
-     "right": "Ausente o contrario al método"
-    }
+    {"left": "3", "right": "Excelente, trazable y reutilizable"},
+    {"left": "1", "right": "Parcial o con errores de método"},
+    {"left": "0", "right": "Ausente o contrario al método"}
    ],
-   "explanation": "Lección 20.7.",
+   "explanation": "El nivel 3 exige que otra persona pueda usarlo y comprobarlo; el 1 indica errores de método y el 0, ausencia o una práctica contraria a la metodología.",
    "concepts": [
     "hallazgo-auditoria"
    ],
@@ -181,32 +102,12 @@
    "label": "Concepto",
    "prompt": "¿Qué pesa más en la rúbrica?",
    "options": [
-    {
-     "id": "a",
-     "text": "Diagnóstico y línea base, y contenidos y autoridad (15 cada uno).",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Experimentos (30).",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Presentación (20).",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Todos igual.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Línea base, y contenidos y autoridad (15 cada uno).", "correct": true},
+    {"id": "b", "text": "El diseño de experimentos, con 30 puntos.", "correct": false, "why": "Tiene un peso menor."},
+    {"id": "c", "text": "La presentación ejecutiva, con 20 puntos.", "correct": false, "why": "No alcanza ese peso."},
+    {"id": "d", "text": "Todos los criterios tienen el mismo peso.", "correct": false, "why": "Los pesos son distintos."}
    ],
-   "explanation": "Lección 20.7.",
+   "explanation": "Pesan más porque todo lo demás depende de medir bien y de proponer contenidos y autoridad adecuados. Con una línea base incorrecta, el resto pierde validez.",
    "concepts": [
     "kpi"
    ],
@@ -220,32 +121,12 @@
    "label": "Caso práctico",
    "prompt": "Tu experimento es antes/después sin control. ¿Qué nivel y qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Nivel 1; rediseñarlo con control aleatorio, muestra y preregistro.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Nivel 3.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Nivel 0 y borrarlo.",
-     "correct": false,
-     "why": "Es parcial."
-    },
-    {
-     "id": "d",
-     "text": "Nivel 2.",
-     "correct": false,
-     "why": "Falta el control."
-    }
+    {"id": "a", "text": "Nivel 1; rediseñarlo con control y preregistro.", "correct": true},
+    {"id": "b", "text": "Nivel 3, porque compara dos momentos.", "correct": false, "why": "Falta el control."},
+    {"id": "c", "text": "Nivel 0 y eliminarlo del proyecto.", "correct": false, "why": "Hay un intento con errores de método."},
+    {"id": "d", "text": "Nivel 2, si la muestra es grande.", "correct": false, "why": "La muestra no sustituye al control."}
    ],
-   "explanation": "Lección 20.7.",
+   "explanation": "Un antes/después no separa el efecto de la tendencia. Es parcial, y se corrige añadiendo asignación aleatoria, tamaño de muestra y criterio decidido de antemano.",
    "concepts": [
     "grupo-control"
    ],
@@ -260,32 +141,12 @@
    "label": "Detecta el error",
    "prompt": "Un alumno se pone nivel 3 en todo porque «ha trabajado muchas horas». ¿Error?",
    "options": [
-    {
-     "id": "a",
-     "text": "Puntuar el esfuerzo en lugar del resultado y el método.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Debería ponerse 2.",
-     "correct": false,
-     "why": "No es la cuestión."
-    },
-    {
-     "id": "d",
-     "text": "Falta exportar.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Puntúa el esfuerzo y no el resultado.", "correct": true},
+    {"id": "b", "text": "Ninguno: las horas reflejan la calidad.", "correct": false, "why": "No necesariamente."},
+    {"id": "c", "text": "Debería ponerse 2 por modestia.", "correct": false, "why": "El nivel depende de la evidencia."},
+    {"id": "d", "text": "Le falta exportar la puntuación.", "correct": false, "why": "Es un paso posterior."}
    ],
-   "explanation": "Lección 20.7.",
+   "explanation": "Cada nivel describe características comprobables del entregable. La pregunta correcta es qué prueba del proyecto cumple la descripción, no cuánto costó hacerlo.",
    "concepts": [
     "kpi"
    ],

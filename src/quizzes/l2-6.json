@@ -1,50 +1,184 @@
-{"id": "l2-6", "title": "Evaluación de la lección 2.6", "questions": [
-{"id": "q1", "type": "single", "label": "Concepto", "prompt": "¿Qué efecto tiene bajar la temperatura de 1 a 0,5?", "options": [
- {"id": "a", "text": "Concentra la probabilidad en los candidatos más probables.", "correct": true, "why": "Dividir los logits entre un número menor que 1 acentúa las diferencias."},
- {"id": "b", "text": "Aplana la distribución.", "correct": false, "why": "Eso ocurre con T > 1."},
- {"id": "c", "text": "Elimina los candidatos menos probables.", "correct": false, "why": "Eso lo hacen top-k o top-p; la temperatura solo reduce su peso."},
- {"id": "d", "text": "No cambia nada si se usa top-p.", "correct": false, "why": "Cambia las probabilidades y, por tanto, el núcleo."}],
- "explanation": "En el simulador, la Marca D baja del 6,9 % al 1,9 %.", "concepts": ["temperatura"], "lessons": ["2.6"]},
-{"id": "q2", "type": "single", "label": "Cálculo", "kind": "data", "prompt": "Probabilidades ordenadas: 40 %, 25 %, 15 %, 12 %, 8 %. Con top-p = 0,75, ¿cuántos candidatos quedan?", "options": [
- {"id": "a", "text": "2", "correct": false, "why": "40 + 25 = 65 % < 75 %."},
- {"id": "b", "text": "3", "correct": true, "why": "40 + 25 + 15 = 80 % ≥ 75 %."},
- {"id": "c", "text": "4", "correct": false, "why": "El núcleo se cierra en cuanto alcanza p."},
- {"id": "d", "text": "5", "correct": false, "why": "Solo con p = 1."}],
- "explanation": "Top-p conserva el menor conjunto que alcanza la probabilidad acumulada p.", "concepts": ["top-p"], "lessons": ["2.6"]},
-{"id": "q3", "type": "truefalse", "label": "Verdadero o falso", "prompt": "«Según la documentación de Google para Gemini, con temperatura 0 las respuestas son mayoritariamente deterministas, pero aún puede haber una pequeña variación.»", "options": [
- {"id": "v", "text": "Verdadero", "correct": true, "why": "Es lo que indica la documentación (consulta 21-12-2026)."},
- {"id": "f", "text": "Falso", "correct": false, "why": "La documentación lo dice expresamente."}],
- "explanation": "Ni siquiera T = 0 garantiza identidad total.", "concepts": ["temperatura"], "lessons": ["2.6"]},
-{"id": "q4", "type": "multiple", "label": "Respuesta múltiple", "prompt": "¿Qué fuentes de variabilidad tiene un motor generativo con búsqueda? Marca todas las correctas.", "options": [
- {"id": "a", "text": "El muestreo de tokens.", "correct": true, "why": "Con temperatura mayor que 0."},
- {"id": "b", "text": "Las páginas recuperadas en cada consulta.", "correct": true, "why": "Pueden variar."},
- {"id": "c", "text": "La memoria o el contexto del usuario.", "correct": true, "why": "Influye en la respuesta."},
- {"id": "d", "text": "Las actualizaciones del modelo o del sistema.", "correct": true, "why": "Cambian sin aviso."}],
- "explanation": "El muestreo es solo una de varias causas.", "concepts": ["temperatura"], "lessons": ["2.6"]},
-{"id": "q5", "type": "single", "label": "Cálculo", "kind": "data", "prompt": "Quieres estimar una tasa de mención cercana al 30 % con un margen de ±10 puntos (95 %). ¿Cuántas observaciones necesitas aproximadamente?", "options": [
- {"id": "a", "text": "10", "correct": false, "why": "Muy insuficiente."},
- {"id": "b", "text": "Unas 81", "correct": true, "why": "1,96² × 0,3 × 0,7 / 0,1² ≈ 80,7."},
- {"id": "c", "text": "Unas 323", "correct": false, "why": "Sería para ±5 puntos."},
- {"id": "d", "text": "1.000", "correct": false, "why": "Más de lo necesario para ese margen."}],
- "explanation": "n ≈ z² p(1 − p) / margen².", "concepts": ["temperatura"], "lessons": ["2.6", "15.1"]},
-{"id": "q6", "type": "single", "label": "Caso práctico", "kind": "case", "prompt": "Un cliente envía una captura: «ayer nos recomendaba y hoy no». ¿Cuál es la mejor respuesta inicial?", "options": [
- {"id": "a", "text": "Hay una penalización; hay que reescribir la web.", "correct": false, "why": "Sin datos suficientes no se puede afirmar."},
- {"id": "b", "text": "Una consulta es una muestra; revisaremos la tasa de mención con el protocolo de medición y solo hablaremos de cambio si supera el margen de forma sostenida.", "correct": true, "why": "Es la interpretación correcta de la variabilidad."},
- {"id": "c", "text": "Es imposible que cambie.", "correct": false, "why": "Puede cambiar por muchos motivos."},
- {"id": "d", "text": "Hay que repetir la consulta hasta que salga la marca y enviar esa captura.", "correct": false, "why": "Sería sesgar la observación."}],
- "explanation": "La visibilidad es una probabilidad.", "concepts": ["temperatura"], "lessons": ["2.6"]},
-{"id": "q7", "type": "match", "label": "Asociación de conceptos", "prompt": "Asocia cada estrategia con su comportamiento.", "pairs": [
- {"left": "Greedy", "right": "Siempre el token más probable"},
- {"left": "Top-k", "right": "Solo entre los k candidatos más probables"},
- {"left": "Top-p", "right": "Solo entre los más probables hasta sumar una probabilidad p"},
- {"left": "Temperatura alta", "right": "Aplana la distribución y aumenta la diversidad"}],
- "explanation": "Holtzman et al. propusieron top-p para evitar repetición e incoherencia.", "concepts": ["top-p", "temperatura"], "lessons": ["2.6"]},
-{"id": "q8", "type": "single", "label": "Identificación de errores", "kind": "error", "prompt": "Un equipo mide la visibilidad de un cliente con la API a temperatura 0, sin búsqueda, y presenta el resultado como «lo que ven los usuarios de ChatGPT». ¿Qué falla?", "options": [
- {"id": "a", "text": "El producto de consumo usa otros parámetros, búsqueda e instrucciones de sistema que la API así configurada no reproduce.", "correct": true, "why": "Son condiciones distintas."},
- {"id": "b", "text": "Debería usar temperatura 2.", "correct": false, "why": "Tampoco reproduciría el producto."},
- {"id": "c", "text": "La API no puede generar texto.", "correct": false, "why": "Sí puede."},
- {"id": "d", "text": "Nada, es equivalente.", "correct": false, "why": "No lo es."}],
- "explanation": "Documenta siempre el sistema medido y sus límites.", "concepts": ["temperatura"], "lessons": ["2.6"]},
-{"id": "q9", "type": "open", "label": "Pregunta abierta", "prompt": "Diseña en 6 a 10 líneas un protocolo mínimo para medir si un asistente menciona a un cliente en el prompt «mejor gestoría para autónomos en Bilbao».", "model": "Respuesta orientativa: «Fijo el prompt literal, el producto y el modo (con búsqueda), idioma español y ubicación Bilbao si el producto lo permite. Uso sesiones sin memoria. Decido de antemano 30 repeticiones por fecha, registro cada respuesta completa y si aparece la marca y en qué posición. Calculo la tasa y su intervalo de confianza. Repito con el mismo protocolo cada mes y solo informo de cambios que superen el margen.»", "rubric": ["Fija prompt, producto, modo e idioma.", "Controla memoria y contexto.", "Decide el número de repeticiones de antemano.", "Registra respuestas completas.", "Calcula tasa con margen.", "Compara solo con el mismo protocolo."],
- "explanation": "Base del módulo 15.", "concepts": ["temperatura"], "lessons": ["2.6"]}
-]}
+{
+ "id": "l2-6",
+ "title": "Evaluación de la lección 2.6",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué efecto tiene bajar la temperatura de 1 a 0,5?",
+   "options": [
+    {"id": "a", "text": "Concentra la probabilidad en las opciones más altas.", "correct": true, "why": "Dividir los logits entre un número menor que 1 acentúa las diferencias."},
+    {"id": "b", "text": "Aplana la distribución entre todos los candidatos.", "correct": false, "why": "Eso ocurre con T > 1."},
+    {"id": "c", "text": "Elimina los candidatos menos probables.", "correct": false, "why": "Eso lo hacen top-k o top-p; la temperatura solo reduce su peso."},
+    {"id": "d", "text": "No cambia nada si se usa top-p.", "correct": false, "why": "Cambia las probabilidades y, por tanto, el núcleo."}
+   ],
+   "explanation": "En el simulador, la Marca D baja del 6,9 % al 1,9 %.",
+   "concepts": [
+    "temperatura"
+   ],
+   "lessons": [
+    "2.6"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Cálculo",
+   "kind": "data",
+   "prompt": "Probabilidades ordenadas: 40 %, 25 %, 15 %, 12 %, 8 %. Con top-p = 0,75, ¿cuántos candidatos quedan?",
+   "options": [
+    {"id": "a", "text": "2", "correct": false, "why": "40 + 25 = 65 % < 75 %."},
+    {"id": "b", "text": "3", "correct": true, "why": "40 + 25 + 15 = 80 % ≥ 75 %."},
+    {"id": "c", "text": "4", "correct": false, "why": "El núcleo se cierra en cuanto alcanza p."},
+    {"id": "d", "text": "5", "correct": false, "why": "Solo con p = 1."}
+   ],
+   "explanation": "Top-p conserva el menor conjunto que alcanza la probabilidad acumulada p.",
+   "concepts": [
+    "top-p"
+   ],
+   "lessons": [
+    "2.6"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "«Según la documentación de Google para Gemini, con temperatura 0 las respuestas son mayoritariamente deterministas, pero aún puede haber una pequeña variación.»",
+   "options": [
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Es lo que indica la documentación (consulta 21-12-2026)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "La documentación lo dice expresamente."}
+   ],
+   "explanation": "Ni siquiera T = 0 garantiza identidad total.",
+   "concepts": [
+    "temperatura"
+   ],
+   "lessons": [
+    "2.6"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué fuentes de variabilidad tiene un motor generativo con búsqueda? Marca todas las correctas.",
+   "options": [
+    {"id": "a", "text": "El muestreo de tokens.", "correct": true, "why": "Con temperatura mayor que 0."},
+    {"id": "b", "text": "Las páginas recuperadas en cada consulta.", "correct": true, "why": "Pueden variar."},
+    {"id": "c", "text": "La memoria o el contexto del usuario.", "correct": true, "why": "Influye en la respuesta."},
+    {"id": "d", "text": "Las actualizaciones del modelo o del sistema.", "correct": true, "why": "Cambian sin aviso."}
+   ],
+   "explanation": "El muestreo es solo una de varias causas.",
+   "concepts": [
+    "temperatura"
+   ],
+   "lessons": [
+    "2.6"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "single",
+   "label": "Cálculo",
+   "kind": "data",
+   "prompt": "Quieres estimar una tasa de mención cercana al 30 % con un margen de ±10 puntos (95 %). ¿Cuántas observaciones necesitas aproximadamente?",
+   "options": [
+    {"id": "a", "text": "10", "correct": false, "why": "Da un margen de unos ±28 puntos."},
+    {"id": "b", "text": "Unas 81", "correct": true},
+    {"id": "c", "text": "Unas 323", "correct": false, "why": "Sería para ±5 puntos."},
+    {"id": "d", "text": "1.000", "correct": false, "why": "Más de lo necesario para ese margen."}
+   ],
+   "explanation": "n ≈ 1,96² × 0,3 × 0,7 / 0,1² ≈ 80,7. Si no conoces la tasa, usa 50 %, que es el caso más exigente y pide 97.",
+   "concepts": [
+    "temperatura"
+   ],
+   "lessons": [
+    "2.6",
+    "15.1"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Caso práctico",
+   "kind": "case",
+   "prompt": "Un cliente envía una captura: «ayer nos recomendaba y hoy no». ¿Cuál es la mejor respuesta inicial?",
+   "options": [
+    {"id": "a", "text": "Hay una penalización y hay que reescribir la web.", "correct": false, "why": "No hay datos para afirmarlo."},
+    {"id": "b", "text": "Una consulta es solo una muestra; miraremos la tasa.", "correct": true},
+    {"id": "c", "text": "Es imposible que cambie.", "correct": false, "why": "Puede cambiar por muchos motivos."},
+    {"id": "d", "text": "Repetiremos hasta que salga y mandaremos esa captura.", "correct": false, "why": "Es sesgar la observación."}
+   ],
+   "explanation": "Aparecer es cuestión de probabilidad. Solo se habla de cambio cuando la tasa sale del margen de forma sostenida.",
+   "concepts": [
+    "temperatura"
+   ],
+   "lessons": [
+    "2.6"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada estrategia con su comportamiento.",
+   "pairs": [
+    {"left": "Greedy", "right": "Siempre el token más probable"},
+    {"left": "Top-k", "right": "Solo entre los k candidatos más probables"},
+    {"left": "Top-p", "right": "Solo entre los más probables hasta sumar una probabilidad p"},
+    {"left": "Temperatura alta", "right": "Aplana la distribución y aumenta la diversidad"}
+   ],
+   "explanation": "Holtzman et al. propusieron top-p para evitar repetición e incoherencia.",
+   "concepts": [
+    "top-p",
+    "temperatura"
+   ],
+   "lessons": [
+    "2.6"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Identificación de errores",
+   "kind": "error",
+   "prompt": "Un equipo mide la visibilidad de un cliente con la API a temperatura 0, sin búsqueda, y presenta el resultado como «lo que ven los usuarios de ChatGPT». ¿Qué falla?",
+   "options": [
+    {"id": "a", "text": "Ese montaje no reproduce el producto de consumo.", "correct": true},
+    {"id": "b", "text": "Debería usar temperatura 2.", "correct": false, "why": "Tampoco reproduciría el producto."},
+    {"id": "c", "text": "Las API no permiten generar textos completos.", "correct": false, "why": "Sí lo permiten."},
+    {"id": "d", "text": "Nada: ambos sistemas son equivalentes.", "correct": false, "why": "Difieren en búsqueda e instrucciones."}
+   ],
+   "explanation": "La app usa búsqueda, instrucciones de sistema y otros parámetros. Los datos pueden ser útiles si se presentan como lo que son: el modelo sin búsqueda.",
+   "concepts": [
+    "temperatura"
+   ],
+   "lessons": [
+    "2.6"
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Diseña en 6 a 10 líneas un protocolo mínimo para medir si un asistente menciona a un cliente en el prompt «mejor gestoría para autónomos en Bilbao».",
+   "model": "Respuesta orientativa: «Fijo el prompt literal, el producto y el modo (con búsqueda), idioma español y ubicación Bilbao si el producto lo permite. Uso sesiones sin memoria. Decido de antemano 30 repeticiones por fecha, registro cada respuesta completa y si aparece la marca y en qué posición. Calculo la tasa y su intervalo de confianza. Repito con el mismo protocolo cada mes y solo informo de cambios que superen el margen.»",
+   "rubric": [
+    "Fija prompt, producto, modo e idioma.",
+    "Controla memoria y contexto.",
+    "Decide el número de repeticiones de antemano.",
+    "Registra respuestas completas.",
+    "Calcula tasa con margen.",
+    "Compara solo con el mismo protocolo."
+   ],
+   "explanation": "Base del módulo 15.",
+   "concepts": [
+    "temperatura"
+   ],
+   "lessons": [
+    "2.6"
+   ]
+  }
+ ]
+}

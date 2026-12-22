@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué ocurrió con el resultado enriquecido de FAQ en la Búsqueda de Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "Dejó de mostrarse el 2026-05-07 y su documentación se retiró el 2026-06-15.",
-     "correct": true,
-     "why": "S134."
-    },
-    {
-     "id": "b",
-     "text": "Sigue mostrándose para todos los sitios.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Se sustituyó por HowTo.",
-     "correct": false,
-     "why": "HowTo tampoco figura en la galería."
-    },
-    {
-     "id": "d",
-     "text": "Solo se muestra en AI Mode.",
-     "correct": false,
-     "why": "No documentado."
-    }
+    {"id": "a", "text": "Dejó de mostrarse el 7 de mayo de 2026.", "correct": true},
+    {"id": "b", "text": "Se sigue mostrando para todos los sitios.", "correct": false, "why": "Se retiró."},
+    {"id": "c", "text": "Se sustituyó por el resultado de HowTo.", "correct": false, "why": "HowTo tampoco está en la galería."},
+    {"id": "d", "text": "Se muestra únicamente en AI Mode.", "correct": false, "why": "No está documentado."}
    ],
-   "explanation": "S134.",
+   "explanation": "Su documentación se retiró el 15 de junio de 2026. El bloque de preguntas puede seguir siendo útil para el lector, sin ese beneficio en Google.",
    "concepts": [
     "resultado-enriquecido"
    ],
@@ -47,32 +27,12 @@
    "label": "Concepto",
    "prompt": "¿Qué propiedades son obligatorias en Article según Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "Ninguna; se recomiendan author, datePublished, dateModified, headline e image.",
-     "correct": true,
-     "why": "S120."
-    },
-    {
-     "id": "b",
-     "text": "headline e image.",
-     "correct": false,
-     "why": "Recomendadas."
-    },
-    {
-     "id": "c",
-     "text": "author y publisher.",
-     "correct": false,
-     "why": "No obligatorias."
-    },
-    {
-     "id": "d",
-     "text": "mainEntityOfPage.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Ninguna: author, fechas e imagen se recomiendan.", "correct": true},
+    {"id": "b", "text": "headline e image, sin las que no se valida.", "correct": false, "why": "Son recomendadas."},
+    {"id": "c", "text": "author y publisher, para acreditar la autoría.", "correct": false, "why": "No son obligatorias."},
+    {"id": "d", "text": "mainEntityOfPage, para enlazar con la página.", "correct": false, "why": "No es obligatoria."}
    ],
-   "explanation": "S120.",
+   "explanation": "Que no sean obligatorias no las hace irrelevantes. Autor y fechas ayudan a mostrar quién escribe y cuándo se revisó.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -86,32 +46,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué requisitos tiene BreadcrumbList? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "Al menos dos ListItem.",
-     "correct": true,
-     "why": "S140."
-    },
-    {
-     "id": "b",
-     "text": "position y name en cada ListItem.",
-     "correct": true,
-     "why": "S140."
-    },
-    {
-     "id": "c",
-     "text": "item puede omitirse en el último elemento.",
-     "correct": true,
-     "why": "S140."
-    },
-    {
-     "id": "d",
-     "text": "Debe mostrarse en móvil.",
-     "correct": false,
-     "why": "Desde 2025-01-22 solo en ordenador (S134)."
-    }
+    {"id": "a", "text": "Al menos dos ListItem.", "correct": true, "why": "S140."},
+    {"id": "b", "text": "position y name en cada ListItem.", "correct": true, "why": "S140."},
+    {"id": "c", "text": "item puede omitirse en el último elemento.", "correct": true, "why": "S140."},
+    {"id": "d", "text": "Debe mostrarse en móvil.", "correct": false, "why": "Desde 2025-01-22 solo en ordenador (S134)."}
    ],
-   "explanation": "S140.",
+   "explanation": "Las tres primeras son sus condiciones. Desde el 22 de enero de 2025 las migas solo se muestran en ordenador, así que no aparecer en móvil no es un error.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -125,32 +65,12 @@
    "label": "Interpretación de datos",
    "prompt": "El fragmento genera migas para /guias/vapor/ y el último elemento muestra «(URL de la página)». ¿Por qué?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque omite item en el último elemento, como permite Google, que usa la URL de la página.",
-     "correct": true,
-     "why": "S140."
-    },
-    {
-     "id": "b",
-     "text": "Porque hay un error en la ruta.",
-     "correct": false,
-     "why": "Es intencionado."
-    },
-    {
-     "id": "c",
-     "text": "Porque el último nivel no tiene título.",
-     "correct": false,
-     "why": "Lo tiene."
-    },
-    {
-     "id": "d",
-     "text": "Porque BreadcrumbList no admite URL.",
-     "correct": false,
-     "why": "Sí las admite."
-    }
+    {"id": "a", "text": "Omite item en el último nivel, como se permite.", "correct": true},
+    {"id": "b", "text": "La ruta de la página contiene un error.", "correct": false, "why": "La ruta es correcta."},
+    {"id": "c", "text": "El último nivel no tiene un título.", "correct": false, "why": "Sí lo tiene."},
+    {"id": "d", "text": "BreadcrumbList no admite direcciones URL.", "correct": false, "why": "Las admite en item."}
    ],
-   "explanation": "Lee el código.",
+   "explanation": "Cuando falta, Google usa la dirección de la propia página. En los niveles anteriores sí hay que indicarlo.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -165,20 +85,10 @@
    "label": "Verdadero o falso",
    "prompt": "Google ha anunciado una penalización para las páginas que mantengan marcado FAQPage.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No hay tal anuncio."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: dejó de mostrar la función, sin anunciar penalización (S134)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No hay tal anuncio."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: dejó de mostrar la función, sin anunciar penalización (S134)."}
    ],
-   "explanation": "S134.",
+   "explanation": "Google retiró la función, y no anunció ninguna penalización (S134). Conviene desconfiar de quien vende su eliminación como una urgencia.",
    "concepts": [
     "resultado-enriquecido"
    ],
@@ -192,32 +102,12 @@
    "label": "Identificación de errores",
    "prompt": "¿Qué errores ves en este artículo marcado? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "author con name «Por Redacción, equipo técnico».",
-     "correct": true,
-     "why": "Solo el nombre de una persona u organización (S120)."
-    },
-    {
-     "id": "b",
-     "text": "dateModified actualizada en cada despliegue sin cambiar el texto.",
-     "correct": true,
-     "why": "La fecha deja de informar."
-    },
-    {
-     "id": "c",
-     "text": "FAQPage con preguntas que no aparecen en la página.",
-     "correct": true,
-     "why": "S133."
-    },
-    {
-     "id": "d",
-     "text": "Dos autores, cada uno en su propio author.",
-     "correct": false,
-     "why": "Es lo correcto (S120)."
-    }
+    {"id": "a", "text": "author con name «Por Redacción, equipo técnico».", "correct": true, "why": "Solo el nombre de una persona u organización (S120)."},
+    {"id": "b", "text": "dateModified actualizada en cada despliegue sin cambiar el texto.", "correct": true, "why": "La fecha deja de informar."},
+    {"id": "c", "text": "FAQPage con preguntas que no aparecen en la página.", "correct": true, "why": "S133."},
+    {"id": "d", "text": "Dos autores, cada uno en su propio author.", "correct": false, "why": "Es lo correcto (S120)."}
    ],
-   "explanation": "Errores editoriales.",
+   "explanation": "El nombre va sin cargo, la fecha refleja cambios reales y el marcado describe lo visible. Dos autores en objetos separados es justo lo que se pide.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -232,32 +122,12 @@
    "label": "Concepto",
    "prompt": "¿Cuándo aporta ItemList?",
    "options": [
-    {
-     "id": "a",
-     "text": "Cuando forma parte de una función concreta de la galería de Google o describe una lista real; no habilita por sí solo un resultado enriquecido.",
-     "correct": true,
-     "why": "S135."
-    },
-    {
-     "id": "b",
-     "text": "Siempre en categorías de tienda.",
-     "correct": false,
-     "why": "No por sí solo."
-    },
-    {
-     "id": "c",
-     "text": "Para aparecer en AI Mode.",
-     "correct": false,
-     "why": "No documentado."
-    },
-    {
-     "id": "d",
-     "text": "Para sustituir BreadcrumbList.",
-     "correct": false,
-     "why": "Son cosas distintas."
-    }
+    {"id": "a", "text": "Cuando describe una lista real de la página.", "correct": true},
+    {"id": "b", "text": "Siempre, en todas las categorías de la tienda.", "correct": false, "why": "No es necesario por sí solo."},
+    {"id": "c", "text": "Cuando se quiere aparecer en AI Mode.", "correct": false, "why": "No tiene ese efecto documentado."},
+    {"id": "d", "text": "Cuando se quiere sustituir a las migas de pan.", "correct": false, "why": "Describe otra cosa."}
    ],
-   "explanation": "ItemList.",
+   "explanation": "También se usa en funciones concretas de la galería, como los carruseles. Por sí solo no activa ningún resultado enriquecido.",
    "concepts": [
     "resultado-enriquecido"
    ],
@@ -271,32 +141,12 @@
    "label": "Caso práctico",
    "prompt": "Un cliente pide «añadir FAQ schema para salir en las IA». ¿Qué le respondes?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que FAQ ya no produce resultado enriquecido en Google, que no hay marcado especial para la IA (S004) y que no hay evidencia de ese efecto (D).",
-     "correct": true,
-     "why": "Rigor."
-    },
-    {
-     "id": "b",
-     "text": "Que es la técnica clave de GEO.",
-     "correct": false,
-     "why": "Nivel D."
-    },
-    {
-     "id": "c",
-     "text": "Que solo funciona con HowTo.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Que hay que esperar a que Google lo reactive.",
-     "correct": false,
-     "why": "Especulación."
-    }
+    {"id": "a", "text": "Que no hay marcado especial ni evidencia de ese efecto.", "correct": true},
+    {"id": "b", "text": "Que es la técnica más importante del GEO actual.", "correct": false, "why": "No hay evidencia."},
+    {"id": "c", "text": "Que solo funciona combinado con el tipo HowTo.", "correct": false, "why": "Tampoco está documentado."},
+    {"id": "d", "text": "Que hay que esperar a que Google lo reactive.", "correct": false, "why": "No se ha anunciado."}
    ],
-   "explanation": "Discurso con evidencia.",
+   "explanation": "Google lo dice en su guía (S004) y además el resultado de FAQ ya no se muestra. Propón responder dudas reales en la página, que sí ayuda al lector.",
    "concepts": [
     "resultado-enriquecido"
    ],

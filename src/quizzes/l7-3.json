@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué propiedades obligatorias tiene Organization en la documentación de Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "Ninguna; todas son recomendadas.",
-     "correct": true,
-     "why": "S119."
-    },
-    {
-     "id": "b",
-     "text": "name y address.",
-     "correct": false,
-     "why": "Eso es LocalBusiness."
-    },
-    {
-     "id": "c",
-     "text": "name, logo y url.",
-     "correct": false,
-     "why": "Recomendadas."
-    },
-    {
-     "id": "d",
-     "text": "sameAs.",
-     "correct": false,
-     "why": "Recomendada."
-    }
+    {"id": "a", "text": "Ninguna: todas son recomendadas.", "correct": true},
+    {"id": "b", "text": "name y address, como en LocalBusiness.", "correct": false, "why": "Son de otro tipo."},
+    {"id": "c", "text": "name, logo y url, para mostrar el logotipo.", "correct": false, "why": "Son recomendadas."},
+    {"id": "d", "text": "sameAs, para enlazar los perfiles sociales.", "correct": false, "why": "Es recomendada."}
    ],
-   "explanation": "S119.",
+   "explanation": "Google recomienda añadir todas las que sean pertinentes. Nombre, logotipo, dirección e identificadores fiscales ayudan a distinguir la empresa.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -47,32 +27,12 @@
    "label": "Caso práctico",
    "prompt": "¿Qué tipo usarías para un despacho de abogados con oficina abierta al público?",
    "options": [
-    {
-     "id": "a",
-     "text": "LegalService (subtipo de LocalBusiness) en la página de cada oficina.",
-     "correct": true,
-     "why": "Subtipo específico (S139, S152)."
-    },
-    {
-     "id": "b",
-     "text": "ProfessionalService.",
-     "correct": false,
-     "why": "Obsoleto (S152)."
-    },
-    {
-     "id": "c",
-     "text": "Service.",
-     "correct": false,
-     "why": "Describe un servicio, no un lugar."
-    },
-    {
-     "id": "d",
-     "text": "WebSite.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "LegalService, en la página de cada oficina.", "correct": true},
+    {"id": "b", "text": "ProfessionalService, en todas las páginas.", "correct": false, "why": "Está obsoleto."},
+    {"id": "c", "text": "Service, en la página de contacto.", "correct": false, "why": "Describe un servicio, no un lugar."},
+    {"id": "d", "text": "WebSite, en la página de inicio.", "correct": false, "why": "Describe el sitio web."}
    ],
-   "explanation": "Subtipos.",
+   "explanation": "Es un subtipo de LocalBusiness. Se usa el más específico que encaje, con la dirección y el horario de esa oficina (S139, S152).",
    "concepts": [
     "schema-org"
    ],
@@ -87,20 +47,10 @@
    "label": "Verdadero o falso",
    "prompt": "ProfessionalService está marcado como obsoleto en schema.org.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto (S152)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "Lo está, por la confusión con Service."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto (S152)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Lo está, por la confusión con Service."}
    ],
-   "explanation": "S152.",
+   "explanation": "Se confundía con Service, que describe un servicio y no un negocio. Para despachos existen subtipos concretos como LegalService o AccountingService.",
    "concepts": [
     "schema-org"
    ],
@@ -114,32 +64,12 @@
    "label": "Concepto",
    "prompt": "Una clínica tiene dos sedes. ¿Cómo se modela según Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "Una entrada LocalBusiness (subtipo) por ubicación, en la página de cada sede, enlazada a la organización.",
-     "correct": true,
-     "why": "S139."
-    },
-    {
-     "id": "b",
-     "text": "Un único LocalBusiness con dos direcciones.",
-     "correct": false,
-     "why": "Una entrada por ubicación."
-    },
-    {
-     "id": "c",
-     "text": "Un LocalBusiness en el pie de todas las páginas.",
-     "correct": false,
-     "why": "Mezcla sedes."
-    },
-    {
-     "id": "d",
-     "text": "Solo Organization.",
-     "correct": false,
-     "why": "Las sedes son lugares visitables."
-    }
+    {"id": "a", "text": "Una entrada por sede, en su propia página.", "correct": true},
+    {"id": "b", "text": "Un único LocalBusiness con las dos direcciones.", "correct": false, "why": "Se pide una por ubicación."},
+    {"id": "c", "text": "Un LocalBusiness en el pie de toda la web.", "correct": false, "why": "Aparecería fuera de contexto."},
+    {"id": "d", "text": "Solo Organization, sin marcar las sedes.", "correct": false, "why": "Son lugares visitables."}
    ],
-   "explanation": "Varias sedes.",
+   "explanation": "Cada sede tiene su teléfono, horario y coordenadas. Todas se enlazan a la misma organización para indicar que forman parte de ella.",
    "concepts": [
     "grafo-jsonld"
    ],
@@ -153,32 +83,12 @@
    "label": "Concepto",
    "prompt": "¿Para qué sirve el marcado WebSite en la página de inicio según Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "Para indicar el nombre preferido del sitio en los resultados.",
-     "correct": true,
-     "why": "S142."
-    },
-    {
-     "id": "b",
-     "text": "Para aparecer en AI Overviews.",
-     "correct": false,
-     "why": "No documentado."
-    },
-    {
-     "id": "c",
-     "text": "Para obtener estrellas.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Es obligatorio en todas las páginas.",
-     "correct": false,
-     "why": "Va en el inicio."
-    }
+    {"id": "a", "text": "Para indicar el nombre preferido del sitio.", "correct": true},
+    {"id": "b", "text": "Para aparecer en los AI Overviews.", "correct": false, "why": "No tiene esa función."},
+    {"id": "c", "text": "Para obtener estrellas en los resultados.", "correct": false, "why": "No tiene esa función."},
+    {"id": "d", "text": "Para describir cada una de las páginas.", "correct": false, "why": "Va en la de inicio."}
    ],
-   "explanation": "S142.",
+   "explanation": "Google puede usarlo al elegir qué nombre muestra sobre el resultado. Es una preferencia: puede tomar otro si lo considera más adecuado.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -192,32 +102,12 @@
    "label": "Interpretación de datos",
    "prompt": "El fragmento de la lección comprueba «Latitud con al menos 5 decimales: True». ¿Por qué esa comprobación?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque Google recomienda geo con al menos cinco decimales en LocalBusiness.",
-     "correct": true,
-     "why": "S139."
-    },
-    {
-     "id": "b",
-     "text": "Porque JSON no admite menos decimales.",
-     "correct": false,
-     "why": "Sí los admite."
-    },
-    {
-     "id": "c",
-     "text": "Porque es obligatorio en Organization.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Para calcular la distancia al usuario.",
-     "correct": false,
-     "why": "No es eso."
-    }
+    {"id": "a", "text": "Google recomienda esa precisión en geo.", "correct": true},
+    {"id": "b", "text": "JSON no admite números con menos decimales.", "correct": false, "why": "Los admite."},
+    {"id": "c", "text": "Es obligatorio en el tipo Organization.", "correct": false, "why": "Se aplica a LocalBusiness."},
+    {"id": "d", "text": "Sirve para calcular la distancia al usuario.", "correct": false, "why": "No es su finalidad."}
    ],
-   "explanation": "Lee el código.",
+   "explanation": "Cinco decimales sitúan un punto con un error aproximado de un metro. Con dos, el negocio podría aparecer a más de un kilómetro.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -232,32 +122,12 @@
    "label": "Identificación de errores",
    "prompt": "¿Qué errores detectas? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "author.name «Dra. Ana Pérez, directora médica».",
-     "correct": true,
-     "why": "Solo el nombre (S120)."
-    },
-    {
-     "id": "b",
-     "text": "La dirección de Valencia en las páginas de la sede de Castellón.",
-     "correct": true,
-     "why": "Una entrada por ubicación."
-    },
-    {
-     "id": "c",
-     "text": "Un fabricante sin atención al público marcado como Store.",
-     "correct": true,
-     "why": "No es un lugar visitable."
-    },
-    {
-     "id": "d",
-     "text": "Organization con vatID y sameAs.",
-     "correct": false,
-     "why": "Es correcto (S119)."
-    }
+    {"id": "a", "text": "author.name «Dra. Ana Pérez, directora médica».", "correct": true, "why": "Solo el nombre (S120)."},
+    {"id": "b", "text": "La dirección de Valencia en las páginas de la sede de Castellón.", "correct": true, "why": "Una entrada por ubicación."},
+    {"id": "c", "text": "Un fabricante sin atención al público marcado como Store.", "correct": true, "why": "No es un lugar visitable."},
+    {"id": "d", "text": "Organization con vatID y sameAs.", "correct": false, "why": "Es correcto (S119)."}
    ],
-   "explanation": "Errores típicos.",
+   "explanation": "El cargo no forma parte del nombre (S120), cada sede lleva sus datos y un tipo de tienda exige atención al público. vatID y sameAs son propiedades válidas.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -272,24 +142,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada página con su tipo.",
    "pairs": [
-    {
-     "left": "«Quiénes somos»",
-     "right": "AboutPage"
-    },
-    {
-     "left": "Contacto",
-     "right": "ContactPage"
-    },
-    {
-     "left": "Ficha de un profesional",
-     "right": "ProfilePage con mainEntity Person"
-    },
-    {
-     "left": "Página de una sede",
-     "right": "Subtipo de LocalBusiness"
-    }
+    {"left": "«Quiénes somos»", "right": "AboutPage"},
+    {"left": "Contacto", "right": "ContactPage"},
+    {"left": "Ficha de un profesional", "right": "ProfilePage con mainEntity Person"},
+    {"left": "Página de una sede", "right": "Subtipo de LocalBusiness"}
    ],
-   "explanation": "Tipos de página.",
+   "explanation": "Un tipo específico describe mejor para qué sirve cada página. En la ficha de un profesional, la persona es la entidad principal y va en mainEntity.",
    "concepts": [
     "mainentity"
    ],

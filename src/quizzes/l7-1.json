@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué es schema.org?",
    "options": [
-    {
-     "id": "a",
-     "text": "Un vocabulario de tipos y propiedades para describir entidades, con un modelo derivado de RDF Schema.",
-     "correct": true,
-     "why": "Es el diccionario (S131)."
-    },
-    {
-     "id": "b",
-     "text": "Un formato de código, alternativo a JSON-LD.",
-     "correct": false,
-     "why": "JSON-LD es un formato; schema.org es el vocabulario."
-    },
-    {
-     "id": "c",
-     "text": "Una herramienta de Google para validar marcado.",
-     "correct": false,
-     "why": "Eso es la prueba de resultados enriquecidos."
-    },
-    {
-     "id": "d",
-     "text": "Un estándar del W3C para hojas de estilo.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Un vocabulario de tipos y propiedades.", "correct": true},
+    {"id": "b", "text": "Un formato de código alternativo a JSON-LD.", "correct": false, "why": "JSON-LD es el formato; esto, el vocabulario."},
+    {"id": "c", "text": "Una herramienta de Google para validar marcado.", "correct": false, "why": "Es la prueba de resultados enriquecidos."},
+    {"id": "d", "text": "Un estándar del W3C para hojas de estilo.", "correct": false, "why": "No trata de estilos."}
    ],
-   "explanation": "Vocabulario frente a formato.",
+   "explanation": "Define qué se puede decir de una entidad (S131). El formato define cómo se escribe: el mismo contenido cabe en JSON-LD, Microdata o RDFa.",
    "concepts": [
     "schema-org"
    ],
@@ -47,20 +27,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada formato con su forma de escribirse.",
    "pairs": [
-    {
-     "left": "JSON-LD",
-     "right": "Bloque script de tipo application/ld+json"
-    },
-    {
-     "left": "Microdata",
-     "right": "Atributos itemscope, itemtype e itemprop"
-    },
-    {
-     "left": "RDFa",
-     "right": "Atributos vocab, typeof y property"
-    }
+    {"left": "JSON-LD", "right": "Bloque script de tipo application/ld+json"},
+    {"left": "Microdata", "right": "Atributos itemscope, itemtype e itemprop"},
+    {"left": "RDFa", "right": "Atributos vocab, typeof y property"}
    ],
-   "explanation": "Tres formatos, mismo vocabulario.",
+   "explanation": "Los tres expresan lo mismo de forma diferente. JSON-LD va en un bloque aparte; los otros dos se reparten entre las etiquetas visibles.",
    "concepts": [
     "json-ld",
     "microdata",
@@ -76,32 +47,12 @@
    "label": "Concepto",
    "prompt": "¿Qué formato recomienda Google en general?",
    "options": [
-    {
-     "id": "a",
-     "text": "JSON-LD, si la configuración del sitio lo permite.",
-     "correct": true,
-     "why": "S132."
-    },
-    {
-     "id": "b",
-     "text": "Microdata, porque está en el HTML visible.",
-     "correct": false,
-     "why": "Admitido, no recomendado en general."
-    },
-    {
-     "id": "c",
-     "text": "RDFa, porque es estándar del W3C.",
-     "correct": false,
-     "why": "Admitido."
-    },
-    {
-     "id": "d",
-     "text": "Ninguno: Google solo lee texto.",
-     "correct": false,
-     "why": "Admite los tres."
-    }
+    {"id": "a", "text": "JSON-LD, si la configuración del sitio lo permite.", "correct": true},
+    {"id": "b", "text": "Microdata, porque está en el HTML visible.", "correct": false, "why": "Se admite, pero no es la preferencia general."},
+    {"id": "c", "text": "RDFa, porque es un estándar del W3C.", "correct": false, "why": "Se admite, pero no es la preferencia general."},
+    {"id": "d", "text": "Ninguno, porque Google solo lee el texto.", "correct": false, "why": "Lee los tres formatos."}
    ],
-   "explanation": "S132.",
+   "explanation": "Google lo sugiere porque es más fácil de implantar y mantener. Si ya tienes Microdata correcto, cambiarlo no aporta por sí solo ningún beneficio.",
    "concepts": [
     "json-ld"
    ],
@@ -115,20 +66,10 @@
    "label": "Verdadero o falso",
    "prompt": "Según la guía de Google sobre funciones de IA, hay que añadir un marcado schema.org especial para aparecer en AI Overviews.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "Google dice lo contrario."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: no es necesario ni hay marcado especial (S004)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "Google dice lo contrario."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: no es necesario ni hay marcado especial (S004)."}
    ],
-   "explanation": "S004.",
+   "explanation": "Google indica que no hace falta marcado especial para sus funciones de IA (S004). El marcado sigue siendo útil por los resultados enriquecidos.",
    "concepts": [
     "datos-estructurados",
     "ai-overviews"
@@ -143,32 +84,12 @@
    "label": "Concepto",
    "prompt": "En LocalBusiness, schema.org indica herencia múltiple. ¿Qué significa?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que LocalBusiness es a la vez Organization y Place y hereda propiedades de ambos.",
-     "correct": true,
-     "why": "S131, S153."
-    },
-    {
-     "id": "b",
-     "text": "Que puede usarse en varias páginas.",
-     "correct": false,
-     "why": "No es eso."
-    },
-    {
-     "id": "c",
-     "text": "Que admite varios formatos.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Que tiene varios subtipos.",
-     "correct": false,
-     "why": "Eso es otra cosa."
-    }
+    {"id": "a", "text": "Que es a la vez Organization y Place.", "correct": true},
+    {"id": "b", "text": "Que puede utilizarse en varias páginas.", "correct": false, "why": "No es el significado."},
+    {"id": "c", "text": "Que admite varios formatos de código.", "correct": false, "why": "Depende del formato, no del tipo."},
+    {"id": "d", "text": "Que dispone de muchos subtipos.", "correct": false, "why": "Es otra característica."}
    ],
-   "explanation": "Jerarquía de tipos.",
+   "explanation": "Hereda propiedades de las dos clases: razón social por un lado, dirección y horario por otro. Por eso describe bien un negocio con local.",
    "concepts": [
     "schema-org"
    ],
@@ -182,32 +103,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué ventajas tiene JSON-LD frente a Microdata? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Está separado del HTML visible y no se rompe al cambiar el diseño.",
-     "correct": true,
-     "why": "Mantenimiento."
-    },
-    {
-     "id": "b",
-     "text": "Se puede generar desde los datos del CMS.",
-     "correct": true,
-     "why": "Fuente única."
-    },
-    {
-     "id": "c",
-     "text": "Expresa con naturalidad grafos con @id.",
-     "correct": true,
-     "why": "S129."
-    },
-    {
-     "id": "d",
-     "text": "Impide que haya discrepancias con el contenido visible.",
-     "correct": false,
-     "why": "Al contrario: es su riesgo típico."
-    }
+    {"id": "a", "text": "Está separado del HTML visible y no se rompe al cambiar el diseño.", "correct": true, "why": "Mantenimiento."},
+    {"id": "b", "text": "Se puede generar desde los datos del CMS.", "correct": true, "why": "Fuente única."},
+    {"id": "c", "text": "Expresa con naturalidad grafos con @id.", "correct": true, "why": "S129."},
+    {"id": "d", "text": "Impide que haya discrepancias con el contenido visible.", "correct": false, "why": "Al contrario: es su riesgo típico."}
    ],
-   "explanation": "Comparativa de formatos.",
+   "explanation": "Separado del diseño y generado desde el CMS es más fácil de mantener. Esa separación también es su riesgo: puede decir algo distinto de lo que se ve.",
    "concepts": [
     "json-ld",
     "microdata"
@@ -222,32 +123,12 @@
    "label": "Interpretación de datos",
    "prompt": "El fragmento de la lección extrae los datos de un bloque JSON-LD y de uno Microdata y obtiene «¿Mismos datos? True». ¿Qué demuestra?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que ambos formatos pueden expresar las mismas tripletas.",
-     "correct": true,
-     "why": "El formato no cambia el significado."
-    },
-    {
-     "id": "b",
-     "text": "Que Google prefiere Microdata.",
-     "correct": false,
-     "why": "No se deduce."
-    },
-    {
-     "id": "c",
-     "text": "Que hay que usar los dos a la vez.",
-     "correct": false,
-     "why": "Al contrario: duplica."
-    },
-    {
-     "id": "d",
-     "text": "Que el analizador valida schema.org.",
-     "correct": false,
-     "why": "Es mínimo y no valida."
-    }
+    {"id": "a", "text": "Que ambos formatos pueden expresar lo mismo.", "correct": true},
+    {"id": "b", "text": "Que Google prefiere Microdata a JSON-LD.", "correct": false, "why": "No lo demuestra."},
+    {"id": "c", "text": "Que hay que publicar los dos a la vez.", "correct": false, "why": "Duplicaría el mantenimiento."},
+    {"id": "d", "text": "Que el código comprueba el vocabulario.", "correct": false, "why": "Es mínimo y no valida."}
    ],
-   "explanation": "Lee el código.",
+   "explanation": "Se obtienen las mismas tripletas. La elección entre formatos es práctica: quién lo genera, cómo se mantiene y qué riesgo hay de que se rompa.",
    "concepts": [
     "json-ld",
     "microdata"
@@ -263,32 +144,12 @@
    "label": "Caso práctico",
    "prompt": "Una web tiene Microdata de Organization en el pie (tema antiguo) y JSON-LD de Organization del plugin con un teléfono distinto. ¿Qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Unificar con los datos maestros y dejar un único origen para la entidad.",
-     "correct": true,
-     "why": "Coherencia."
-    },
-    {
-     "id": "b",
-     "text": "Mantener ambos: más marcado es mejor.",
-     "correct": false,
-     "why": "Duplica y contradice."
-    },
-    {
-     "id": "c",
-     "text": "Cambiar todo a RDFa.",
-     "correct": false,
-     "why": "No resuelve nada."
-    },
-    {
-     "id": "d",
-     "text": "Nada, Google elige.",
-     "correct": false,
-     "why": "Es una contradicción visible."
-    }
+    {"id": "a", "text": "Dejar un solo origen con los datos correctos.", "correct": true},
+    {"id": "b", "text": "Mantener ambos, porque más marcado es mejor.", "correct": false, "why": "Se contradicen."},
+    {"id": "c", "text": "Cambiar todo el marcado a RDFa.", "correct": false, "why": "No resuelve la contradicción."},
+    {"id": "d", "text": "Nada, porque Google elegirá el correcto.", "correct": false, "why": "No puede saber cuál es."}
    ],
-   "explanation": "Formatos mezclados.",
+   "explanation": "Primero se confirma el teléfono real y después se elimina el marcado antiguo del tema. Así un cambio futuro solo hay que hacerlo en un sitio.",
    "concepts": [
     "datos-estructurados"
    ],

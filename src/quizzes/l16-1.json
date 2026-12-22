@@ -15,7 +15,7 @@
     "Almacenamiento",
     "Informe"
    ],
-   "explanation": "Lección 16.1.",
+   "explanation": "Cada etapa necesita la salida de la anterior: no se puede extraer sin ejecutar ni clasificar sin extraer. El almacenamiento va antes del informe para que las cifras se puedan reconstruir.",
    "concepts": [
     "pipeline-monitorizacion"
    ],
@@ -29,32 +29,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué se guardan las respuestas brutas completas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Para auditar y reprocesar el histórico cuando cambian las reglas de extracción.",
-     "correct": true,
-     "why": "Lección 16.1."
-    },
-    {
-     "id": "b",
-     "text": "Porque lo exige la API.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Para entrenar un modelo propio.",
-     "correct": false,
-     "why": "No es el motivo."
-    },
-    {
-     "id": "d",
-     "text": "No hace falta guardarlas.",
-     "correct": false,
-     "why": "Sin ellas no se puede reprocesar."
-    }
+    {"id": "a", "text": "Para reprocesar el histórico si cambian las reglas.", "correct": true},
+    {"id": "b", "text": "Porque las API obligan a conservar las respuestas.", "correct": false, "why": "No es una obligación general."},
+    {"id": "c", "text": "Para entrenar con ellas un modelo propio.", "correct": false, "why": "No es el motivo, y puede incumplir condiciones de uso."},
+    {"id": "d", "text": "Para que el informe del cliente sea más extenso.", "correct": false, "why": "El cliente recibe conclusiones."}
    ],
-   "explanation": "Lección 16.1.",
+   "explanation": "Si descubres un alias mal definido, con la respuesta completa puedes recalcular todos los meses con el mismo criterio. Con solo las tasas, la serie quedaría rota.",
    "concepts": [
     "pipeline-monitorizacion"
    ],
@@ -68,32 +48,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿cuántas ejecuciones al mes hay en total?",
    "options": [
-    {
-     "id": "a",
-     "text": "1.440 (60 × 3 × 4 × 2 plataformas).",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "720.",
-     "correct": false,
-     "why": "Es por plataforma."
-    },
-    {
-     "id": "c",
-     "text": "180.",
-     "correct": false,
-     "why": "Es por ronda y plataforma."
-    },
-    {
-     "id": "d",
-     "text": "240.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "1.440.", "correct": true, "why": "60 × 3 × 4 × 2 plataformas."},
+    {"id": "b", "text": "720.", "correct": false, "why": "Es una sola plataforma."},
+    {"id": "c", "text": "180.", "correct": false, "why": "Es por ronda y plataforma."},
+    {"id": "d", "text": "240.", "correct": false, "why": "Olvida las repeticiones por plataforma."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "60 prompts por 3 repeticiones y 4 rondas son 720 por plataforma; con dos, 1.440. Es la cifra que determina el coste mensual.",
    "concepts": [
     "pipeline-monitorizacion"
    ],
@@ -108,20 +68,10 @@
    "label": "Verdadero o falso",
    "prompt": "La medición por API reproduce exactamente lo que ve el usuario en la app de consumo.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: es un indicador que se valida con muestras manuales en la app."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: es un indicador que se valida con muestras manuales en la app."}
    ],
-   "explanation": "Lección 16.1.",
+   "explanation": "La app añade instrucciones, memoria, ubicación e interfaz que la API no tiene. La API sirve como indicador estable si se compara cada cierto tiempo con una muestra de la app.",
    "concepts": [
     "api"
    ],
@@ -135,32 +85,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué debe seguir siendo humano? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Definir la batería y el protocolo.",
-     "correct": true,
-     "why": "Decisión de negocio."
-    },
-    {
-     "id": "b",
-     "text": "Validar la extracción con una muestra.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "c",
-     "text": "Interpretar el informe.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "d",
-     "text": "Calcular las tasas con intervalo.",
-     "correct": false,
-     "why": "Es determinista y se automatiza."
-    }
+    {"id": "a", "text": "Definir la batería y el protocolo.", "correct": true, "why": "Decisión de negocio."},
+    {"id": "b", "text": "Validar la extracción con una muestra.", "correct": true, "why": "Lección."},
+    {"id": "c", "text": "Interpretar el informe.", "correct": true, "why": "Lección."},
+    {"id": "d", "text": "Calcular las tasas con intervalo.", "correct": false, "why": "Es determinista y se automatiza."}
    ],
-   "explanation": "Lección 16.1.",
+   "explanation": "Decidir qué medir, comprobar que se extrae bien e interpretar exige criterio. Una tasa y su intervalo son una fórmula: automatizarla reduce errores.",
    "concepts": [
     "pipeline-monitorizacion"
    ],
@@ -174,32 +104,12 @@
    "label": "Caso práctico",
    "prompt": "Una plataforma devuelve muchos errores 429 en una ronda. ¿Qué riesgo hay si no se registran?",
    "options": [
-    {
-     "id": "a",
-     "text": "La muestra de esa plataforma se reduce en silencio y la comparación entre plataformas queda sesgada.",
-     "correct": true,
-     "why": "Límite de tasa."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí lo hay."
-    },
-    {
-     "id": "c",
-     "text": "Que la API cobre más.",
-     "correct": false,
-     "why": "No es el riesgo principal."
-    },
-    {
-     "id": "d",
-     "text": "Que se bloquee la web del cliente.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "La muestra se reduce sin aviso y sesga la comparación.", "correct": true},
+    {"id": "b", "text": "Ninguno: las peticiones fallidas no cuentan para nada.", "correct": false, "why": "Cambian el denominador."},
+    {"id": "c", "text": "Que el proveedor cobre más por cada petición rechazada.", "correct": false, "why": "No es el riesgo principal."},
+    {"id": "d", "text": "Que el buscador bloquee la web del cliente.", "correct": false, "why": "No tiene relación con la API de medición."}
    ],
-   "explanation": "Lección 16.1.",
+   "explanation": "El error 429 indica que se superó el límite de peticiones. Si faltan sobre todo los prompts de un tema, la tasa cambia sin que haya cambiado la presencia.",
    "concepts": [
     "limite-tasa"
    ],
@@ -214,32 +124,12 @@
    "label": "Concepto",
    "prompt": "¿Qué campos hacen reproducible una ejecución?",
    "options": [
-    {
-     "id": "a",
-     "text": "Fecha, versiones de batería, protocolo y reglas, plataforma, modelo y parámetros, texto y fuentes.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Solo la tasa semanal.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Solo el texto.",
-     "correct": false,
-     "why": "Incompleto."
-    },
-    {
-     "id": "d",
-     "text": "La clave de API.",
-     "correct": false,
-     "why": "Nunca se guarda en los registros."
-    }
+    {"id": "a", "text": "Fecha, versiones, parámetros y texto.", "correct": true},
+    {"id": "b", "text": "Solo la tasa semanal de cada plataforma.", "correct": false, "why": "No permite rehacer nada."},
+    {"id": "c", "text": "Solo el texto que devolvió el asistente.", "correct": false, "why": "Falta en qué condiciones se obtuvo."},
+    {"id": "d", "text": "La clave de API con la que se ejecutó.", "correct": false, "why": "Nunca se guarda en los registros."}
    ],
-   "explanation": "Lección 16.1.",
+   "explanation": "Reproducir exige saber qué se preguntó, cuándo, a qué modelo y con qué reglas. La clave es un secreto y no aporta nada a la reproducción.",
    "concepts": [
     "pipeline-monitorizacion"
    ],
@@ -253,32 +143,12 @@
    "label": "Detecta el error",
    "prompt": "Un equipo automatiza antes de validar su protocolo manual. ¿Cuál es el problema?",
    "options": [
-    {
-     "id": "a",
-     "text": "Se automatiza un método del que no se sabe si mide bien.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Que es más barato.",
-     "correct": false,
-     "why": "No es un problema."
-    },
-    {
-     "id": "d",
-     "text": "Que n8n no lo permite.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Se automatiza un método que quizá mide mal.", "correct": true},
+    {"id": "b", "text": "Ninguno: la automatización corrige los errores.", "correct": false, "why": "Los repite más deprisa."},
+    {"id": "c", "text": "Que el sistema resultará demasiado barato.", "correct": false, "why": "No es un problema."},
+    {"id": "d", "text": "Que n8n exige un protocolo aprobado.", "correct": false, "why": "No existe ese requisito."}
    ],
-   "explanation": "Lección 16.1.",
+   "explanation": "Si las reglas confunden una palabra común con la marca, el sistema producirá miles de errores coherentes entre sí y difíciles de ver. Primero se valida en pequeño.",
    "concepts": [
     "pipeline-monitorizacion"
    ],

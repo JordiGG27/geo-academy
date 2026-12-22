@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué tráfico excluye expresamente el canal AI Assistant de GA4?",
    "options": [
-    {
-     "id": "a",
-     "text": "AI Overviews y AI Mode de Google.",
-     "correct": true,
-     "why": "S190."
-    },
-    {
-     "id": "b",
-     "text": "ChatGPT.",
-     "correct": false,
-     "why": "Lo incluye."
-    },
-    {
-     "id": "c",
-     "text": "Copilot.",
-     "correct": false,
-     "why": "Lo incluye."
-    },
-    {
-     "id": "d",
-     "text": "Gemini.",
-     "correct": false,
-     "why": "Lo incluye."
-    }
+    {"id": "a", "text": "El de AI Overviews y AI Mode de Google.", "correct": true},
+    {"id": "b", "text": "El que llega desde ChatGPT con referente.", "correct": false, "why": "Sí lo incluye."},
+    {"id": "c", "text": "El que llega desde Copilot con referente.", "correct": false, "why": "Sí lo incluye."},
+    {"id": "d", "text": "El que llega desde Gemini con referente.", "correct": false, "why": "Sí lo incluye."}
    ],
-   "explanation": "S190 (A).",
+   "explanation": "Los clics de las funciones de IA del buscador llegan desde google.com y se cuentan como búsqueda orgánica. Se consultan en Search Console.",
    "concepts": [
     "grupo-canales"
    ],
@@ -47,32 +27,12 @@
    "label": "Concepto",
    "prompt": "¿Qué parámetro añade ChatGPT a las URL de referencia según OpenAI?",
    "options": [
-    {
-     "id": "a",
-     "text": "utm_source=chatgpt.com",
-     "correct": true,
-     "why": "S218."
-    },
-    {
-     "id": "b",
-     "text": "utm_medium=ai",
-     "correct": false,
-     "why": "No documentado."
-    },
-    {
-     "id": "c",
-     "text": "ref=openai",
-     "correct": false,
-     "why": "No documentado."
-    },
-    {
-     "id": "d",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí añade uno."
-    }
+    {"id": "a", "text": "utm_source=chatgpt.com", "correct": true},
+    {"id": "b", "text": "utm_medium=ai_assistant", "correct": false, "why": "No es el documentado."},
+    {"id": "c", "text": "ref=openai.com/search", "correct": false, "why": "No es el documentado."},
+    {"id": "d", "text": "Ninguno", "correct": false, "why": "OpenAI documenta uno."}
    ],
-   "explanation": "S218 (A).",
+   "explanation": "Ese parámetro permite identificar la visita aunque se pierda el referente. No basta para todo el tráfico: un enlace copiado a mano puede no llevarlo.",
    "concepts": [
     "referente"
    ],
@@ -86,32 +46,12 @@
    "label": "Detección de errores",
    "prompt": "Creas el canal «Asistentes IA» al final del grupo y queda vacío. ¿Por qué?",
    "options": [
-    {
-     "id": "a",
-     "text": "El tráfico entra en el primer canal cuya regla cumple; Referral, situado antes, ya lo captura.",
-     "correct": true,
-     "why": "S214."
-    },
-    {
-     "id": "b",
-     "text": "Porque los grupos no son retroactivos.",
-     "correct": false,
-     "why": "Sí lo son."
-    },
-    {
-     "id": "c",
-     "text": "Porque la regex distingue mayúsculas.",
-     "correct": false,
-     "why": "Las condiciones de canales no distinguen."
-    },
-    {
-     "id": "d",
-     "text": "Porque GA4 bloquea el tráfico de IA.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Referral va antes y ya captura esas sesiones.", "correct": true},
+    {"id": "b", "text": "Los grupos de canales no aplican a datos anteriores.", "correct": false, "why": "No explica que siga vacío."},
+    {"id": "c", "text": "La expresión regular distingue mayúsculas de minúsculas.", "correct": false, "why": "Estas condiciones no distinguen."},
+    {"id": "d", "text": "GA4 bloquea el tráfico de los asistentes de IA.", "correct": false, "why": "No lo bloquea."}
    ],
-   "explanation": "S214.",
+   "explanation": "Cada sesión entra en el primer canal cuya regla cumple. Basta con mover el canal propio por encima de Referral.",
    "concepts": [
     "grupo-canales"
    ],
@@ -126,32 +66,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué es cierto de las regex en Google Analytics? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Por defecto son de coincidencia completa.",
-     "correct": true,
-     "why": "S213."
-    },
-    {
-     "id": "b",
-     "text": "Para coincidencias parciales hace falta .*",
-     "correct": true,
-     "why": "S213."
-    },
-    {
-     "id": "c",
-     "text": "La sintaxis enlazada es RE2, sin lookahead.",
-     "correct": true,
-     "why": "S215."
-    },
-    {
-     "id": "d",
-     "text": "Admiten referencias hacia atrás \\1.",
-     "correct": false,
-     "why": "RE2 no las admite."
-    }
+    {"id": "a", "text": "Por defecto son de coincidencia completa.", "correct": true, "why": "S213."},
+    {"id": "b", "text": "Para coincidencias parciales hace falta .*", "correct": true, "why": "S213."},
+    {"id": "c", "text": "La sintaxis enlazada es RE2, sin lookahead.", "correct": true, "why": "S215."},
+    {"id": "d", "text": "Admiten referencias hacia atrás \\1.", "correct": false, "why": "RE2 no las admite."}
    ],
-   "explanation": "S213, S215.",
+   "explanation": "La coincidencia completa explica muchos canales vacíos: «chatgpt» no reconoce «chatgpt.com». RE2 no admite lookahead ni referencias hacia atrás, así que hay que escribirlo de otra forma.",
    "concepts": [
     "expresion-regular"
    ],
@@ -165,32 +85,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué fuente clasifica mal la regex ingenua?",
    "options": [
-    {
-     "id": "a",
-     "text": "chatgpt.com.example",
-     "correct": true,
-     "why": "Falso positivo: contiene el nombre."
-    },
-    {
-     "id": "b",
-     "text": "chatgpt.com",
-     "correct": false,
-     "why": "Es correcta."
-    },
-    {
-     "id": "c",
-     "text": "google",
-     "correct": false,
-     "why": "No coincide con ninguna."
-    },
-    {
-     "id": "d",
-     "text": "www.perplexity.ai",
-     "correct": false,
-     "why": "Es correcta."
-    }
+    {"id": "a", "text": "chatgpt.com.example", "correct": true},
+    {"id": "b", "text": "chatgpt.com", "correct": false, "why": "La clasifica bien."},
+    {"id": "c", "text": "google", "correct": false, "why": "No coincide con ninguna de las dos."},
+    {"id": "d", "text": "www.perplexity.ai", "correct": false, "why": "La clasifica bien."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Es un dominio ajeno que contiene el nombre del asistente. La expresión estricta exige que la fuente termine justo donde acaba el dominio.",
    "concepts": [
     "expresion-regular"
    ],
@@ -205,20 +105,10 @@
    "label": "Verdadero o falso",
    "prompt": "La cifra del canal de asistentes en GA4 es una cota inferior del tráfico procedente de asistentes.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto: falta el tráfico sin referente y el de AI Overviews y AI Mode."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "No: hay tráfico que no llega al canal."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto: falta el tráfico sin referente y el de AI Overviews y AI Mode."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "No: hay tráfico que no llega al canal."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Faltan las visitas sin referente y las de AI Overviews y AI Mode. Preséntala como mínimo observado, nunca como el total.",
    "concepts": [
     "trafico-sin-referente"
    ],
@@ -232,24 +122,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada situación con dónde se mide.",
    "pairs": [
-    {
-     "left": "Clic desde ChatGPT con referente",
-     "right": "Canal de asistentes en GA4"
-    },
-    {
-     "left": "Clic desde AI Overviews",
-     "right": "Search Console (IA generativa)"
-    },
-    {
-     "left": "Enlace copiado y pegado",
-     "right": "Directo (sin referente)"
-    },
-    {
-     "left": "Búsqueda de marca días después",
-     "right": "Orgánico de marca"
-    }
+    {"left": "Clic desde ChatGPT con referente", "right": "Canal de asistentes en GA4"},
+    {"left": "Clic desde AI Overviews", "right": "Search Console (IA generativa)"},
+    {"left": "Enlace copiado y pegado", "right": "Directo (sin referente)"},
+    {"left": "Búsqueda de marca días después", "right": "Orgánico de marca"}
    ],
-   "explanation": "Lección.",
+   "explanation": "Cada vía deja un rastro distinto. La búsqueda de marca posterior es la más difícil de atribuir: aparece como orgánico y nada indica que empezó en un asistente.",
    "concepts": [
     "referente",
     "trafico-sin-referente"
@@ -264,32 +142,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Cuántos grupos de canales personalizados admite una propiedad estándar de GA4?",
    "options": [
-    {
-     "id": "a",
-     "text": "2 (5 en 360), con hasta 50 canales cada uno.",
-     "correct": true,
-     "why": "S214."
-    },
-    {
-     "id": "b",
-     "text": "Ilimitados.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "1.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "10.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "2, con hasta 50 canales cada uno.", "correct": true},
+    {"id": "b", "text": "Ilimitados, con 10 canales cada uno.", "correct": false, "why": "Hay un límite."},
+    {"id": "c", "text": "1, con hasta 25 canales.", "correct": false, "why": "Son dos."},
+    {"id": "d", "text": "10, con hasta 5 canales cada uno.", "correct": false, "why": "No es el límite documentado."}
    ],
-   "explanation": "S214.",
+   "explanation": "En las propiedades de Analytics 360 el límite sube a 5 grupos. Conviene planificar uno estable para informes y reservar otro para pruebas.",
    "concepts": [
     "grupo-canales"
    ],

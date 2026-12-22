@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Cuál es el punto de partida del análisis de autoridad en una auditoría GEO?",
    "options": [
-    {
-     "id": "a",
-     "text": "Las fuentes citadas en la línea base.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "El perfil de enlaces.",
-     "correct": false,
-     "why": "Secundario."
-    },
-    {
-     "id": "c",
-     "text": "Las redes sociales del cliente.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "El DR del dominio.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Las fuentes citadas en la línea base.", "correct": true},
+    {"id": "b", "text": "El perfil de enlaces entrantes del dominio del cliente.", "correct": false, "why": "Mide autoridad de enlace, no qué fuentes usan los asistentes."},
+    {"id": "c", "text": "Las redes sociales del cliente y su número de seguidores.", "correct": false, "why": "No indica qué fuentes aparecen en las respuestas."},
+    {"id": "d", "text": "La métrica de autoridad de dominio de una herramienta.", "correct": false, "why": "Es una estimación comercial de una herramienta SEO."}
    ],
-   "explanation": "Lección 18.5.",
+   "explanation": "En GEO interesa saber de qué fuentes se alimentan las respuestas de tus temas. Esa lista sale de la línea base y dice dónde conviene estar presente.",
    "concepts": [
     "earned-media"
    ],
@@ -47,32 +27,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué perfil tiene una incoherencia de dirección?",
    "options": [
-    {
-     "id": "a",
-     "text": "El directorio industrial (número 21 en lugar de 12).",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "Perfil de Empresa de Google.",
-     "correct": false,
-     "why": "«C/» es formato."
-    },
-    {
-     "id": "c",
-     "text": "Bing Places.",
-     "correct": false,
-     "why": "Es el teléfono."
-    },
-    {
-     "id": "d",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Hay uno."
-    }
+    {"id": "a", "text": "El directorio industrial, con el número 21 en vez del 12.", "correct": true},
+    {"id": "b", "text": "El Perfil de Empresa de Google, por abreviar «Calle».", "correct": false, "why": "Es una diferencia de formato."},
+    {"id": "c", "text": "Bing Places, por escribir el teléfono con prefijo.", "correct": false, "why": "Tras normalizar, el teléfono coincide."},
+    {"id": "d", "text": "Ninguno: todas las diferencias son solo de formato.", "correct": false, "why": "El número de la calle sí es distinto."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Después de normalizar abreviaturas y teléfonos, queda una diferencia real: el número del portal. Es un error de datos que puede llevar a clientes y sistemas a otra dirección.",
    "concepts": [
     "nap"
    ],
@@ -87,32 +47,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué proporción de las citas son de terceros?",
    "options": [
-    {
-     "id": "a",
-     "text": "57 %.",
-     "correct": true,
-     "why": "(92 − 18 − 22) / 92."
-    },
-    {
-     "id": "b",
-     "text": "18 %.",
-     "correct": false,
-     "why": "Son propias."
-    },
-    {
-     "id": "c",
-     "text": "24 %.",
-     "correct": false,
-     "why": "Son de competidores."
-    },
-    {
-     "id": "d",
-     "text": "100 %.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "57 %.", "correct": true},
+    {"id": "b", "text": "18 %.", "correct": false, "why": "Confunde el número de citas propias con un porcentaje."},
+    {"id": "c", "text": "24 %.", "correct": false, "why": "Es aproximadamente la parte de los competidores."},
+    {"id": "d", "text": "100 %.", "correct": false, "why": "Hay citas propias y de competidores."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "De 92 citas, 18 son propias y 22 de competidores; quedan 52 de terceros, el 57 %. Más de la mitad de las fuentes están fuera del control directo de la marca.",
    "concepts": [
     "earned-media"
    ],
@@ -127,20 +67,10 @@
    "label": "Verdadero o falso",
    "prompt": "«C/ Mayor 12» frente a «Calle Mayor 12» es una incoherencia NAP que debe corregirse.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: es formato; se normaliza antes de comparar."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: es formato; se normaliza antes de comparar."}
    ],
-   "explanation": "Lección 18.5.",
+   "explanation": "«C/» y «Calle» designan la misma vía. Tratar el formato como error llena el informe de falsos positivos y consume horas sin mejorar ningún dato.",
    "concepts": [
     "nap"
    ],
@@ -154,32 +84,12 @@
    "label": "Concepto",
    "prompt": "¿Qué factores del ranking local indica Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "Relevancia, distancia y prominencia.",
-     "correct": true,
-     "why": "S191."
-    },
-    {
-     "id": "b",
-     "text": "Solo reseñas.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Velocidad de la web.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Antigüedad del dominio.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Relevancia, distancia y prominencia.", "correct": true},
+    {"id": "b", "text": "Número de reseñas, nota media y rapidez de respuesta.", "correct": false, "why": "Las reseñas influyen dentro de la prominencia, no son los tres factores."},
+    {"id": "c", "text": "Velocidad de la web, enlaces y antigüedad del perfil.", "correct": false, "why": "Google no resume así el ranking local."},
+    {"id": "d", "text": "Antigüedad del dominio, contenido y proximidad al centro.", "correct": false, "why": "No son los factores que documenta."}
    ],
-   "explanation": "S191.",
+   "explanation": "La ayuda de Google Business Profile resume el ranking local en relevancia, distancia y prominencia. La distancia no se puede optimizar: conviene decírselo al cliente.",
    "concepts": [
     "ranking-local"
    ],
@@ -193,32 +103,12 @@
    "label": "Caso práctico",
    "prompt": "GA4 agrupa el tráfico de ChatGPT en «Referral» y no hay eventos clave. ¿Qué tipo de hallazgo es y por qué importa?",
    "options": [
-    {
-     "id": "a",
-     "text": "Confirmado; sin canal ni eventos no se pueden fijar KPIs de tráfico y valor.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "No es un hallazgo.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Hipótesis.",
-     "correct": false,
-     "why": "Se confirma."
-    },
-    {
-     "id": "d",
-     "text": "Solo estético.",
-     "correct": false,
-     "why": "Condiciona los KPIs."
-    }
+    {"id": "a", "text": "Confirmado: sin canal ni eventos no hay KPIs de tráfico y valor.", "correct": true},
+    {"id": "b", "text": "No es un hallazgo: GA4 ya mide todo el tráfico de forma correcta.", "correct": false, "why": "Lo registra, pero mezclado y sin medir conversiones."},
+    {"id": "c", "text": "Hipótesis: habría que hacer un experimento para comprobarlo.", "correct": false, "why": "Se comprueba mirando la configuración."},
+    {"id": "d", "text": "Estético: solo afecta al aspecto de los informes de adquisición.", "correct": false, "why": "Impide medir resultados."}
    ],
-   "explanation": "Lección 18.5.",
+   "explanation": "La configuración se ve directamente, así que el hallazgo es confirmado. Es prioritario porque los datos históricos con eventos clave no se recuperan: cada semana sin configurarlo se pierde.",
    "concepts": [
     "grupo-canales"
    ],
@@ -233,32 +123,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué acciones legítimas de entrada en fuentes externas son adecuadas? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Información verificada a medios.",
-     "correct": true,
-     "why": "10.8."
-    },
-    {
-     "id": "b",
-     "text": "Perfil completo en directorios.",
-     "correct": true,
-     "why": "10.8."
-    },
-    {
-     "id": "c",
-     "text": "Participación transparente en foros.",
-     "correct": true,
-     "why": "10.8."
-    },
-    {
-     "id": "d",
-     "text": "Reseñas compradas.",
-     "correct": false,
-     "why": "Prohibido."
-    }
+    {"id": "a", "text": "Información verificada a medios.", "correct": true, "why": "10.8."},
+    {"id": "b", "text": "Perfil completo en directorios.", "correct": true, "why": "10.8."},
+    {"id": "c", "text": "Participación transparente en foros.", "correct": true, "why": "10.8."},
+    {"id": "d", "text": "Reseñas compradas.", "correct": false, "why": "Prohibido."}
    ],
-   "explanation": "Lección 18.5.",
+   "explanation": "Las tres acciones legítimas aportan información verificable o participación identificada. Las reseñas compradas son engañosas, incumplen políticas de las plataformas y pueden vulnerar normas de consumo.",
    "concepts": [
     "earned-media"
    ],
@@ -272,32 +142,12 @@
    "label": "Detecta el error",
    "prompt": "Un auditor promete que conseguir menciones hará aparecer a la marca en AI Overviews. ¿Error?",
    "options": [
-    {
-     "id": "a",
-     "text": "Convertir una correlación (S174, C) en una promesa causal.",
-     "correct": true,
-     "why": "17.4."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Que las menciones no importan.",
-     "correct": false,
-     "why": "Pueden importar."
-    },
-    {
-     "id": "d",
-     "text": "Que debería ser en Bing.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Sí: convierte una correlación en una promesa causal.", "correct": true},
+    {"id": "b", "text": "No: la relación está confirmada oficialmente por Google.", "correct": false, "why": "El dato procede de un estudio de Ahrefs."},
+    {"id": "c", "text": "Sí: las menciones externas no tienen ninguna importancia.", "correct": false, "why": "El estudio sí encuentra asociación."},
+    {"id": "d", "text": "Sí: debería haberlo prometido para Bing y no para Google.", "correct": false, "why": "El problema es la promesa, no el motor."}
    ],
-   "explanation": "Lección 18.5.",
+   "explanation": "El estudio de 75.000 marcas halló una correlación de 0,664 (S174). Las marcas conocidas acumulan a la vez menciones y presencia, así que el dato orienta una hipótesis, no asegura un efecto.",
    "concepts": [
     "factor-confusion"
    ],

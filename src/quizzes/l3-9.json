@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué distingue a un sistema agéntico de una búsqueda con fan-out?",
    "options": [
-    {
-     "id": "a",
-     "text": "Decide la siguiente búsqueda después de leer los resultados de la anterior.",
-     "correct": true,
-     "why": "Bucle adaptativo."
-    },
-    {
-     "id": "b",
-     "text": "Lanza más de una búsqueda.",
-     "correct": false,
-     "why": "El fan-out también."
-    },
-    {
-     "id": "c",
-     "text": "Usa un modelo de lenguaje.",
-     "correct": false,
-     "why": "Ambos pueden usarlo."
-    },
-    {
-     "id": "d",
-     "text": "Cita fuentes.",
-     "correct": false,
-     "why": "Ambos pueden citar."
-    }
+    {"id": "a", "text": "Decide qué buscar según lo que ha leído.", "correct": true},
+    {"id": "b", "text": "Lanza más de una búsqueda por pregunta.", "correct": false, "why": "El fan-out también."},
+    {"id": "c", "text": "Utiliza un modelo de lenguaje.", "correct": false, "why": "Lo hacen ambos."},
+    {"id": "d", "text": "Muestra las fuentes que ha consultado.", "correct": false, "why": "Pueden hacerlo ambos."}
    ],
-   "explanation": "La adaptación a resultados es la clave.",
+   "explanation": "El fan-out prepara las consultas de antemano; el agente cambia de plan cuando encuentra algo inesperado. Esa adaptación es lo que lo define.",
    "concepts": [
     "agentic-rag"
    ],
@@ -53,7 +33,7 @@
     "Evaluar si basta",
     "Iterar o redactar con citas"
    ],
-   "explanation": "Se repite hasta cubrir el plan o agotar el presupuesto.",
+   "explanation": "El bucle se repite hasta cubrir el plan o agotar el presupuesto. La fase de evaluar es la que decide si hace falta otra vuelta.",
    "concepts": [
     "agentic-rag"
    ],
@@ -67,32 +47,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Qué mostró ReAct (Yao et al., 2022) en HotpotQA y FEVER?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que alternar razonamiento y acciones sobre una API de Wikipedia redujo alucinaciones y propagación de errores frente a razonar sin acciones.",
-     "correct": true,
-     "why": "Resultado del artículo."
-    },
-    {
-     "id": "b",
-     "text": "Que los agentes no necesitan herramientas.",
-     "correct": false,
-     "why": "Lo contrario."
-    },
-    {
-     "id": "c",
-     "text": "Que los agentes eliminan las alucinaciones.",
-     "correct": false,
-     "why": "Las reducen."
-    },
-    {
-     "id": "d",
-     "text": "Que el fan-out es mejor que los agentes.",
-     "correct": false,
-     "why": "No compara eso."
-    }
+    {"id": "a", "text": "Que actuar y razonar juntos redujo los errores.", "correct": true},
+    {"id": "b", "text": "Que los agentes no necesitan herramientas.", "correct": false, "why": "Usaban una API de Wikipedia."},
+    {"id": "c", "text": "Que los agentes eliminan las alucinaciones.", "correct": false, "why": "Las redujeron, no desaparecieron."},
+    {"id": "d", "text": "Que el fan-out es mejor que los agentes.", "correct": false, "why": "No lo comparó."}
    ],
-   "explanation": "Evidencia B.",
+   "explanation": "Consultar Wikipedia entre razonamientos evitó arrastrar datos inventados. Es un estudio con tareas concretas (B), no una garantía general.",
    "concepts": [
     "agentic-rag"
    ],
@@ -107,38 +67,13 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué limitaciones reconoce OpenAI en deep research? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Puede alucinar o hacer inferencias incorrectas.",
-     "correct": true,
-     "why": "Declarado."
-    },
-    {
-     "id": "b",
-     "text": "Le cuesta distinguir información autorizada de rumores.",
-     "correct": true,
-     "why": "Declarado."
-    },
-    {
-     "id": "c",
-     "text": "Calibra mal su confianza.",
-     "correct": true,
-     "why": "Declarado."
-    },
-    {
-     "id": "d",
-     "text": "No puede citar fuentes.",
-     "correct": false,
-     "why": "Entrega informes con citas."
-    },
-    {
-     "id": "e",
-     "text": "Solo consulta una fuente.",
-     "correct": false,
-     "why": "Consulta cientos."
-    }
+    {"id": "a", "text": "Puede alucinar o hacer inferencias incorrectas.", "correct": true, "why": "Declarado."},
+    {"id": "b", "text": "Le cuesta distinguir información autorizada de rumores.", "correct": true, "why": "Declarado."},
+    {"id": "c", "text": "Calibra mal su confianza.", "correct": true, "why": "Declarado."},
+    {"id": "d", "text": "No puede citar fuentes.", "correct": false, "why": "Entrega informes con citas."},
+    {"id": "e", "text": "Solo consulta una fuente.", "correct": false, "why": "Consulta cientos."}
    ],
-   "explanation": "Nivel A: comunicación del proveedor.",
+   "explanation": "Las reconoce el propio proveedor (A): inventa a veces, confunde rumores con fuentes autorizadas y no avisa bien de sus dudas. Un informe largo también hay que verificarlo.",
    "concepts": [
     "agentic-rag"
    ],
@@ -152,20 +87,10 @@
    "label": "Verdadero o falso",
    "prompt": "«Deep research de OpenAI tarda, según su anuncio, entre 5 y 30 minutos.»",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Es lo que indica OpenAI."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "Lo indica el anuncio oficial."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Es lo que indica OpenAI."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Lo indica el anuncio oficial."}
    ],
-   "explanation": "Latencia propia de los sistemas agénticos.",
+   "explanation": "Leer muchas páginas lleva minutos, no segundos. Eso cambia cuándo lo usa la gente: para decisiones importantes y no para consultas rápidas.",
    "concepts": [
     "agentic-rag"
    ],
@@ -179,32 +104,12 @@
    "label": "Técnica",
    "prompt": "En el fragmento de código, ¿qué hace el agente cuando una búsqueda no da resultados?",
    "options": [
-    {
-     "id": "a",
-     "text": "La reformula y la vuelve a intentar si tiene una reformulación disponible; si agota los pasos, declara lo que no encontró.",
-     "correct": true,
-     "why": "Iterar y no inventar."
-    },
-    {
-     "id": "b",
-     "text": "Inventa el dato.",
-     "correct": false,
-     "why": "Lo contrario."
-    },
-    {
-     "id": "c",
-     "text": "Se detiene inmediatamente.",
-     "correct": false,
-     "why": "Continúa con el plan."
-    },
-    {
-     "id": "d",
-     "text": "Repite la misma consulta.",
-     "correct": false,
-     "why": "La reformula."
-    }
+    {"id": "a", "text": "Reformula la búsqueda y lo intenta de nuevo.", "correct": true},
+    {"id": "b", "text": "Inventa el dato que no ha encontrado.", "correct": false, "why": "Declara lo que falta."},
+    {"id": "c", "text": "Se detiene inmediatamente sin responder.", "correct": false, "why": "Continúa con el plan."},
+    {"id": "d", "text": "Repite la misma consulta sin cambios.", "correct": false, "why": "La cambia."}
    ],
-   "explanation": "Estructura del bucle.",
+   "explanation": "Si agota los pasos, dice qué no ha encontrado. Es el comportamiento deseable; un agente real no siempre lo cumple.",
    "concepts": [
     "agentic-rag"
    ],
@@ -218,32 +123,12 @@
    "label": "Caso práctico",
    "prompt": "Un fabricante tiene certificados y plazos solo en PDF sin enlazar. ¿Qué riesgo tiene ante un agente de investigación?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que el agente no los encuentre ni los lea y tome el dato de otra fuente, o lo suponga.",
-     "correct": true,
-     "why": "Accesibilidad y enlazado."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno: los agentes leen todo el sitio.",
-     "correct": false,
-     "why": "No está documentado (D)."
-    },
-    {
-     "id": "c",
-     "text": "Que el sitio quede bloqueado.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Que el agente le dé prioridad por ser un PDF.",
-     "correct": false,
-     "why": "Sin evidencia."
-    }
+    {"id": "a", "text": "Que no los encuentre y tome el dato de otra web.", "correct": true},
+    {"id": "b", "text": "Ninguno: los agentes leen el sitio entero.", "correct": false, "why": "No está documentado (D)."},
+    {"id": "c", "text": "Que el sitio quede bloqueado para siempre.", "correct": false, "why": "No es una consecuencia."},
+    {"id": "d", "text": "Que les dé prioridad por ser documentos PDF.", "correct": false, "why": "No hay evidencia."}
    ],
-   "explanation": "Aplicación.",
+   "explanation": "Un documento sin enlaces es difícil de descubrir. Basta con enlazarlo desde la ficha y escribir en ella los datos que importan.",
    "concepts": [
     "agentic-rag"
    ],
@@ -258,32 +143,12 @@
    "label": "Identificación de errores",
    "prompt": "Una agencia vende «páginas optimizadas para agentes» separadas del sitio principal. ¿Cómo lo valoras?",
    "options": [
-    {
-     "id": "a",
-     "text": "Sin evidencia (D): duplica contenido y puede quedar desactualizado; lo útil para un agente son datos claros en las páginas normales.",
-     "correct": true,
-     "why": "Clasificación correcta."
-    },
-    {
-     "id": "b",
-     "text": "Práctica documentada por OpenAI (A).",
-     "correct": false,
-     "why": "No lo está."
-    },
-    {
-     "id": "c",
-     "text": "Respaldada por ReAct (B).",
-     "correct": false,
-     "why": "ReAct no estudia eso."
-    },
-    {
-     "id": "d",
-     "text": "Obligatoria para aparecer en Deep Search.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Sin evidencia: duplica contenido y se desactualiza.", "correct": true},
+    {"id": "b", "text": "Es una práctica documentada por OpenAI.", "correct": false, "why": "No existe esa documentación."},
+    {"id": "c", "text": "Está respaldada por el estudio ReAct.", "correct": false, "why": "No estudia páginas web de empresas."},
+    {"id": "d", "text": "Es obligatoria para aparecer en Deep Search.", "correct": false, "why": "No existe ese requisito."}
    ],
-   "explanation": "Separar oferta comercial de evidencia.",
+   "explanation": "Es especulación (D). Lo útil para un agente son datos claros en las páginas normales, las mismas que leen tus clientes.",
    "concepts": [
     "agentic-rag"
    ],

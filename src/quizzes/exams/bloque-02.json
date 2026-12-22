@@ -11,32 +11,12 @@
    "label": "Caso práctico",
    "prompt": "Un cliente bloquea GPTBot en robots.txt y teme desaparecer de ChatGPT search. ¿Qué le explicas?",
    "options": [
-    {
-     "id": "a",
-     "text": "GPTBot recoge datos para entrenamiento; la aparición en ChatGPT search depende de OAI-SearchBot, que puede seguir permitido.",
-     "correct": true,
-     "why": "5.9 (S002)."
-    },
-    {
-     "id": "b",
-     "text": "Que ya no aparecerá en ningún producto de OpenAI.",
-     "correct": false,
-     "why": "Son rastreadores distintos."
-    },
-    {
-     "id": "c",
-     "text": "Que debe bloquear también OAI-SearchBot.",
-     "correct": false,
-     "why": "Eso sí impediría aparecer en ChatGPT search."
-    },
-    {
-     "id": "d",
-     "text": "Que robots.txt no afecta a OpenAI.",
-     "correct": false,
-     "why": "OpenAI documenta que lo respeta para sus rastreadores."
-    }
+    {"id": "a", "text": "Que GPTBot no decide la presencia en esa búsqueda.", "correct": true},
+    {"id": "b", "text": "Que ya no aparecerá en ningún producto de OpenAI.", "correct": false, "why": "La búsqueda usa otro agente."},
+    {"id": "c", "text": "Que debe bloquear también OAI-SearchBot.", "correct": false, "why": "Eso sí impediría aparecer en ChatGPT search."},
+    {"id": "d", "text": "Que robots.txt no afecta a OpenAI.", "correct": false, "why": "OpenAI documenta que lo respeta para sus rastreadores."}
    ],
-   "explanation": "Lección 5.9.",
+   "explanation": "GPTBot recoge datos para entrenar. La aparición depende de OAI-SearchBot, que puede seguir permitido sin contradecir la primera decisión.",
    "concepts": [
     "rastreador-ia",
     "robots-txt"
@@ -52,20 +32,10 @@
    "label": "Verdadero o falso",
    "prompt": "Bloquear Google-Extended impide que una página aparezca en AI Overviews.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: Google-Extended es un token que controla el uso para entrenamiento y grounding fuera de la Búsqueda; no afecta a la Búsqueda ni a sus funciones de IA (5.9, S005)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "Ese token no afecta a la Búsqueda."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Es lo que documenta Google (S005)."}
    ],
-   "explanation": "Lección 5.9.",
+   "explanation": "Controla el entrenamiento y el grounding fuera de la Búsqueda. Para AI Overviews existe otro control en Search Console (5.9).",
    "concepts": [
     "google-extended"
    ],
@@ -79,32 +49,12 @@
    "label": "Concepto",
    "prompt": "robots.txt tiene «Disallow: /tienda/» y «Allow: /tienda/fichas/». ¿Se puede rastrear /tienda/fichas/vx-300?",
    "options": [
-    {
-     "id": "a",
-     "text": "Sí: se aplica la regla de ruta más larga, el Allow.",
-     "correct": true,
-     "why": "5.2 (RFC 9309 y Google)."
-    },
-    {
-     "id": "b",
-     "text": "No: Disallow siempre gana.",
-     "correct": false,
-     "why": "Gana la ruta más larga."
-    },
-    {
-     "id": "c",
-     "text": "Depende del orden de las líneas.",
-     "correct": false,
-     "why": "El orden no importa en Google."
-    },
-    {
-     "id": "d",
-     "text": "Solo si hay sitemap.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Sí: gana la regla más larga.", "correct": true},
+    {"id": "b", "text": "No: Disallow gana siempre.", "correct": false, "why": "Gana la ruta más larga."},
+    {"id": "c", "text": "Depende del orden de las líneas.", "correct": false, "why": "El orden no importa en Google."},
+    {"id": "d", "text": "Solo si la página está en el sitemap.", "correct": false, "why": "No interviene en las reglas."}
    ],
-   "explanation": "Lección 5.2.",
+   "explanation": "«/tienda/fichas/» es más larga que «/tienda/», y por eso prevalece. El orden en que están escritas no cuenta (5.2, RFC 9309).",
    "concepts": [
     "robots-txt"
    ],
@@ -118,32 +68,12 @@
    "label": "Concepto",
    "prompt": "Según el estudio de Vercel y MERJ (2024), ¿qué ocurre con el contenido que solo aparece tras ejecutar JavaScript?",
    "options": [
-    {
-     "id": "a",
-     "text": "Los rastreadores de IA analizados, salvo los de Google y Apple, no ejecutaban JavaScript y no lo veían.",
-     "correct": true,
-     "why": "5.5 y 5.13 (S100)."
-    },
-    {
-     "id": "b",
-     "text": "Todos los rastreadores de IA lo ven.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Solo lo ve GPTBot.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Google tampoco lo renderiza.",
-     "correct": false,
-     "why": "Google sí renderiza."
-    }
+    {"id": "a", "text": "Solo lo veían los rastreadores de Google y Apple.", "correct": true},
+    {"id": "b", "text": "Lo veían todos los rastreadores de IA.", "correct": false, "why": "La mayoría no ejecutaba JavaScript."},
+    {"id": "c", "text": "Lo veía solamente GPTBot, de OpenAI.", "correct": false, "why": "Descargaba los archivos sin ejecutarlos."},
+    {"id": "d", "text": "No lo veía ninguno, tampoco Google.", "correct": false, "why": "Google sí renderiza."}
    ],
-   "explanation": "Lección 5.5.",
+   "explanation": "Los demás descargaban los archivos sin ejecutarlos (S100, B). Es un estudio de 2024, pero servir el contenido en el HTML evita el problema en todos los casos.",
    "concepts": [
     "renderizado-js"
    ],
@@ -158,20 +88,10 @@
    "label": "Verdadero o falso",
    "prompt": "Para ser elegible en las funciones de IA de Google Search basta con que la página esté indexada y sea apta para mostrarse con fragmento.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto (S004; 5.13)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "Sí, según Google."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto (S004; 5.13)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Google no añade otros requisitos técnicos."}
    ],
-   "explanation": "Lección 5.13.",
+   "explanation": "Es lo que documenta Google. Hace que la página sea apta; que se elija depende de la consulta y de la competencia.",
    "concepts": [
     "ai-overviews"
    ],
@@ -185,32 +105,12 @@
    "label": "Concepto",
    "prompt": "¿Qué es una Entity Home?",
    "options": [
-    {
-     "id": "a",
-     "text": "La página de referencia que la propia entidad controla y que describe con autoridad quién es (normalmente la página «Quiénes somos» o la de inicio).",
-     "correct": true,
-     "why": "6.5."
-    },
-    {
-     "id": "b",
-     "text": "La ficha de Wikipedia.",
-     "correct": false,
-     "why": "No la controla la empresa."
-    },
-    {
-     "id": "c",
-     "text": "El perfil de LinkedIn.",
-     "correct": false,
-     "why": "Es un perfil externo."
-    },
-    {
-     "id": "d",
-     "text": "El sitemap.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "La página propia que la describe.", "correct": true},
+    {"id": "b", "text": "La ficha que tiene en Wikipedia.", "correct": false, "why": "No la controla la empresa."},
+    {"id": "c", "text": "El perfil corporativo de LinkedIn.", "correct": false, "why": "Es un perfil externo."},
+    {"id": "d", "text": "El archivo sitemap del sitio web.", "correct": false, "why": "Es una lista de URL."}
    ],
-   "explanation": "Lección 6.5.",
+   "explanation": "Suele ser «Quiénes somos» o la portada. Contiene los datos maestros que después se repiten en los demás perfiles (6.5).",
    "concepts": [
     "entity-home"
    ],
@@ -224,32 +124,12 @@
    "label": "Concepto",
    "prompt": "¿Qué afirmación sobre E-E-A-T es correcta según Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "No es un factor de clasificación específico; la confianza es el aspecto más importante.",
-     "correct": true,
-     "why": "6.6 y 9.6 (S123)."
-    },
-    {
-     "id": "b",
-     "text": "Es un factor con puntuación propia.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Solo afecta a webs médicas.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Se mejora con el marcado author.",
-     "correct": false,
-     "why": "El marcado no crea E-E-A-T."
-    }
+    {"id": "a", "text": "No es un factor concreto; importa la confianza.", "correct": true},
+    {"id": "b", "text": "Es un factor con puntuación propia.", "correct": false, "why": "Google aclara que no lo es."},
+    {"id": "c", "text": "Solo afecta a las webs médicas y financieras.", "correct": false, "why": "Pesa más en temas sensibles, pero no es exclusivo."},
+    {"id": "d", "text": "Se mejora con el marcado author.", "correct": false, "why": "El marcado no crea E-E-A-T."}
    ],
-   "explanation": "Lecciones 6.6 y 9.4.",
+   "explanation": "Es un marco para evaluar calidad. En la práctica se traduce en autoría real, fuentes y transparencia (6.6 y 9.6).",
    "concepts": [
     "eeat"
    ],
@@ -264,32 +144,12 @@
    "label": "Detecta el error",
    "prompt": "Un grafo JSON-LD tiene un nodo Product con «brand»: {\"@id\": \"#organizacion\"} pero ningún nodo con ese @id. ¿Qué ocurre?",
    "options": [
-    {
-     "id": "a",
-     "text": "Es una referencia sin definir: la marca no queda descrita en el grafo.",
-     "correct": true,
-     "why": "7.2."
-    },
-    {
-     "id": "b",
-     "text": "Google crea la organización automáticamente.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Es un error de sintaxis JSON.",
-     "correct": false,
-     "why": "La sintaxis es válida."
-    },
-    {
-     "id": "d",
-     "text": "No pasa nada: @id es opcional.",
-     "correct": false,
-     "why": "La referencia queda colgando."
-    }
+    {"id": "a", "text": "La marca queda sin describir en el grafo.", "correct": true},
+    {"id": "b", "text": "Google crea la organización automáticamente.", "correct": false, "why": "No está documentado."},
+    {"id": "c", "text": "Es un error de sintaxis JSON.", "correct": false, "why": "La sintaxis es válida."},
+    {"id": "d", "text": "No pasa nada: @id es opcional.", "correct": false, "why": "La referencia queda colgando."}
    ],
-   "explanation": "Lección 7.2.",
+   "explanation": "Es una referencia a un nodo que no existe. Se corrige añadiendo la organización con ese mismo identificador (7.2).",
    "concepts": [
     "grafo-jsonld"
    ],
@@ -304,32 +164,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Qué midió Ahrefs al comparar 1.885 páginas que añadieron JSON-LD con unas 4.000 de control?",
    "options": [
-    {
-     "id": "a",
-     "text": "Cambios pequeños en citas a 30 días (−4,6 % en AI Overviews, +2,4 % en AI Mode): el marcado no movió las citas de forma relevante.",
-     "correct": true,
-     "why": "7.8 (S150)."
-    },
-    {
-     "id": "b",
-     "text": "Un +40 % de citas.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Que el schema duplica las citas en ChatGPT.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Nada: no hubo grupo de control.",
-     "correct": false,
-     "why": "Sí lo hubo."
-    }
+    {"id": "a", "text": "Que apenas cambiaron las citas a 30 días.", "correct": true},
+    {"id": "b", "text": "Un aumento del 40 % en las citas.", "correct": false, "why": "No fue el resultado."},
+    {"id": "c", "text": "Que el marcado duplica las citas en ChatGPT.", "correct": false, "why": "No lo observó."},
+    {"id": "d", "text": "Nada útil, porque no tenía grupo de control.", "correct": false, "why": "Lo tenía."}
    ],
-   "explanation": "Lección 7.8.",
+   "explanation": "−4,6 % en AI Overviews y +2,4 % en AI Mode. No prueba que el marcado sea inútil: tiene otros usos en la Búsqueda (7.8).",
    "concepts": [
     "datos-estructurados"
    ],
@@ -344,20 +184,10 @@
    "label": "Verdadero o falso",
    "prompt": "Las fichas de comerciante de Google admiten AggregateOffer como oferta principal.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: exigen una Offer con precio mayor que cero y priceCurrency (7.5, S137)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "Google pide una oferta concreta."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Exigen Offer (S137)."}
    ],
-   "explanation": "Lección 7.5.",
+   "explanation": "Necesitan un precio mayor que cero y su moneda. AggregateOffer resume varias ofertas y sirve para otros resultados (7.5).",
    "concepts": [
     "ficha-comerciante"
    ],
@@ -371,32 +201,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué no se pueden priorizar prompts por volumen como las palabras clave?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque no hay datos públicos fiables de consultas de las plataformas (salvo Microsoft); los volúmenes de herramientas son estimaciones derivadas de Google.",
-     "correct": true,
-     "why": "8.1 y 8.5 (S155)."
-    },
-    {
-     "id": "b",
-     "text": "Porque los prompts tienen siempre poco volumen.",
-     "correct": false,
-     "why": "No se sabe."
-    },
-    {
-     "id": "c",
-     "text": "Porque Google prohíbe usarlos.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Porque los prompts son cortos.",
-     "correct": false,
-     "why": "Son largos."
-    }
+    {"id": "a", "text": "Porque casi no hay datos públicos fiables de uso.", "correct": true},
+    {"id": "b", "text": "Porque los prompts tienen siempre poco volumen.", "correct": false, "why": "No se sabe."},
+    {"id": "c", "text": "Porque Google prohíbe utilizar esos datos.", "correct": false, "why": "No existe esa prohibición."},
+    {"id": "d", "text": "Porque los prompts suelen ser muy cortos.", "correct": false, "why": "Suelen ser más largos."}
    ],
-   "explanation": "Lecciones 8.1 y 8.5.",
+   "explanation": "Los volúmenes de las herramientas son estimaciones, a menudo a partir de Google. Se prioriza por valor de negocio e influencia (8.1 y 8.5).",
    "concepts": [
     "volumen-prompts"
    ],
@@ -411,32 +221,12 @@
    "label": "Interpretación de datos",
    "prompt": "Con la matriz de priorización (valor × influencia ÷ esfuerzo), un grupo con 4, 3 y 2 obtiene…",
    "options": [
-    {
-     "id": "a",
-     "text": "6 (Alta).",
-     "correct": true,
-     "why": "4 × 3 ÷ 2 = 6."
-    },
-    {
-     "id": "b",
-     "text": "24.",
-     "correct": false,
-     "why": "Falta dividir por el esfuerzo."
-    },
-    {
-     "id": "c",
-     "text": "4,5.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "1,5.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "6 (Alta).", "correct": true},
+    {"id": "b", "text": "24.", "correct": false, "why": "Falta dividir por el esfuerzo."},
+    {"id": "c", "text": "4,5.", "correct": false, "why": "No corresponde a la fórmula."},
+    {"id": "d", "text": "1,5.", "correct": false, "why": "Es 3 ÷ 2, sin el valor."}
    ],
-   "explanation": "Lección 8.5.",
+   "explanation": "4 × 3 ÷ 2 = 6. La cifra ordena los grupos entre sí; después hay que revisar el orden con el cliente.",
    "concepts": [
     "universo-prompts"
    ],
@@ -451,32 +241,12 @@
    "label": "Concepto",
    "prompt": "¿Qué se mantiene fijo entre mediciones en una batería de prompts bien diseñada?",
    "options": [
-    {
-     "id": "a",
-     "text": "Los prompts, sus variantes y el número de repeticiones por estrato.",
-     "correct": true,
-     "why": "8.6."
-    },
-    {
-     "id": "b",
-     "text": "Solo la marca.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Nada: se cambian cada vez para cubrir más.",
-     "correct": false,
-     "why": "Entonces no se puede comparar."
-    },
-    {
-     "id": "d",
-     "text": "El resultado esperado.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Los prompts, las variantes y las repeticiones.", "correct": true},
+    {"id": "b", "text": "Solo el nombre de la marca analizada.", "correct": false, "why": "Hacen falta más condiciones."},
+    {"id": "c", "text": "Nada: se cambian cada vez para cubrir más.", "correct": false, "why": "Entonces no se puede comparar."},
+    {"id": "d", "text": "El resultado que se espera obtener.", "correct": false, "why": "Sería sesgar la medición."}
    ],
-   "explanation": "Lección 8.6.",
+   "explanation": "Si cambian a la vez la batería y la web, no se sabe qué ha producido la diferencia. Los cambios se hacen con una versión nueva y se anotan.",
    "concepts": [
     "bateria-prompts",
     "muestreo-estratificado"
@@ -491,32 +261,12 @@
    "label": "Concepto",
    "prompt": "¿Qué combinación de mejoras de contenido tiene mejor respaldo?",
    "options": [
-    {
-     "id": "a",
-     "text": "Información original verificable y cobertura de preguntas reales (A), con datos y citas pertinentes (B).",
-     "correct": true,
-     "why": "9.4, 9.5, 9.3, 9.10."
-    },
-    {
-     "id": "b",
-     "text": "Tablas en todas las páginas y FAQ inventadas.",
-     "correct": false,
-     "why": "D."
-    },
-    {
-     "id": "c",
-     "text": "Repetir la consulta en cada sección.",
-     "correct": false,
-     "why": "Spam."
-    },
-    {
-     "id": "d",
-     "text": "Páginas por municipio generadas con IA.",
-     "correct": false,
-     "why": "Riesgo de contenido a escala."
-    }
+    {"id": "a", "text": "Información original, preguntas reales y datos.", "correct": true},
+    {"id": "b", "text": "Tablas en todas las páginas y FAQ inventadas.", "correct": false, "why": "El formato no sustituye al contenido."},
+    {"id": "c", "text": "Repetir la consulta en cada sección de la página.", "correct": false, "why": "El keyword stuffing empeoró en el estudio GEO."},
+    {"id": "d", "text": "Páginas por municipio generadas con IA.", "correct": false, "why": "Riesgo de contenido a escala."}
    ],
-   "explanation": "Lecciones 9.3–9.10.",
+   "explanation": "La información original y útil es lo que recomienda Google (A); datos y citas pertinentes tienen apoyo experimental (B) (9.3 a 9.5).",
    "concepts": [
     "information-gain",
     "sobreoptimizacion"
@@ -533,32 +283,12 @@
    "label": "Respuesta múltiple",
    "prompt": "Un fabricante con versiones en tres idiomas quiere ser reconocido como la misma entidad en todas. Marca las medidas adecuadas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Mismo nombre de marca y códigos de producto en todos los idiomas.",
-     "correct": true,
-     "why": "9.8."
-    },
-    {
-     "id": "b",
-     "text": "Mismo @id de Organization en los datos estructurados de todas las versiones.",
-     "correct": true,
-     "why": "7.2 y 9.8."
-    },
-    {
-     "id": "c",
-     "text": "sameAs comunes a perfiles oficiales.",
-     "correct": true,
-     "why": "6.5."
-    },
-    {
-     "id": "d",
-     "text": "Traducir el nombre de la marca en cada mercado sin declararlo.",
-     "correct": false,
-     "why": "Riesgo de entidad distinta."
-    }
+    {"id": "a", "text": "Mismo nombre de marca y códigos de producto en todos los idiomas.", "correct": true, "why": "9.8."},
+    {"id": "b", "text": "Mismo @id de Organization en los datos estructurados de todas las versiones.", "correct": true, "why": "7.2 y 9.8."},
+    {"id": "c", "text": "sameAs comunes a perfiles oficiales.", "correct": true, "why": "6.5."},
+    {"id": "d", "text": "Traducir el nombre de la marca en cada mercado sin declararlo.", "correct": false, "why": "Riesgo de entidad distinta."}
    ],
-   "explanation": "Lecciones 6.5, 7.2 y 9.8.",
+   "explanation": "Un nombre, un identificador y unos perfiles comunes indican que es la misma empresa. Cambiar el nombre sin declararlo hace que parezcan dos (6.5, 7.2 y 9.8).",
    "concepts": [
     "entidad",
     "sameas",

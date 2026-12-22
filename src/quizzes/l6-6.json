@@ -8,20 +8,10 @@
    "label": "Verdadero o falso",
    "prompt": "Según Google, E-E-A-T es un factor de clasificación específico.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: Google dice que no lo es, aunque usa una mezcla de factores para identificar buen E-E-A-T (S123)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: Google dice que no lo es, aunque usa una mezcla de factores para identificar buen E-E-A-T (S123)."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto."}
    ],
-   "explanation": "Y la confianza es el aspecto más importante.",
+   "explanation": "Google aclara que no lo es, aunque usa varios factores para reconocer contenido con buen E-E-A-T (S123). La confianza es el aspecto principal.",
    "concepts": [
     "eeat"
    ],
@@ -35,38 +25,13 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué buenas prácticas de marcado de autor documenta Google para Article (S120)? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Cada autor en su propio campo author.",
-     "correct": true,
-     "why": "S120."
-    },
-    {
-     "id": "b",
-     "text": "author.name solo con el nombre.",
-     "correct": true,
-     "why": "S120."
-    },
-    {
-     "id": "c",
-     "text": "author.url a una página que identifique al autor, o sameAs.",
-     "correct": true,
-     "why": "S120."
-    },
-    {
-     "id": "d",
-     "text": "Incluir el cargo en author.name para dar autoridad.",
-     "correct": false,
-     "why": "El nombre va limpio."
-    },
-    {
-     "id": "e",
-     "text": "Person para personas y Organization para organizaciones.",
-     "correct": true,
-     "why": "S120."
-    }
+    {"id": "a", "text": "Cada autor en su propio campo author.", "correct": true, "why": "S120."},
+    {"id": "b", "text": "author.name solo con el nombre.", "correct": true, "why": "S120."},
+    {"id": "c", "text": "author.url a una página que identifique al autor, o sameAs.", "correct": true, "why": "S120."},
+    {"id": "d", "text": "Incluir el cargo en author.name para dar autoridad.", "correct": false, "why": "El nombre va limpio."},
+    {"id": "e", "text": "Person para personas y Organization para organizaciones.", "correct": true, "why": "S120."}
    ],
-   "explanation": "Cuatro prácticas concretas.",
+   "explanation": "Un campo por autor, el nombre sin cargos, una página que lo identifique y el tipo correcto. El cargo tiene su propia propiedad, jobTitle.",
    "concepts": [
     "eeat"
    ],
@@ -80,32 +45,12 @@
    "label": "Interpretación de datos",
    "prompt": "El validador del código da tres avisos para «Publicado por Dra. Marta Ruiz y Joan Puig» con @type Thing. ¿Cuál NO es uno de ellos?",
    "options": [
-    {
-     "id": "a",
-     "text": "Falta datePublished.",
-     "correct": true,
-     "why": "El validador no comprueba fechas."
-    },
-    {
-     "id": "b",
-     "text": "Usa Person u Organization.",
-     "correct": false,
-     "why": "Es un aviso."
-    },
-    {
-     "id": "c",
-     "text": "author.name solo debe contener el nombre.",
-     "correct": false,
-     "why": "Es un aviso."
-    },
-    {
-     "id": "d",
-     "text": "Añade url o sameAs.",
-     "correct": false,
-     "why": "Es un aviso."
-    }
+    {"id": "a", "text": "Falta la propiedad datePublished.", "correct": true},
+    {"id": "b", "text": "Hay que usar Person u Organization.", "correct": false, "why": "Es uno de los avisos."},
+    {"id": "c", "text": "author.name solo debe llevar el nombre.", "correct": false, "why": "Es uno de los avisos."},
+    {"id": "d", "text": "Conviene añadir url o sameAs.", "correct": false, "why": "Es uno de los avisos."}
    ],
-   "explanation": "Lee la salida con atención.",
+   "explanation": "El validador de la lección solo revisa la autoría, no las fechas. Que no avise de algo no significa que esté bien: hay que saber qué comprueba.",
    "concepts": [
     "eeat"
    ],
@@ -120,32 +65,12 @@
    "label": "Concepto",
    "prompt": "¿Qué propiedades son obligatorias en ProfilePage según Google (S121)?",
    "options": [
-    {
-     "id": "a",
-     "text": "mainEntity y name.",
-     "correct": true,
-     "why": "S121."
-    },
-    {
-     "id": "b",
-     "text": "sameAs e identifier.",
-     "correct": false,
-     "why": "Son opcionales."
-    },
-    {
-     "id": "c",
-     "text": "author y datePublished.",
-     "correct": false,
-     "why": "Son de Article."
-    },
-    {
-     "id": "d",
-     "text": "Ninguna.",
-     "correct": false,
-     "why": "Hay dos obligatorias."
-    }
+    {"id": "a", "text": "mainEntity y el nombre de la persona.", "correct": true},
+    {"id": "b", "text": "sameAs e identifier de la persona.", "correct": false, "why": "Son recomendadas."},
+    {"id": "c", "text": "author y datePublished del artículo.", "correct": false, "why": "Son de Article."},
+    {"id": "d", "text": "Ninguna: todas son recomendadas.", "correct": false, "why": "Hay dos obligatorias."}
    ],
-   "explanation": "La ficha de autor como Entity Home de la persona.",
+   "explanation": "mainEntity dice de quién trata la página, y name lo identifica (S121). Así la ficha funciona como página principal de esa persona.",
    "concepts": [
     "entity-home"
    ],
@@ -159,32 +84,12 @@
    "label": "Caso práctico",
    "prompt": "Un cliente propone crear un autor ficticio «Dr. Experto» para firmar los artículos de salud. ¿Qué respondes?",
    "options": [
-    {
-     "id": "a",
-     "text": "No: es autoría engañosa, que Google desaconseja, y un riesgo reputacional y legal; firma con profesionales reales.",
-     "correct": true,
-     "why": "S123."
-    },
-    {
-     "id": "b",
-     "text": "Sí, siempre que tenga ficha y marcado.",
-     "correct": false,
-     "why": "Sigue siendo engañoso."
-    },
-    {
-     "id": "c",
-     "text": "Sí, pero sin marcado.",
-     "correct": false,
-     "why": "El problema es el engaño."
-    },
-    {
-     "id": "d",
-     "text": "Solo si el dominio tiene autoridad.",
-     "correct": false,
-     "why": "No cambia el problema."
-    }
+    {"id": "a", "text": "No: es autoría engañosa y un riesgo legal.", "correct": true},
+    {"id": "b", "text": "Sí, siempre que tenga ficha y marcado.", "correct": false, "why": "El engaño sigue ahí."},
+    {"id": "c", "text": "Sí, pero sin añadir ningún marcado.", "correct": false, "why": "El engaño sigue ahí."},
+    {"id": "d", "text": "Solo si el dominio tiene autoridad.", "correct": false, "why": "No cambia el problema."}
    ],
-   "explanation": "Confianza ante todo.",
+   "explanation": "En salud, atribuir consejos a un médico inexistente puede causar daño. La solución es que un profesional real revise y firme.",
    "concepts": [
     "eeat"
    ],
@@ -199,22 +104,10 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada relación con su propiedad de schema.org.",
    "pairs": [
-    {
-     "left": "Persona → organización en la que trabaja",
-     "right": "worksFor"
-    },
-    {
-     "left": "Artículo → organización que lo publica",
-     "right": "publisher"
-    },
-    {
-     "left": "Artículo → persona que lo escribe",
-     "right": "author"
-    },
-    {
-     "left": "Ficha → persona descrita",
-     "right": "mainEntity"
-    }
+    {"left": "Persona → organización en la que trabaja", "right": "worksFor"},
+    {"left": "Artículo → organización que lo publica", "right": "publisher"},
+    {"left": "Artículo → persona que lo escribe", "right": "author"},
+    {"left": "Ficha → persona descrita", "right": "mainEntity"}
    ],
    "explanation": "Relaciones del grafo de autoría.",
    "concepts": [
@@ -230,20 +123,10 @@
    "label": "Verdadero o falso",
    "prompt": "OpenAI documenta que ChatGPT da más peso a artículos con marcado de autor.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No hay tal documentación (D)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No hay tal documentación (D)."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto."}
    ],
-   "explanation": "Las razones para hacerlo bien son otras.",
+   "explanation": "OpenAI no lo ha documentado (D). El marcado de autor se justifica porque ayuda a Google a identificarlo y porque da transparencia al lector.",
    "concepts": [
     "eeat"
    ],
@@ -257,32 +140,12 @@
    "label": "Identificación de errores",
    "prompt": "¿Qué error comete una web que marca como autor a una persona que no aparece en la página?",
    "options": [
-    {
-     "id": "a",
-     "text": "El marcado no refleja el contenido visible, en contra de las directrices generales de datos estructurados.",
-     "correct": true,
-     "why": "S133."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno si la persona existe.",
-     "correct": false,
-     "why": "Debe ser visible."
-    },
-    {
-     "id": "c",
-     "text": "Debería usar Organization.",
-     "correct": false,
-     "why": "El problema es la visibilidad."
-    },
-    {
-     "id": "d",
-     "text": "Debería añadir sameAs.",
-     "correct": false,
-     "why": "No soluciona nada."
-    }
+    {"id": "a", "text": "El marcado no refleja lo que se ve en la página.", "correct": true},
+    {"id": "b", "text": "Ninguno, siempre que esa persona exista.", "correct": false, "why": "Tiene que ser visible."},
+    {"id": "c", "text": "Debería haber utilizado Organization.", "correct": false, "why": "El problema es otro."},
+    {"id": "d", "text": "Debería haber añadido sameAs a su perfil.", "correct": false, "why": "El problema es otro."}
    ],
-   "explanation": "Marcado fiel al contenido.",
+   "explanation": "Las directrices de datos estructurados piden describir contenido visible. Se añade la firma a la página o se retira del marcado.",
    "concepts": [
     "eeat"
    ],

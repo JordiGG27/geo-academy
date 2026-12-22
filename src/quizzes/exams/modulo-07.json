@@ -11,32 +11,12 @@
    "label": "Concepto",
    "prompt": "¿Qué afirma la guía de Google sobre datos estructurados y funciones de IA en la Búsqueda?",
    "options": [
-    {
-     "id": "a",
-     "text": "No son necesarios ni hay marcado especial; conviene seguir usándolos en SEO.",
-     "correct": true,
-     "why": "S004."
-    },
-    {
-     "id": "b",
-     "text": "Son el factor principal de AI Overviews.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Solo cuenta FAQPage.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Hay que usar Microdata.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "No son necesarios; conviene mantenerlos por SEO.", "correct": true},
+    {"id": "b", "text": "Son el factor principal de los AI Overviews.", "correct": false, "why": "No lo afirma."},
+    {"id": "c", "text": "Solo sirve el tipo FAQPage para la IA.", "correct": false, "why": "No lo afirma."},
+    {"id": "d", "text": "Hay que pasar todo el marcado a Microdata.", "correct": false, "why": "Recomienda JSON-LD."}
    ],
-   "explanation": "Lección 7.1 y 7.8.",
+   "explanation": "Google aclara que no hay un marcado especial. Su utilidad documentada está en los resultados enriquecidos y en describir bien el contenido.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -51,24 +31,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada elemento JSON-LD con su función.",
    "pairs": [
-    {
-     "left": "@context",
-     "right": "Asocia los nombres al vocabulario"
-    },
-    {
-     "left": "@type",
-     "right": "Clase del nodo"
-    },
-    {
-     "left": "@id",
-     "right": "Identificador del nodo"
-    },
-    {
-     "left": "@graph",
-     "right": "Conjunto de nodos de primer nivel"
-    }
+    {"left": "@context", "right": "Asocia los nombres al vocabulario"},
+    {"left": "@type", "right": "Clase del nodo"},
+    {"left": "@id", "right": "Identificador del nodo"},
+    {"left": "@graph", "right": "Conjunto de nodos de primer nivel"}
    ],
-   "explanation": "Lecciones 7.1 y 7.2.",
+   "explanation": "Contexto, tipo e identificador describen un nodo; @graph reúne varios. Con @id se conectan entre sí.",
    "concepts": [
     "json-ld",
     "grafo-jsonld"
@@ -84,32 +52,12 @@
    "label": "Identificación de errores",
    "prompt": "Un artículo define su propia Organization sin @id con el nombre «Empresa SL», mientras el inicio define /#organizacion «Empresa». ¿Problema principal?",
    "options": [
-    {
-     "id": "a",
-     "text": "Grafo descosido: dos nodos para la misma entidad con datos distintos.",
-     "correct": true,
-     "why": "Lección 7.2."
-    },
-    {
-     "id": "b",
-     "text": "Error de sintaxis.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Falta @context.",
-     "correct": false,
-     "why": "No se indica."
-    },
-    {
-     "id": "d",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí lo hay."
-    }
+    {"id": "a", "text": "Hay dos nodos para una entidad, con datos distintos.", "correct": true},
+    {"id": "b", "text": "Hay un error de sintaxis que impide leer el bloque.", "correct": false, "why": "El JSON es válido."},
+    {"id": "c", "text": "Falta declarar @context en el artículo.", "correct": false, "why": "No es lo que se describe."},
+    {"id": "d", "text": "Ninguno: cada página puede definir la suya.", "correct": false, "why": "Se pierde la conexión."}
    ],
-   "explanation": "Lección 7.2.",
+   "explanation": "Es un grafo descosido. El artículo debe apuntar a /#organizacion y el nombre tiene que ser el mismo en todo el sitio.",
    "concepts": [
     "grafo-jsonld"
    ],
@@ -124,32 +72,12 @@
    "label": "Caso práctico",
    "prompt": "¿Qué tipo usar para la oficina de una gestoría abierta al público?",
    "options": [
-    {
-     "id": "a",
-     "text": "AccountingService, con una entrada por oficina.",
-     "correct": true,
-     "why": "S139, S152."
-    },
-    {
-     "id": "b",
-     "text": "ProfessionalService.",
-     "correct": false,
-     "why": "Obsoleto."
-    },
-    {
-     "id": "c",
-     "text": "Service.",
-     "correct": false,
-     "why": "No describe el lugar."
-    },
-    {
-     "id": "d",
-     "text": "Organization en todas las páginas.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "AccountingService, uno por cada oficina.", "correct": true},
+    {"id": "b", "text": "ProfessionalService, uno por cada oficina.", "correct": false, "why": "Está obsoleto."},
+    {"id": "c", "text": "Service, en la página de contacto.", "correct": false, "why": "Describe un servicio."},
+    {"id": "d", "text": "Organization, en todas las páginas.", "correct": false, "why": "No describe el lugar."}
    ],
-   "explanation": "Lección 7.3.",
+   "explanation": "Es el subtipo de LocalBusiness que mejor encaja. Cada oficina lleva su dirección y se enlaza a la gestoría.",
    "concepts": [
     "schema-org"
    ],
@@ -164,20 +92,10 @@
    "label": "Verdadero o falso",
    "prompt": "LocalBusiness exige name y address en la documentación de Google.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto (S139)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "Lo exige."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto (S139)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Lo exige."}
    ],
-   "explanation": "Lección 7.3.",
+   "explanation": "Son sus dos propiedades obligatorias. Teléfono, horario, coordenadas y rango de precios se recomiendan cuando son ciertos.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -191,32 +109,12 @@
    "label": "Concepto",
    "prompt": "¿Desde cuándo no se muestra el resultado enriquecido de FAQ en Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "Desde el 2026-05-07.",
-     "correct": true,
-     "why": "S134."
-    },
-    {
-     "id": "b",
-     "text": "Desde 2023.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Sigue mostrándose.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Desde el 2025-01-22.",
-     "correct": false,
-     "why": "Esa fecha es de breadcrumb."
-    }
+    {"id": "a", "text": "Desde el 7 de mayo de 2026.", "correct": true},
+    {"id": "b", "text": "Desde septiembre de 2023.", "correct": false, "why": "Entonces se limitó, no se retiró."},
+    {"id": "c", "text": "Todavía se sigue mostrando.", "correct": false, "why": "Se retiró."},
+    {"id": "d", "text": "Desde el 22 de enero de 2025.", "correct": false, "why": "Es el cambio de las migas en móvil."}
    ],
-   "explanation": "Lección 7.4.",
+   "explanation": "En 2023 quedó restringido a algunos sitios y en 2026 desapareció. Muchas guías antiguas aún lo recomiendan: comprueba siempre la fecha.",
    "concepts": [
     "resultado-enriquecido"
    ],
@@ -230,32 +128,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué es correcto en el marcado de autoría según Google? Marca todo lo correcto.",
    "options": [
-    {
-     "id": "a",
-     "text": "Cada autor en su propio author.",
-     "correct": true,
-     "why": "S120."
-    },
-    {
-     "id": "b",
-     "text": "author.name solo con el nombre.",
-     "correct": true,
-     "why": "S120."
-    },
-    {
-     "id": "c",
-     "text": "author.url hacia una página que identifique al autor.",
-     "correct": true,
-     "why": "S120."
-    },
-    {
-     "id": "d",
-     "text": "Un único author con todos los nombres separados por comas.",
-     "correct": false,
-     "why": "Contra S120."
-    }
+    {"id": "a", "text": "Cada autor en su propio author.", "correct": true, "why": "S120."},
+    {"id": "b", "text": "author.name solo con el nombre.", "correct": true, "why": "S120."},
+    {"id": "c", "text": "author.url hacia una página que identifique al autor.", "correct": true, "why": "S120."},
+    {"id": "d", "text": "Un único author con todos los nombres separados por comas.", "correct": false, "why": "Contra S120."}
    ],
-   "explanation": "Lección 7.4.",
+   "explanation": "Cada persona es un objeto con su nombre y una página que la identifique. Unir varios nombres en uno impide reconocer a cada autor.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -270,32 +148,12 @@
    "label": "Interpretación de datos",
    "prompt": "Una ficha de tienda usa AggregateOffer con lowPrice «12,50» y priceCurrency «€». ¿Cuántos problemas de ficha de comerciante ves?",
    "options": [
-    {
-     "id": "a",
-     "text": "Tres: AggregateOffer en vez de Offer, precio con coma y sin price, y moneda no ISO 4217.",
-     "correct": true,
-     "why": "S137."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Solo la moneda.",
-     "correct": false,
-     "why": "Hay más."
-    },
-    {
-     "id": "d",
-     "text": "Solo la coma.",
-     "correct": false,
-     "why": "Hay más."
-    }
+    {"id": "a", "text": "Tres: tipo de oferta, precio y moneda.", "correct": true},
+    {"id": "b", "text": "Ninguno: todos los datos son válidos.", "correct": false, "why": "Hay varios errores."},
+    {"id": "c", "text": "Uno: el símbolo usado en la moneda.", "correct": false, "why": "Hay más."},
+    {"id": "d", "text": "Uno: la coma decimal del precio.", "correct": false, "why": "Hay más."}
    ],
-   "explanation": "Lección 7.5.",
+   "explanation": "Debe ser Offer con price \"12.50\" y priceCurrency \"EUR\". Con cualquiera de los tres errores, la ficha deja de ser elegible.",
    "concepts": [
     "ficha-comerciante"
    ],
@@ -310,32 +168,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué una clínica no obtiene estrellas con las opiniones de su propio formulario marcadas en su Dentist?",
    "options": [
-    {
-     "id": "a",
-     "text": "Son reseñas autoatribuidas: no elegibles en LocalBusiness u Organization.",
-     "correct": true,
-     "why": "S138."
-    },
-    {
-     "id": "b",
-     "text": "Porque falta Merchant Center.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Porque usa JSON-LD.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Porque son menos de cien.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Porque son reseñas sobre sí misma.", "correct": true},
+    {"id": "b", "text": "Porque no tiene Merchant Center.", "correct": false, "why": "No interviene."},
+    {"id": "c", "text": "Porque usa JSON-LD y no Microdata.", "correct": false, "why": "El formato da igual."},
+    {"id": "d", "text": "Porque tiene menos de cien opiniones.", "correct": false, "why": "El número da igual."}
    ],
-   "explanation": "Lección 7.5.",
+   "explanation": "Google no las admite cuando la empresa controla lo que se dice de ella. Las reseñas se trabajan en plataformas externas.",
    "concepts": [
     "resena-autoatribuida"
    ],
@@ -354,7 +192,7 @@
     "Elegibilidad en Google",
     "Beneficio"
    ],
-   "explanation": "Lección 7.6.",
+   "explanation": "Un JSON mal cerrado no llega a la comprobación de tipos, y sin tipos correctos no hay elegibilidad. El beneficio solo se ve en datos reales, al final.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -368,20 +206,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada herramienta con lo que comprueba.",
    "pairs": [
-    {
-     "left": "Schema Markup Validator",
-     "right": "Uso general de schema.org en tres formatos"
-    },
-    {
-     "left": "Prueba de resultados enriquecidos",
-     "right": "Funciones de Google detectadas"
-    },
-    {
-     "left": "Informes de Search Console",
-     "right": "Muestra de elementos válidos y no válidos del sitio"
-    }
+    {"left": "Schema Markup Validator", "right": "Uso general de schema.org en tres formatos"},
+    {"left": "Prueba de resultados enriquecidos", "right": "Funciones de Google detectadas"},
+    {"left": "Informes de Search Console", "right": "Muestra de elementos válidos y no válidos del sitio"}
    ],
-   "explanation": "Lección 7.6.",
+   "explanation": "Vocabulario, requisitos de Google y situación real del sitio son tres cosas distintas. Pasar una no asegura las demás.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -395,32 +224,12 @@
    "label": "Caso práctico",
    "prompt": "En una tienda WooCommerce con plugin SEO aparecen dos Product en la misma ficha. ¿Primer paso?",
    "options": [
-    {
-     "id": "a",
-     "text": "Inventariar los bloques del HTML publicado y decidir un único responsable del Product.",
-     "correct": true,
-     "why": "Lección 7.7."
-    },
-    {
-     "id": "b",
-     "text": "Añadir otro plugin.",
-     "correct": false,
-     "why": "Empeora."
-    },
-    {
-     "id": "c",
-     "text": "Borrar todo el marcado.",
-     "correct": false,
-     "why": "Excesivo."
-    },
-    {
-     "id": "d",
-     "text": "Esperar a Search Console.",
-     "correct": false,
-     "why": "Es una muestra y llega tarde."
-    }
+    {"id": "a", "text": "Ver qué genera cada uno y elegir responsable.", "correct": true},
+    {"id": "b", "text": "Añadir otro plugin que los unifique.", "correct": false, "why": "Suma un tercer generador."},
+    {"id": "c", "text": "Borrar todo el marcado de la tienda.", "correct": false, "why": "Se pierde información útil."},
+    {"id": "d", "text": "Esperar al informe de Search Console.", "correct": false, "why": "Es una muestra y llega tarde."}
    ],
-   "explanation": "Lección 7.7.",
+   "explanation": "El HTML publicado muestra los dos bloques. Se compara cuál es más completo, se desactiva el otro y se valida una ficha de cada tipo.",
    "concepts": [
     "grafo-jsonld"
    ],
@@ -435,32 +244,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el estudio de Ahrefs (S150), ¿qué resultado tuvo ChatGPT?",
    "options": [
-    {
-     "id": "a",
-     "text": "+2,2 %, no distinguible de cero.",
-     "correct": true,
-     "why": "S150."
-    },
-    {
-     "id": "b",
-     "text": "+30 %, significativo.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "−4,6 %, significativo.",
-     "correct": false,
-     "why": "Ese es AI Overviews."
-    },
-    {
-     "id": "d",
-     "text": "No se midió.",
-     "correct": false,
-     "why": "Sí."
-    }
+    {"id": "a", "text": "+2,2 %, no distinguible de cero.", "correct": true},
+    {"id": "b", "text": "+30 %, claramente significativo.", "correct": false, "why": "No es el resultado."},
+    {"id": "c", "text": "−4,6 %, claramente significativo.", "correct": false, "why": "Es el de AI Overviews."},
+    {"id": "d", "text": "No se midió en ese estudio.", "correct": false, "why": "Sí se midió."}
    ],
-   "explanation": "Lección 7.8.",
+   "explanation": "Añadir JSON-LD no produjo un cambio claro en ChatGPT en 30 días. No demuestra que nunca influya, pero desmiente las promesas de grandes subidas.",
    "concepts": [
     "citacion"
    ],
@@ -475,20 +264,10 @@
    "label": "Verdadero o falso",
    "prompt": "Un antes/después sin grupo de control basta para atribuir al marcado un aumento de citas.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No basta."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: hay que descontar cambios del motor y del mercado (DiD)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No basta."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: hay que descontar cambios del motor y del mercado (DiD)."}
    ],
-   "explanation": "Lección 7.8.",
+   "explanation": "En ese tiempo pudieron cambiar el motor, la temporada o los competidores. Un grupo sin marcado nuevo permite descontarlo.",
    "concepts": [
     "citacion"
    ],
@@ -502,32 +281,12 @@
    "label": "Caso práctico",
    "prompt": "¿Cómo usas el generador del laboratorio en un WordPress con plugin SEO?",
    "options": [
-    {
-     "id": "a",
-     "text": "Como especificación para ampliar el grafo del plugin.",
-     "correct": true,
-     "why": "Lección 7.9."
-    },
-    {
-     "id": "b",
-     "text": "Pegando los bloques en el gestor de etiquetas.",
-     "correct": false,
-     "why": "S146."
-    },
-    {
-     "id": "c",
-     "text": "Sustituyendo el plugin por el bloque.",
-     "correct": false,
-     "why": "No necesariamente."
-    },
-    {
-     "id": "d",
-     "text": "Pegándolo junto al grafo existente.",
-     "correct": false,
-     "why": "Duplica."
-    }
+    {"id": "a", "text": "Como especificación para ampliar el del plugin.", "correct": true},
+    {"id": "b", "text": "Pegando los bloques en el gestor de etiquetas.", "correct": false, "why": "Duplica entidades."},
+    {"id": "c", "text": "Cambiando el plugin por el bloque generado.", "correct": false, "why": "Pierde el resto."},
+    {"id": "d", "text": "Pegándolo al lado del grafo ya existente.", "correct": false, "why": "Duplica entidades."}
    ],
-   "explanation": "Lección 7.9.",
+   "explanation": "El objetivo es que quede un único grafo. El bloque generado indica qué falta, y el desarrollador lo incorpora por la vía que ofrece el plugin.",
    "concepts": [
     "grafo-jsonld"
    ],

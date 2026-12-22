@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué se calculan las métricas por plataforma?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque los motores difieren en fuentes preferidas, diversidad de dominios y sensibilidad a la formulación.",
-     "correct": true,
-     "why": "S008 (B)."
-    },
-    {
-     "id": "b",
-     "text": "Porque todas dan el mismo resultado.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Porque GA4 lo exige.",
-     "correct": false,
-     "why": "No tiene relación."
-    },
-    {
-     "id": "d",
-     "text": "Para tener más gráficos.",
-     "correct": false,
-     "why": "El motivo es analítico."
-    }
+    {"id": "a", "text": "Porque difieren en las fuentes y en la diversidad de dominios.", "correct": true},
+    {"id": "b", "text": "Porque todas dan el mismo resultado y así se confirma.", "correct": false, "why": "Los resultados difieren."},
+    {"id": "c", "text": "Porque Google Analytics 4 exige separarlas por canal.", "correct": false, "why": "GA4 no interviene en esta medición."},
+    {"id": "d", "text": "Porque así el informe mensual tiene más gráficos.", "correct": false, "why": "El motivo es analítico."}
    ],
-   "explanation": "S008.",
+   "explanation": "También varían en su sensibilidad a la formulación. Una media global puede ocultar que lideras en una plataforma y no existes en otra.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -47,20 +27,10 @@
    "label": "Verdadero o falso",
    "prompt": "Desagregar por plataforma, intención y tema mejora siempre la precisión de las conclusiones.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: cada celda tiene menos respuestas y su intervalo es más amplio."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: cada celda tiene menos respuestas y su intervalo es más amplio."}
    ],
-   "explanation": "Desagrega solo lo que cambia decisiones.",
+   "explanation": "Al dividir la muestra, cada celda tiene menos respuestas y más margen de error. Desagrega solo por las dimensiones que cambiarían una decisión.",
    "concepts": [
     "intervalo-confianza"
    ],
@@ -74,32 +44,12 @@
    "label": "Concepto",
    "prompt": "¿Cómo debe presentarse la posición de la marca en la lista?",
    "options": [
-    {
-     "id": "a",
-     "text": "Como dato secundario: posición media cuando aparece, junto a la tasa de presencia.",
-     "correct": true,
-     "why": "Es la variable más inestable (S080)."
-    },
-    {
-     "id": "b",
-     "text": "Como métrica principal.",
-     "correct": false,
-     "why": "Es la menos estable."
-    },
-    {
-     "id": "c",
-     "text": "Como posición de una sola ejecución.",
-     "correct": false,
-     "why": "No predice la siguiente."
-    },
-    {
-     "id": "d",
-     "text": "No debe registrarse nunca.",
-     "correct": false,
-     "why": "Se registra, pero como dato secundario."
-    }
+    {"id": "a", "text": "Como dato secundario, junto a la tasa de presencia.", "correct": true},
+    {"id": "b", "text": "Como métrica principal de todo el informe.", "correct": false, "why": "Es la menos estable."},
+    {"id": "c", "text": "Con el valor exacto de una sola ejecución.", "correct": false, "why": "No predice la siguiente."},
+    {"id": "d", "text": "De ninguna manera: no debe registrarse.", "correct": false, "why": "Se registra, con cautela."}
    ],
-   "explanation": "S080.",
+   "explanation": "El orden cambia mucho entre ejecuciones (S080). Se da la posición media cuando la marca aparece, siempre acompañada de cuántas veces aparece.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -113,24 +63,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada afirmación sobre la marca con su clasificación.",
    "pairs": [
-    {
-     "left": "Sede antigua, que fue cierta",
-     "right": "Desactualizada"
-    },
-    {
-     "left": "Certificación que nunca tuvo",
-     "right": "Incorrecta"
-    },
-    {
-     "left": "Teléfono actual",
-     "right": "Correcta"
-    },
-    {
-     "left": "«Es la favorita de los ingenieros»",
-     "right": "No verificable"
-    }
+    {"left": "Sede antigua, que fue cierta", "right": "Desactualizada"},
+    {"left": "Certificación que nunca tuvo", "right": "Incorrecta"},
+    {"left": "Teléfono actual", "right": "Correcta"},
+    {"left": "«Es la favorita de los ingenieros»", "right": "No verificable"}
    ],
-   "explanation": "Clasificar contra la ficha de hechos.",
+   "explanation": "Se contrasta cada afirmación con la ficha de hechos. La distinción orienta la acción: lo desactualizado se corrige en fuentes antiguas, lo incorrecto se rastrea y las opiniones no se verifican.",
    "concepts": [
     "precision-respuesta"
    ],
@@ -144,32 +82,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué precisión tienen las afirmaciones sobre la marca?",
    "options": [
-    {
-     "id": "a",
-     "text": "13/15 = 86,7 %, con 2 incorrectas que revisar.",
-     "correct": true,
-     "why": "Salida del código."
-    },
-    {
-     "id": "b",
-     "text": "100 %.",
-     "correct": false,
-     "why": "Hay 2 incorrectas."
-    },
-    {
-     "id": "c",
-     "text": "80 %.",
-     "correct": false,
-     "why": "Es la presencia total."
-    },
-    {
-     "id": "d",
-     "text": "15/13.",
-     "correct": false,
-     "why": "Invertido."
-    }
+    {"id": "a", "text": "86,7 % (13 de 15).", "correct": true},
+    {"id": "b", "text": "100 % (15 de 15).", "correct": false, "why": "Hay 2 incorrectas."},
+    {"id": "c", "text": "80 % (12 de 15).", "correct": false, "why": "Es la presencia, no la precisión."},
+    {"id": "d", "text": "115,4 % (15 de 13).", "correct": false, "why": "Invierte la fracción."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "13 de 15 afirmaciones son correctas. Las 2 restantes importan más que el porcentaje: hay que saber qué dicen y de qué fuente salen.",
    "concepts": [
     "precision-respuesta"
    ],
@@ -184,32 +102,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué elementos debe tener una ficha de codificación reproducible? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Valores posibles de cada campo.",
-     "correct": true,
-     "why": "Evita valores libres."
-    },
-    {
-     "id": "b",
-     "text": "Regla de decisión por campo.",
-     "correct": true,
-     "why": "Permite que otro codifique igual."
-    },
-    {
-     "id": "c",
-     "text": "Ficha de hechos con fecha para la precisión.",
-     "correct": true,
-     "why": "Referencia para comparar."
-    },
-    {
-     "id": "d",
-     "text": "La opinión del cliente sobre cada respuesta.",
-     "correct": false,
-     "why": "Introduce sesgo."
-    }
+    {"id": "a", "text": "Valores posibles de cada campo.", "correct": true, "why": "Evita valores libres."},
+    {"id": "b", "text": "Regla de decisión por campo.", "correct": true, "why": "Permite que otro codifique igual."},
+    {"id": "c", "text": "Ficha de hechos con fecha para la precisión.", "correct": true, "why": "Referencia para comparar."},
+    {"id": "d", "text": "La opinión del cliente sobre cada respuesta.", "correct": false, "why": "Introduce sesgo."}
    ],
-   "explanation": "Lección.",
+   "explanation": "La prueba es que otra persona obtenga lo mismo con esa ficha. La opinión del cliente es útil para otras cosas, pero no es un criterio de codificación.",
    "concepts": [
     "precision-respuesta"
    ],
@@ -223,32 +121,12 @@
    "label": "Concepto",
    "prompt": "Antes de publicar cifras de sentimiento codificadas a mano, ¿qué conviene hacer?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que dos personas codifiquen la misma muestra y comprobar su acuerdo.",
-     "correct": true,
-     "why": "Si el acuerdo es bajo, la regla no es clara."
-    },
-    {
-     "id": "b",
-     "text": "Confiar en el primer codificador.",
-     "correct": false,
-     "why": "Sin validación."
-    },
-    {
-     "id": "c",
-     "text": "Usar solo el sentimiento automático.",
-     "correct": false,
-     "why": "Debe validarse (D)."
-    },
-    {
-     "id": "d",
-     "text": "Eliminar las menciones neutras.",
-     "correct": false,
-     "why": "Sesga el resultado."
-    }
+    {"id": "a", "text": "Que dos personas codifiquen la misma muestra y comparar.", "correct": true},
+    {"id": "b", "text": "Confiar en el criterio de la primera persona que codifica.", "correct": false, "why": "No detecta reglas ambiguas."},
+    {"id": "c", "text": "Usar solo el sentimiento que calcula la herramienta.", "correct": false, "why": "También hay que validarlo."},
+    {"id": "d", "text": "Eliminar las menciones neutras para simplificar.", "correct": false, "why": "Falsea la distribución."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Si el acuerdo es bajo, el problema suele estar en la regla. Se aclara con ejemplos de casos dudosos y se vuelve a codificar otra muestra.",
    "concepts": [
     "precision-respuesta"
    ],
@@ -262,32 +140,12 @@
    "label": "Caso práctico",
    "prompt": "Un despacho aparece en el 70 % de respuestas de derecho laboral y en el 5 % de mercantil, su segunda área de facturación. ¿Qué indica la tasa global del 40 %?",
    "options": [
-    {
-     "id": "a",
-     "text": "Oculta un hueco relevante en mercantil que la desagregación por tema revela.",
-     "correct": true,
-     "why": "Ejemplo de la lección."
-    },
-    {
-     "id": "b",
-     "text": "Que todo va bien.",
-     "correct": false,
-     "why": "La media esconde el problema."
-    },
-    {
-     "id": "c",
-     "text": "Que hay que dejar laboral.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Nada: el tema no importa.",
-     "correct": false,
-     "why": "Importa para decidir."
-    }
+    {"id": "a", "text": "Esconde un hueco importante en mercantil.", "correct": true},
+    {"id": "b", "text": "Que la visibilidad del despacho es buena.", "correct": false, "why": "La media oculta el 5 %."},
+    {"id": "c", "text": "Que hay que abandonar el área laboral.", "correct": false, "why": "Es la que mejor funciona."},
+    {"id": "d", "text": "Nada, porque el tema no influye.", "correct": false, "why": "Las tasas difieren en 65 puntos."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Una media resume dos realidades opuestas. Al separar por tema se ve dónde conviene actuar, sobre todo si mercantil es la segunda fuente de ingresos.",
    "concepts": [
     "tasa-aparicion"
    ],

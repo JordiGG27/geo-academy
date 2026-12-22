@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "Según RFC 9309, si existe un grupo «User-agent: OAI-SearchBot», ¿se le aplican las reglas de «User-agent: *»?",
    "options": [
-    {
-     "id": "a",
-     "text": "No: sigue solo su grupo propio.",
-     "correct": true,
-     "why": "S086."
-    },
-    {
-     "id": "b",
-     "text": "Sí, se suman.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Solo las de Disallow.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Depende del orden.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "No: sigue solo su grupo propio.", "correct": true},
+    {"id": "b", "text": "Sí: las reglas de ambos grupos se suman para ese agente.", "correct": false, "why": "Solo se combinan grupos que nombran al mismo agente."},
+    {"id": "c", "text": "Solo las líneas Disallow; las Allow del grupo * se ignoran.", "correct": false, "why": "La norma no distingue entre tipos de regla al elegir grupo."},
+    {"id": "d", "text": "Depende de cuál de los dos grupos aparezca antes en el archivo.", "correct": false, "why": "El orden de los grupos no influye."}
    ],
-   "explanation": "S086.",
+   "explanation": "El agente busca el grupo que mejor lo identifica y sigue solo ese. El grupo * es la opción de reserva. Por eso, al crear un grupo propio hay que repetir las exclusiones que se quieran mantener.",
    "concepts": [
     "robots-txt"
    ],
@@ -47,32 +27,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿para qué agente está permitido /buscar?q=atex?",
    "options": [
-    {
-     "id": "a",
-     "text": "Solo para OAI-SearchBot.",
-     "correct": true,
-     "why": "Su grupo propio no bloquea /buscar."
-    },
-    {
-     "id": "b",
-     "text": "Para todos.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Para Googlebot.",
-     "correct": false,
-     "why": "Bloqueado por el grupo *."
-    },
-    {
-     "id": "d",
-     "text": "Para GPTBot.",
-     "correct": false,
-     "why": "Bloqueado todo."
-    }
+    {"id": "a", "text": "Solo para OAI-SearchBot.", "correct": true},
+    {"id": "b", "text": "Para todos los agentes, porque /buscar es una ruta pública.", "correct": false, "why": "El grupo * la excluye."},
+    {"id": "c", "text": "Para Googlebot.", "correct": false, "why": "Bloqueado por el grupo *."},
+    {"id": "d", "text": "Para GPTBot, porque es el rastreador principal de OpenAI.", "correct": false, "why": "GPTBot no tiene permiso en esa ruta."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "El grupo de OAI-SearchBot no repite la regla sobre /buscar, de modo que para él la ruta queda abierta. Los demás agentes caen en grupos que la bloquean.",
    "concepts": [
     "robots-txt"
    ],
@@ -87,32 +47,12 @@
    "label": "Concepto",
    "prompt": "Bloquear GPTBot, ¿impide aparecer en las búsquedas de ChatGPT?",
    "options": [
-    {
-     "id": "a",
-     "text": "No: la búsqueda usa OAI-SearchBot, que se controla por separado.",
-     "correct": true,
-     "why": "S002."
-    },
-    {
-     "id": "b",
-     "text": "Sí.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Solo en móvil.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Depende del idioma.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "No: la búsqueda usa OAI-SearchBot, que tiene su propio control.", "correct": true},
+    {"id": "b", "text": "Sí: GPTBot es el único rastreador que documenta OpenAI.", "correct": false, "why": "OpenAI documenta varios agentes con funciones distintas."},
+    {"id": "c", "text": "Solo en la aplicación móvil, que utiliza el índice de GPTBot.", "correct": false, "why": "No existe esa distinción en la documentación."},
+    {"id": "d", "text": "Depende del idioma en que esté escrito el contenido bloqueado.", "correct": false, "why": "El idioma no interviene."}
    ],
-   "explanation": "S002.",
+   "explanation": "GPTBot recoge contenido para entrenar modelos; OAI-SearchBot permite mostrar el sitio en la búsqueda de ChatGPT. Son decisiones independientes (S002).",
    "concepts": [
     "rastreador-ia"
    ],
@@ -126,20 +66,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada situación con su tipo de conclusión.",
    "pairs": [
-    {
-     "left": "robots.txt bloquea el bot y no hay peticiones en registros",
-     "right": "Confirmado"
-    },
-    {
-     "left": "El WAF podría bloquear agentes desconocidos",
-     "right": "Riesgo"
-    },
-    {
-     "left": "Mejorar Core Web Vitals",
-     "right": "Recomendación sin efecto GEO probado"
-    }
+    {"left": "robots.txt bloquea el bot y no hay peticiones en registros", "right": "Confirmado"},
+    {"left": "El WAF podría bloquear agentes desconocidos", "right": "Riesgo"},
+    {"left": "Mejorar Core Web Vitals", "right": "Recomendación sin efecto GEO probado"}
    ],
-   "explanation": "Lección 18.3.",
+   "explanation": "Una barrera es confirmada cuando configuración y registros coinciden. Si solo hay sospecha, es un riesgo que hay que comprobar. Y una mejora razonable sin efecto GEO demostrado se presenta como recomendación.",
    "concepts": [
     "registro-acceso"
    ],
@@ -153,20 +84,10 @@
    "label": "Verdadero o falso",
    "prompt": "La configuración de robots.txt basta como evidencia de que un bot accede a las páginas.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: se confirma con registros; puede haber bloqueos en otras capas."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: se confirma con registros; puede haber bloqueos en otras capas."}
    ],
-   "explanation": "Lección 18.3.",
+   "explanation": "robots.txt expresa una petición, no el resultado. Un cortafuegos, una regla del CDN o un error 5xx pueden impedir el acceso aunque el archivo lo permita, y eso solo se ve en los registros.",
    "concepts": [
     "registro-acceso"
    ],
@@ -180,32 +101,12 @@
    "label": "Caso práctico",
    "prompt": "Las tablas de especificaciones se cargan con JavaScript tras una interacción. ¿Qué riesgo hay?",
    "options": [
-    {
-     "id": "a",
-     "text": "Agentes que no renderizan o no interactúan no verán ese contenido.",
-     "correct": true,
-     "why": "5.5."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Que la página pese menos.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Que Google la penalice siempre.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Los agentes que no renderizan ni interactúan no verán ese contenido.", "correct": true},
+    {"id": "b", "text": "Ninguno, porque todos los rastreadores de IA ejecutan JavaScript como un navegador.", "correct": false, "why": "Los análisis publicados muestran lo contrario en varios de ellos."},
+    {"id": "c", "text": "Que la página pese menos y pierda relevancia frente a páginas más completas.", "correct": false, "why": "El peso no determina la relevancia."},
+    {"id": "d", "text": "Que Google aplique una penalización automática por usar contenido dinámico.", "correct": false, "why": "No existe esa penalización."}
    ],
-   "explanation": "Lección 18.3.",
+   "explanation": "Aunque un agente ejecute JavaScript, normalmente no hace clic. El contenido esencial, como una tabla de especificaciones, debe estar en el HTML inicial.",
    "concepts": [
     "renderizado-js"
    ],
@@ -220,32 +121,12 @@
    "label": "Concepto",
    "prompt": "¿Qué URL se revisan en detalle en la fase técnica?",
    "options": [
-    {
-     "id": "a",
-     "text": "Plantillas y URL consultadas o citadas en la línea base.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Todas a mano.",
-     "correct": false,
-     "why": "Inviable."
-    },
-    {
-     "id": "c",
-     "text": "Solo la portada.",
-     "correct": false,
-     "why": "Insuficiente."
-    },
-    {
-     "id": "d",
-     "text": "Las de la competencia.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Plantillas y URL consultadas o citadas en la línea base.", "correct": true},
+    {"id": "b", "text": "Todas las URL del sitio, revisadas manualmente una a una.", "correct": false, "why": "No es viable y repite el mismo error de plantilla muchas veces."},
+    {"id": "c", "text": "Solo la portada, por ser la página con más autoridad.", "correct": false, "why": "La portada rara vez responde a los prompts del alcance."},
+    {"id": "d", "text": "Las URL de los competidores mejor posicionados en Google.", "correct": false, "why": "Se comparan en otra fase, no en la auditoría técnica propia."}
    ],
-   "explanation": "Lección 18.3.",
+   "explanation": "Los fallos técnicos suelen ser de plantilla, y las páginas relacionadas con los prompts medidos son las que afectan al resultado. Esa combinación da cobertura sin revisar miles de URL.",
    "concepts": [
     "registro-acceso"
    ],
@@ -259,32 +140,12 @@
    "label": "Detecta el error",
    "prompt": "Un auditor afirma que mejorar la velocidad aumentará la citación en IA. ¿Error?",
    "options": [
-    {
-     "id": "a",
-     "text": "Atribuir efecto GEO sin evidencia; se recomienda por SEO y experiencia de usuario.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Que la velocidad no importa nunca.",
-     "correct": false,
-     "why": "Importa para usuarios."
-    },
-    {
-     "id": "d",
-     "text": "Que debería decir llms.txt.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Sí: atribuye a la velocidad un efecto GEO sin evidencia.", "correct": true},
+    {"id": "b", "text": "No: la velocidad es un factor de citación confirmado.", "correct": false, "why": "Ninguna plataforma lo ha documentado."},
+    {"id": "c", "text": "Sí: la velocidad no importa nunca y no debe revisarse.", "correct": false, "why": "Importa para usuarios y buscadores."},
+    {"id": "d", "text": "Sí: lo que aumenta la citación es publicar llms.txt.", "correct": false, "why": "Tampoco tiene ese efecto demostrado."}
    ],
-   "explanation": "Lección 18.3.",
+   "explanation": "Mejorar la velocidad está justificado por la experiencia de usuario y el SEO. El error está en prometer una consecuencia en las citas que nadie ha demostrado.",
    "concepts": [
     "core-web-vitals"
    ],

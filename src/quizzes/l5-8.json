@@ -8,32 +8,12 @@
    "label": "Caso práctico",
    "prompt": "robots.txt permite OAI-SearchBot, pero la CDN tiene una regla de «bloquear bots de IA». ¿Qué ocurre?",
    "options": [
-    {
-     "id": "a",
-     "text": "La CDN bloquea la petición antes de que llegue al servidor: robots.txt no lo evita.",
-     "correct": true,
-     "why": "Bloqueo técnico frente a petición voluntaria."
-    },
-    {
-     "id": "b",
-     "text": "Prevalece robots.txt.",
-     "correct": false,
-     "why": "robots.txt no controla la CDN."
-    },
-    {
-     "id": "c",
-     "text": "OAI-SearchBot ignora la CDN.",
-     "correct": false,
-     "why": "No puede."
-    },
-    {
-     "id": "d",
-     "text": "Solo afecta a GPTBot.",
-     "correct": false,
-     "why": "Depende de la regla."
-    }
+    {"id": "a", "text": "La CDN la bloquea antes de llegar al servidor.", "correct": true},
+    {"id": "b", "text": "Prevalece lo que diga el archivo robots.txt.", "correct": false, "why": "No controla la CDN."},
+    {"id": "c", "text": "OAI-SearchBot puede ignorar la CDN.", "correct": false, "why": "No puede."},
+    {"id": "d", "text": "La regla solo afecta a GPTBot.", "correct": false, "why": "Depende de cómo esté escrita."}
    ],
-   "explanation": "El portero manda.",
+   "explanation": "robots.txt es una petición; la CDN, una puerta. Es una causa habitual de «no aparecemos» que no se ve revisando solo el archivo.",
    "concepts": [
     "waf"
    ],
@@ -48,32 +28,12 @@
    "label": "Concepto",
    "prompt": "¿Qué código recomienda Google para limitar temporalmente el ritmo de rastreo?",
    "options": [
-    {
-     "id": "a",
-     "text": "429 o 503",
-     "correct": true,
-     "why": "S093."
-    },
-    {
-     "id": "b",
-     "text": "403",
-     "correct": false,
-     "why": "Google dice que 401 y 403 no deben usarse para eso."
-    },
-    {
-     "id": "c",
-     "text": "404",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "301",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "429 o 503", "correct": true},
+    {"id": "b", "text": "401 o 403", "correct": false, "why": "Google desaconseja usarlos para esto."},
+    {"id": "c", "text": "404 o 410", "correct": false, "why": "Indican que no existe."},
+    {"id": "d", "text": "301 o 302", "correct": false, "why": "Son redirecciones."}
    ],
-   "explanation": "5xx y 429 reducen el ritmo.",
+   "explanation": "Indican sobrecarga y Google reduce el ritmo. Deben ser temporales: si duran días, las URL pueden acabar saliendo del índice.",
    "concepts": [
     "waf"
    ],
@@ -87,30 +47,10 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué hace el robots.txt gestionado de Cloudflare según su documentación? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Antepone Disallow para agentes como GPTBot, ClaudeBot y Google-Extended.",
-     "correct": true,
-     "why": "S103."
-    },
-    {
-     "id": "b",
-     "text": "Añade una línea Content-signal.",
-     "correct": true,
-     "why": "S103."
-    },
-    {
-     "id": "c",
-     "text": "Crea un robots.txt si el origen no tiene.",
-     "correct": true,
-     "why": "S103."
-    },
-    {
-     "id": "d",
-     "text": "Bloquea OAI-SearchBot.",
-     "correct": false,
-     "why": "No figura en la lista documentada."
-    }
+    {"id": "a", "text": "Antepone Disallow para agentes como GPTBot, ClaudeBot y Google-Extended.", "correct": true, "why": "S103."},
+    {"id": "b", "text": "Añade una línea Content-signal.", "correct": true, "why": "S103."},
+    {"id": "c", "text": "Crea un robots.txt si el origen no tiene.", "correct": true, "why": "S103."},
+    {"id": "d", "text": "Bloquea OAI-SearchBot.", "correct": false, "why": "No figura en la lista documentada."}
    ],
    "explanation": "Revisa siempre el robots.txt público.",
    "concepts": [
@@ -127,20 +67,10 @@
    "label": "Verdadero o falso",
    "prompt": "Los proveedores de IA estudiados en el curso documentan que respetan la línea Content-signal.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: es una propuesta de Cloudflare sin adopción documentada."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto (S103)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: es una propuesta de Cloudflare sin adopción documentada."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto (S103)."}
    ],
-   "explanation": "Usa Disallow por agente.",
+   "explanation": "Es una propuesta de Cloudflare y no se ha encontrado documentación de esos proveedores que la adopte. Para controlar el acceso siguen valiendo robots.txt y el cortafuegos.",
    "concepts": [
     "waf"
    ],
@@ -160,7 +90,7 @@
     "Comprobar el dominio del nombre",
     "DNS directo del nombre y comparar con la IP"
    ],
-   "explanation": "S091, S106.",
+   "explanation": "Primero de la IP al nombre y luego del nombre a la IP. El segundo paso es el que detecta a quien haya puesto un nombre falso en su DNS.",
    "concepts": [
     "dns-inverso"
    ],
@@ -174,32 +104,12 @@
    "label": "Identificación de errores",
    "prompt": "¿Por qué Search Console puede no mostrar que Claude-SearchBot recibe 403?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque solo informa de Googlebot; otros agentes pueden estar bloqueados sin que Google lo vea.",
-     "correct": true,
-     "why": "Usa registros."
-    },
-    {
-     "id": "b",
-     "text": "Porque Claude-SearchBot no existe.",
-     "correct": false,
-     "why": "Existe (S003)."
-    },
-    {
-     "id": "c",
-     "text": "Porque los 403 no se registran.",
-     "correct": false,
-     "why": "Se registran en el servidor."
-    },
-    {
-     "id": "d",
-     "text": "Porque Google lo oculta.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Solo informa de Googlebot.", "correct": true},
+    {"id": "b", "text": "Claude-SearchBot no existe.", "correct": false, "why": "Anthropic lo documenta."},
+    {"id": "c", "text": "Los errores 403 no se registran.", "correct": false, "why": "Quedan en el servidor."},
+    {"id": "d", "text": "Google oculta esa información.", "correct": false, "why": "No la tiene."}
    ],
-   "explanation": "Registros y panel de la CDN.",
+   "explanation": "Cada empresa ve solo su propio rastreador. Para los demás hay que mirar los registros del servidor y los eventos de la CDN.",
    "concepts": [
     "waf"
    ],
@@ -214,32 +124,12 @@
    "label": "Interpretación de datos",
    "prompt": "Una IP con agente «Googlebot» no está en los rangos publicados ni resuelve a googlebot.com. ¿Qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Tratarla como sospechosa y no contarla como Googlebot.",
-     "correct": true,
-     "why": "S091."
-    },
-    {
-     "id": "b",
-     "text": "Permitirla: el agente lo dice.",
-     "correct": false,
-     "why": "Se falsifica."
-    },
-    {
-     "id": "c",
-     "text": "Bloquear Googlebot entero.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Ignorarlo.",
-     "correct": false,
-     "why": "Afecta a los datos."
-    }
+    {"id": "a", "text": "Tratarla como falsa y no contarla.", "correct": true},
+    {"id": "b", "text": "Permitirla, porque el agente lo dice.", "correct": false, "why": "Se falsifica con facilidad."},
+    {"id": "c", "text": "Bloquear a Googlebot por completo.", "correct": false, "why": "Afectaría al auténtico."},
+    {"id": "d", "text": "No hacer nada con esos datos.", "correct": false, "why": "Distorsionan el análisis."}
    ],
-   "explanation": "Verifica antes de decidir.",
+   "explanation": "Se puede bloquear esa IP sin tocar a Googlebot. Si se cuenta como auténtica, el informe mostrará un interés de Google que no existe.",
    "concepts": [
     "dns-inverso"
    ],
@@ -254,32 +144,12 @@
    "label": "Concepto",
    "prompt": "¿Qué nivel de evidencia tiene «muchos sitios invisibles en IA tienen bloqueos involuntarios en la CDN»?",
    "options": [
-    {
-     "id": "a",
-     "text": "C: experiencia profesional sin cifras verificadas.",
-     "correct": true,
-     "why": "Lección 5.8."
-    },
-    {
-     "id": "b",
-     "text": "A: documentado por Cloudflare.",
-     "correct": false,
-     "why": "Cloudflare documenta funciones, no frecuencias."
-    },
-    {
-     "id": "c",
-     "text": "B: estudio con muestra.",
-     "correct": false,
-     "why": "No lo hemos verificado."
-    },
-    {
-     "id": "d",
-     "text": "D: imposible.",
-     "correct": false,
-     "why": "Es técnicamente posible."
-    }
+    {"id": "a", "text": "C: experiencia profesional sin cifras.", "correct": true},
+    {"id": "b", "text": "A: lo documenta Cloudflare.", "correct": false, "why": "Documenta la función, no la frecuencia."},
+    {"id": "c", "text": "B: hay un estudio con muestra.", "correct": false, "why": "No se ha verificado ninguno."},
+    {"id": "d", "text": "D: es algo que no puede ocurrir.", "correct": false, "why": "Puede ocurrir."}
    ],
-   "explanation": "Hecho técnico frente a frecuencia.",
+   "explanation": "Que una CDN pueda bloquear bots es un hecho documentado. Cuántos sitios lo sufren sin saberlo no lo ha medido nadie de forma fiable.",
    "concepts": [
     "waf"
    ],

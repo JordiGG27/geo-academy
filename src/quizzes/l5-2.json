@@ -8,32 +8,12 @@
    "label": "Interpretación de datos",
    "prompt": "Reglas: «Allow: /docs/» y «Disallow: /*.pdf». ¿Qué decide Google para /docs/manual.pdf?",
    "options": [
-    {
-     "id": "a",
-     "text": "Permitido: /docs/ tiene 6 caracteres y /*.pdf también 6; en empate, Allow.",
-     "correct": true,
-     "why": "S092: regla más larga; empate, la menos restrictiva."
-    },
-    {
-     "id": "b",
-     "text": "Bloqueado: Disallow siempre gana.",
-     "correct": false,
-     "why": "No en Google."
-    },
-    {
-     "id": "c",
-     "text": "Bloqueado: la regla con comodín tiene prioridad.",
-     "correct": false,
-     "why": "No existe esa prioridad."
-    },
-    {
-     "id": "d",
-     "text": "Depende del orden de las líneas.",
-     "correct": false,
-     "why": "Google no usa el orden."
-    }
+    {"id": "a", "text": "Permitido: empatan en longitud y gana Allow.", "correct": true},
+    {"id": "b", "text": "Bloqueado: Disallow prevalece en todos los casos.", "correct": false, "why": "Depende de la longitud."},
+    {"id": "c", "text": "Bloqueado: el comodín tiene prioridad.", "correct": false, "why": "No existe esa prioridad."},
+    {"id": "d", "text": "Depende de cuál esté escrita antes.", "correct": false, "why": "Google no usa el orden."}
    ],
-   "explanation": "Cuenta los caracteres de cada regla.",
+   "explanation": "«/docs/» y «/*.pdf» tienen 6 caracteres cada una. Google aplica la regla más larga y, si empatan, la menos restrictiva (S092).",
    "concepts": [
     "robots-txt"
    ],
@@ -48,32 +28,12 @@
    "label": "Concepto",
    "prompt": "robots.txt devuelve 404. ¿Qué hace Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "Rastrea como si no hubiera restricciones.",
-     "correct": true,
-     "why": "S092."
-    },
-    {
-     "id": "b",
-     "text": "Detiene el rastreo 12 horas.",
-     "correct": false,
-     "why": "Eso es con 5xx o 429."
-    },
-    {
-     "id": "c",
-     "text": "Usa la copia de hace 30 días.",
-     "correct": false,
-     "why": "Eso ocurre tras errores 5xx persistentes."
-    },
-    {
-     "id": "d",
-     "text": "No rastrea nada.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Rastrea como si no hubiera restricciones.", "correct": true},
+    {"id": "b", "text": "Detiene el rastreo durante doce horas.", "correct": false, "why": "Ocurre con 5xx o 429."},
+    {"id": "c", "text": "Usa la copia guardada hace un mes.", "correct": false, "why": "Ocurre tras errores 5xx persistentes."},
+    {"id": "d", "text": "Deja de rastrear el sitio por completo.", "correct": false, "why": "No es lo que hace con un 404."}
    ],
-   "explanation": "4xx (salvo 429) = sin robots.txt.",
+   "explanation": "Los códigos 4xx, salvo el 429, equivalen a no tener archivo. En cambio, los 5xx se interpretan como un problema y frenan el rastreo.",
    "concepts": [
     "robots-txt"
    ],
@@ -87,20 +47,10 @@
    "label": "Verdadero o falso",
    "prompt": "Para sacar una URL del índice de Google basta con añadir Disallow en robots.txt.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: sin rastreo Google no lee el noindex y puede indexar la URL sin contenido."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto (S094, S083)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: sin rastreo Google no lee el noindex y puede indexar la URL sin contenido."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto (S094, S083)."}
    ],
-   "explanation": "noindex con rastreo permitido.",
+   "explanation": "Si no puede rastrearla, Google no lee el noindex y puede mostrar la URL sin contenido. Hay que permitir el rastreo y poner noindex.",
    "concepts": [
     "meta-robots"
    ],
@@ -114,32 +64,12 @@
    "label": "Concepto",
    "prompt": "¿Qué efecto documenta Google para nosnippet en sus funciones de IA?",
    "options": [
-    {
-     "id": "a",
-     "text": "Impide que el contenido se use como entrada directa de AI Overviews y AI Mode.",
-     "correct": true,
-     "why": "S083."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno: solo afecta a los resultados clásicos.",
-     "correct": false,
-     "why": "Google lo extendió a las funciones de IA."
-    },
-    {
-     "id": "c",
-     "text": "Bloquea el entrenamiento de Gemini.",
-     "correct": false,
-     "why": "Eso es Google-Extended."
-    },
-    {
-     "id": "d",
-     "text": "Desindexa la página.",
-     "correct": false,
-     "why": "Eso es noindex."
-    }
+    {"id": "a", "text": "Impide usarla como entrada directa de sus respuestas.", "correct": true},
+    {"id": "b", "text": "Ninguno: solo afecta a los resultados clásicos.", "correct": false, "why": "Se extiende a las funciones de IA."},
+    {"id": "c", "text": "Bloquea el entrenamiento de los modelos Gemini.", "correct": false, "why": "Para eso está Google-Extended."},
+    {"id": "d", "text": "Elimina la página del índice del buscador.", "correct": false, "why": "Eso lo hace noindex."}
    ],
-   "explanation": "Controles de fragmento.",
+   "explanation": "Se aplica a AI Overviews y AI Mode. También quita el fragmento en los resultados normales, así que tiene un coste en clics.",
    "concepts": [
     "meta-robots",
     "ai-overviews"
@@ -154,22 +84,10 @@
    "label": "Asociación de conceptos",
    "prompt": "Relaciona cada necesidad con el control adecuado en Google.",
    "pairs": [
-    {
-     "left": "No usar un bloque de precios en AI Overviews",
-     "right": "data-nosnippet en ese bloque"
-    },
-    {
-     "left": "Salir de AI Overviews y AI Mode en todo el sitio sin afectar a la Búsqueda",
-     "right": "Control de IA generativa de Search Console"
-    },
-    {
-     "left": "No contribuir al entrenamiento de Gemini",
-     "right": "Google-Extended en robots.txt"
-    },
-    {
-     "left": "Desindexar un PDF",
-     "right": "X-Robots-Tag: noindex"
-    }
+    {"left": "No usar un bloque de precios en AI Overviews", "right": "data-nosnippet en ese bloque"},
+    {"left": "Salir de AI Overviews y AI Mode en todo el sitio sin afectar a la Búsqueda", "right": "Control de IA generativa de Search Console"},
+    {"left": "No contribuir al entrenamiento de Gemini", "right": "Google-Extended en robots.txt"},
+    {"left": "Desindexar un PDF", "right": "X-Robots-Tag: noindex"}
    ],
    "explanation": "S083, S030, S005.",
    "concepts": [
@@ -186,32 +104,12 @@
    "label": "Identificación de errores",
    "prompt": "robots.txt: grupo «*» con Disallow: /privado/ y grupo «PerplexityBot» con Allow: /. ¿Puede PerplexityBot rastrear /privado/?",
    "options": [
-    {
-     "id": "a",
-     "text": "Sí: usa solo su grupo, que no excluye /privado/.",
-     "correct": true,
-     "why": "Los grupos propios sustituyen a «*»."
-    },
-    {
-     "id": "b",
-     "text": "No: las reglas de «*» se suman.",
-     "correct": false,
-     "why": "No se combinan con el grupo general (S092)."
-    },
-    {
-     "id": "c",
-     "text": "No: Disallow siempre prevalece.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Depende de la IP.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Sí: solo se aplica su propio grupo.", "correct": true},
+    {"id": "b", "text": "No: se suman las reglas del grupo «*».", "correct": false, "why": "No se combinan (S092)."},
+    {"id": "c", "text": "No: Disallow siempre prevalece.", "correct": false, "why": "No hay Disallow en su grupo."},
+    {"id": "d", "text": "Depende de la IP de la petición.", "correct": false, "why": "Las reglas no miran la IP."}
    ],
-   "explanation": "Repite las exclusiones en cada grupo propio.",
+   "explanation": "Tener un grupo propio anula el general. Es un error frecuente: al permitir un bot se le abren también las carpetas privadas.",
    "concepts": [
     "robots-txt"
    ],
@@ -226,32 +124,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué campos de robots.txt admite Google? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "user-agent",
-     "correct": true,
-     "why": "S092."
-    },
-    {
-     "id": "b",
-     "text": "allow y disallow",
-     "correct": true,
-     "why": "S092."
-    },
-    {
-     "id": "c",
-     "text": "sitemap",
-     "correct": true,
-     "why": "S092."
-    },
-    {
-     "id": "d",
-     "text": "crawl-delay",
-     "correct": false,
-     "why": "Google lo ignora."
-    }
+    {"id": "a", "text": "user-agent", "correct": true, "why": "S092."},
+    {"id": "b", "text": "allow y disallow", "correct": true, "why": "S092."},
+    {"id": "c", "text": "sitemap", "correct": true, "why": "S092."},
+    {"id": "d", "text": "crawl-delay", "correct": false, "why": "Google lo ignora."}
    ],
-   "explanation": "Anthropic sí documenta Crawl-delay (S003).",
+   "explanation": "Google admite user-agent, allow, disallow y sitemap. Ignora crawl-delay, aunque otros como Anthropic sí lo documentan (S003).",
    "concepts": [
     "robots-txt"
    ],
@@ -265,32 +143,12 @@
    "label": "Caso práctico",
    "prompt": "Un despliegue deja «User-agent: * / Disallow: /» en producción. ¿Qué medida preventiva es más eficaz?",
    "options": [
-    {
-     "id": "a",
-     "text": "Monitorizar automáticamente robots.txt y alertar ante cambios.",
-     "correct": true,
-     "why": "Error frecuente y fácil de vigilar."
-    },
-    {
-     "id": "b",
-     "text": "Añadir nosnippet a todas las páginas.",
-     "correct": false,
-     "why": "No tiene relación."
-    },
-    {
-     "id": "c",
-     "text": "Confiar en que los rastreadores lo ignoren.",
-     "correct": false,
-     "why": "Los principales lo respetan."
-    },
-    {
-     "id": "d",
-     "text": "Revisarlo una vez al año.",
-     "correct": false,
-     "why": "Demasiado tarde."
-    }
+    {"id": "a", "text": "Vigilar el archivo y avisar si cambia.", "correct": true},
+    {"id": "b", "text": "Añadir nosnippet a todas las páginas.", "correct": false, "why": "No tiene relación."},
+    {"id": "c", "text": "Confiar en que los bots lo ignoren.", "correct": false, "why": "Los principales lo respetan."},
+    {"id": "d", "text": "Revisarlo a mano una vez al año.", "correct": false, "why": "Llega demasiado tarde."}
    ],
-   "explanation": "Monitorización.",
+   "explanation": "Suele ocurrir al subir la configuración de pruebas. Una comprobación automática diaria lo detecta en horas y no cuando ya ha caído el tráfico.",
    "concepts": [
     "robots-txt"
    ],

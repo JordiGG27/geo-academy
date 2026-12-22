@@ -1,46 +1,185 @@
-{"id": "l2-9", "title": "Evaluación de la lección 2.9", "questions": [
-{"id": "q1", "type": "match", "label": "Asociación de conceptos", "prompt": "Asocia cada agente con su función documentada.", "pairs": [
- {"left": "GPTBot", "right": "Entrenamiento de modelos de OpenAI"},
- {"left": "OAI-SearchBot", "right": "Inclusión en ChatGPT search"},
- {"left": "Claude-User", "right": "Acceso a petición del usuario en Claude"},
- {"left": "Google-Extended", "right": "Token para entrenamiento y grounding fuera de Search"}],
- "explanation": "Documentación oficial consultada el 21-12-2026.", "concepts": ["preentrenamiento"], "lessons": ["2.9"]},
-{"id": "q2", "type": "single", "label": "Concepto", "prompt": "¿Por qué un asistente puede conocer una empresa que bloquea los rastreadores de entrenamiento?", "options": [
- {"id": "a", "text": "Porque puede haber aprendido de fuentes de terceros que hablan de ella y, con búsqueda, encontrarla en otras páginas.", "correct": true, "why": "El conocimiento paramétrico procede de todo el corpus."},
- {"id": "b", "text": "Porque los rastreadores de entrenamiento ignoran siempre robots.txt.", "correct": false, "why": "La documentación de OpenAI y Anthropic indica que respetan robots.txt."},
- {"id": "c", "text": "Porque el bloqueo tarda cinco años en aplicarse.", "correct": false, "why": "Afirmación inventada."},
- {"id": "d", "text": "No es posible.", "correct": false, "why": "Sí lo es."}],
- "explanation": "La web propia es solo una de las fuentes.", "concepts": ["conocimiento-parametrico"], "lessons": ["2.9"]},
-{"id": "q3", "type": "truefalse", "label": "Verdadero o falso", "prompt": "«Bloquear Google-Extended saca a una web de AI Overviews.»", "options": [
- {"id": "v", "text": "Verdadero", "correct": false, "why": "Google indica que no afecta a Search, AI Overviews ni AI Mode."},
- {"id": "f", "text": "Falso", "correct": true, "why": "Para eso hay un control en Search Console."}],
- "explanation": "Error frecuente en auditorías.", "concepts": ["ai-overviews"], "lessons": ["2.9"]},
-{"id": "q4", "type": "multiple", "label": "Respuesta múltiple", "prompt": "¿Qué filtros hay entre publicar una página y que un modelo «sepa» su contenido? Marca todas las correctas.", "options": [
- {"id": "a", "text": "Que el bot de entrenamiento la rastree.", "correct": true, "why": "Primer filtro."},
- {"id": "b", "text": "Que supere la selección y el filtrado de datos.", "correct": true, "why": "Criterios no públicos."},
- {"id": "c", "text": "Que sea anterior a la fecha de corte.", "correct": true, "why": "Lo posterior no entra."},
- {"id": "d", "text": "Que el modelo aprenda el dato pese a verlo en pocos documentos.", "correct": true, "why": "La cola larga se aprende mal."}],
- "explanation": "Ninguno es verificable desde fuera.", "concepts": ["preentrenamiento", "fecha-corte"], "lessons": ["2.9"]},
-{"id": "q5", "type": "single", "label": "Caso práctico", "kind": "case", "prompt": "Un medio digital vive de su contenido y quiere aparecer citado en respuestas con búsqueda, pero no ceder contenido para entrenamiento. ¿Qué configuración es coherente?", "options": [
- {"id": "a", "text": "Bloquear los agentes de entrenamiento y permitir los de búsqueda.", "correct": true, "why": "Separa ambas decisiones según la documentación."},
- {"id": "b", "text": "Bloquear todos los agentes de IA.", "correct": false, "why": "Le sacaría de las respuestas con búsqueda."},
- {"id": "c", "text": "Bloquear Googlebot.", "correct": false, "why": "Le sacaría de Google Search."},
- {"id": "d", "text": "Permitir todo y añadir llms.txt.", "correct": false, "why": "No cumple su objetivo sobre el entrenamiento."}],
- "explanation": "Política por funciones.", "concepts": ["preentrenamiento"], "lessons": ["2.9"]},
-{"id": "q6", "type": "single", "label": "Diagnóstico", "kind": "case", "prompt": "Con búsqueda activada y citas a la web del cliente, la respuesta incluye una cifra de empleados que no está en ninguna fuente citada. ¿De dónde procede?", "options": [
- {"id": "a", "text": "Seguro que de la web del cliente.", "correct": false, "why": "La web no la contiene."},
- {"id": "b", "text": "No se puede determinar sin investigar: memoria del modelo, otra fuente no mostrada o mala lectura.", "correct": true, "why": "Es el caso indeterminado."},
- {"id": "c", "text": "Seguro que es conocimiento paramétrico.", "correct": false, "why": "Es una posibilidad, no una certeza."},
- {"id": "d", "text": "Del archivo robots.txt.", "correct": false, "why": "No guarda relación."}],
- "explanation": "Antes de actuar, atribuye el origen con pruebas.", "concepts": ["grounding", "conocimiento-parametrico"], "lessons": ["2.9"]},
-{"id": "q7", "type": "single", "label": "Identificación de errores", "kind": "error", "prompt": "Una propuesta dice: «Generaremos 500 artículos con IA para entrenar a ChatGPT a favor de su marca». ¿Cuál es el problema más grave?", "options": [
- {"id": "a", "text": "No hay evidencia de que funcione, no es verificable, puede infringir políticas de spam y daña la marca.", "correct": true, "why": "Nivel D con riesgos reales."},
- {"id": "b", "text": "500 son pocos artículos.", "correct": false, "why": "El problema es la estrategia, no la cifra."},
- {"id": "c", "text": "Debería hacerse con otro modelo.", "correct": false, "why": "No resuelve nada."},
- {"id": "d", "text": "Ninguno.", "correct": false, "why": "Hay varios."}],
- "explanation": "Publicar no implica que un modelo aprenda.", "concepts": ["preentrenamiento"], "lessons": ["2.9"]},
-{"id": "q8", "type": "order", "label": "Ordenación de procesos", "prompt": "Ordena el ciclo de una página en búsqueda generativa.", "items": ["Rastreo por el agente de búsqueda", "Procesamiento e indexación", "Recuperación de candidatos ante una consulta", "Inclusión de fragmentos en el contexto del modelo", "Generación de la respuesta y selección de citas"],
- "explanation": "El GEO influye directamente en los cuatro primeros pasos.", "concepts": ["rag", "grounding"], "lessons": ["2.9"]},
-{"id": "q9", "type": "open", "label": "Pregunta abierta", "prompt": "Redacta para un cliente una estrategia en dos horizontes (corto y largo plazo) en 8 a 12 líneas, sin promesas.", "model": "Respuesta orientativa: «A corto plazo trabajaremos lo que los asistentes pueden encontrar cuando buscan: que sus agentes de búsqueda accedan a la web, que las páginas clave respondan con claridad a las preguntas de sus clientes y que sus datos sean coherentes en la web y en los perfiles de terceros. Lo mediremos con un protocolo de consultas repetidas. A largo plazo, reforzaremos su presencia en fuentes públicas fiables (prensa sectorial, asociaciones, directorios), que es buena práctica de reputación y probablemente contribuye a que futuros modelos les conozcan, aunque eso no se puede verificar ni garantizar. Decidiremos por separado si su contenido puede usarse para entrenamiento.»", "rubric": ["Distingue corto plazo (recuperación) y largo plazo (presencia en datos).", "Incluye acciones concretas en cada horizonte.", "Incluye medición.", "Separa la decisión sobre entrenamiento.", "No promete resultados ni plazos de aprendizaje."],
- "explanation": "Síntesis del módulo 2.", "concepts": ["geo", "conocimiento-parametrico"], "lessons": ["2.9"]}
-]}
+{
+ "id": "l2-9",
+ "title": "Evaluación de la lección 2.9",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada agente con su función documentada.",
+   "pairs": [
+    {"left": "GPTBot", "right": "Entrenamiento de modelos de OpenAI"},
+    {"left": "OAI-SearchBot", "right": "Inclusión en ChatGPT search"},
+    {"left": "Claude-User", "right": "Acceso a petición del usuario en Claude"},
+    {"left": "Google-Extended", "right": "Token para entrenamiento y grounding fuera de Search"}
+   ],
+   "explanation": "Documentación oficial consultada el 21-12-2026.",
+   "concepts": [
+    "preentrenamiento"
+   ],
+   "lessons": [
+    "2.9"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Por qué un asistente puede conocer una empresa que bloquea los rastreadores de entrenamiento?",
+   "options": [
+    {"id": "a", "text": "Porque otras webs también hablan de ella.", "correct": true},
+    {"id": "b", "text": "Porque esos rastreadores siempre ignoran robots.txt.", "correct": false, "why": "OpenAI y Anthropic documentan que lo respetan."},
+    {"id": "c", "text": "Porque el bloqueo tarda cinco años en aplicarse.", "correct": false, "why": "No hay tal plazo."},
+    {"id": "d", "text": "No es posible que la conozca de ningún modo.", "correct": false, "why": "Ocurre con frecuencia."}
+   ],
+   "explanation": "La web propia es solo una de las fuentes. Prensa, directorios o foros pueden haber entrado en el entrenamiento o encontrarse al buscar.",
+   "concepts": [
+    "conocimiento-parametrico"
+   ],
+   "lessons": [
+    "2.9"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "«Bloquear Google-Extended saca a una web de AI Overviews.»",
+   "options": [
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "Google indica que no afecta a Search, AI Overviews ni AI Mode."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Para eso hay un control en Search Console."}
+   ],
+   "explanation": "Google indica que no afecta a la Búsqueda, AI Overviews ni AI Mode. Para salir de esas funciones existe un control en Search Console.",
+   "concepts": [
+    "ai-overviews"
+   ],
+   "lessons": [
+    "2.9"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué filtros hay entre publicar una página y que un modelo «sepa» su contenido? Marca todas las correctas.",
+   "options": [
+    {"id": "a", "text": "Que el bot de entrenamiento la rastree.", "correct": true, "why": "Primer filtro."},
+    {"id": "b", "text": "Que supere la selección y el filtrado de datos.", "correct": true, "why": "Criterios no públicos."},
+    {"id": "c", "text": "Que sea anterior a la fecha de corte.", "correct": true, "why": "Lo posterior no entra."},
+    {"id": "d", "text": "Que el modelo aprenda el dato pese a verlo en pocos documentos.", "correct": true, "why": "La cola larga se aprende mal."}
+   ],
+   "explanation": "Ninguno es verificable desde fuera.",
+   "concepts": [
+    "preentrenamiento",
+    "fecha-corte"
+   ],
+   "lessons": [
+    "2.9"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "single",
+   "label": "Caso práctico",
+   "kind": "case",
+   "prompt": "Un medio digital vive de su contenido y quiere aparecer citado en respuestas con búsqueda, pero no ceder contenido para entrenamiento. ¿Qué configuración es coherente?",
+   "options": [
+    {"id": "a", "text": "Bloquear los de entrenamiento y permitir los de búsqueda.", "correct": true},
+    {"id": "b", "text": "Bloquear todos los agentes de las empresas de IA.", "correct": false, "why": "Le sacaría de las respuestas con búsqueda."},
+    {"id": "c", "text": "Bloquear Googlebot.", "correct": false, "why": "Le sacaría de Google Search."},
+    {"id": "d", "text": "Permitir todo y añadir llms.txt.", "correct": false, "why": "No cumple su objetivo sobre el entrenamiento."}
+   ],
+   "explanation": "Son decisiones separadas según la documentación: unos agentes recogen datos y otros alimentan la búsqueda. Bloquear los primeros no impide que te citen.",
+   "concepts": [
+    "preentrenamiento"
+   ],
+   "lessons": [
+    "2.9"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "single",
+   "label": "Diagnóstico",
+   "kind": "case",
+   "prompt": "Con búsqueda activada y citas a la web del cliente, la respuesta incluye una cifra de empleados que no está en ninguna fuente citada. ¿De dónde procede?",
+   "options": [
+    {"id": "a", "text": "Seguro que de la web del cliente.", "correct": false, "why": "La web no la contiene."},
+    {"id": "b", "text": "No se sabe: habría que investigarlo.", "correct": true},
+    {"id": "c", "text": "Seguro que es conocimiento paramétrico.", "correct": false, "why": "Es una posibilidad, no una certeza."},
+    {"id": "d", "text": "Del archivo robots.txt de la web del cliente.", "correct": false, "why": "No contiene ese tipo de datos."}
+   ],
+   "explanation": "Puede ser memoria del modelo, una fuente que no se muestra o una mala lectura. Se repite sin búsqueda y se busca la cifra en la web antes de actuar.",
+   "concepts": [
+    "grounding",
+    "conocimiento-parametrico"
+   ],
+   "lessons": [
+    "2.9"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Identificación de errores",
+   "kind": "error",
+   "prompt": "Una propuesta dice: «Generaremos 500 artículos con IA para entrenar a ChatGPT a favor de su marca». ¿Cuál es el problema más grave?",
+   "options": [
+    {"id": "a", "text": "No se puede verificar y pone en riesgo la marca.", "correct": true},
+    {"id": "b", "text": "Que 500 artículos son pocos para conseguirlo.", "correct": false, "why": "Falla la estrategia, no la cifra."},
+    {"id": "c", "text": "Que debería hacerse con otro modelo distinto.", "correct": false, "why": "El problema es el mismo."},
+    {"id": "d", "text": "Ninguno: es una práctica habitual y segura.", "correct": false, "why": "Tiene riesgos claros."}
+   ],
+   "explanation": "Publicar no implica que un modelo aprenda. Además puede incumplir las políticas de spam por contenido a escala.",
+   "concepts": [
+    "preentrenamiento"
+   ],
+   "lessons": [
+    "2.9"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena el ciclo de una página en búsqueda generativa.",
+   "items": [
+    "Rastreo por el agente de búsqueda",
+    "Procesamiento e indexación",
+    "Recuperación de candidatos ante una consulta",
+    "Inclusión de fragmentos en el contexto del modelo",
+    "Generación de la respuesta y selección de citas"
+   ],
+   "explanation": "El GEO influye directamente en los cuatro primeros pasos.",
+   "concepts": [
+    "rag",
+    "grounding"
+   ],
+   "lessons": [
+    "2.9"
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Redacta para un cliente una estrategia en dos horizontes (corto y largo plazo) en 8 a 12 líneas, sin promesas.",
+   "model": "Respuesta orientativa: «A corto plazo trabajaremos lo que los asistentes pueden encontrar cuando buscan: que sus agentes de búsqueda accedan a la web, que las páginas clave respondan con claridad a las preguntas de sus clientes y que sus datos sean coherentes en la web y en los perfiles de terceros. Lo mediremos con un protocolo de consultas repetidas. A largo plazo, reforzaremos su presencia en fuentes públicas fiables (prensa sectorial, asociaciones, directorios), que es buena práctica de reputación y probablemente contribuye a que futuros modelos les conozcan, aunque eso no se puede verificar ni garantizar. Decidiremos por separado si su contenido puede usarse para entrenamiento.»",
+   "rubric": [
+    "Distingue corto plazo (recuperación) y largo plazo (presencia en datos).",
+    "Incluye acciones concretas en cada horizonte.",
+    "Incluye medición.",
+    "Separa la decisión sobre entrenamiento.",
+    "No promete resultados ni plazos de aprendizaje."
+   ],
+   "explanation": "Síntesis del módulo 2.",
+   "concepts": [
+    "geo",
+    "conocimiento-parametrico"
+   ],
+   "lessons": [
+    "2.9"
+   ]
+  }
+ ]
+}

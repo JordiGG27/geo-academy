@@ -8,32 +8,12 @@
    "label": "Cálculo",
    "prompt": "Un documento es 1.º en la lista léxica y 3.º en la densa. ¿Cuál es su puntuación RRF con k = 60?",
    "options": [
-    {
-     "id": "a",
-     "text": "1/61 + 1/63 ≈ 0,0323",
-     "correct": true,
-     "why": "Suma de 1/(k + posición)."
-    },
-    {
-     "id": "b",
-     "text": "1/1 + 1/3 ≈ 1,333",
-     "correct": false,
-     "why": "Falta k."
-    },
-    {
-     "id": "c",
-     "text": "1/60 + 1/60 ≈ 0,0333",
-     "correct": false,
-     "why": "La posición cuenta."
-    },
-    {
-     "id": "d",
-     "text": "(1 + 3)/60 ≈ 0,0667",
-     "correct": false,
-     "why": "No es la fórmula."
-    }
+    {"id": "a", "text": "1/61 + 1/63 ≈ 0,0323", "correct": true},
+    {"id": "b", "text": "1/1 + 1/3 ≈ 1,333", "correct": false, "why": "Olvida la constante k."},
+    {"id": "c", "text": "1/60 + 1/60 ≈ 0,0333", "correct": false, "why": "Olvida sumar la posición."},
+    {"id": "d", "text": "(1 + 3)/60 ≈ 0,0667", "correct": false, "why": "No es la fórmula."}
    ],
-   "explanation": "RRF(d) = Σ 1/(k + posición).",
+   "explanation": "RRF suma 1/(k + posición) en cada lista: 1/61 + 1/63. El valor aislado no dice nada; solo sirve para comparar documentos.",
    "concepts": [
     "rrf"
    ],
@@ -48,20 +28,10 @@
    "label": "Verdadero o falso",
    "prompt": "«RRF necesita normalizar las puntuaciones de BM25 y de la búsqueda densa antes de combinarlas.»",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: solo usa posiciones."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Esa es su ventaja práctica."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: solo usa posiciones."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Esa es su ventaja práctica."}
    ],
-   "explanation": "La combinación lineal sí necesita normalizar.",
+   "explanation": "RRF trabaja con posiciones, y por eso puede unir escalas distintas sin ajustarlas. La combinación lineal sí necesita normalizar, y su resultado depende de cómo se haga.",
    "concepts": [
     "rrf"
    ],
@@ -75,32 +45,12 @@
    "label": "Concepto",
    "prompt": "¿Qué es la recuperación dispersa aprendida (por ejemplo, SPLADE)?",
    "options": [
-    {
-     "id": "a",
-     "text": "Un modelo asigna pesos a términos del vocabulario, incluidos términos que no aparecen en el texto, y se busca con un índice invertido.",
-     "correct": true,
-     "why": "Expansión aprendida."
-    },
-    {
-     "id": "b",
-     "text": "Una búsqueda densa con vectores más cortos.",
-     "correct": false,
-     "why": "Sigue siendo dispersa y por términos."
-    },
-    {
-     "id": "c",
-     "text": "BM25 con stemming.",
-     "correct": false,
-     "why": "No aprende pesos."
-    },
-    {
-     "id": "d",
-     "text": "Un cross-encoder.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Un modelo pondera términos, incluso no escritos.", "correct": true},
+    {"id": "b", "text": "Una búsqueda densa que usa vectores más cortos.", "correct": false, "why": "Sigue siendo dispersa y por términos."},
+    {"id": "c", "text": "BM25 con un stemming más completo.", "correct": false, "why": "Los pesos los aprende un modelo."},
+    {"id": "d", "text": "Un cross-encoder que reordena la lista.", "correct": false, "why": "Es otra fase."}
    ],
-   "explanation": "Difumina la frontera léxica/semántica.",
+   "explanation": "Une dos ventajas: entiende relaciones entre palabras y aprovecha un índice invertido. Un texto sobre «compresores» puede recibir peso para «aire comprimido» sin decirlo.",
    "concepts": [
     "busqueda-dispersa-aprendida"
    ],
@@ -114,32 +64,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el simulador, RRF empeora frente a la búsqueda densa con «qué válvula usar en una fábrica de quesos». ¿Por qué?",
    "options": [
-    {
-     "id": "a",
-     "text": "La lista léxica solo coincide en «válvula» y es casi aleatoria, pero sus primeras posiciones aportan tantos puntos como las de la densa.",
-     "correct": true,
-     "why": "Una lista mala también vota."
-    },
-    {
-     "id": "b",
-     "text": "Porque k = 60 es incorrecto.",
-     "correct": false,
-     "why": "Cambiar k no resuelve que una lista sea mala."
-    },
-    {
-     "id": "c",
-     "text": "Porque la densa falla con esa consulta.",
-     "correct": false,
-     "why": "La densa es muy buena en esa consulta."
-    },
-    {
-     "id": "d",
-     "text": "Porque RRF solo usa la lista léxica.",
-     "correct": false,
-     "why": "Usa ambas."
-    }
+    {"id": "a", "text": "La lista léxica es casi aleatoria, pero también vota.", "correct": true},
+    {"id": "b", "text": "El valor k = 60 es incorrecto para esa consulta.", "correct": false, "why": "Cambiarlo no arregla una lista mala."},
+    {"id": "c", "text": "La búsqueda densa falla con esa consulta.", "correct": false, "why": "Es muy buena en ella."},
+    {"id": "d", "text": "RRF solo tiene en cuenta la lista léxica.", "correct": false, "why": "Usa las dos."}
    ],
-   "explanation": "La fusión no mejora siempre.",
+   "explanation": "Solo coincide en «válvula», presente en casi todo. RRF no sabe que esa lista es peor y le da la misma voz. Por eso conviene evaluar por tipo de consulta.",
    "concepts": [
     "rrf",
     "busqueda-hibrida"
@@ -155,32 +85,12 @@
    "label": "Concepto",
    "prompt": "¿Qué mide nDCG@3?",
    "options": [
-    {
-     "id": "a",
-     "text": "La calidad del orden de los 3 primeros resultados, premiando los más relevantes en las primeras posiciones, normalizada respecto al orden ideal.",
-     "correct": true,
-     "why": "Ganancia descontada normalizada."
-    },
-    {
-     "id": "b",
-     "text": "El número de documentos relevantes entre los 3 primeros.",
-     "correct": false,
-     "why": "Eso se parece a precisión@3."
-    },
-    {
-     "id": "c",
-     "text": "La proporción de relevantes recuperados en total.",
-     "correct": false,
-     "why": "Eso es exhaustividad."
-    },
-    {
-     "id": "d",
-     "text": "El tiempo de respuesta.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "La calidad del orden de los tres primeros resultados.", "correct": true},
+    {"id": "b", "text": "Cuántos de los tres primeros son relevantes.", "correct": false, "why": "Se parece a precisión@3."},
+    {"id": "c", "text": "La proporción de relevantes recuperados en total.", "correct": false, "why": "Es la exhaustividad."},
+    {"id": "d", "text": "El tiempo que tarda en responder el sistema.", "correct": false, "why": "No mide velocidad."}
    ],
-   "explanation": "Métrica de ranking con relevancia graduada.",
+   "explanation": "Da más valor a lo muy relevante y a lo que aparece antes, y lo compara con el orden ideal. Un 1 significa que ese orden no se puede mejorar.",
    "concepts": [
     "ndcg"
    ],
@@ -194,24 +104,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada método con su principal riesgo.",
    "pairs": [
-    {
-     "left": "Solo léxica",
-     "right": "Paráfrasis"
-    },
-    {
-     "left": "Solo densa",
-     "right": "Códigos y nombres exactos"
-    },
-    {
-     "left": "RRF",
-     "right": "Una lista mala también vota"
-    },
-    {
-     "left": "Combinación lineal",
-     "right": "Sensible a la normalización y a α"
-    }
+    {"left": "Solo léxica", "right": "Paráfrasis"},
+    {"left": "Solo densa", "right": "Códigos y nombres exactos"},
+    {"left": "RRF", "right": "Una lista mala también vota"},
+    {"left": "Combinación lineal", "right": "Sensible a la normalización y a α"}
    ],
-   "explanation": "Ningún método gana siempre.",
+   "explanation": "Ninguno gana siempre: cada uno falla con un tipo de consulta. Antes de elegir hay que saber qué buscan de verdad los usuarios.",
    "concepts": [
     "busqueda-hibrida"
    ],
@@ -225,32 +123,12 @@
    "label": "Identificación de errores",
    "prompt": "Un consultor afirma: «Sabemos que Perplexity usa RRF con k = 60». ¿Cómo lo valoras?",
    "options": [
-    {
-     "id": "a",
-     "text": "Nivel D: no está documentado; k = 60 es el valor del artículo original y un valor por defecto frecuente.",
-     "correct": true,
-     "why": "Sin fuente pública."
-    },
-    {
-     "id": "b",
-     "text": "Nivel A: es el estándar del sector.",
-     "correct": false,
-     "why": "Un estándar de software no es documentación de un producto."
-    },
-    {
-     "id": "c",
-     "text": "Nivel B: lo demostró Cormack et al.",
-     "correct": false,
-     "why": "Cormack et al. no estudiaron Perplexity."
-    },
-    {
-     "id": "d",
-     "text": "Nivel C: es seguro.",
-     "correct": false,
-     "why": "C es hipótesis razonable; «sabemos» es afirmación sin respaldo."
-    }
+    {"id": "a", "text": "Nivel D: no está documentado para ese producto.", "correct": true},
+    {"id": "b", "text": "Nivel A: es el estándar de todo el sector.", "correct": false, "why": "Un valor frecuente no documenta un producto."},
+    {"id": "c", "text": "Nivel B: lo demostraron Cormack et al.", "correct": false, "why": "No estudiaron Perplexity."},
+    {"id": "d", "text": "Nivel C: es una suposición segura.", "correct": false, "why": "«Sabemos» no admite una mera suposición."}
    ],
-   "explanation": "Distinguir lo genérico de lo documentado por producto.",
+   "explanation": "El 60 viene del artículo original y es un valor por defecto habitual. Eso no dice qué hace Perplexity, y afirmarlo resta credibilidad al informe.",
    "concepts": [
     "rrf"
    ],
@@ -265,32 +143,12 @@
    "label": "Caso práctico",
    "prompt": "Una tienda B2B con miles de referencias tiene una búsqueda interna solo semántica y sus clientes se quejan de que no encuentran productos por código. ¿Qué propones?",
    "options": [
-    {
-     "id": "a",
-     "text": "Añadir un índice léxico y fusionar (por ejemplo, RRF), evaluando con consultas reales de códigos y descripciones.",
-     "correct": true,
-     "why": "Búsqueda híbrida evaluada."
-    },
-    {
-     "id": "b",
-     "text": "Repetir los códigos varias veces en cada ficha.",
-     "correct": false,
-     "why": "No resuelve que el sistema denso no los entienda."
-    },
-    {
-     "id": "c",
-     "text": "Eliminar las descripciones.",
-     "correct": false,
-     "why": "Empeoraría las consultas descriptivas."
-    },
-    {
-     "id": "d",
-     "text": "Cambiar a otro modelo de embeddings sin evaluar.",
-     "correct": false,
-     "why": "No ataca el problema de los códigos."
-    }
+    {"id": "a", "text": "Añadir búsqueda léxica y fusionar ambas listas.", "correct": true},
+    {"id": "b", "text": "Repetir los códigos varias veces en cada ficha.", "correct": false, "why": "El sistema denso seguirá sin entenderlos."},
+    {"id": "c", "text": "Eliminar las descripciones de los productos.", "correct": false, "why": "Empeora las consultas descriptivas."},
+    {"id": "d", "text": "Cambiar de modelo de embeddings sin evaluarlo.", "correct": false, "why": "No ataca el problema de los códigos."}
    ],
-   "explanation": "Aplicación directa.",
+   "explanation": "Los códigos necesitan coincidencia exacta y las descripciones, significado. Se evalúa con consultas reales de ambos tipos antes y después del cambio.",
    "concepts": [
     "busqueda-hibrida"
    ],

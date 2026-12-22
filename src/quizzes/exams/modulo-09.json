@@ -11,32 +11,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué la unidad que compite en un motor generativo es el fragmento y no la página?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque los sistemas recuperan fragmentos y solo esos entran en el contexto del modelo.",
-     "correct": true,
-     "why": "9.1."
-    },
-    {
-     "id": "b",
-     "text": "Porque los motores solo indexan el primer párrafo.",
-     "correct": false,
-     "why": "No hay evidencia."
-    },
-    {
-     "id": "c",
-     "text": "Porque las páginas largas se penalizan.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Porque Google lo exige.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Los sistemas recuperan fragmentos y leen solo esos.", "correct": true},
+    {"id": "b", "text": "Los motores indexan únicamente el primer párrafo.", "correct": false, "why": "Pueden usar cualquiera."},
+    {"id": "c", "text": "Las páginas largas reciben una penalización.", "correct": false, "why": "No está documentado."},
+    {"id": "d", "text": "Google obliga a publicar en fragmentos.", "correct": false, "why": "No lo exige."}
    ],
-   "explanation": "Lección 9.1.",
+   "explanation": "Al modelo le llega una parte del texto, no la página. Si esa parte depende de lo anterior para entenderse, pierde valor.",
    "concepts": [
     "ranking-pasajes",
     "chunking"
@@ -51,20 +31,10 @@
    "label": "Verdadero o falso",
    "prompt": "Google anunció en 2020 que valora la relevancia de pasajes concretos y estimó que mejoraría el 7 % de las consultas.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto (S168)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "Sí lo anunció."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto (S168)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Sí lo anunció."}
    ],
-   "explanation": "Lección 9.1.",
+   "explanation": "Lo anunció en 2020 para la búsqueda clásica (S168). No se puede trasladar el porcentaje a los AI Overviews ni a otros motores.",
    "concepts": [
     "ranking-pasajes"
    ],
@@ -78,32 +48,12 @@
    "label": "Concepto",
    "prompt": "¿Cuál de estas secciones es autocontenida?",
    "options": [
-    {
-     "id": "a",
-     "text": "«La serie VX-300 de Válvulas Ejemplo admite vapor hasta 220 °C y 25 bar.»",
-     "correct": true,
-     "why": "Nombra la entidad y el dato."
-    },
-    {
-     "id": "b",
-     "text": "«Este modelo admite altas temperaturas.»",
-     "correct": false,
-     "why": "Depende del antecedente."
-    },
-    {
-     "id": "c",
-     "text": "«Además, ofrecemos la máxima calidad.»",
-     "correct": false,
-     "why": "Depende y es promocional."
-    },
-    {
-     "id": "d",
-     "text": "«Como hemos visto, es la mejor opción.»",
-     "correct": false,
-     "why": "Depende del contexto anterior."
-    }
+    {"id": "a", "text": "«La serie VX-300 admite vapor hasta 220 °C y 25 bar.»", "correct": true},
+    {"id": "b", "text": "«Este modelo admite temperaturas y presiones muy altas.»", "correct": false, "why": "No dice qué modelo."},
+    {"id": "c", "text": "«Además, ofrecemos la máxima calidad del mercado.»", "correct": false, "why": "Depende de lo anterior y es promocional."},
+    {"id": "d", "text": "«Como hemos visto, es la mejor opción para vapor.»", "correct": false, "why": "Remite a un texto ausente."}
    ],
-   "explanation": "Lección 9.1.",
+   "explanation": "Nombra el producto y da datos con unidad. Se entiende aunque llegue solo, y se puede comprobar en la ficha.",
    "concepts": [
     "pasaje-autocontenido"
    ],
@@ -117,24 +67,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada contenido con su formato.",
    "pairs": [
-    {
-     "left": "Procedimiento con orden obligatorio",
-     "right": "Lista numerada"
-    },
-    {
-     "left": "Varios productos en los mismos atributos",
-     "right": "Tabla"
-    },
-    {
-     "left": "Explicación causal con excepciones",
-     "right": "Párrafo"
-    },
-    {
-     "left": "Elementos paralelos sin orden",
-     "right": "Viñetas"
-    }
+    {"left": "Procedimiento con orden obligatorio", "right": "Lista numerada"},
+    {"left": "Varios productos en los mismos atributos", "right": "Tabla"},
+    {"left": "Explicación causal con excepciones", "right": "Párrafo"},
+    {"left": "Elementos paralelos sin orden", "right": "Viñetas"}
    ],
-   "explanation": "Lección 9.2.",
+   "explanation": "Orden, comparación, razonamiento o enumeración: cada relación pide un formato. No hay evidencia de que los motores prefieran uno en concreto.",
    "concepts": [
     "html-semantico"
    ],
@@ -148,32 +86,12 @@
    "label": "Concepto",
    "prompt": "Con la fuente sin optimizar en 19,3 y Statistics Addition en 25,2 (PAWC), ¿qué cambio relativo hubo en el estudio GEO?",
    "options": [
-    {
-     "id": "a",
-     "text": "+30,6 %.",
-     "correct": true,
-     "why": "(25,2 − 19,3) ÷ 19,3."
-    },
-    {
-     "id": "b",
-     "text": "+5,9 %.",
-     "correct": false,
-     "why": "Diferencia absoluta."
-    },
-    {
-     "id": "c",
-     "text": "+40 %.",
-     "correct": false,
-     "why": "Es Quotation Addition (+40,9 %)."
-    },
-    {
-     "id": "d",
-     "text": "+25,2 %.",
-     "correct": false,
-     "why": "Confunde valor y cambio."
-    }
+    {"id": "a", "text": "+30,6 %.", "correct": true},
+    {"id": "b", "text": "+5,9 %.", "correct": false, "why": "Es la diferencia absoluta."},
+    {"id": "c", "text": "+40,0 %.", "correct": false, "why": "Es el dato de Quotation Addition, redondeado."},
+    {"id": "d", "text": "+25,2 %.", "correct": false, "why": "Confunde el valor final con el cambio."}
    ],
-   "explanation": "Lección 9.3.",
+   "explanation": "(25,2 − 19,3) / 19,3 = 0,306. La base importa: sobre una visibilidad baja, un porcentaje grande puede ser muy poco en términos absolutos.",
    "concepts": [
     "pawc"
    ],
@@ -187,32 +105,12 @@
    "label": "Concepto",
    "prompt": "¿Qué matiz aporta C-SEO Bench a las recomendaciones de reescritura?",
    "options": [
-    {
-     "id": "a",
-     "text": "La mayoría de métodos de SEO conversacional fueron ineficaces o perjudiciales y sus ganancias se diluyen al generalizarse.",
-     "correct": true,
-     "why": "S165."
-    },
-    {
-     "id": "b",
-     "text": "Confirma que las estadísticas siempre funcionan.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Demuestra que el SEO tradicional ya no importa.",
-     "correct": false,
-     "why": "Fue más eficaz."
-    },
-    {
-     "id": "d",
-     "text": "No trata reescrituras.",
-     "correct": false,
-     "why": "Sí."
-    }
+    {"id": "a", "text": "La mayoría no ayudó, y su ventaja se diluye.", "correct": true},
+    {"id": "b", "text": "Confirma que las estadísticas siempre funcionan.", "correct": false, "why": "Lo matiza."},
+    {"id": "c", "text": "Demuestra que el SEO tradicional ya no importa.", "correct": false, "why": "No lo concluye."},
+    {"id": "d", "text": "Ninguno, porque no analiza reescrituras.", "correct": false, "why": "Las analiza."}
    ],
-   "explanation": "Lecciones 9.3 y 9.10.",
+   "explanation": "Varios métodos fueron inútiles o perjudiciales, y el resto pierde efecto al generalizarse. Aconseja invertir en información propia antes que en estilo.",
    "concepts": [
     "sobreoptimizacion"
    ],
@@ -227,20 +125,10 @@
    "label": "Verdadero o falso",
    "prompt": "Wan et al. (2024) encontraron que los modelos dan gran peso a las referencias científicas y al tono neutral.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: los ignoraron en gran medida y se guiaron por la relevancia (S164)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: los ignoraron en gran medida y se guiaron por la relevancia (S164)."}
    ],
-   "explanation": "Lección 9.3.",
+   "explanation": "Se guiaron sobre todo por la relevancia y dieron poco peso a esas señales (S164). Las referencias se incluyen por rigor y por el lector.",
    "concepts": [
     "fuente-primaria"
    ],
@@ -255,32 +143,12 @@
    "label": "Interpretación de datos",
    "prompt": "Una clínica tuvo 42 injertos en 150 implantes. ¿Qué intervalo de Wilson al 95 % publicarías junto al 28 %?",
    "options": [
-    {
-     "id": "a",
-     "text": "Aproximadamente 21,4–35,7 %.",
-     "correct": true,
-     "why": "Wilson (S082)."
-    },
-    {
-     "id": "b",
-     "text": "27–29 %.",
-     "correct": false,
-     "why": "Demasiado estrecho."
-    },
-    {
-     "id": "c",
-     "text": "0–56 %.",
-     "correct": false,
-     "why": "Demasiado ancho."
-    },
-    {
-     "id": "d",
-     "text": "No hace falta intervalo.",
-     "correct": false,
-     "why": "Con 150 casos sí conviene."
-    }
+    {"id": "a", "text": "21,4–35,7 %, aproximadamente.", "correct": true},
+    {"id": "b", "text": "27,0–29,0 %, aproximadamente.", "correct": false, "why": "Demasiado estrecho."},
+    {"id": "c", "text": "0,0–56,0 %, aproximadamente.", "correct": false, "why": "Demasiado amplio."},
+    {"id": "d", "text": "Ninguno: es un dato exacto.", "correct": false, "why": "Es una estimación con 150 casos."}
    ],
-   "explanation": "Lección 9.4.",
+   "explanation": "El 28 % describe a esos pacientes; el intervalo, lo que cabría esperar en casos similares. Publicarlo distingue un estudio serio de una cifra comercial.",
    "concepts": [
     "information-gain"
    ],
@@ -295,32 +163,12 @@
    "label": "Concepto",
    "prompt": "¿Qué valor probatorio tiene la patente de information gain de Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "Muestra que Google protegió un método; no prueba que lo use ni con qué peso (C).",
-     "correct": true,
-     "why": "S167."
-    },
-    {
-     "id": "b",
-     "text": "Prueba que es un factor de ranking (A).",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Ninguno: es un rumor.",
-     "correct": false,
-     "why": "La patente existe según la fuente."
-    },
-    {
-     "id": "d",
-     "text": "Prueba que la IA cita contenido original.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Muestra un método protegido, no que se use.", "correct": true},
+    {"id": "b", "text": "Prueba que es un factor de posicionamiento.", "correct": false, "why": "No lo prueba."},
+    {"id": "c", "text": "Ninguno: la patente es un rumor.", "correct": false, "why": "Existe (S167)."},
+    {"id": "d", "text": "Prueba que la IA cita contenido original.", "correct": false, "why": "No trata de eso."}
    ],
-   "explanation": "Lección 9.4.",
+   "explanation": "Es una pista sobre lo que Google investigó (C). Quien la presenta como factor confirmado está dando un salto que el documento no permite.",
    "concepts": [
     "information-gain"
    ],
@@ -334,32 +182,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué prácticas sobre fechas son correctas según Google? Marca todas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Fecha visible y etiquetada.",
-     "correct": true,
-     "why": "S166."
-    },
-    {
-     "id": "b",
-     "text": "Coherencia con datePublished y dateModified.",
-     "correct": true,
-     "why": "S166."
-    },
-    {
-     "id": "c",
-     "text": "No usar fechas futuras.",
-     "correct": true,
-     "why": "S166."
-    },
-    {
-     "id": "d",
-     "text": "Cambiar la fecha cada mes para parecer reciente.",
-     "correct": false,
-     "why": "S123 lo señala como contenido para buscadores."
-    }
+    {"id": "a", "text": "Fecha visible y etiquetada.", "correct": true, "why": "S166."},
+    {"id": "b", "text": "Coherencia con datePublished y dateModified.", "correct": true, "why": "S166."},
+    {"id": "c", "text": "No usar fechas futuras.", "correct": true, "why": "S166."},
+    {"id": "d", "text": "Cambiar la fecha cada mes para parecer reciente.", "correct": false, "why": "S123 lo señala como contenido para buscadores."}
    ],
-   "explanation": "Lección 9.5.",
+   "explanation": "Las tres primeras aportan claridad. Cambiar la fecha sin cambiar el contenido engaña al lector y Google lo desaconseja (S123).",
    "concepts": [
     "content-gap"
    ],
@@ -373,32 +201,12 @@
    "label": "Concepto",
    "prompt": "¿Qué es lo decisivo en la política de abuso de contenido a escala?",
    "options": [
-    {
-     "id": "a",
-     "text": "La finalidad de manipular el ranking y la falta de valor, con cualquier herramienta.",
-     "correct": true,
-     "why": "S162."
-    },
-    {
-     "id": "b",
-     "text": "Usar IA.",
-     "correct": false,
-     "why": "La herramienta no es lo decisivo."
-    },
-    {
-     "id": "c",
-     "text": "Publicar más de mil páginas.",
-     "correct": false,
-     "why": "No hay cifra."
-    },
-    {
-     "id": "d",
-     "text": "Traducir contenidos.",
-     "correct": false,
-     "why": "No por sí mismo."
-    }
+    {"id": "a", "text": "El fin de manipular y la falta de valor.", "correct": true},
+    {"id": "b", "text": "El hecho de haber utilizado IA.", "correct": false, "why": "La herramienta no lo decide."},
+    {"id": "c", "text": "Superar las mil páginas publicadas.", "correct": false, "why": "No hay un número."},
+    {"id": "d", "text": "Traducir contenido a otros idiomas.", "correct": false, "why": "Por sí mismo no lo es."}
    ],
-   "explanation": "Lección 9.6.",
+   "explanation": "La misma política se aplica a plantillas, a redacción en serie o a IA. La pregunta es si cada página ayuda a alguien.",
    "concepts": [
     "abuso-contenido-escala"
    ],
@@ -412,32 +220,12 @@
    "label": "Concepto",
    "prompt": "¿Qué elemento falta con más frecuencia en las páginas de servicio y responde a una pregunta muy habitual?",
    "options": [
-    {
-     "id": "a",
-     "text": "Precio orientativo o cómo se calcula.",
-     "correct": true,
-     "why": "9.7."
-    },
-    {
-     "id": "b",
-     "text": "El logotipo.",
-     "correct": false,
-     "why": "No responde preguntas."
-    },
-    {
-     "id": "c",
-     "text": "Una cita célebre.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Un vídeo corporativo.",
-     "correct": false,
-     "why": "No responde."
-    }
+    {"id": "a", "text": "El precio orientativo o cómo se calcula.", "correct": true},
+    {"id": "b", "text": "El logotipo de la empresa en gran tamaño.", "correct": false, "why": "No responde a nada."},
+    {"id": "c", "text": "Una cita célebre sobre la calidad.", "correct": false, "why": "No responde a nada."},
+    {"id": "d", "text": "Un vídeo corporativo de presentación.", "correct": false, "why": "Rara vez responde a una duda."}
    ],
-   "explanation": "Lección 9.7.",
+   "explanation": "«Cuánto cuesta» es de lo primero que se pregunta. Si no se dan rangos ni factores, la respuesta se construirá con datos de otros.",
    "concepts": [
     "answer-first"
    ],
@@ -451,32 +239,12 @@
    "label": "Concepto",
    "prompt": "En un sitio multilingüe, ¿qué se mantiene idéntico entre idiomas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Nombre de marca, códigos de producto y cifras técnicas.",
-     "correct": true,
-     "why": "Coherencia de entidad (9.8)."
-    },
-    {
-     "id": "b",
-     "text": "Precios y moneda.",
-     "correct": false,
-     "why": "Se localizan."
-    },
-    {
-     "id": "c",
-     "text": "Normativa.",
-     "correct": false,
-     "why": "Se localiza."
-    },
-    {
-     "id": "d",
-     "text": "Preguntas frecuentes.",
-     "correct": false,
-     "why": "Se adaptan al mercado."
-    }
+    {"id": "a", "text": "La marca, los códigos y las cifras técnicas.", "correct": true},
+    {"id": "b", "text": "Los precios, la moneda y los impuestos.", "correct": false, "why": "Se localizan."},
+    {"id": "c", "text": "La normativa aplicable al producto.", "correct": false, "why": "Cambia según el país."},
+    {"id": "d", "text": "Las preguntas frecuentes de los clientes.", "correct": false, "why": "Se adaptan al mercado."}
    ],
-   "explanation": "Lección 9.8.",
+   "explanation": "Son los datos que identifican al producto y a la empresa. Si cambian entre versiones, parecen productos diferentes.",
    "concepts": [
     "localizacion",
     "entidad"
@@ -499,7 +267,7 @@
     "Registrar cambios con nivel de evidencia",
     "Medir con la batería de prompts"
    ],
-   "explanation": "Lección 9.9.",
+   "explanation": "Se elige y se diagnostica antes de escribir, y se registra antes de medir. Reescribir sin haber reunido información nueva solo cambia el estilo.",
    "concepts": [
     "answer-first"
    ],
@@ -513,24 +281,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada mejora con su tipo de práctica.",
    "pairs": [
-    {
-     "left": "Contenido original y sin relleno",
-     "right": "SEO consolidado"
-    },
-    {
-     "left": "Citas y estadísticas pertinentes",
-     "right": "GEO con investigación"
-    },
-    {
-     "left": "Secciones autocontenidas",
-     "right": "Hipótesis profesional"
-    },
-    {
-     "left": "«Las tablas se citan más»",
-     "right": "Especulación"
-    }
+    {"left": "Contenido original y sin relleno", "right": "SEO consolidado"},
+    {"left": "Citas y estadísticas pertinentes", "right": "GEO con investigación"},
+    {"left": "Secciones autocontenidas", "right": "Hipótesis profesional"},
+    {"left": "«Las tablas se citan más»", "right": "Especulación"}
    ],
-   "explanation": "Lección 9.10.",
+   "explanation": "Las cuatro categorías separan lo que se puede recomendar con seguridad de lo que solo es razonable o directamente no se sostiene.",
    "concepts": [
     "sobreoptimizacion"
    ],

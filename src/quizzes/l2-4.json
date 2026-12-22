@@ -1,50 +1,180 @@
-{"id": "l2-4", "title": "Evaluación de la lección 2.4", "questions": [
-{"id": "q1", "type": "single", "label": "Concepto", "prompt": "¿Qué hace el mecanismo de atención con la representación de un token?", "options": [
- {"id": "a", "text": "La actualiza mezclando información de otros tokens con pesos que dependen del contenido.", "correct": true, "why": "Media ponderada de los vectores de valor."},
- {"id": "b", "text": "La sustituye por la del token más frecuente del corpus.", "correct": false, "why": "No hay tal sustitución."},
- {"id": "c", "text": "La borra si el token es una palabra vacía.", "correct": false, "why": "La atención no elimina tokens."},
- {"id": "d", "text": "La compara con una base de datos externa.", "correct": false, "why": "Todo ocurre dentro del modelo."}],
- "explanation": "Tras muchas capas, cada token contiene información de su contexto.", "concepts": ["atencion"], "lessons": ["2.4"]},
-{"id": "q2", "type": "match", "label": "Asociación de conceptos", "prompt": "Asocia cada vector con su papel.", "pairs": [
- {"left": "q (consulta)", "right": "Lo que el token busca"},
- {"left": "k (clave)", "right": "Lo que cada token ofrece para ser comparado"},
- {"left": "v (valor)", "right": "La información que se aporta si se recibe peso"},
- {"left": "√d", "right": "Factor que escala las puntuaciones antes del softmax"}],
- "explanation": "Attention(Q, K, V) = softmax(QKᵀ/√d)·V.", "concepts": ["atencion"], "lessons": ["2.4"]},
-{"id": "q3", "type": "single", "label": "Cálculo", "kind": "data", "prompt": "Un token tiene q = [1, 0]. Hay dos claves: k₁ = [1, 0] y k₂ = [0, 1]. Sin escalar, ¿qué peso recibe k₁?", "options": [
- {"id": "a", "text": "≈ 0,50", "correct": false, "why": "Solo si las puntuaciones fueran iguales."},
- {"id": "b", "text": "≈ 0,73", "correct": true, "why": "e / (e + 1) ≈ 2,718 / 3,718."},
- {"id": "c", "text": "1,00", "correct": false, "why": "El softmax nunca da peso 0 a una puntuación finita."},
- {"id": "d", "text": "≈ 0,27", "correct": false, "why": "Es el peso de k₂."}],
- "explanation": "Softmax convierte puntuaciones en pesos que suman 1.", "concepts": ["atencion"], "lessons": ["2.4"]},
-{"id": "q4", "type": "truefalse", "label": "Verdadero o falso", "prompt": "«En un modelo decoder-only, un token puede atender a los tokens que vienen después de él.»", "options": [
- {"id": "v", "text": "Verdadero", "correct": false, "why": "La máscara causal lo impide."},
- {"id": "f", "text": "Falso", "correct": true, "why": "Solo atiende a los anteriores (y a sí mismo)."}],
- "explanation": "Al generar, el futuro todavía no existe.", "concepts": ["transformer"], "lessons": ["2.4"]},
-{"id": "q5", "type": "single", "label": "Concepto", "prompt": "¿Por qué el Transformer necesita información de posición?", "options": [
- {"id": "a", "text": "Porque la atención por sí sola no distingue el orden de los tokens.", "correct": true, "why": "Sin posición, «el perro muerde al cartero» y su inversa serían iguales."},
- {"id": "b", "text": "Para saber en qué posición de Google está la página.", "correct": false, "why": "Nada que ver con rankings."},
- {"id": "c", "text": "Para limitar la longitud de las respuestas.", "correct": false, "why": "No es su función."},
- {"id": "d", "text": "Porque los tokens no tienen embeddings.", "correct": false, "why": "Sí los tienen; la posición se añade a ellos."}],
- "explanation": "El original usaba codificación sinusoidal; hay muchas variantes posteriores.", "concepts": ["transformer"], "lessons": ["2.4"]},
-{"id": "q6", "type": "multiple", "label": "Respuesta múltiple", "prompt": "¿Qué componentes forman parte de una capa típica de un Transformer? Marca todas las correctas.", "options": [
- {"id": "a", "text": "Atención multi-cabeza.", "correct": true, "why": "Componente central."},
- {"id": "b", "text": "Red feed-forward aplicada a cada token.", "correct": true, "why": "Va tras la atención."},
- {"id": "c", "text": "Conexiones residuales y normalización.", "correct": true, "why": "Permiten entrenar redes profundas."},
- {"id": "d", "text": "Un índice invertido de la web.", "correct": false, "why": "Eso pertenece a los sistemas de búsqueda, no al modelo."}],
- "explanation": "Un LLM apila decenas de estas capas.", "concepts": ["transformer"], "lessons": ["2.4"]},
-{"id": "q7", "type": "single", "label": "Identificación de errores", "kind": "error", "prompt": "Una herramienta promete «medir la atención que ChatGPT presta a tu marca». ¿Cuál es la objeción principal?", "options": [
- {"id": "a", "text": "Los pesos de atención internos de un producto comercial no son accesibles, y aunque lo fueran no explican por sí solos la respuesta.", "correct": true, "why": "Mezcla un mecanismo interno con una métrica de negocio."},
- {"id": "b", "text": "ChatGPT no usa atención.", "correct": false, "why": "Los modelos GPT son Transformers."},
- {"id": "c", "text": "La atención solo se puede medir en inglés.", "correct": false, "why": "No es la objeción relevante."},
- {"id": "d", "text": "Debería medir la atención de Google.", "correct": false, "why": "Mismo problema."}],
- "explanation": "Pregunta siempre qué se mide exactamente y cómo.", "concepts": ["atencion"], "lessons": ["2.4"]},
-{"id": "q8", "type": "single", "label": "Evidencia", "prompt": "«Un texto con referentes explícitos es más fácil de interpretar correctamente para un modelo.» ¿Qué nivel de evidencia le corresponde en este curso?", "options": [
- {"id": "a", "text": "A: confirmado oficialmente", "correct": false, "why": "Ningún proveedor lo documenta como factor."},
- {"id": "b", "text": "C: hipótesis razonable", "correct": true, "why": "Es coherente con el mecanismo, pero no se ha medido en motores generativos."},
- {"id": "c", "text": "D: especulación", "correct": false, "why": "Tiene una base razonable en el funcionamiento del modelo y en la buena práctica editorial."},
- {"id": "d", "text": "B: evidencia empírica en motores generativos", "correct": false, "why": "No hay estudios que lo midan en motores comerciales."}],
- "explanation": "Buena práctica editorial + hipótesis GEO razonable.", "concepts": ["atencion"], "lessons": ["2.4"]},
-{"id": "q9", "type": "open", "label": "Pregunta abierta", "prompt": "Explica la atención con dos versiones: una frase para un cliente y un párrafo técnico para un desarrollador.", "model": "Cliente: «Cada palabra del texto “escucha” a las demás para entender su significado en contexto, dando más peso a las que más le aclaran.» Desarrollador: «Cada token proyecta su representación en vectores q, k y v; los pesos son softmax(q·k/√d) sobre los tokens anteriores (máscara causal) y la salida es la media ponderada de los v. Hay varias cabezas por capa y decenas de capas, con redes feed-forward y conexiones residuales.»", "rubric": ["La versión sencilla no usa fórmulas y es correcta.", "La versión técnica menciona q, k, v y softmax.", "Menciona la máscara causal o el carácter decoder-only.", "Menciona varias cabezas o capas.", "No atribuye a la atención decisiones del sistema."],
- "explanation": "Explicar un concepto en dos niveles es una competencia clave del consultor.", "concepts": ["atencion", "transformer"], "lessons": ["2.4"]}
-]}
+{
+ "id": "l2-4",
+ "title": "Evaluación de la lección 2.4",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué hace el mecanismo de atención con la representación de un token?",
+   "options": [
+    {"id": "a", "text": "La mezcla con otras, según unos pesos.", "correct": true},
+    {"id": "b", "text": "La sustituye por la del token más frecuente del corpus.", "correct": false, "why": "No hay tal sustitución."},
+    {"id": "c", "text": "La borra si el token es una palabra vacía.", "correct": false, "why": "La atención no elimina tokens."},
+    {"id": "d", "text": "La compara con una base de datos externa.", "correct": false, "why": "Todo ocurre dentro del modelo."}
+   ],
+   "explanation": "Cada token recibe información de los que le interesan. Tras muchas capas, «banco» lleva dentro si la frase habla de dinero o de un parque.",
+   "concepts": [
+    "atencion"
+   ],
+   "lessons": [
+    "2.4"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada vector con su papel.",
+   "pairs": [
+    {"left": "q (consulta)", "right": "Lo que el token busca"},
+    {"left": "k (clave)", "right": "Lo que cada token ofrece para ser comparado"},
+    {"left": "v (valor)", "right": "La información que se aporta si se recibe peso"},
+    {"left": "√d", "right": "Factor que escala las puntuaciones antes del softmax"}
+   ],
+   "explanation": "Attention(Q, K, V) = softmax(QKᵀ/√d)·V.",
+   "concepts": [
+    "atencion"
+   ],
+   "lessons": [
+    "2.4"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "single",
+   "label": "Cálculo",
+   "kind": "data",
+   "prompt": "Un token tiene q = [1, 0]. Hay dos claves: k₁ = [1, 0] y k₂ = [0, 1]. Sin escalar, ¿qué peso recibe k₁?",
+   "options": [
+    {"id": "a", "text": "≈ 0,50", "correct": false, "why": "Solo si las puntuaciones fueran iguales."},
+    {"id": "b", "text": "≈ 0,73", "correct": true, "why": "e / (e + 1) ≈ 2,718 / 3,718."},
+    {"id": "c", "text": "1,00", "correct": false, "why": "El softmax nunca da peso 0 a una puntuación finita."},
+    {"id": "d", "text": "≈ 0,27", "correct": false, "why": "Es el peso de k₂."}
+   ],
+   "explanation": "Softmax convierte puntuaciones en pesos que suman 1.",
+   "concepts": [
+    "atencion"
+   ],
+   "lessons": [
+    "2.4"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "«En un modelo decoder-only, un token puede atender a los tokens que vienen después de él.»",
+   "options": [
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "La máscara causal lo impide."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Solo atiende a los anteriores (y a sí mismo)."}
+   ],
+   "explanation": "Al generar, el futuro todavía no existe.",
+   "concepts": [
+    "transformer"
+   ],
+   "lessons": [
+    "2.4"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Por qué el Transformer necesita información de posición?",
+   "options": [
+    {"id": "a", "text": "Porque la atención no distingue el orden por sí sola.", "correct": true, "why": "Sin posición, «el perro muerde al cartero» y su inversa serían iguales."},
+    {"id": "b", "text": "Para saber en qué posición de Google está la página.", "correct": false, "why": "Nada que ver con rankings."},
+    {"id": "c", "text": "Para limitar la longitud de las respuestas.", "correct": false, "why": "No es su función."},
+    {"id": "d", "text": "Porque los tokens no tienen embeddings.", "correct": false, "why": "Sí los tienen; la posición se añade a ellos."}
+   ],
+   "explanation": "El original usaba codificación sinusoidal; hay muchas variantes posteriores.",
+   "concepts": [
+    "transformer"
+   ],
+   "lessons": [
+    "2.4"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "¿Qué componentes forman parte de una capa típica de un Transformer? Marca todas las correctas.",
+   "options": [
+    {"id": "a", "text": "Atención multi-cabeza.", "correct": true, "why": "Componente central."},
+    {"id": "b", "text": "Red feed-forward aplicada a cada token.", "correct": true, "why": "Va tras la atención."},
+    {"id": "c", "text": "Conexiones residuales y normalización.", "correct": true, "why": "Permiten entrenar redes profundas."},
+    {"id": "d", "text": "Un índice invertido de la web.", "correct": false, "why": "Eso pertenece a los sistemas de búsqueda, no al modelo."}
+   ],
+   "explanation": "Un LLM apila decenas de estas capas.",
+   "concepts": [
+    "transformer"
+   ],
+   "lessons": [
+    "2.4"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Identificación de errores",
+   "kind": "error",
+   "prompt": "Una herramienta promete «medir la atención que ChatGPT presta a tu marca». ¿Cuál es la objeción principal?",
+   "options": [
+    {"id": "a", "text": "Esos pesos no son accesibles desde fuera.", "correct": true},
+    {"id": "b", "text": "ChatGPT no usa atención.", "correct": false, "why": "Los modelos GPT son Transformers."},
+    {"id": "c", "text": "La atención solo se puede medir en inglés.", "correct": false, "why": "No es la objeción relevante."},
+    {"id": "d", "text": "Debería medir la atención que presta Google.", "correct": false, "why": "El problema sería el mismo."}
+   ],
+   "explanation": "Y aunque lo fueran, no explican por sí solos una respuesta. Pregunta siempre qué se mide y cómo: probablemente sean menciones con otro nombre.",
+   "concepts": [
+    "atencion"
+   ],
+   "lessons": [
+    "2.4"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "single",
+   "label": "Evidencia",
+   "prompt": "«Un texto con referentes explícitos es más fácil de interpretar correctamente para un modelo.» ¿Qué nivel de evidencia le corresponde en este curso?",
+   "options": [
+    {"id": "a", "text": "A: confirmado oficialmente", "correct": false, "why": "Ningún proveedor lo documenta como factor."},
+    {"id": "b", "text": "C: hipótesis razonable", "correct": true, "why": "Es coherente con el mecanismo, pero no se ha medido en motores generativos."},
+    {"id": "c", "text": "D: especulación", "correct": false, "why": "Tiene una base razonable en el funcionamiento del modelo y en la buena práctica editorial."},
+    {"id": "d", "text": "B: evidencia empírica en motores generativos", "correct": false, "why": "No hay estudios que lo midan en motores comerciales."}
+   ],
+   "explanation": "Buena práctica editorial + hipótesis GEO razonable.",
+   "concepts": [
+    "atencion"
+   ],
+   "lessons": [
+    "2.4"
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Explica la atención con dos versiones: una frase para un cliente y un párrafo técnico para un desarrollador.",
+   "model": "Cliente: «Cada palabra del texto “escucha” a las demás para entender su significado en contexto, dando más peso a las que más le aclaran.» Desarrollador: «Cada token proyecta su representación en vectores q, k y v; los pesos son softmax(q·k/√d) sobre los tokens anteriores (máscara causal) y la salida es la media ponderada de los v. Hay varias cabezas por capa y decenas de capas, con redes feed-forward y conexiones residuales.»",
+   "rubric": [
+    "La versión sencilla no usa fórmulas y es correcta.",
+    "La versión técnica menciona q, k, v y softmax.",
+    "Menciona la máscara causal o el carácter decoder-only.",
+    "Menciona varias cabezas o capas.",
+    "No atribuye a la atención decisiones del sistema."
+   ],
+   "explanation": "Explicar un concepto en dos niveles es una competencia clave del consultor.",
+   "concepts": [
+    "atencion",
+    "transformer"
+   ],
+   "lessons": [
+    "2.4"
+   ]
+  }
+ ]
+}

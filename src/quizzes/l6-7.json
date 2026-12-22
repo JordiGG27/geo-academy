@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué define mejor un topic cluster útil según la lección?",
    "options": [
-    {
-     "id": "a",
-     "text": "Páginas con una entidad principal clara cada una, enlazadas por relaciones reales.",
-     "correct": true,
-     "why": "Un pequeño grafo."
-    },
-    {
-     "id": "b",
-     "text": "Una página por variante de palabra clave con volumen.",
-     "correct": false,
-     "why": "Fragmenta la entidad."
-    },
-    {
-     "id": "c",
-     "text": "Cuantos más artículos sobre el tema, mejor.",
-     "correct": false,
-     "why": "El volumen no es el objetivo."
-    },
-    {
-     "id": "d",
-     "text": "Una sola página muy larga con todo.",
-     "correct": false,
-     "why": "Puede servir para subtemas menores, no como regla."
-    }
+    {"id": "a", "text": "Páginas con entidad propia, unidas por relaciones reales.", "correct": true},
+    {"id": "b", "text": "Una página por cada variante con volumen de búsqueda.", "correct": false, "why": "Fragmenta la misma entidad."},
+    {"id": "c", "text": "El mayor número posible de artículos sobre el tema.", "correct": false, "why": "El volumen no es el objetivo."},
+    {"id": "d", "text": "Una sola página muy larga que lo reúna todo.", "correct": false, "why": "No sirve como regla general."}
    ],
-   "explanation": "Entidades y relaciones.",
+   "explanation": "Cada página responde de una cosa y los enlaces explican cómo se relacionan. Así no compiten entre ellas y se detectan los huecos.",
    "concepts": [
     "topic-cluster"
    ],
@@ -47,32 +27,12 @@
    "label": "Concepto",
    "prompt": "En S126, ¿qué resultado obtuvo el modelo con rasgos como número de menciones y posición de la primera mención?",
    "options": [
-    {
-     "id": "a",
-     "text": "F1 = 62,0 frente a 46,2 de la línea base «aparece en la primera frase».",
-     "correct": true,
-     "why": "S126."
-    },
-    {
-     "id": "b",
-     "text": "F1 = 46,2 frente a 62,0 de la línea base.",
-     "correct": false,
-     "why": "Está invertido."
-    },
-    {
-     "id": "c",
-     "text": "Precisión del 100 % en noticias.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "No se publicaron resultados.",
-     "correct": false,
-     "why": "Sí se publicaron."
-    }
+    {"id": "a", "text": "F1 de 62,0, frente a 46,2 de la línea base.", "correct": true},
+    {"id": "b", "text": "F1 de 46,2, frente a 62,0 de la línea base.", "correct": false, "why": "Está invertido."},
+    {"id": "c", "text": "Una precisión del 100 % en las noticias.", "correct": false, "why": "No es el resultado."},
+    {"id": "d", "text": "No publicaron resultados numéricos.", "correct": false, "why": "Los publicaron."}
    ],
-   "explanation": "Evidencia B con noticias en inglés.",
+   "explanation": "La línea base solo miraba si aparecía en la primera frase. El estudio usó noticias en inglés, así que orienta sin garantizar lo mismo en tu web.",
    "concepts": [
     "prominencia-entidad"
    ],
@@ -86,32 +46,12 @@
    "label": "Interpretación de datos",
    "prompt": "En la salida del código, ¿por qué la entidad principal de /guias/valvulas-vapor/ es «vapor» y no «válvula de bola»?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque «vapor» tiene 3 menciones y aparece en la primera frase, frente a 1 mención en la tercera frase.",
-     "correct": true,
-     "why": "(3, 0) frente a (1, 2)."
-    },
-    {
-     "id": "b",
-     "text": "Porque «vapor» está en la URL.",
-     "correct": false,
-     "why": "El código no mira la URL."
-    },
-    {
-     "id": "c",
-     "text": "Porque «válvula de bola» no aparece.",
-     "correct": false,
-     "why": "Aparece una vez."
-    },
-    {
-     "id": "d",
-     "text": "Por orden alfabético.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Tiene 3 menciones y aparece en la primera frase.", "correct": true},
+    {"id": "b", "text": "La palabra «vapor» forma parte de la URL.", "correct": false, "why": "El código no mira la URL."},
+    {"id": "c", "text": "La expresión «válvula de bola» no aparece.", "correct": false, "why": "Aparece una vez."},
+    {"id": "d", "text": "Va antes en el orden alfabético.", "correct": false, "why": "No es el criterio."}
    ],
-   "explanation": "Menciones y posición.",
+   "explanation": "«Válvula de bola» solo tiene una mención, en la tercera frase. Si la página debía tratar de la válvula, hay que reescribir el inicio.",
    "concepts": [
     "prominencia-entidad"
    ],
@@ -126,32 +66,12 @@
    "label": "Interpretación de datos",
    "prompt": "Con cuatro subtemas previstos y tres con página principal, ¿cuál es la cobertura del clúster?",
    "options": [
-    {
-     "id": "a",
-     "text": "75 %",
-     "correct": true,
-     "why": "3 / 4."
-    },
-    {
-     "id": "b",
-     "text": "25 %",
-     "correct": false,
-     "why": "Es el hueco."
-    },
-    {
-     "id": "c",
-     "text": "133 %",
-     "correct": false,
-     "why": "Fórmula invertida."
-    },
-    {
-     "id": "d",
-     "text": "100 %",
-     "correct": false,
-     "why": "Falta «acero inoxidable»."
-    }
+    {"id": "a", "text": "75 %", "correct": true},
+    {"id": "b", "text": "25 %", "correct": false, "why": "Es la parte que falta."},
+    {"id": "c", "text": "133 %", "correct": false, "why": "Invierte la división."},
+    {"id": "d", "text": "100 %", "correct": false, "why": "Falta un subtema."}
    ],
-   "explanation": "Cobertura = subtemas con página principal / subtemas previstos.",
+   "explanation": "3 / 4 = 0,75. El dato útil no es el porcentaje, sino cuál es el subtema sin página y si alguien pregunta por él.",
    "concepts": [
     "topic-cluster"
    ],
@@ -166,20 +86,10 @@
    "label": "Verdadero o falso",
    "prompt": "Google documenta una puntuación de «autoridad temática» por sitio que aumenta al publicar más contenido sobre un tema.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No hay tal documentación (D)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No hay tal documentación (D)."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto."}
    ],
-   "explanation": "Google habla de una mezcla de factores para identificar contenido útil y fiable (S123).",
+   "explanation": "Google no documenta ninguna puntuación de ese tipo (D). Las que muestran algunas herramientas son cálculos propios de cada proveedor.",
    "concepts": [
     "topic-cluster"
    ],
@@ -193,20 +103,10 @@
    "label": "Verdadero o falso",
    "prompt": "Google desaconseja crear páginas para cada variación de las consultas de fan-out.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto (S004)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "Sí lo desaconseja (S004)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto (S004)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Sí lo desaconseja (S004)."}
    ],
-   "explanation": "Las variantes van dentro de la página de su entidad.",
+   "explanation": "Google lo desaconseja de forma expresa (S004). Las variantes se responden dentro de la página de su entidad, sin crear una para cada una.",
    "concepts": [
     "topic-cluster"
    ],
@@ -220,22 +120,10 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada concepto con su nivel de evidencia como señal de los motores.",
    "pairs": [
-    {
-     "left": "Prominencia como tarea de investigación",
-     "right": "B"
-    },
-    {
-     "left": "Puntuación de prominencia de la API v1 de Cloud NL",
-     "right": "A"
-    },
-    {
-     "left": "Coocurrencia como señal para marcas",
-     "right": "C"
-    },
-    {
-     "left": "Autoridad temática como puntuación de los motores",
-     "right": "D"
-    }
+    {"left": "Prominencia como tarea de investigación", "right": "B"},
+    {"left": "Puntuación de prominencia de la API v1 de Cloud NL", "right": "A"},
+    {"left": "Coocurrencia como señal para marcas", "right": "C"},
+    {"left": "Autoridad temática como puntuación de los motores", "right": "D"}
    ],
    "explanation": "Separa evidencia de supuestos.",
    "concepts": [
@@ -252,32 +140,12 @@
    "label": "Caso práctico",
    "prompt": "Una herramienta de pago recomienda publicar 50 artículos más para subir la «puntuación de autoridad temática» del cliente. ¿Qué respondes?",
    "options": [
-    {
-     "id": "a",
-     "text": "Esa puntuación es una métrica propia de la herramienta; prioriza cubrir subtemas reales con una página clara cada uno.",
-     "correct": true,
-     "why": "D como señal de motores."
-    },
-    {
-     "id": "b",
-     "text": "Hay que hacerlo: es un factor documentado.",
-     "correct": false,
-     "why": "No lo es."
-    },
-    {
-     "id": "c",
-     "text": "Mejor publicar 100.",
-     "correct": false,
-     "why": "Más volumen no es la solución."
-    },
-    {
-     "id": "d",
-     "text": "Hay que eliminar todos los artículos.",
-     "correct": false,
-     "why": "Desproporcionado."
-    }
+    {"id": "a", "text": "Que es una métrica suya: importan los subtemas reales.", "correct": true},
+    {"id": "b", "text": "Que hay que hacerlo, porque es un factor documentado.", "correct": false, "why": "No lo es."},
+    {"id": "c", "text": "Que es mejor publicar cien para asegurar el resultado.", "correct": false, "why": "Más volumen no lo soluciona."},
+    {"id": "d", "text": "Que hay que eliminar todos los artículos actuales.", "correct": false, "why": "No tiene sentido."}
    ],
-   "explanation": "Métrica comercial frente a evidencia.",
+   "explanation": "Cincuenta artículos pueden subir la nota y no responder a nadie. Se revisa qué preguntas faltan y se crea una página clara para cada una.",
    "concepts": [
     "topic-cluster"
    ],

@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué estructura de datos se recomienda para alimentar el cuadro de mando del laboratorio?",
    "options": [
-    {
-     "id": "a",
-     "text": "Tabla larga: una fila por mes, plataforma y métrica, con éxitos, ejecuciones, intervalo y fuente.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Una hoja por mes con capturas.",
-     "correct": false,
-     "why": "No es filtrable."
-    },
-    {
-     "id": "c",
-     "text": "Una sola cifra mensual.",
-     "correct": false,
-     "why": "Pierde detalle."
-    },
-    {
-     "id": "d",
-     "text": "Tabla ancha con una columna por prompt.",
-     "correct": false,
-     "why": "Difícil de filtrar y graficar."
-    }
+    {"id": "a", "text": "Una tabla larga: una fila por mes, plataforma y métrica.", "correct": true},
+    {"id": "b", "text": "Una hoja por cada mes con capturas de las respuestas.", "correct": false, "why": "No se puede filtrar ni graficar."},
+    {"id": "c", "text": "Una sola cifra mensual con la media de todo lo medido.", "correct": false, "why": "Oculta plataformas y métricas."},
+    {"id": "d", "text": "Una tabla ancha con una columna para cada prompt.", "correct": false, "why": "Difícil de filtrar."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Cada fila lleva éxitos, ejecuciones, intervalo y fuente. Ese formato permite añadir meses o plataformas sin rehacer los gráficos.",
    "concepts": [
     "intervalo-confianza"
    ],
@@ -47,20 +27,10 @@
    "label": "Verdadero o falso",
    "prompt": "Looker Studio avisa cuando los datos de GA4 están muestreados.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: Looker Studio no indica si los datos están muestreados (S217)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: Looker Studio no indica si los datos están muestreados (S217)."}
    ],
-   "explanation": "S217 (A).",
+   "explanation": "La documentación de Google lo advierte (S217). Si la propiedad tiene mucho tráfico, contrasta las cifras con los informes estándar de GA4.",
    "concepts": [
     "muestreo-datos"
    ],
@@ -74,32 +44,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué limitaciones tiene el conector de GA4 en Looker Studio según Google? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "No ofrece segmentos ni comparaciones de GA4.",
-     "correct": true,
-     "why": "S216."
-    },
-    {
-     "id": "b",
-     "text": "Coincide con los informes, no con las exploraciones.",
-     "correct": true,
-     "why": "S216."
-    },
-    {
-     "id": "c",
-     "text": "Los informes que superan las cuotas de la API pueden dar error.",
-     "correct": true,
-     "why": "S216."
-    },
-    {
-     "id": "d",
-     "text": "No permite conectar propiedades de GA4.",
-     "correct": false,
-     "why": "Sí permite."
-    }
+    {"id": "a", "text": "No ofrece segmentos ni comparaciones de GA4.", "correct": true, "why": "S216."},
+    {"id": "b", "text": "Coincide con los informes, no con las exploraciones.", "correct": true, "why": "S216."},
+    {"id": "c", "text": "Los informes que superan las cuotas de la API pueden dar error.", "correct": true, "why": "S216."},
+    {"id": "d", "text": "No permite conectar propiedades de GA4.", "correct": false, "why": "Sí permite."}
    ],
-   "explanation": "S216.",
+   "explanation": "Se conecta sin problemas, pero no todo GA4 está disponible y las cuotas pueden romper gráficos en informes muy cargados. Extraer los datos o reducir gráficos por página ayuda.",
    "concepts": [
     "muestreo-datos"
    ],
@@ -118,7 +68,7 @@
     "Qué haremos (acciones con responsable y fecha)",
     "Limitaciones"
    ],
-   "explanation": "Lección.",
+   "explanation": "Los hechos van antes que las explicaciones y estas, antes que las acciones. Las limitaciones cierran el informe, pero los intervalos acompañan cada cifra desde el principio.",
    "concepts": [
     "intervalo-confianza"
    ],
@@ -132,32 +82,12 @@
    "label": "Concepto",
    "prompt": "¿Cómo mostrar que una subida de 10 puntos no es concluyente?",
    "options": [
-    {
-     "id": "a",
-     "text": "Con barras o bandas de intervalo y una etiqueta «no concluyente» junto a la variación.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Con una flecha verde.",
-     "correct": false,
-     "why": "Sugiere una mejora no demostrada."
-    },
-    {
-     "id": "c",
-     "text": "Ocultándola.",
-     "correct": false,
-     "why": "Se muestra con su incertidumbre."
-    },
-    {
-     "id": "d",
-     "text": "Redondeando.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Con el intervalo dibujado y la etiqueta «no concluyente».", "correct": true},
+    {"id": "b", "text": "Con una flecha verde que destaque la subida.", "correct": false, "why": "Sugiere una mejora no demostrada."},
+    {"id": "c", "text": "Quitándola del informe hasta tener más datos.", "correct": false, "why": "Se informa con su incertidumbre."},
+    {"id": "d", "text": "Redondeando las dos cifras para que coincidan.", "correct": false, "why": "Falsea los datos."}
    ],
-   "explanation": "Lección.",
+   "explanation": "El cliente puede ver la tendencia y, a la vez, que podría ser azar. Ocultarla o celebrarla daña la confianza cuando la cifra vuelva a moverse.",
    "concepts": [
     "intervalo-confianza"
    ],
@@ -171,32 +101,12 @@
    "label": "Interpretación de datos",
    "prompt": "En la tabla del fragmento, ¿qué valor tiene ic_superior para ChatGPT mención en 2026-11?",
    "options": [
-    {
-     "id": "a",
-     "text": "0,5392",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "0,45",
-     "correct": false,
-     "why": "Es la tasa."
-    },
-    {
-     "id": "c",
-     "text": "0,3639",
-     "correct": false,
-     "why": "Es el inferior."
-    },
-    {
-     "id": "d",
-     "text": "0,54",
-     "correct": false,
-     "why": "Es 54/100, no aplica."
-    }
+    {"id": "a", "text": "0,5392", "correct": true},
+    {"id": "b", "text": "0,4500", "correct": false, "why": "Es la tasa observada."},
+    {"id": "c", "text": "0,3639", "correct": false, "why": "Es el límite inferior."},
+    {"id": "d", "text": "0,5400", "correct": false, "why": "Confunde éxitos (54) con el límite."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Corresponde a 54 de 120: la tasa es del 45 % y el intervalo de Wilson va del 36,4 al 53,9 %. El gráfico debe mostrar los tres valores.",
    "concepts": [
     "intervalo-wilson"
    ],
@@ -211,32 +121,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué conviene definir el canal de asistentes como grupo de canales en GA4 y no recrearlo en cada gráfico de Looker Studio?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque el grupo se usa como dimensión, se mantiene en un solo sitio y evita reglas distintas en cada gráfico.",
-     "correct": true,
-     "why": "Lección y S216."
-    },
-    {
-     "id": "b",
-     "text": "Porque Looker Studio no admite filtros.",
-     "correct": false,
-     "why": "Sí admite."
-    },
-    {
-     "id": "c",
-     "text": "Porque es obligatorio.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Porque así no hay muestreo.",
-     "correct": false,
-     "why": "No lo evita."
-    }
+    {"id": "a", "text": "La regla se mantiene en un solo sitio.", "correct": true},
+    {"id": "b", "text": "Looker Studio no admite filtros propios.", "correct": false, "why": "Sí los admite."},
+    {"id": "c", "text": "Google obliga a hacerlo de esa forma.", "correct": false, "why": "Es una recomendación práctica."},
+    {"id": "d", "text": "Así desaparece el muestreo de datos.", "correct": false, "why": "No influye en el muestreo."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Si cada gráfico lleva su propia expresión, acabarán discrepando cuando aparezca un asistente nuevo. Como grupo de canales, se cambia una vez y se usa como dimensión.",
    "concepts": [
     "grupo-canales"
    ],
@@ -250,32 +140,12 @@
    "label": "Caso práctico",
    "prompt": "Un cliente quiere un «total de visibilidad» sumando impresiones de Search Console y menciones del laboratorio. ¿Qué respondes?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que miden cosas distintas; se muestran en bloques separados y se interpretan juntas.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Que se suman sin problema.",
-     "correct": false,
-     "why": "Cifra sin significado."
-    },
-    {
-     "id": "c",
-     "text": "Que se multiplican.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Que solo vale Search Console.",
-     "correct": false,
-     "why": "Cada fuente aporta algo."
-    }
+    {"id": "a", "text": "Que miden cosas distintas y no se suman.", "correct": true},
+    {"id": "b", "text": "Que se suman sin problema en un total.", "correct": false, "why": "Mezcla unidades distintas."},
+    {"id": "c", "text": "Que se multiplican para tener un índice.", "correct": false, "why": "El resultado no significa nada."},
+    {"id": "d", "text": "Que solo valen las de Search Console.", "correct": false, "why": "El laboratorio aporta otra información."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Una impresión es una aparición real; una mención del laboratorio es una prueba controlada. Se muestran en bloques separados y se interpretan juntas.",
    "concepts": [
     "muestreo-datos"
    ],

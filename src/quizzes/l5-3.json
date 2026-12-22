@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué campos del sitemap ignora Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "priority y changefreq",
-     "correct": true,
-     "why": "S095."
-    },
-    {
-     "id": "b",
-     "text": "loc",
-     "correct": false,
-     "why": "Es obligatorio."
-    },
-    {
-     "id": "c",
-     "text": "lastmod",
-     "correct": false,
-     "why": "Lo usa si es preciso."
-    },
-    {
-     "id": "d",
-     "text": "Ninguno",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "priority y changefreq", "correct": true},
+    {"id": "b", "text": "loc y el espacio de nombres", "correct": false, "why": "loc es obligatorio."},
+    {"id": "c", "text": "lastmod en todos los casos", "correct": false, "why": "Lo usa si es preciso."},
+    {"id": "d", "text": "Ninguno: los usa todos", "correct": false, "why": "Ignora dos."}
    ],
-   "explanation": "lastmod solo si es fiable.",
+   "explanation": "Rellenarlos es tiempo perdido. Merece la pena cuidar lastmod, que solo se tiene en cuenta si resulta fiable, es decir, si cambia cuando cambia la página.",
    "concepts": [
     "canonical"
    ],
@@ -47,32 +27,12 @@
    "label": "Caso práctico",
    "prompt": "Un sitemap tiene 72.000 URL en un solo archivo. ¿Qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Dividirlo en varios sitemaps de hasta 50.000 URL y enviarlos con un índice de sitemaps.",
-     "correct": true,
-     "why": "S095."
-    },
-    {
-     "id": "b",
-     "text": "Comprimirlo con gzip: así cabe.",
-     "correct": false,
-     "why": "El límite de 50.000 URL se aplica igual."
-    },
-    {
-     "id": "c",
-     "text": "Nada: no hay límite.",
-     "correct": false,
-     "why": "Sí lo hay."
-    },
-    {
-     "id": "d",
-     "text": "Eliminar 22.000 URL al azar.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Dividirlo en varios y unirlos con un índice.", "correct": true},
+    {"id": "b", "text": "Comprimirlo con gzip para que quepa.", "correct": false, "why": "El límite de URL es el mismo."},
+    {"id": "c", "text": "Nada: no existe un límite de URL.", "correct": false, "why": "El límite es 50.000."},
+    {"id": "d", "text": "Quitar 22.000 URL al azar del archivo.", "correct": false, "why": "Se pierden páginas válidas."}
    ],
-   "explanation": "Límites: 50 MB sin comprimir o 50.000 URL.",
+   "explanation": "Cada archivo admite 50.000 URL o 50 MB sin comprimir. Separarlos por tipo de página ayuda además a ver en Search Console dónde falla la indexación.",
    "concepts": [
     "canonical"
    ],
@@ -87,22 +47,10 @@
    "label": "Asociación de conceptos",
    "prompt": "Relaciona cada señal con su fuerza según Google.",
    "pairs": [
-    {
-     "left": "Redirección 301",
-     "right": "Señal fuerte"
-    },
-    {
-     "left": "rel=canonical",
-     "right": "Señal fuerte"
-    },
-    {
-     "left": "Inclusión en el sitemap",
-     "right": "Señal débil"
-    },
-    {
-     "left": "Redirección 302",
-     "right": "Señal débil"
-    }
+    {"left": "Redirección 301", "right": "Señal fuerte"},
+    {"left": "rel=canonical", "right": "Señal fuerte"},
+    {"left": "Inclusión en el sitemap", "right": "Señal débil"},
+    {"left": "Redirección 302", "right": "Señal débil"}
    ],
    "explanation": "S093 y S094.",
    "concepts": [
@@ -118,20 +66,10 @@
    "label": "Verdadero o falso",
    "prompt": "Bloquear en robots.txt una URL duplicada es una forma recomendada de canonicalizar.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: puede indexarse sin contenido."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto (S094)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: puede indexarse sin contenido."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto (S094)."}
    ],
-   "explanation": "Usa redirección o canonical.",
+   "explanation": "Al bloquearla, Google no ve la canonical y puede indexar la URL sin contenido. Lo recomendado es permitir el rastreo y señalar la versión principal.",
    "concepts": [
     "canonical",
     "robots-txt"
@@ -146,32 +84,12 @@
    "label": "Identificación de errores",
    "prompt": "Una página de producto descatalogado responde 200 con «No disponible» y nada más. ¿Cómo se llama esto?",
    "options": [
-    {
-     "id": "a",
-     "text": "Soft 404",
-     "correct": true,
-     "why": "S093."
-    },
-    {
-     "id": "b",
-     "text": "Redirección temporal",
-     "correct": false,
-     "why": "No redirige."
-    },
-    {
-     "id": "c",
-     "text": "Canonical rota",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Error 5xx",
-     "correct": false,
-     "why": "Responde 200."
-    }
+    {"id": "a", "text": "Un soft 404.", "correct": true},
+    {"id": "b", "text": "Una redirección temporal.", "correct": false, "why": "No redirige."},
+    {"id": "c", "text": "Una canonical rota.", "correct": false, "why": "No trata de canonical."},
+    {"id": "d", "text": "Un error 5xx.", "correct": false, "why": "Responde 200."}
    ],
-   "explanation": "2xx con contenido de error.",
+   "explanation": "Dice «todo correcto» con un contenido de error. Google puede detectarlo, pero sigue gastando rastreo; es mejor devolver el código que corresponde.",
    "concepts": [
     "soft-404"
    ],
@@ -186,32 +104,12 @@
    "label": "Concepto",
    "prompt": "¿Cuántos saltos de redirección sigue Google por defecto?",
    "options": [
-    {
-     "id": "a",
-     "text": "Hasta 10",
-     "correct": true,
-     "why": "S093."
-    },
-    {
-     "id": "b",
-     "text": "Hasta 5",
-     "correct": false,
-     "why": "Es el límite para robots.txt (S092)."
-    },
-    {
-     "id": "c",
-     "text": "1",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Ilimitados",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Hasta 10", "correct": true},
+    {"id": "b", "text": "Hasta 5", "correct": false, "why": "Es el límite para robots.txt (S092)."},
+    {"id": "c", "text": "Solo 1", "correct": false, "why": "Sigue más."},
+    {"id": "d", "text": "Ilimitados", "correct": false, "why": "Hay un límite."}
    ],
-   "explanation": "Aun así, un salto es lo ideal.",
+   "explanation": "Que los siga no los hace recomendables: cada salto añade tiempo y otros rastreadores pueden rendirse antes. El destino debería ser directo.",
    "concepts": [
     "canonical"
    ],
@@ -225,32 +123,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el estudio de Vercel (2024), ¿qué porcentaje de peticiones de ChatGPT seguía redirecciones?",
    "options": [
-    {
-     "id": "a",
-     "text": "14,36 %",
-     "correct": true,
-     "why": "S100."
-    },
-    {
-     "id": "b",
-     "text": "1,49 %",
-     "correct": false,
-     "why": "Es Googlebot."
-    },
-    {
-     "id": "c",
-     "text": "34,82 %",
-     "correct": false,
-     "why": "Son los 404."
-    },
-    {
-     "id": "d",
-     "text": "57,70 %",
-     "correct": false,
-     "why": "Es la proporción de HTML."
-    }
+    {"id": "a", "text": "14,36 %", "correct": true},
+    {"id": "b", "text": "1,49 %", "correct": false, "why": "Es el de Googlebot."},
+    {"id": "c", "text": "34,82 %", "correct": false, "why": "Es la tasa de 404."},
+    {"id": "d", "text": "57,70 %", "correct": false, "why": "Es la proporción de HTML."}
    ],
-   "explanation": "Nivel B: una red, un periodo.",
+   "explanation": "Sumadas a los 404, casi la mitad de sus peticiones no llegaba a una página útil. Es un dato de 2024 en una sola red: compáralo con tus registros.",
    "concepts": [
     "rastreador-ia"
    ],
@@ -265,32 +143,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué señales contradictorias debes buscar? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Canonical a una URL que redirige.",
-     "correct": true,
-     "why": "Señal rota."
-    },
-    {
-     "id": "b",
-     "text": "Sitemap con URL que tienen noindex.",
-     "correct": true,
-     "why": "Contradicción."
-    },
-    {
-     "id": "c",
-     "text": "Enlaces internos a la versión con parámetros.",
-     "correct": true,
-     "why": "Contradice la canonical."
-    },
-    {
-     "id": "d",
-     "text": "Canonical a sí misma en una URL con 200.",
-     "correct": false,
-     "why": "Es lo correcto."
-    }
+    {"id": "a", "text": "Canonical a una URL que redirige.", "correct": true, "why": "Señal rota."},
+    {"id": "b", "text": "Sitemap con URL que tienen noindex.", "correct": true, "why": "Contradicción."},
+    {"id": "c", "text": "Enlaces internos a la versión con parámetros.", "correct": true, "why": "Contradice la canonical."},
+    {"id": "d", "text": "Canonical a sí misma en una URL con 200.", "correct": false, "why": "Es lo correcto."}
    ],
-   "explanation": "Canónica elegida frente a declarada en Search Console.",
+   "explanation": "En las tres primeras, una señal dice una cosa y otra la contraria, y decide el buscador. Una canonical a sí misma en una página correcta es lo normal.",
    "concepts": [
     "canonical"
    ],

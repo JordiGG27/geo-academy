@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué los sistemas RAG fragmentan los documentos?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque un vector o una puntuación sobre un documento largo mezcla temas, el contexto es limitado y los fragmentos permiten citar con precisión.",
-     "correct": true,
-     "why": "Tres razones de la lección."
-    },
-    {
-     "id": "b",
-     "text": "Porque los modelos no pueden leer HTML.",
-     "correct": false,
-     "why": "No es el motivo."
-    },
-    {
-     "id": "c",
-     "text": "Porque Google lo exige a los editores.",
-     "correct": false,
-     "why": "Google dice lo contrario: no hace falta fragmentar el contenido."
-    },
-    {
-     "id": "d",
-     "text": "Para reducir el número de vectores.",
-     "correct": false,
-     "why": "Fragmentar aumenta el número de vectores."
-    }
+    {"id": "a", "text": "Para no mezclar temas y poder citar con precisión.", "correct": true},
+    {"id": "b", "text": "Porque los modelos no pueden leer HTML.", "correct": false, "why": "No es el motivo."},
+    {"id": "c", "text": "Porque Google lo exige a los editores web.", "correct": false, "why": "Google dice que no hace falta."},
+    {"id": "d", "text": "Para reducir el número total de vectores.", "correct": false, "why": "Fragmentar lo aumenta."}
    ],
-   "explanation": "Precisión, presupuesto y citas.",
+   "explanation": "Un vector de un documento largo es una media de muchos temas. Además el contexto tiene un límite, y un fragmento corto permite señalar de dónde sale cada dato.",
    "concepts": [
     "chunking"
    ],
@@ -47,32 +27,12 @@
    "label": "Documentación oficial",
    "prompt": "¿Qué dice Google Search Central sobre fragmentar el contenido para sus funciones de IA?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que no es necesario reescribir ni fragmentar el contenido de forma especial.",
-     "correct": true,
-     "why": "Documentación oficial (A)."
-    },
-    {
-     "id": "b",
-     "text": "Que hay que usar párrafos de 40–60 palabras.",
-     "correct": false,
-     "why": "No lo dice."
-    },
-    {
-     "id": "c",
-     "text": "Que hay que añadir un resumen para cada sección.",
-     "correct": false,
-     "why": "No lo exige."
-    },
-    {
-     "id": "d",
-     "text": "Que hay que publicar una versión en Markdown.",
-     "correct": false,
-     "why": "Indica que no es necesario."
-    }
+    {"id": "a", "text": "Que no es necesario hacerlo de forma especial.", "correct": true},
+    {"id": "b", "text": "Que se usen párrafos de 40 a 60 palabras.", "correct": false, "why": "No aparece en su documentación."},
+    {"id": "c", "text": "Que se añada un resumen en cada sección.", "correct": false, "why": "No lo pide."},
+    {"id": "d", "text": "Que hay que publicar una versión en Markdown.", "correct": false, "why": "Indica que no es necesario."}
    ],
-   "explanation": "Nivel A.",
+   "explanation": "Trocear es trabajo del sistema, no del autor. Las secciones claras se recomiendan porque ayudan a leer, no porque Google las exija.",
    "concepts": [
     "chunking"
    ],
@@ -86,32 +46,12 @@
    "label": "Interpretación de datos",
    "prompt": "Según Anthropic (2024), ¿cuánto redujo la tasa de fallos de recuperación top-20 la combinación de embeddings contextuales, BM25 contextual y reranking?",
    "options": [
-    {
-     "id": "a",
-     "text": "Un 67 %.",
-     "correct": true,
-     "why": "De 5,7 % a 1,9 %."
-    },
-    {
-     "id": "b",
-     "text": "Un 35 %.",
-     "correct": false,
-     "why": "Es solo con embeddings contextuales."
-    },
-    {
-     "id": "c",
-     "text": "Un 49 %.",
-     "correct": false,
-     "why": "Es sin reranking."
-    },
-    {
-     "id": "d",
-     "text": "Un 100 %.",
-     "correct": false,
-     "why": "No eliminó los fallos."
-    }
+    {"id": "a", "text": "Un 67 %.", "correct": true},
+    {"id": "b", "text": "Un 35 %.", "correct": false, "why": "Es solo con embeddings contextuales."},
+    {"id": "c", "text": "Un 49 %.", "correct": false, "why": "Es sin el reranking."},
+    {"id": "d", "text": "Un 100 %.", "correct": false, "why": "No eliminó los fallos."}
    ],
-   "explanation": "Experimento de proveedor (B) sin revisión por pares.",
+   "explanation": "Pasó del 5,7 % al 1,9 %. Es un experimento del propio proveedor, sin revisión por pares (B): orienta sobre la técnica, no sobre lo que hacen los buscadores.",
    "concepts": [
     "chunking"
    ],
@@ -126,20 +66,10 @@
    "label": "Verdadero o falso",
    "prompt": "«El solapamiento entre fragmentos garantiza que ninguna frase quede partida.»",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No lo garantiza."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Reduce los cortes dañinos, pero una frase más larga que el fragmento sigue partiéndose."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No lo garantiza."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Reduce los cortes dañinos, pero una frase más larga que el fragmento sigue partiéndose."}
    ],
-   "explanation": "Lo viste en el fragmento de código.",
+   "explanation": "Solo reduce los cortes. Una frase más larga que el fragmento se partirá igual, como viste en el código de la lección.",
    "concepts": [
     "chunking"
    ],
@@ -153,32 +83,12 @@
    "label": "Concepto",
    "prompt": "¿Qué son las «proposiciones» de Chen et al. (2023)?",
    "options": [
-    {
-     "id": "a",
-     "text": "Enunciados atómicos y autocontenidos, cada uno con un solo hecho, usados como unidad de recuperación.",
-     "correct": true,
-     "why": "Definición del artículo."
-    },
-    {
-     "id": "b",
-     "text": "Párrafos de tamaño fijo.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Preguntas frecuentes.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Resúmenes de cada documento.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Enunciados autocontenidos con un solo hecho.", "correct": true},
+    {"id": "b", "text": "Párrafos de un tamaño fijo en palabras.", "correct": false, "why": "Es otra estrategia de fragmentación."},
+    {"id": "c", "text": "Preguntas frecuentes sobre el documento.", "correct": false, "why": "No es su definición."},
+    {"id": "d", "text": "Resúmenes de cada documento completo.", "correct": false, "why": "Pierden el detalle."}
    ],
-   "explanation": "Granularidad fina.",
+   "explanation": "Cada una se entiende sin el resto del texto. En sus pruebas mejoraban la recuperación, a cambio de un paso previo que hay que calcular.",
    "concepts": [
     "chunking"
    ],
@@ -192,32 +102,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el simulador, sin contexto añadido, el fragmento de «Descripción» gana para casi todas las preguntas. ¿Por qué?",
    "options": [
-    {
-     "id": "a",
-     "text": "Es el único que contiene el código del producto, un término con IDF muy alta que las preguntas incluyen.",
-     "correct": true,
-     "why": "Fragmento huérfano frente a fragmento con nombre."
-    },
-    {
-     "id": "b",
-     "text": "Porque es el más largo.",
-     "correct": false,
-     "why": "BM25 penaliza la longitud."
-    },
-    {
-     "id": "c",
-     "text": "Porque está primero.",
-     "correct": false,
-     "why": "La posición no influye en BM25."
-    },
-    {
-     "id": "d",
-     "text": "Porque contiene la respuesta.",
-     "correct": false,
-     "why": "No la contiene."
-    }
+    {"id": "a", "text": "Es el único que contiene el código del producto.", "correct": true},
+    {"id": "b", "text": "Porque es el fragmento más largo.", "correct": false, "why": "BM25 penaliza la longitud."},
+    {"id": "c", "text": "Porque aparece el primero del documento.", "correct": false, "why": "BM25 no mira la posición."},
+    {"id": "d", "text": "Porque contiene la respuesta buscada.", "correct": false, "why": "Suele no contenerla."}
    ],
-   "explanation": "El contexto añadido iguala esa ventaja.",
+   "explanation": "Ese código es raro y pesa mucho. Los demás fragmentos dicen «la válvula» y quedan huérfanos. Añadir contexto a todos elimina esa ventaja.",
    "concepts": [
     "chunking",
     "bm25"
@@ -233,32 +123,12 @@
    "label": "Identificación de errores",
    "prompt": "Un consultor recomienda reescribir toda la web en frases sueltas de una línea «para que la IA las trocee mejor». ¿Qué error contiene?",
    "options": [
-    {
-     "id": "a",
-     "text": "Confunde autocontención con brevedad: empeora la lectura, Google indica que no es necesario y no hay evidencia de beneficio.",
-     "correct": true,
-     "why": "Mito de «escribir para chunks»."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno, es la práctica recomendada.",
-     "correct": false,
-     "why": "No lo es."
-    },
-    {
-     "id": "c",
-     "text": "Que debería usar párrafos de 40–60 palabras.",
-     "correct": false,
-     "why": "Esa cifra tampoco tiene respaldo."
-    },
-    {
-     "id": "d",
-     "text": "Que debería hacerlo solo en el blog.",
-     "correct": false,
-     "why": "El problema es la recomendación, no dónde se aplica."
-    }
+    {"id": "a", "text": "Confunde texto autocontenido con texto breve.", "correct": true},
+    {"id": "b", "text": "Ninguno: es la práctica más recomendada.", "correct": false, "why": "No hay evidencia que la apoye."},
+    {"id": "c", "text": "Debería usar párrafos de 40 a 60 palabras.", "correct": false, "why": "Tampoco tiene respaldo."},
+    {"id": "d", "text": "Debería aplicarlo solamente en el blog.", "correct": false, "why": "El error está en la recomendación."}
    ],
-   "explanation": "Pauta defendible: secciones que se entiendan solas.",
+   "explanation": "Las frases sueltas empeoran la lectura y pierden condiciones importantes. Lo que se defiende es que cada sección nombre su tema y conserve juntos dato y contexto.",
    "concepts": [
     "chunking"
    ],
@@ -273,38 +143,13 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué rasgos tiene un pasaje autocontenido? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Nombra el producto o entidad del que habla.",
-     "correct": true,
-     "why": "Evita el fragmento huérfano."
-    },
-    {
-     "id": "b",
-     "text": "Mantiene juntos el dato y su condición.",
-     "correct": true,
-     "why": "Evita el respaldo parcial."
-    },
-    {
-     "id": "c",
-     "text": "Repite la palabra clave en cada frase.",
-     "correct": false,
-     "why": "Relleno."
-    },
-    {
-     "id": "d",
-     "text": "Tiene un encabezado que describe su contenido.",
-     "correct": true,
-     "why": "Ayuda a la fragmentación por estructura."
-    },
-    {
-     "id": "e",
-     "text": "Remite a «lo explicado arriba» para el contexto.",
-     "correct": false,
-     "why": "Lo contrario."
-    }
+    {"id": "a", "text": "Nombra el producto o entidad del que habla.", "correct": true, "why": "Evita el fragmento huérfano."},
+    {"id": "b", "text": "Mantiene juntos el dato y su condición.", "correct": true, "why": "Evita el respaldo parcial."},
+    {"id": "c", "text": "Repite la palabra clave en cada frase.", "correct": false, "why": "Relleno."},
+    {"id": "d", "text": "Tiene un encabezado que describe su contenido.", "correct": true, "why": "Ayuda a la fragmentación por estructura."},
+    {"id": "e", "text": "Remite a «lo explicado arriba» para el contexto.", "correct": false, "why": "Lo contrario."}
    ],
-   "explanation": "Hipótesis razonable (C) y buena redacción.",
+   "explanation": "Nombrar el producto, mantener la condición junto al dato y un encabezado descriptivo permiten entenderlo aislado. «Como vimos arriba» deja de tener sentido al separarlo.",
    "concepts": [
     "chunking"
    ],

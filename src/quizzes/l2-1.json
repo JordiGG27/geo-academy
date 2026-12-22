@@ -1,46 +1,185 @@
-{"id": "l2-1", "title": "Evaluación de la lección 2.1", "questions": [
-{"id": "q1", "type": "single", "label": "Concepto", "prompt": "¿Qué hace, en esencia, un modelo de lenguaje autorregresivo al generar una respuesta?", "options": [
- {"id": "a", "text": "Busca la respuesta en una base de datos interna de hechos.", "correct": false, "why": "No hay tabla de hechos: el conocimiento está distribuido en los parámetros."},
- {"id": "b", "text": "Calcula una distribución de probabilidad sobre el siguiente token, elige uno, lo añade a la entrada y repite.", "correct": true, "why": "Es la generación autorregresiva, token a token."},
- {"id": "c", "text": "Copia el párrafo más parecido de su corpus de entrenamiento.", "correct": false, "why": "Puede reproducir fragmentos memorizados, pero su funcionamiento general es generar token a token."},
- {"id": "d", "text": "Ejecuta siempre una búsqueda web y resume el primer resultado.", "correct": false, "why": "Eso lo hace, a veces, el producto; el modelo en sí no busca."}],
- "explanation": "La búsqueda y las citas son capas del producto; el modelo predice tokens.", "concepts": ["llm", "token"], "lessons": ["2.1"]},
-{"id": "q2", "type": "single", "label": "Concepto", "prompt": "¿Cuál es la ventaja principal que Bengio et al. (2003) atribuyen a los modelos neuronales frente a los n-gramas?", "options": [
- {"id": "a", "text": "Son más rápidos de entrenar.", "correct": false, "why": "No era la ventaja principal; de hecho eran más costosos."},
- {"id": "b", "text": "Generalizan a secuencias no vistas porque las palabras parecidas tienen representaciones parecidas.", "correct": true, "why": "Las representaciones distribuidas combaten la maldición de la dimensionalidad."},
- {"id": "c", "text": "No necesitan datos de entrenamiento.", "correct": false, "why": "Necesitan corpus de texto."},
- {"id": "d", "text": "Tienen una ventana de contexto ilimitada.", "correct": false, "why": "El modelo de 2003 tenía un contexto fijo y pequeño."}],
- "explanation": "Generalizar por similitud es la idea que sustenta los LLM actuales.", "concepts": ["embedding", "llm"], "lessons": ["2.1"]},
-{"id": "q3", "type": "match", "label": "Asociación de conceptos", "prompt": "Asocia cada nivel con su comportamiento característico.", "pairs": [
- {"left": "Modelo base", "right": "Continúa el texto que recibe; no sigue instrucciones de forma fiable"},
- {"left": "Asistente postentrenado", "right": "Sigue instrucciones y conversa"},
- {"left": "Producto con búsqueda", "right": "Recupera páginas y puede citarlas"},
- {"left": "Modelo de n-gramas", "right": "Asigna probabilidad cero a combinaciones no vistas"}],
- "explanation": "El GEO actúa sobre todo en el nivel de producto, donde se recuperan y citan fuentes.", "concepts": ["preentrenamiento", "postentrenamiento"], "lessons": ["2.1"]},
-{"id": "q4", "type": "truefalse", "label": "Verdadero o falso", "prompt": "«En el estudio de Ouyang et al. (2022), un modelo de 1.300 millones de parámetros ajustado con instrucciones y preferencias fue preferido por evaluadores humanos frente a GPT-3 de 175.000 millones.»", "options": [
- {"id": "v", "text": "Verdadero", "correct": true, "why": "Es uno de los resultados principales del artículo de InstructGPT."},
- {"id": "f", "text": "Falso", "correct": false, "why": "El resultado figura en el resumen del artículo."}],
- "explanation": "El postentrenamiento cambia mucho el comportamiento percibido, más allá del tamaño.", "concepts": ["postentrenamiento", "rlhf"], "lessons": ["2.1"]},
-{"id": "q5", "type": "single", "label": "Interpretación de datos", "kind": "data", "prompt": "En un corpus, «naves» aparece 9 veces: 6 seguida de «industriales», 2 de «agrícolas» y 1 de «logísticas». ¿Qué probabilidad asigna un modelo de bigramas sin suavizado a «naves comerciales»?", "options": [
- {"id": "a", "text": "0", "correct": true, "why": "La combinación no aparece en el corpus."},
- {"id": "b", "text": "1/9", "correct": false, "why": "Eso sería si apareciera una vez."},
- {"id": "c", "text": "1/4", "correct": false, "why": "No se reparte por igual entre continuaciones posibles."},
- {"id": "d", "text": "6/9", "correct": false, "why": "Es la probabilidad de «industriales»."}],
- "explanation": "Sin suavizado, lo no visto tiene probabilidad cero: es la limitación que motivó los modelos neuronales.", "concepts": ["llm"], "lessons": ["2.1"]},
-{"id": "q6", "type": "multiple", "label": "Respuesta múltiple", "prompt": "Un cliente dice: «ChatGPT no nos menciona». ¿Qué datos necesitas antes de diagnosticar? Marca todas las correctas.", "options": [
- {"id": "a", "text": "Si la consulta se hizo con búsqueda web o sin ella.", "correct": true, "why": "Cambia la fuente del conocimiento (recuperado o paramétrico)."},
- {"id": "b", "text": "La consulta exacta y la fecha.", "correct": true, "why": "Las respuestas y los productos cambian con el tiempo."},
- {"id": "c", "text": "Cuántas veces se repitió la consulta.", "correct": true, "why": "Una sola respuesta es una muestra."},
- {"id": "d", "text": "El número de seguidores de la marca en redes sociales.", "correct": false, "why": "No es necesario para describir la observación."}],
- "explanation": "Sin producto, modo, fecha y repeticiones, una captura no es una prueba.", "concepts": ["motor-generativo"], "lessons": ["2.1"]},
-{"id": "q7", "type": "single", "label": "Identificación de errores", "kind": "error", "prompt": "Un informe dice: «Gemini dice que no hacemos envíos a Canarias». ¿Cuál es el principal problema metodológico?", "options": [
- {"id": "a", "text": "No especifica qué producto (app Gemini, AI Overviews, AI Mode, API), ni modo, ni fecha ni repeticiones.", "correct": true, "why": "Son sistemas distintos con fuentes distintas."},
- {"id": "b", "text": "Gemini nunca habla de envíos.", "correct": false, "why": "No es un problema metodológico ni es cierto en general."},
- {"id": "c", "text": "Debería haberse preguntado en inglés.", "correct": false, "why": "El idioma importa, pero no es el error principal."},
- {"id": "d", "text": "Las respuestas de IA no se pueden documentar.", "correct": false, "why": "Se pueden y deben documentar con protocolo."}],
- "explanation": "Mezclar modelo y producto es uno de los errores habituales de esta lección.", "concepts": ["motor-generativo"], "lessons": ["2.1"]},
-{"id": "q8", "type": "order", "label": "Ordenación de procesos", "prompt": "Ordena el bucle de generación de un token.", "items": ["Recibir el texto de entrada", "Dividirlo en tokens", "Calcular la distribución de probabilidad del siguiente token", "Elegir un token", "Añadirlo a la entrada y repetir"],
- "explanation": "Es el diagrama de la lección: cada token generado pasa a ser entrada del siguiente.", "concepts": ["token", "llm"], "lessons": ["2.1"]},
-{"id": "q9", "type": "open", "label": "Pregunta abierta", "prompt": "Redacta en 5 a 8 líneas una explicación para un cliente no técnico de por qué no podemos garantizar que un asistente mencione su marca.", "model": "Respuesta orientativa: «Los asistentes generan cada respuesta palabra a palabra a partir de probabilidades, lo que aprendieron en su entrenamiento y, cuando buscan, las páginas que encuentran en ese momento. La misma pregunta puede producir respuestas distintas. No hay una lista de posiciones que podamos ocupar. Lo que sí podemos hacer es que su web sea accesible y clara, que terceros fiables hablen de ustedes y medir con muchas consultas cómo evoluciona su presencia.»", "rubric": ["Explica la generación probabilística sin tecnicismos innecesarios.", "Distingue conocimiento aprendido y páginas recuperadas.", "Menciona la variabilidad de las respuestas.", "Propone acciones y medición realistas.", "No promete resultados."],
- "explanation": "Una buena explicación combina mecanismo, límites y plan de trabajo.", "concepts": ["llm"], "lessons": ["2.1"]}
-]}
+{
+ "id": "l2-1",
+ "title": "Evaluación de la lección 2.1",
+ "questions": [
+  {
+   "id": "q1",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Qué hace, en esencia, un modelo de lenguaje autorregresivo al generar una respuesta?",
+   "options": [
+    {"id": "a", "text": "Busca la respuesta en una base de datos interna de hechos verificados.", "correct": false, "why": "El conocimiento está distribuido en los parámetros."},
+    {"id": "b", "text": "Predice el siguiente token, lo añade y repite.", "correct": true},
+    {"id": "c", "text": "Copia el párrafo más parecido de su corpus de entrenamiento.", "correct": false, "why": "Puede reproducir fragmentos memorizados, pero su funcionamiento general es generar token a token."},
+    {"id": "d", "text": "Ejecuta siempre una búsqueda web y resume el primer resultado.", "correct": false, "why": "Eso lo hace, a veces, el producto; el modelo en sí no busca."}
+   ],
+   "explanation": "La respuesta se construye trozo a trozo, sin un plan escrito de antemano. La búsqueda y las citas son capas que añade el producto.",
+   "concepts": [
+    "llm",
+    "token"
+   ],
+   "lessons": [
+    "2.1"
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "single",
+   "label": "Concepto",
+   "prompt": "¿Cuál es la ventaja principal que Bengio et al. (2003) atribuyen a los modelos neuronales frente a los n-gramas?",
+   "options": [
+    {"id": "a", "text": "Se entrenan con mucha mayor rapidez que los n-gramas.", "correct": false, "why": "Eran más costosos."},
+    {"id": "b", "text": "Generalizan a frases nuevas por parecido entre palabras.", "correct": true},
+    {"id": "c", "text": "No necesitan datos de entrenamiento.", "correct": false, "why": "Necesitan corpus de texto."},
+    {"id": "d", "text": "Tienen una ventana de contexto ilimitada.", "correct": false, "why": "El modelo de 2003 tenía un contexto fijo y pequeño."}
+   ],
+   "explanation": "Si ha visto «nave industrial», puede dar probabilidad a «almacén industrial». Un modelo de n-gramas asigna cero a lo que no ha contado nunca.",
+   "concepts": [
+    "embedding",
+    "llm"
+   ],
+   "lessons": [
+    "2.1"
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "match",
+   "label": "Asociación de conceptos",
+   "prompt": "Asocia cada nivel con su comportamiento característico.",
+   "pairs": [
+    {"left": "Modelo base", "right": "Continúa el texto que recibe; no sigue instrucciones de forma fiable"},
+    {"left": "Asistente postentrenado", "right": "Sigue instrucciones y conversa"},
+    {"left": "Producto con búsqueda", "right": "Recupera páginas y puede citarlas"},
+    {"left": "Modelo de n-gramas", "right": "Asigna probabilidad cero a combinaciones no vistas"}
+   ],
+   "explanation": "El GEO actúa sobre todo en el nivel de producto, donde se recuperan y citan fuentes.",
+   "concepts": [
+    "preentrenamiento",
+    "postentrenamiento"
+   ],
+   "lessons": [
+    "2.1"
+   ]
+  },
+  {
+   "id": "q4",
+   "type": "truefalse",
+   "label": "Verdadero o falso",
+   "prompt": "«En el estudio de Ouyang et al. (2022), un modelo de 1.300 millones de parámetros ajustado con instrucciones y preferencias fue preferido por evaluadores humanos frente a GPT-3 de 175.000 millones.»",
+   "options": [
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Es uno de los resultados principales del artículo de InstructGPT."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "El resultado figura en el resumen del artículo."}
+   ],
+   "explanation": "El postentrenamiento cambia mucho el comportamiento percibido, más allá del tamaño.",
+   "concepts": [
+    "postentrenamiento",
+    "rlhf"
+   ],
+   "lessons": [
+    "2.1"
+   ]
+  },
+  {
+   "id": "q5",
+   "type": "single",
+   "label": "Interpretación de datos",
+   "kind": "data",
+   "prompt": "En un corpus, «naves» aparece 9 veces: 6 seguida de «industriales», 2 de «agrícolas» y 1 de «logísticas». ¿Qué probabilidad asigna un modelo de bigramas sin suavizado a «naves comerciales»?",
+   "options": [
+    {"id": "a", "text": "0", "correct": true, "why": "La combinación no aparece en el corpus."},
+    {"id": "b", "text": "1/9", "correct": false, "why": "Eso sería si apareciera una vez."},
+    {"id": "c", "text": "1/4", "correct": false, "why": "No se reparte por igual entre continuaciones posibles."},
+    {"id": "d", "text": "6/9", "correct": false, "why": "Es la probabilidad de «industriales»."}
+   ],
+   "explanation": "Sin suavizado, lo no visto tiene probabilidad cero: es la limitación que motivó los modelos neuronales.",
+   "concepts": [
+    "llm"
+   ],
+   "lessons": [
+    "2.1"
+   ]
+  },
+  {
+   "id": "q6",
+   "type": "multiple",
+   "label": "Respuesta múltiple",
+   "prompt": "Un cliente dice: «ChatGPT no nos menciona». ¿Qué datos necesitas antes de diagnosticar? Marca todas las correctas.",
+   "options": [
+    {"id": "a", "text": "Si la consulta se hizo con búsqueda web o sin ella.", "correct": true, "why": "Cambia la fuente del conocimiento (recuperado o paramétrico)."},
+    {"id": "b", "text": "La consulta exacta y la fecha.", "correct": true, "why": "Las respuestas y los productos cambian con el tiempo."},
+    {"id": "c", "text": "Cuántas veces se repitió la consulta.", "correct": true, "why": "Una sola respuesta es una muestra."},
+    {"id": "d", "text": "El número de seguidores de la marca en redes sociales.", "correct": false, "why": "No es necesario para describir la observación."}
+   ],
+   "explanation": "Sin producto, modo, fecha y repeticiones, una captura no es una prueba.",
+   "concepts": [
+    "motor-generativo"
+   ],
+   "lessons": [
+    "2.1"
+   ]
+  },
+  {
+   "id": "q7",
+   "type": "single",
+   "label": "Identificación de errores",
+   "kind": "error",
+   "prompt": "Un informe dice: «Gemini dice que no hacemos envíos a Canarias». ¿Cuál es el principal problema metodológico?",
+   "options": [
+    {"id": "a", "text": "No dice qué producto, modo, fecha ni repeticiones.", "correct": true},
+    {"id": "b", "text": "Gemini nunca responde a preguntas sobre envíos.", "correct": false, "why": "No es cierto en general."},
+    {"id": "c", "text": "Debería haberse preguntado en inglés.", "correct": false, "why": "El idioma importa, pero no es el error principal."},
+    {"id": "d", "text": "Las respuestas de una IA no se pueden documentar.", "correct": false, "why": "Se pueden y se deben documentar."}
+   ],
+   "explanation": "La app, AI Overviews y la API son sistemas distintos. Sin esos cuatro datos nadie puede repetir la prueba ni saber qué hay que corregir.",
+   "concepts": [
+    "motor-generativo"
+   ],
+   "lessons": [
+    "2.1"
+   ]
+  },
+  {
+   "id": "q8",
+   "type": "order",
+   "label": "Ordenación de procesos",
+   "prompt": "Ordena el bucle de generación de un token.",
+   "items": [
+    "Recibir el texto de entrada",
+    "Dividirlo en tokens",
+    "Calcular la distribución de probabilidad del siguiente token",
+    "Elegir un token",
+    "Añadirlo a la entrada y repetir"
+   ],
+   "explanation": "Es el diagrama de la lección: cada token generado pasa a ser entrada del siguiente.",
+   "concepts": [
+    "token",
+    "llm"
+   ],
+   "lessons": [
+    "2.1"
+   ]
+  },
+  {
+   "id": "q9",
+   "type": "open",
+   "label": "Pregunta abierta",
+   "prompt": "Redacta en 5 a 8 líneas una explicación para un cliente no técnico de por qué no podemos garantizar que un asistente mencione su marca.",
+   "model": "Respuesta orientativa: «Los asistentes generan cada respuesta palabra a palabra a partir de probabilidades, lo que aprendieron en su entrenamiento y, cuando buscan, las páginas que encuentran en ese momento. La misma pregunta puede producir respuestas distintas. No hay una lista de posiciones que podamos ocupar. Lo que sí podemos hacer es que su web sea accesible y clara, que terceros fiables hablen de ustedes y medir con muchas consultas cómo evoluciona su presencia.»",
+   "rubric": [
+    "Explica la generación probabilística sin tecnicismos innecesarios.",
+    "Distingue conocimiento aprendido y páginas recuperadas.",
+    "Menciona la variabilidad de las respuestas.",
+    "Propone acciones y medición realistas.",
+    "No promete resultados."
+   ],
+   "explanation": "Una buena explicación combina mecanismo, límites y plan de trabajo.",
+   "concepts": [
+    "llm"
+   ],
+   "lessons": [
+    "2.1"
+   ]
+  }
+ ]
+}

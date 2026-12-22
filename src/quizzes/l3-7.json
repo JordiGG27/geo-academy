@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué no se aplica un cross-encoder a todo el índice?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque requiere una inferencia por cada par consulta-pasaje y no permite precalcular nada; con millones de pasajes sería inviable.",
-     "correct": true,
-     "why": "Coste."
-    },
-    {
-     "id": "b",
-     "text": "Porque es menos preciso que BM25.",
-     "correct": false,
-     "why": "Es más preciso."
-    },
-    {
-     "id": "c",
-     "text": "Porque solo funciona en inglés.",
-     "correct": false,
-     "why": "Hay modelos multilingües."
-    },
-    {
-     "id": "d",
-     "text": "Porque necesita un índice invertido.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Necesita una inferencia por cada par consulta-pasaje.", "correct": true},
+    {"id": "b", "text": "Porque es menos preciso que BM25 en general.", "correct": false, "why": "Suele ser más preciso."},
+    {"id": "c", "text": "Porque solo funciona con textos en inglés.", "correct": false, "why": "Hay modelos multilingües."},
+    {"id": "d", "text": "Porque necesita antes un índice invertido.", "correct": false, "why": "No es la razón."}
    ],
-   "explanation": "Por eso hay varias fases.",
+   "explanation": "No se puede calcular nada por adelantado, y con millones de pasajes tardaría demasiado. Por eso se aplica solo a los pocos que dejó la primera fase.",
    "concepts": [
     "cross-encoder"
    ],
@@ -47,32 +27,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Qué mejora reportaron Nogueira y Cho (2019) con un reranker BERT en MS MARCO?",
    "options": [
-    {
-     "id": "a",
-     "text": "Un 27 % relativo en MRR@10 sobre el estado del arte previo.",
-     "correct": true,
-     "why": "Cifra del resumen."
-    },
-    {
-     "id": "b",
-     "text": "Un 9–19 % absoluto en top-20.",
-     "correct": false,
-     "why": "Esa es la cifra de DPR."
-    },
-    {
-     "id": "c",
-     "text": "Un 67 % menos de fallos.",
-     "correct": false,
-     "why": "Esa es de Anthropic."
-    },
-    {
-     "id": "d",
-     "text": "Ninguna.",
-     "correct": false,
-     "why": "Sí hubo mejora."
-    }
+    {"id": "a", "text": "Un 27 % relativo en MRR@10 sobre lo anterior.", "correct": true},
+    {"id": "b", "text": "Un 9–19 % absoluto en exactitud top-20.", "correct": false, "why": "Es la cifra de DPR."},
+    {"id": "c", "text": "Un 67 % menos de fallos de recuperación.", "correct": false, "why": "Es de Anthropic."},
+    {"id": "d", "text": "No observaron ninguna mejora apreciable.", "correct": false, "why": "Fue muy notable."}
    ],
-   "explanation": "Evidencia B.",
+   "explanation": "Es una mejora relativa sobre el mejor resultado previo, medida en un conjunto público (B). Muestra cuánto aporta leer consulta y pasaje a la vez.",
    "concepts": [
     "cross-encoder",
     "reranking"
@@ -88,20 +48,10 @@
    "label": "Verdadero o falso",
    "prompt": "«Un buen reranker puede rescatar una página que la primera fase no recuperó.»",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No puede."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Solo reordena los candidatos que recibe."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No puede."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Solo reordena los candidatos que recibe."}
    ],
-   "explanation": "La exhaustividad de la primera fase sigue siendo crítica.",
+   "explanation": "Solo reordena lo que recibe. Si tu página no entró en la primera fase, por muy buena que sea, el reranker nunca la verá.",
    "concepts": [
     "reranking"
    ],
@@ -115,32 +65,12 @@
    "label": "Cálculo",
    "prompt": "Con w = 0,2, relevancias 0,91 (tarifa 2026) y 0,93 (tarifa 2023) y frescuras 0,779 y 0,021, ¿qué puntuaciones finales se obtienen?",
    "options": [
-    {
-     "id": "a",
-     "text": "0,884 y 0,748",
-     "correct": true,
-     "why": "0,8·0,91 + 0,2·0,779 y 0,8·0,93 + 0,2·0,021."
-    },
-    {
-     "id": "b",
-     "text": "0,910 y 0,930",
-     "correct": false,
-     "why": "Es con w = 0."
-    },
-    {
-     "id": "c",
-     "text": "0,845 y 0,476",
-     "correct": false,
-     "why": "Cálculo incorrecto."
-    },
-    {
-     "id": "d",
-     "text": "0,779 y 0,021",
-     "correct": false,
-     "why": "Es solo la frescura."
-    }
+    {"id": "a", "text": "0,884 y 0,748", "correct": true},
+    {"id": "b", "text": "0,910 y 0,930", "correct": false, "why": "Es con w = 0."},
+    {"id": "c", "text": "0,845 y 0,476", "correct": false, "why": "Sería con un peso de frescura mayor."},
+    {"id": "d", "text": "0,779 y 0,021", "correct": false, "why": "Es solo la frescura."}
    ],
-   "explanation": "(1 − w)·relevancia + w·frescura.",
+   "explanation": "0,8 × 0,91 + 0,2 × 0,779 = 0,884, y 0,8 × 0,93 + 0,2 × 0,021 = 0,748. Un peso pequeño basta para que gane la tarifa vigente.",
    "concepts": [
     "reranking"
    ],
@@ -155,32 +85,12 @@
    "label": "Identificación de errores",
    "prompt": "En el simulador, con la consulta de precio y frescura 0, el reranking empeora el nDCG@3. ¿Qué enseña?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que un reranker que solo mide relevancia textual puede preferir información caducada en consultas sensibles al tiempo.",
-     "correct": true,
-     "why": "«Más preciso» depende de qué se mide."
-    },
-    {
-     "id": "b",
-     "text": "Que el reranking siempre empeora.",
-     "correct": false,
-     "why": "Mejora mucho la consulta de la quesería."
-    },
-    {
-     "id": "c",
-     "text": "Que la frescura no importa.",
-     "correct": false,
-     "why": "Lo contrario."
-    },
-    {
-     "id": "d",
-     "text": "Que hay que eliminar la primera fase.",
-     "correct": false,
-     "why": "No tiene sentido."
-    }
+    {"id": "a", "text": "Que mirar solo el texto puede preferir algo caducado.", "correct": true},
+    {"id": "b", "text": "Que el reranking empeora siempre los resultados.", "correct": false, "why": "Mejora mucho la consulta de la quesería."},
+    {"id": "c", "text": "Que la frescura no tiene ninguna importancia.", "correct": false, "why": "En precios es decisiva."},
+    {"id": "d", "text": "Que se debe eliminar la primera fase.", "correct": false, "why": "Sin ella no hay candidatos."}
    ],
-   "explanation": "Evaluar por tipo de consulta.",
+   "explanation": "Dos tarifas dicen casi lo mismo y solo cambia el año. Hay que evaluar por tipo de consulta: para una definición, la fecha apenas importa.",
    "concepts": [
     "reranking",
     "ndcg"
@@ -196,38 +106,13 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué señales, además de la relevancia, pueden aplicarse tras el reranking? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Frescura",
-     "correct": true,
-     "why": "Para consultas sensibles al tiempo."
-    },
-    {
-     "id": "b",
-     "text": "Diversidad de fuentes",
-     "correct": true,
-     "why": "Evita contextos repetitivos."
-    },
-    {
-     "id": "c",
-     "text": "Deduplicación",
-     "correct": true,
-     "why": "Elimina copias."
-    },
-    {
-     "id": "d",
-     "text": "Número de palabras clave repetidas",
-     "correct": false,
-     "why": "No es una señal de calidad defendible."
-    },
-    {
-     "id": "e",
-     "text": "Calidad y fiabilidad",
-     "correct": true,
-     "why": "Google documenta que usa sus sistemas de ranking y calidad."
-    }
+    {"id": "a", "text": "Frescura", "correct": true, "why": "Para consultas sensibles al tiempo."},
+    {"id": "b", "text": "Diversidad de fuentes", "correct": true, "why": "Evita contextos repetitivos."},
+    {"id": "c", "text": "Deduplicación", "correct": true, "why": "Elimina copias."},
+    {"id": "d", "text": "Número de palabras clave repetidas", "correct": false, "why": "No es una señal de calidad defendible."},
+    {"id": "e", "text": "Calidad y fiabilidad", "correct": true, "why": "Google documenta que usa sus sistemas de ranking y calidad."}
    ],
-   "explanation": "La relevancia textual no basta.",
+   "explanation": "Tras medir la relevancia se puede atender a fecha, variedad de fuentes, repetición y fiabilidad. Contar palabras repetidas no es una señal de calidad.",
    "concepts": [
     "reranking"
    ],
@@ -247,7 +132,7 @@
     "Filtros de frescura, calidad y diversidad",
     "Contexto del modelo"
    ],
-   "explanation": "Cada fase trabaja con menos documentos y con métodos más caros.",
+   "explanation": "Se empieza con métodos baratos para muchos documentos y se termina con métodos caros para muy pocos. Lo que se pierde en una fase no vuelve.",
    "concepts": [
     "reranking"
    ],
@@ -261,32 +146,12 @@
    "label": "Caso práctico",
    "prompt": "Un distribuidor tiene publicadas las tarifas de 2022, 2023 y 2026 en URL distintas e indexables. ¿Qué recomiendas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Retirar, redirigir o marcar claramente como históricas las antiguas, y publicar la vigente con fecha visible y precios en texto.",
-     "correct": true,
-     "why": "Gestión de contenido caducado."
-    },
-    {
-     "id": "b",
-     "text": "Cambiar la fecha de todas a 2026.",
-     "correct": false,
-     "why": "Engañoso y sin evidencia."
-    },
-    {
-     "id": "c",
-     "text": "Dejarlas: el motor elegirá siempre la más reciente.",
-     "correct": false,
-     "why": "No está documentado y el simulador muestra lo contrario."
-    },
-    {
-     "id": "d",
-     "text": "Fusionar las tres tarifas en una página sin fechas.",
-     "correct": false,
-     "why": "Genera confusión."
-    }
+    {"id": "a", "text": "Dejar vigente solo la de 2026 y marcar las demás.", "correct": true},
+    {"id": "b", "text": "Cambiar la fecha de todas las tarifas a 2026.", "correct": false, "why": "Es engañoso."},
+    {"id": "c", "text": "Dejarlas: el motor elegirá siempre la más nueva.", "correct": false, "why": "El simulador muestra lo contrario."},
+    {"id": "d", "text": "Fusionar las tres en una página sin fechas.", "correct": false, "why": "Impide saber cuál vale."}
    ],
-   "explanation": "Aplicación directa.",
+   "explanation": "Las antiguas se redirigen, se retiran o se rotulan como históricas. La vigente lleva fecha visible y precios en texto, para que nadie las confunda.",
    "concepts": [
     "reranking"
    ],

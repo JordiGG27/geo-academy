@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Para qué sirve el índice ponderado de la matriz competitiva?",
    "options": [
-    {
-     "id": "a",
-     "text": "Para resumir y ordenar; la acción sale de las distancias por dimensión.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Para predecir la posición en ChatGPT.",
-     "correct": false,
-     "why": "No predice."
-    },
-    {
-     "id": "c",
-     "text": "Para fijar los pesos de los motores.",
-     "correct": false,
-     "why": "Son desconocidos."
-    },
-    {
-     "id": "d",
-     "text": "Para nada.",
-     "correct": false,
-     "why": "Resume."
-    }
+    {"id": "a", "text": "Para ordenar; la acción sale de cada distancia.", "correct": true},
+    {"id": "b", "text": "Para predecir la posición en ChatGPT.", "correct": false, "why": "No predice resultados."},
+    {"id": "c", "text": "Para conocer los pesos de los motores.", "correct": false, "why": "No son públicos."},
+    {"id": "d", "text": "Para nada: solo adorna el informe.", "correct": false, "why": "Ayuda a priorizar."}
    ],
-   "explanation": "Lección.",
+   "explanation": "El índice resume, pero dos empresas con la misma nota pueden necesitar cosas opuestas. Siempre se baja a la dimensión donde está la distancia.",
    "concepts": [
     "matriz-competitiva"
    ],
@@ -47,20 +27,10 @@
    "label": "Verdadero o falso",
    "prompt": "Los pesos de la matriz representan la importancia que los motores dan a cada dimensión.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: expresan prioridades acordadas con el cliente; los pesos de los motores no se conocen."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: expresan prioridades acordadas con el cliente; los pesos de los motores no se conocen."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Los pesos son un acuerdo entre agencia y cliente según sus objetivos. Presentarlos como pesos del algoritmo sería inventar un dato que nadie publica.",
    "concepts": [
     "matriz-competitiva"
    ],
@@ -74,32 +44,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿en qué dimensión está Ejemplo más lejos del mejor competidor?",
    "options": [
-    {
-     "id": "a",
-     "text": "Cobertura temática (−34 puntos).",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "Mención (−15).",
-     "correct": false,
-     "why": "Menor distancia."
-    },
-    {
-     "id": "c",
-     "text": "Entidad (−33).",
-     "correct": false,
-     "why": "Casi, pero menor."
-    },
-    {
-     "id": "d",
-     "text": "Citación propia (−25).",
-     "correct": false,
-     "why": "Menor."
-    }
+    {"id": "a", "text": "Cobertura temática (−34 puntos).", "correct": true},
+    {"id": "b", "text": "Tasa de mención (−15 puntos).", "correct": false, "why": "Es una distancia menor."},
+    {"id": "c", "text": "Claridad de la entidad (−33 puntos).", "correct": false, "why": "Queda a un punto de la mayor."},
+    {"id": "d", "text": "Citación propia (−25 puntos).", "correct": false, "why": "Es una distancia menor."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Entidad está a un solo punto, así que en la práctica empatan. Conviene mirar cuál es más barata de cerrar y si la diferencia supera el margen de medida.",
    "concepts": [
     "matriz-competitiva"
    ],
@@ -114,32 +64,12 @@
    "label": "Interpretación de datos",
    "prompt": "Grupo ATEX: valor 5, marca 10 %, mejor competidor 70 %, viabilidad 3. ¿Puntuación?",
    "options": [
-    {
-     "id": "a",
-     "text": "9,0",
-     "correct": true,
-     "why": "5 × 0,60 × 3."
-    },
-    {
-     "id": "b",
-     "text": "15",
-     "correct": false,
-     "why": "Falta el hueco."
-    },
-    {
-     "id": "c",
-     "text": "3,5",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "0,6",
-     "correct": false,
-     "why": "Es el hueco."
-    }
+    {"id": "a", "text": "9,0", "correct": true},
+    {"id": "b", "text": "15,0", "correct": false, "why": "Olvida el hueco (5 × 3)."},
+    {"id": "c", "text": "3,5", "correct": false, "why": "Usa 0,70 × 5."},
+    {"id": "d", "text": "0,6", "correct": false, "why": "Es solo el hueco."}
    ],
-   "explanation": "Fórmula.",
+   "explanation": "Hueco = 0,70 − 0,10 = 0,60. Puntuación = 5 × 0,60 × 3 = 9. Se compara con otros grupos; por sí sola no significa nada.",
    "concepts": [
     "matriz-competitiva"
    ],
@@ -154,32 +84,12 @@
    "label": "Caso práctico",
    "prompt": "La marca lidera un grupo de valor 4 (hueco 0). ¿Qué lectura le corresponde?",
    "options": [
-    {
-     "id": "a",
-     "text": "Defender.",
-     "correct": true,
-     "why": "Grupo valioso ya liderado."
-    },
-    {
-     "id": "b",
-     "text": "Atacar.",
-     "correct": false,
-     "why": "No hay hueco."
-    },
-    {
-     "id": "c",
-     "text": "Ignorar.",
-     "correct": false,
-     "why": "Tiene valor."
-    },
-    {
-     "id": "d",
-     "text": "Abandonar.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Defender.", "correct": true},
+    {"id": "b", "text": "Atacar.", "correct": false, "why": "No hay hueco."},
+    {"id": "c", "text": "Ignorar.", "correct": false, "why": "Tiene valor."},
+    {"id": "d", "text": "Abandonar.", "correct": false, "why": "No."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Un grupo valioso ya liderado se vigila y se mantiene actualizado. La fórmula le da cero, y sin esa lectura quedaría olvidado.",
    "concepts": [
     "matriz-competitiva"
    ],
@@ -194,24 +104,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada distancia principal con una acción legítima.",
    "pairs": [
-    {
-     "left": "Cobertura temática",
-     "right": "Página específica con información propia"
-    },
-    {
-     "left": "Fuentes de terceros",
-     "right": "Propuestas editoriales y asociaciones"
-    },
-    {
-     "left": "Entidad",
-     "right": "Wikidata con referencias y marcado Organization"
-    },
-    {
-     "left": "Recomendación",
-     "right": "Casos, pruebas y comparativas honestas"
-    }
+    {"left": "Cobertura temática", "right": "Página específica con información propia"},
+    {"left": "Fuentes de terceros", "right": "Propuestas editoriales y asociaciones"},
+    {"left": "Entidad", "right": "Wikidata con referencias y marcado Organization"},
+    {"left": "Recomendación", "right": "Casos, pruebas y comparativas honestas"}
    ],
-   "explanation": "Lección.",
+   "explanation": "Cada distancia tiene su remedio propio. Publicar más contenido no arregla una entidad confusa, y completar Wikidata no crea una página que falta.",
    "concepts": [
     "matriz-competitiva"
    ],
@@ -225,32 +123,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué conviene comprobar antes de priorizar una distancia? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Que no quepa en el ruido (intervalos).",
-     "correct": true,
-     "why": "15.3."
-    },
-    {
-     "id": "b",
-     "text": "Que se midió con el mismo protocolo para todas las marcas.",
-     "correct": true,
-     "why": "Comparabilidad."
-    },
-    {
-     "id": "c",
-     "text": "Que el orden no cambia mucho con otros pesos (sensibilidad).",
-     "correct": true,
-     "why": "Robustez."
-    },
-    {
-     "id": "d",
-     "text": "Que el competidor esté de acuerdo.",
-     "correct": false,
-     "why": "Irrelevante."
-    }
+    {"id": "a", "text": "Que no quepa en el ruido (intervalos).", "correct": true, "why": "15.3."},
+    {"id": "b", "text": "Que se midió con el mismo protocolo para todas las marcas.", "correct": true, "why": "Comparabilidad."},
+    {"id": "c", "text": "Que el orden no cambia mucho con otros pesos (sensibilidad).", "correct": true, "why": "Robustez."},
+    {"id": "d", "text": "Que el competidor esté de acuerdo.", "correct": false, "why": "Irrelevante."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Diferencias dentro del margen, protocolos distintos o un orden que depende de los pesos llevan a prioridades equivocadas. La opinión del competidor no interviene.",
    "concepts": [
     "intervalo-confianza"
    ],
@@ -264,20 +142,10 @@
    "label": "Verdadero o falso",
    "prompt": "Cerrar todas las distancias de la matriz garantiza superar al competidor en las respuestas.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: ninguna acción garantiza la aparición (D)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: ninguna acción garantiza la aparición (D)."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Los motores no publican sus criterios y las respuestas varían. La matriz ordena el trabajo con información disponible; el resultado se mide después.",
    "concepts": [
     "matriz-competitiva"
    ],

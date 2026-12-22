@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué se audita la página renderizada y no la configuración del plugin?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque el marcado final es la suma de núcleo, tema y plugins y puede cambiar.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Porque es más rápido.",
-     "correct": false,
-     "why": "No es el motivo."
-    },
-    {
-     "id": "c",
-     "text": "Porque la configuración no existe.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Da igual.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "El resultado final suma núcleo, tema y plugins.", "correct": true},
+    {"id": "b", "text": "Revisar la página es bastante más rápido.", "correct": false, "why": "No es el motivo."},
+    {"id": "c", "text": "Los plugins no tienen configuración propia.", "correct": false, "why": "Sí la tienen."},
+    {"id": "d", "text": "Da igual cuál de las dos cosas se revise.", "correct": false, "why": "Pueden no coincidir."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Dos componentes correctos por separado pueden producir marcado duplicado. Lo que leen los sistemas es la página, así que es ahí donde se comprueba.",
    "concepts": [
     "ficha-comerciante"
    ],
@@ -47,32 +27,12 @@
    "label": "Concepto",
    "prompt": "¿Qué genera WooCommerce desde su núcleo?",
    "options": [
-    {
-     "id": "a",
-     "text": "JSON-LD de producto con ofertas, SKU, GTIN/MPN y valoración, entre otros.",
-     "correct": true,
-     "why": "S148."
-    },
-    {
-     "id": "b",
-     "text": "Nada.",
-     "correct": false,
-     "why": "Sí genera."
-    },
-    {
-     "id": "c",
-     "text": "Solo microdatos.",
-     "correct": false,
-     "why": "JSON-LD."
-    },
-    {
-     "id": "d",
-     "text": "Solo BreadcrumbList.",
-     "correct": false,
-     "why": "Más tipos."
-    }
+    {"id": "a", "text": "JSON-LD de producto, con ofertas e identificadores.", "correct": true},
+    {"id": "b", "text": "Nada: hace falta siempre un plugin de SEO.", "correct": false, "why": "El núcleo ya genera marcado."},
+    {"id": "c", "text": "Solo microdatos dentro de las etiquetas HTML.", "correct": false, "why": "Usa JSON-LD."},
+    {"id": "d", "text": "Solo BreadcrumbList con la ruta de navegación.", "correct": false, "why": "Genera más tipos."}
    ],
-   "explanation": "S148.",
+   "explanation": "Incluye SKU, GTIN o MPN y valoración cuando existen. Si añades un plugin de SEO, comprueba que no aparezca un segundo nodo Product.",
    "concepts": [
     "datos-estructurados"
    ],
@@ -86,32 +46,12 @@
    "label": "Concepto",
    "prompt": "¿Qué produce el filtro structured_data de Shopify con variantes?",
    "options": [
-    {
-     "id": "a",
-     "text": "ProductGroup.",
-     "correct": true,
-     "why": "S149."
-    },
-    {
-     "id": "b",
-     "text": "Article.",
-     "correct": false,
-     "why": "Para artículos."
-    },
-    {
-     "id": "c",
-     "text": "Nada.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "d",
-     "text": "LocalBusiness.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "ProductGroup.", "correct": true},
+    {"id": "b", "text": "Article.", "correct": false, "why": "Para artículos."},
+    {"id": "c", "text": "Nada.", "correct": false, "why": "Sí."},
+    {"id": "d", "text": "LocalBusiness.", "correct": false, "why": "No."}
    ],
-   "explanation": "S149.",
+   "explanation": "El filtro genera ProductGroup cuando hay variantes y Product cuando no las hay. Conviene comprobar que el tema no añade además su propio marcado.",
    "concepts": [
     "grupo-productos"
    ],
@@ -125,32 +65,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué problema comparten las tres plataformas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Disponibilidad «InStock» cuando la página muestra el producto agotado.",
-     "correct": true,
-     "why": "Fragmento."
-    },
-    {
-     "id": "b",
-     "text": "Precio 0.",
-     "correct": false,
-     "why": "Solo PrestaShop."
-    },
-    {
-     "id": "c",
-     "text": "Nodo duplicado.",
-     "correct": false,
-     "why": "Solo WooCommerce."
-    },
-    {
-     "id": "d",
-     "text": "GTIN vacío.",
-     "correct": false,
-     "why": "Solo Shopify."
-    }
+    {"id": "a", "text": "Marcan «InStock» con el producto agotado.", "correct": true},
+    {"id": "b", "text": "Marcan todos los productos con precio 0.", "correct": false, "why": "Solo ocurre en una."},
+    {"id": "c", "text": "Duplican el nodo Product en cada ficha.", "correct": false, "why": "No es común a las tres."},
+    {"id": "d", "text": "Dejan vacío el campo del GTIN.", "correct": false, "why": "No es común a las tres."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Que coincida en las tres apunta a un problema de datos o de caché, no de plataforma. Puede llevar a rechazos y a recomendaciones de productos no disponibles.",
    "concepts": [
     "ficha-comerciante"
    ],
@@ -165,32 +85,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué incluirías en la muestra de fichas de la auditoría? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Fichas con variantes.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "b",
-     "text": "Fichas agotadas.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Fichas en oferta.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "d",
-     "text": "Solo la ficha más vendida.",
-     "correct": false,
-     "why": "Insuficiente."
-    }
+    {"id": "a", "text": "Fichas con variantes.", "correct": true, "why": "Sí."},
+    {"id": "b", "text": "Fichas agotadas.", "correct": true, "why": "Sí."},
+    {"id": "c", "text": "Fichas en oferta.", "correct": true, "why": "Sí."},
+    {"id": "d", "text": "Solo la ficha más vendida.", "correct": false, "why": "Insuficiente."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Los errores se concentran en los casos especiales. La ficha más vendida suele estar cuidada y da una impresión demasiado optimista.",
    "concepts": [
     "ficha-comerciante"
    ],
@@ -204,32 +104,12 @@
    "label": "Detección de errores",
    "prompt": "Una tienda marca precio 0 en productos «consultar precio». ¿Qué problema hay?",
    "options": [
-    {
-     "id": "a",
-     "text": "Las fichas de comerciante exigen precio mayor que cero.",
-     "correct": true,
-     "why": "S137."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí hay."
-    },
-    {
-     "id": "c",
-     "text": "Está prohibido vender sin precio.",
-     "correct": false,
-     "why": "No es el problema."
-    },
-    {
-     "id": "d",
-     "text": "Mejora el CTR.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "El precio debe ser mayor que cero en estas fichas.", "correct": true},
+    {"id": "b", "text": "Ninguno: el valor cero indica «bajo consulta».", "correct": false, "why": "No tiene ese significado."},
+    {"id": "c", "text": "Está prohibido vender sin publicar el precio.", "correct": false, "why": "No es el problema del marcado."},
+    {"id": "d", "text": "Ninguno: el precio cero mejora el CTR.", "correct": false, "why": "Es un dato falso."}
    ],
-   "explanation": "S137.",
+   "explanation": "Un cero puede interpretarse como gratuito. Si no hay precio público, no se publica Offer o no se marca como ficha de comerciante.",
    "concepts": [
     "ficha-comerciante"
    ],
@@ -244,20 +124,10 @@
    "label": "Verdadero o falso",
    "prompt": "Según OpenAI (marzo de 2026), los comercios de Shopify no necesitan trabajo adicional para que su catálogo llegue a ChatGPT mediante ACP.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto (S201); comprueba el estado vigente por país."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "No: lo dice S201."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto (S201); comprueba el estado vigente por país."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "No: lo dice S201."}
    ],
-   "explanation": "S201.",
+   "explanation": "Lo indica OpenAI (S201). Es una afirmación con fecha: comprueba si se aplica en tu país y qué datos de la tienda se envían.",
    "concepts": [
     "comercio-agentico"
    ],
@@ -271,32 +141,12 @@
    "label": "Concepto",
    "prompt": "¿Cuál es un buen criterio de aceptación?",
    "options": [
-    {
-     "id": "a",
-     "text": "«En 20 fichas, incluidas 5 agotadas, la disponibilidad del marcado coincide con la visible en el 100 %».",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "«El schema está bien».",
-     "correct": false,
-     "why": "No verificable."
-    },
-    {
-     "id": "c",
-     "text": "«El plugin está activado».",
-     "correct": false,
-     "why": "No basta."
-    },
-    {
-     "id": "d",
-     "text": "«Parece correcto».",
-     "correct": false,
-     "why": "No verificable."
-    }
+    {"id": "a", "text": "«En 20 fichas, el marcado y el stock visible coinciden».", "correct": true},
+    {"id": "b", "text": "«El marcado de datos estructurados está bien hecho».", "correct": false, "why": "No dice cómo comprobarlo."},
+    {"id": "c", "text": "«El plugin de datos estructurados está activado».", "correct": false, "why": "Activo no significa correcto."},
+    {"id": "d", "text": "«El resultado parece correcto a simple vista».", "correct": false, "why": "No es verificable."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Dice cuántas fichas, qué se compara y qué resultado se exige. Mejora si especifica que la muestra incluya fichas agotadas y en oferta.",
    "concepts": [
     "ficha-comerciante"
    ],

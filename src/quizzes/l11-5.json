@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué método de control de ubicación es el más reproducible para consultas con lugar?",
    "options": [
-    {
-     "id": "a",
-     "text": "Escribir el lugar en la consulta.",
-     "correct": true,
-     "why": "S066 lo recomienda; no depende de la red."
-    },
-    {
-     "id": "b",
-     "text": "Un móvil en la zona.",
-     "correct": false,
-     "why": "Realista pero poco repetible."
-    },
-    {
-     "id": "c",
-     "text": "La red de la oficina.",
-     "correct": false,
-     "why": "Depende de la IP."
-    },
-    {
-     "id": "d",
-     "text": "No controlarla.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Escribir el lugar dentro de la consulta.", "correct": true},
+    {"id": "b", "text": "Usar un móvil que esté en la zona.", "correct": false, "why": "Realista, pero difícil de repetir."},
+    {"id": "c", "text": "Usar siempre la red de la oficina.", "correct": false, "why": "Depende de la IP."},
+    {"id": "d", "text": "No controlarla, para ser natural.", "correct": false, "why": "Impide comparar."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Es lo que recomienda OpenAI (S066) y no depende de la red. No sirve para «cerca de mí», que necesita la ubicación real o simulada.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -47,32 +27,12 @@
    "label": "Concepto",
    "prompt": "¿Qué hacer con las consultas de proximidad («cerca de mí»)?",
    "options": [
-    {
-     "id": "a",
-     "text": "Controlar la ubicación del dispositivo o de la red y documentarla.",
-     "correct": true,
-     "why": "No basta el lugar escrito."
-    },
-    {
-     "id": "b",
-     "text": "Ignorarlas.",
-     "correct": false,
-     "why": "Son importantes en restaurantes y urgencias."
-    },
-    {
-     "id": "c",
-     "text": "Medirlas desde la oficina.",
-     "correct": false,
-     "why": "Usará la ubicación de la oficina."
-    },
-    {
-     "id": "d",
-     "text": "Repetirlas una vez.",
-     "correct": false,
-     "why": "Hacen falta repeticiones."
-    }
+    {"id": "a", "text": "Fijar la ubicación del dispositivo y anotarla.", "correct": true},
+    {"id": "b", "text": "Dejarlas fuera, porque son poco importantes.", "correct": false, "why": "Pesan mucho en urgencias y hostelería."},
+    {"id": "c", "text": "Medirlas siempre desde la oficina del equipo.", "correct": false, "why": "Devolverá negocios de esa zona."},
+    {"id": "d", "text": "Hacerlas una sola vez en cada zona.", "correct": false, "why": "No basta para estimar una tasa."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Aquí el lugar no está escrito y todo depende de la ubicación detectada. Sin saber cuál fue, el resultado no se puede interpretar.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -86,32 +46,12 @@
    "label": "Interpretación de datos",
    "prompt": "Una zona tiene 14 apariciones en 30 respuestas. ¿Qué intervalo de Wilson del 95 % da el fragmento?",
    "options": [
-    {
-     "id": "a",
-     "text": "30,2–63,9 %.",
-     "correct": true,
-     "why": "Fragmento."
-    },
-    {
-     "id": "b",
-     "text": "46,7 % exacto.",
-     "correct": false,
-     "why": "Es la tasa puntual."
-    },
-    {
-     "id": "c",
-     "text": "40–50 %.",
-     "correct": false,
-     "why": "Demasiado estrecho."
-    },
-    {
-     "id": "d",
-     "text": "0–100 %.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "30,2–63,9 %.", "correct": true},
+    {"id": "b", "text": "46,7–46,7 %", "correct": false, "why": "Es la tasa, sin margen."},
+    {"id": "c", "text": "40,0–50,0 %", "correct": false, "why": "Es demasiado estrecho."},
+    {"id": "d", "text": "0,0–100 %", "correct": false, "why": "Los datos dan más información."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "La tasa observada es del 46,7 %. Con 30 respuestas, el valor real podría estar entre algo menos de un tercio y casi dos tercios.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -126,32 +66,12 @@
    "label": "Interpretación de datos",
    "prompt": "Eixample (46,7 %) y Torrent (56,7 %) con 30 respuestas cada una. ¿Conclusión?",
    "options": [
-    {
-     "id": "a",
-     "text": "Los intervalos se solapan: no se puede afirmar que una zona esté mejor.",
-     "correct": true,
-     "why": "Fragmento."
-    },
-    {
-     "id": "b",
-     "text": "Torrent es claramente mejor.",
-     "correct": false,
-     "why": "Los intervalos se solapan."
-    },
-    {
-     "id": "c",
-     "text": "Hay que borrar Eixample.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Son iguales.",
-     "correct": false,
-     "why": "Tampoco se puede afirmar."
-    }
+    {"id": "a", "text": "No se puede afirmar que una sea mejor.", "correct": true},
+    {"id": "b", "text": "Torrent tiene claramente mejor visibilidad.", "correct": false, "why": "Los intervalos se solapan."},
+    {"id": "c", "text": "Hay que dejar de medir la zona de Eixample.", "correct": false, "why": "No hay motivo."},
+    {"id": "d", "text": "Las dos zonas tienen la misma visibilidad.", "correct": false, "why": "Tampoco se puede afirmar."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Diez puntos con 30 respuestas por zona pueden deberse al azar. No concluyente no significa iguales: faltan datos.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -166,20 +86,10 @@
    "label": "Verdadero o falso",
    "prompt": "Las métricas de Business Profile separan las visitas procedentes de AI Overviews y AI Mode.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: no las separan e incluyen resultados orgánicos y de Ads (S194)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: no las separan e incluyen resultados orgánicos y de Ads (S194)."}
    ],
-   "explanation": "S194.",
+   "explanation": "Google no las separa y las cifras incluyen también resultados de anuncios (S194). Sirven como contexto, no como medida de las funciones de IA.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -193,32 +103,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué campos registras por respuesta? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Zona y método de control de ubicación.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "b",
-     "text": "Negocios mencionados y orden.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Fuentes citadas.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "d",
-     "text": "La opinión del analista sobre el negocio.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Zona y método de control de ubicación.", "correct": true, "why": "Sí."},
+    {"id": "b", "text": "Negocios mencionados y orden.", "correct": true, "why": "Sí."},
+    {"id": "c", "text": "Fuentes citadas.", "correct": true, "why": "Sí."},
+    {"id": "d", "text": "La opinión del analista sobre el negocio.", "correct": false, "why": "No."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Con zona, negocios y fuentes puedes reconstruir y comparar. La opinión del analista no es un dato y, si hace falta, va en un campo de notas.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -232,32 +122,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué usar una cuenta de pruebas sin memoria ni historial?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque la memoria y el historial personalizan la respuesta (S066, S198).",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Porque es obligatorio.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Porque es más rápido.",
-     "correct": false,
-     "why": "No es el motivo."
-    },
-    {
-     "id": "d",
-     "text": "No importa.",
-     "correct": false,
-     "why": "Sí importa."
-    }
+    {"id": "a", "text": "La memoria y el historial cambian las respuestas.", "correct": true},
+    {"id": "b", "text": "Las condiciones de uso obligan a tener una.", "correct": false, "why": "No es una obligación."},
+    {"id": "c", "text": "Las respuestas llegan bastante más rápido.", "correct": false, "why": "No es el motivo."},
+    {"id": "d", "text": "No importa qué cuenta se utilice para medir.", "correct": false, "why": "Influye en el resultado."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Lo indican tanto la ayuda de ChatGPT como la de Google (S066, S198). Una cuenta que ya ha preguntado por la clínica tenderá a verla más.",
    "concepts": [
     "muestreo-estratificado"
    ],
@@ -271,32 +141,12 @@
    "label": "Interpretación de datos",
    "prompt": "5 zonas, 4 consultas y 5 repeticiones. ¿Cuántas respuestas por ronda?",
    "options": [
-    {
-     "id": "a",
-     "text": "100.",
-     "correct": true,
-     "why": "5 × 4 × 5."
-    },
-    {
-     "id": "b",
-     "text": "14.",
-     "correct": false,
-     "why": "Se multiplica."
-    },
-    {
-     "id": "c",
-     "text": "25.",
-     "correct": false,
-     "why": "Falta un factor."
-    },
-    {
-     "id": "d",
-     "text": "50.",
-     "correct": false,
-     "why": "Revisa."
-    }
+    {"id": "a", "text": "100.", "correct": true},
+    {"id": "b", "text": "14.", "correct": false, "why": "Suma en lugar de multiplicar."},
+    {"id": "c", "text": "25.", "correct": false, "why": "Olvida las consultas."},
+    {"id": "d", "text": "50.", "correct": false, "why": "Usa la mitad de las repeticiones."}
    ],
-   "explanation": "Ejercicio.",
+   "explanation": "5 × 4 × 5 = 100. Por zona son 20 respuestas, un número pequeño: conviene saberlo antes de comparar barrios.",
    "concepts": [
     "muestreo-estratificado"
    ],

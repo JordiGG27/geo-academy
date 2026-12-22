@@ -8,20 +8,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada indicador con su capa.",
    "pairs": [
-    {
-     "left": "Hallazgos corregidos",
-     "right": "Actividad"
-    },
-    {
-     "left": "JSON-LD válido",
-     "right": "Salud"
-    },
-    {
-     "left": "Tasa de mención con intervalo",
-     "right": "Resultado"
-    }
+    {"left": "Hallazgos corregidos", "right": "Actividad"},
+    {"left": "JSON-LD válido", "right": "Salud"},
+    {"left": "Tasa de mención con intervalo", "right": "Resultado"}
    ],
-   "explanation": "Lección 19.6.",
+   "explanation": "Actividad es lo que hizo el equipo, salud es que el sistema funciona y resultado es la presencia. Un informe que solo muestra actividad no responde a si el servicio sirve.",
    "concepts": [
     "kpi"
    ],
@@ -35,32 +26,12 @@
    "label": "Interpretación de datos",
    "prompt": "En la tabla, ¿por qué la mención en ChatGPT no cuenta como cambio?",
    "options": [
-    {
-     "id": "a",
-     "text": "El nuevo valor está dentro del margen de la línea base.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Porque bajó.",
-     "correct": false,
-     "why": "Subió."
-    },
-    {
-     "id": "c",
-     "text": "Porque ChatGPT no cuenta.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Porque falta GA4.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "El nuevo valor cae dentro del margen inicial.", "correct": true},
+    {"id": "b", "text": "La tasa ha bajado respecto a la línea base.", "correct": false, "why": "El motivo es el margen, no la dirección."},
+    {"id": "c", "text": "ChatGPT no se incluye entre los KPIs.", "correct": false, "why": "Sí está en la tabla."},
+    {"id": "d", "text": "Faltan datos de GA4 para validarlo.", "correct": false, "why": "La mención no se mide en GA4."}
    ],
-   "explanation": "Lección 19.6.",
+   "explanation": "Si el valor actual es compatible con la línea base, la diferencia puede deberse al muestreo. Se informa como no concluyente y se sigue midiendo.",
    "concepts": [
     "intervalo-wilson"
    ],
@@ -75,32 +46,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué ratio tiene el escenario prudente?",
    "options": [
-    {
-     "id": "a",
-     "text": "1,10.",
-     "correct": true,
-     "why": "19.440 / 17.640."
-    },
-    {
-     "id": "b",
-     "text": "3,06.",
-     "correct": false,
-     "why": "Central."
-    },
-    {
-     "id": "c",
-     "text": "6,86.",
-     "correct": false,
-     "why": "Favorable."
-    },
-    {
-     "id": "d",
-     "text": "0,5.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "1,10.", "correct": true},
+    {"id": "b", "text": "3,06.", "correct": false, "why": "Es el escenario central."},
+    {"id": "c", "text": "6,86.", "correct": false, "why": "Es el escenario favorable."},
+    {"id": "d", "text": "0,5.", "correct": false, "why": "Sería una pérdida; no aparece en el fragmento."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "En el escenario prudente se recupera poco más de lo invertido. Mostrarlo junto a los otros dos evita que el cliente tome el caso favorable como previsión.",
    "concepts": [
     "kpi"
    ],
@@ -115,20 +66,10 @@
    "label": "Verdadero o falso",
    "prompt": "El valor de pipeline equivale a la facturación generada.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: depende de la tasa de cierre."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: depende de la tasa de cierre."}
    ],
-   "explanation": "Lección 19.6.",
+   "explanation": "El pipeline es el valor de oportunidades abiertas. Solo una parte se cierra, así que confundirlo con facturación exagera el retorno en proporción a la tasa de cierre.",
    "concepts": [
     "kpi"
    ],
@@ -142,32 +83,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué la atribución del GEO en GA4 es parcial?",
    "options": [
-    {
-     "id": "a",
-     "text": "Parte de las búsquedas no genera clic y parte del efecto no llega como sesión.",
-     "correct": true,
-     "why": "S018, S015."
-    },
-    {
-     "id": "b",
-     "text": "Porque GA4 no funciona.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Porque los asistentes no enlazan nunca.",
-     "correct": false,
-     "why": "Sí enlazan a veces."
-    },
-    {
-     "id": "d",
-     "text": "No es parcial.",
-     "correct": false,
-     "why": "Sí."
-    }
+    {"id": "a", "text": "Parte del efecto no genera clic ni sesión.", "correct": true},
+    {"id": "b", "text": "GA4 no registra visitas desde asistentes.", "correct": false, "why": "Registra las que llegan con clic."},
+    {"id": "c", "text": "Los asistentes no enlazan nunca a las fuentes.", "correct": false, "why": "Sí enlazan en muchos casos."},
+    {"id": "d", "text": "No es parcial: GA4 lo recoge todo.", "correct": false, "why": "No ve menciones sin clic."}
    ],
-   "explanation": "Lección 19.6.",
+   "explanation": "Alguien puede conocer la marca en un asistente y entrar después de forma directa o por búsqueda de marca. GA4 atribuirá esa visita a otro canal.",
    "concepts": [
     "grupo-canales"
    ],
@@ -181,32 +102,12 @@
    "label": "Caso práctico",
    "prompt": "Tres meses de subida dentro del margen. ¿Qué informas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Tendencia coherente con mejora, aún no demostrada; se confirmará con la medición trimestral.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Mejora demostrada.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Que no ha pasado nada.",
-     "correct": false,
-     "why": "Hay tendencia."
-    },
-    {
-     "id": "d",
-     "text": "Que el método falla.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Tendencia favorable, aún no demostrada.", "correct": true},
+    {"id": "b", "text": "Mejora demostrada, porque sube tres meses.", "correct": false, "why": "Cada subida está dentro del margen."},
+    {"id": "c", "text": "Que no ha pasado nada digno de mención.", "correct": false, "why": "La coherencia de la serie es un indicio."},
+    {"id": "d", "text": "Que el método falla y hay que cambiarlo.", "correct": false, "why": "Está funcionando como se espera."}
    ],
-   "explanation": "Lección 19.6.",
+   "explanation": "Tres subidas pequeñas apuntan en la misma dirección, pero no superan el margen. Se comunica como tendencia y se confirma con la medición trimestral, que tiene más muestra.",
    "concepts": [
     "intervalo-wilson"
    ],
@@ -221,32 +122,12 @@
    "label": "Concepto",
    "prompt": "¿Qué es el punto de equilibrio en el informe de retorno?",
    "options": [
-    {
-     "id": "a",
-     "text": "El mínimo de leads al año para cubrir el coste con el valor medio actual.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "El valor exacto del retorno.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "La tasa de mención objetivo.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "El coste máximo.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "El mínimo de leads al año para cubrir el coste.", "correct": true},
+    {"id": "b", "text": "El valor exacto del retorno obtenido.", "correct": false, "why": "Es un umbral, no un resultado."},
+    {"id": "c", "text": "La tasa de mención que se quiere alcanzar.", "correct": false, "why": "Es un KPI de presencia."},
+    {"id": "d", "text": "El coste máximo que aceptaría el cliente.", "correct": false, "why": "Es una decisión de presupuesto."}
    ],
-   "explanation": "Lección 19.6.",
+   "explanation": "Se obtiene dividiendo el coste entre el valor medio por lead. Ayuda a decidir porque plantea una pregunta sencilla: ¿es razonable conseguir ese número?",
    "concepts": [
     "kpi"
    ],
@@ -260,32 +141,12 @@
    "label": "Detecta el error",
    "prompt": "Un informe atribuye toda la subida de tráfico al servicio GEO. ¿Error?",
    "options": [
-    {
-     "id": "a",
-     "text": "Ignora estacionalidad, campañas y cambios de plataforma.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Faltan gráficos.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Debería ser mensual.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Ignora estacionalidad, campañas y otros cambios.", "correct": true},
+    {"id": "b", "text": "Ninguno, si la subida coincide con el servicio.", "correct": false, "why": "Coincidir no es causar."},
+    {"id": "c", "text": "Le faltan gráficos que muestren la subida.", "correct": false, "why": "No arreglan la atribución."},
+    {"id": "d", "text": "Debería ser mensual y no trimestral.", "correct": false, "why": "La frecuencia no es el problema."}
    ],
-   "explanation": "Lección 19.6.",
+   "explanation": "El tráfico depende de muchos factores simultáneos. Sin separar canales ni disponer de comparación, atribuirlo todo al GEO es una conclusión que el cliente puede desmontar.",
    "concepts": [
     "factor-confusion"
    ],

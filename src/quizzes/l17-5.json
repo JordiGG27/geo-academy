@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué experimentos del catálogo tienen respaldo B (estudio GEO, entorno simplificado)?",
    "options": [
-    {
-     "id": "a",
-     "text": "Estadísticas propias con fuente y citas de expertos.",
-     "correct": true,
-     "why": "S001."
-    },
-    {
-     "id": "b",
-     "text": "FAQ con preguntas reales.",
-     "correct": false,
-     "why": "Hipótesis C."
-    },
-    {
-     "id": "c",
-     "text": "Autoría visible.",
-     "correct": false,
-     "why": "C."
-    },
-    {
-     "id": "d",
-     "text": "llms.txt.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Estadísticas propias con fuente y citas de expertos.", "correct": true},
+    {"id": "b", "text": "Preguntas frecuentes con preguntas reales de clientes.", "correct": false, "why": "Es una hipótesis razonable (C)."},
+    {"id": "c", "text": "Autoría visible con biografía del experto.", "correct": false, "why": "No fue evaluada en ese estudio."},
+    {"id": "d", "text": "Publicar un archivo llms.txt en la raíz.", "correct": false, "why": "No tiene respaldo experimental."}
    ],
-   "explanation": "Lección 17.5.",
+   "explanation": "El estudio GEO midió, entre otras técnicas, añadir estadísticas y citas textuales, con las mayores mejoras en su entorno. El resto del catálogo parte de evidencia más débil.",
    "concepts": [
     "geo-bench"
    ],
@@ -47,32 +27,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿cuántas semanas de medición necesita «Estadísticas propias» (15 % → 20 %) con 300 ejecuciones semanales?",
    "options": [
-    {
-     "id": "a",
-     "text": "7 (906 por grupo, 1812 en total).",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "2.",
-     "correct": false,
-     "why": "Es respuesta al principio."
-    },
-    {
-     "id": "c",
-     "text": "3.",
-     "correct": false,
-     "why": "Es tabla de especificaciones."
-    },
-    {
-     "id": "d",
-     "text": "1.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "7 semanas (1.812 ejecuciones).", "correct": true},
+    {"id": "b", "text": "2 semanas (600 ejecuciones).", "correct": false, "why": "Es respuesta al principio."},
+    {"id": "c", "text": "3 semanas (900 ejecuciones).", "correct": false, "why": "Es tabla de especificaciones."},
+    {"id": "d", "text": "1 semana (300 ejecuciones).", "correct": false, "why": "No cubre ni un grupo."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Hacen falta 906 por grupo, 1.812 en total. Entre 300 semanales son 6,04, que se redondea hacia arriba a 7 semanas.",
    "concepts": [
     "efecto-minimo"
    ],
@@ -87,32 +47,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué experimentos no se hacen? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "Inyectar texto adversario para manipular modelos.",
-     "correct": true,
-     "why": "S171, S210."
-    },
-    {
-     "id": "b",
-     "text": "Cloaking.",
-     "correct": true,
-     "why": "S219."
-    },
-    {
-     "id": "c",
-     "text": "Reseñas o menciones falsas.",
-     "correct": true,
-     "why": "Manipulación."
-    },
-    {
-     "id": "d",
-     "text": "Añadir una tabla de especificaciones.",
-     "correct": false,
-     "why": "Es legítimo."
-    }
+    {"id": "a", "text": "Inyectar texto adversario para manipular modelos.", "correct": true, "why": "S171, S210."},
+    {"id": "b", "text": "Cloaking.", "correct": true, "why": "S219."},
+    {"id": "c", "text": "Reseñas o menciones falsas.", "correct": true, "why": "Manipulación."},
+    {"id": "d", "text": "Añadir una tabla de especificaciones.", "correct": false, "why": "Es legítimo."}
    ],
-   "explanation": "Lección 17.5.",
+   "explanation": "Los tres primeros engañan a modelos, buscadores o usuarios. Una tabla de especificaciones aporta información verdadera y se puede probar sin riesgo ético.",
    "concepts": [
     "abuso-contenido-escala"
    ],
@@ -126,32 +66,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué los experimentos de autoridad se plantean como cuasiexperimentos?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque no se puede sortear en qué medios aparece la marca.",
-     "correct": true,
-     "why": "Sin asignación aleatoria."
-    },
-    {
-     "id": "b",
-     "text": "Porque son más baratos.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Porque no tienen métrica.",
-     "correct": false,
-     "why": "Sí la tienen."
-    },
-    {
-     "id": "d",
-     "text": "Porque Google lo exige.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "No se puede sortear en qué medios aparece la marca.", "correct": true},
+    {"id": "b", "text": "Resultan más baratos que los de contenido.", "correct": false, "why": "Suelen ser más caros."},
+    {"id": "c", "text": "No existe ninguna métrica con la que medirlos.", "correct": false, "why": "Se mide la presencia igual."},
+    {"id": "d", "text": "Google obliga a llamarlos de esa manera.", "correct": false, "why": "No interviene."}
    ],
-   "explanation": "Lección 17.5.",
+   "explanation": "Que un medio publique depende de terceros. Sin asignación aleatoria se compara con temas parecidos y se interpreta con más prudencia.",
    "concepts": [
     "asignacion-aleatoria"
    ],
@@ -165,20 +85,10 @@
    "label": "Verdadero o falso",
    "prompt": "Hay que esperar a que los bots vuelvan a pedir las páginas cambiadas antes de empezar el periodo de prueba.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto: si no, el periodo incluye días sin efecto posible."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "No: el cambio no afecta a las respuestas hasta que el sistema obtiene la página de nuevo."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto: si no, el periodo incluye días sin efecto posible."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "No: el cambio no afecta a las respuestas hasta que el sistema obtiene la página de nuevo."}
    ],
-   "explanation": "Lección 17.5.",
+   "explanation": "El cambio no puede influir hasta que el sistema vuelve a obtener la página. Los registros indican cuándo ocurrió y desde qué fecha tiene sentido medir.",
    "concepts": [
     "registro-acceso"
    ],
@@ -198,7 +108,7 @@
     "Medir el periodo de prueba",
     "Comparar las variaciones con el control"
    ],
-   "explanation": "Ejemplo de la lección 17.5.",
+   "explanation": "Se mide antes para tener referencia, se corrige, se confirma que el bot entra y solo entonces se mide la prueba. Sin esa confirmación, un resultado nulo no diría nada.",
    "concepts": [
     "registro-acceso"
    ],
@@ -212,32 +122,12 @@
    "label": "Caso práctico",
    "prompt": "Un experimento de «estadísticas propias» da un resultado nulo bien medido. ¿Qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Registrarlo en la biblioteca de resultados y no extender el cambio por ese motivo.",
-     "correct": true,
-     "why": "Los nulos tienen valor."
-    },
-    {
-     "id": "b",
-     "text": "Olvidarlo.",
-     "correct": false,
-     "why": "Se repetirían experimentos inútiles."
-    },
-    {
-     "id": "c",
-     "text": "Repetirlo hasta que salga.",
-     "correct": false,
-     "why": "Aumenta falsos positivos."
-    },
-    {
-     "id": "d",
-     "text": "Cambiar la métrica.",
-     "correct": false,
-     "why": "Invalida el preregistro."
-    }
+    {"id": "a", "text": "Registrarlo y no extender el cambio por ese motivo.", "correct": true},
+    {"id": "b", "text": "Olvidarlo y pasar al siguiente experimento.", "correct": false, "why": "Otro equipo lo repetiría."},
+    {"id": "c", "text": "Repetirlo tantas veces como haga falta hasta que salga.", "correct": false, "why": "Acabaría saliendo por azar."},
+    {"id": "d", "text": "Cambiar la métrica principal por otra que haya subido.", "correct": false, "why": "Es elegir a conveniencia."}
    ],
-   "explanation": "Lección 17.5.",
+   "explanation": "Un nulo bien medido evita invertir en algo sin efecto detectable. Puede mantenerse el cambio por calidad editorial, pero no por visibilidad.",
    "concepts": [
     "preregistro"
    ],
@@ -252,32 +142,12 @@
    "label": "Detecta el error",
    "prompt": "¿Qué error se comete al probar varios cambios a la vez en las mismas páginas sin diseño?",
    "options": [
-    {
-     "id": "a",
-     "text": "Los efectos se mezclan y no se sabe cuál produjo el resultado.",
-     "correct": true,
-     "why": "Lección 17.5."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Se reduce la muestra necesaria.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Se evita el rastreo.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "No se sabe qué cambio produjo el resultado.", "correct": true},
+    {"id": "b", "text": "Ninguno: los efectos siempre se suman.", "correct": false, "why": "Pueden anularse o interactuar."},
+    {"id": "c", "text": "Se reduce demasiado la muestra necesaria.", "correct": false, "why": "La muestra no baja por eso."},
+    {"id": "d", "text": "Se impide que los bots rastreen las páginas.", "correct": false, "why": "No afecta al rastreo."}
    ],
-   "explanation": "Lección 17.5.",
+   "explanation": "Si suben las citas, no sabrás qué repetir en otras páginas. Prueba un cambio cada vez o un paquete completo, dejando claro que evalúas el paquete.",
    "concepts": [
     "grupo-control"
    ],

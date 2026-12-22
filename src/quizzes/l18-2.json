@@ -14,7 +14,7 @@
     "Medición y codificación",
     "Tasas con intervalo, competidores y fuentes"
    ],
-   "explanation": "Lección 18.2.",
+   "explanation": "No se puede congelar una batería sin universo, ni medir sin protocolo. Si se altera el orden (por ejemplo, se mide antes de congelar), los resultados posteriores no son comparables con la línea base.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -28,32 +28,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué intervalo tiene la mención en Perplexity?",
    "options": [
-    {
-     "id": "a",
-     "text": "28,4–42,2 %.",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "17,3–29,4 %.",
-     "correct": false,
-     "why": "Es ChatGPT."
-    },
-    {
-     "id": "c",
-     "text": "11,5–22,2 %.",
-     "correct": false,
-     "why": "Es AI Mode."
-    },
-    {
-     "id": "d",
-     "text": "35,0–35,0 %.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "28,4–42,2 %.", "correct": true},
+    {"id": "b", "text": "17,3–29,4 %.", "correct": false, "why": "Corresponde a otra plataforma del mismo fragmento."},
+    {"id": "c", "text": "11,5–22,2 %.", "correct": false, "why": "Es el intervalo de Google AI Mode."},
+    {"id": "d", "text": "35,0–35,0 %.", "correct": false, "why": "Una estimación puntual no es un intervalo."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Con 180 ejecuciones y una tasa observada del 35 %, el intervalo de Wilson al 95 % va de 28,4 a 42,2 %. Presentar solo el 35 % ocultaría casi 14 puntos de incertidumbre.",
    "concepts": [
     "intervalo-wilson"
    ],
@@ -68,32 +48,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Cuántas ejecuciones por plataforma hacen falta para ±5 puntos en el peor caso?",
    "options": [
-    {
-     "id": "a",
-     "text": "Unas 385.",
-     "correct": true,
-     "why": "1,96² × 0,25 / 0,05²."
-    },
-    {
-     "id": "b",
-     "text": "180.",
-     "correct": false,
-     "why": "Da unos ±7 puntos."
-    },
-    {
-     "id": "c",
-     "text": "50.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "1.000.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Unas 385.", "correct": true},
+    {"id": "b", "text": "180.", "correct": false, "why": "Da unos ±7 puntos."},
+    {"id": "c", "text": "50.", "correct": false, "why": "Da un margen de unos ±14 puntos."},
+    {"id": "d", "text": "1.000.", "correct": false, "why": "Baja el margen a unos ±3 puntos: más de lo pedido."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "El peor caso es una tasa del 50 %. La fórmula n ≈ z²·p(1−p)/E² da 385. Es un mínimo: si varias ejecuciones comparten prompt y se parecen entre sí, el margen real es mayor.",
    "concepts": [
     "margen-error"
    ],
@@ -108,20 +68,10 @@
    "label": "Verdadero o falso",
    "prompt": "Mezclar prompts de marca y genéricos en una sola tasa da una línea base más completa.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: los prompts de marca inflan la presencia; se separan."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: los prompts de marca inflan la presencia; se separan."}
    ],
-   "explanation": "Lección 18.2.",
+   "explanation": "En un prompt de marca la mención es casi segura, así que mezclarlo eleva la tasa sin que haya mejorado el descubrimiento. Se calculan por separado porque responden a preguntas distintas.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -135,32 +85,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué documenta el anexo de la línea base? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Versión de batería y protocolo.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Fechas, plataformas y modos.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "c",
-     "text": "Reglas de codificación.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "d",
-     "text": "Las claves de API usadas.",
-     "correct": false,
-     "why": "Nunca."
-    }
+    {"id": "a", "text": "Versión de batería y protocolo.", "correct": true, "why": "Lección."},
+    {"id": "b", "text": "Fechas, plataformas y modos.", "correct": true, "why": "Lección."},
+    {"id": "c", "text": "Reglas de codificación.", "correct": true, "why": "Lección."},
+    {"id": "d", "text": "Las claves de API usadas.", "correct": false, "why": "Nunca."}
    ],
-   "explanation": "Lección 18.2.",
+   "explanation": "El anexo debe permitir que otra persona repita la medición. Para eso hacen falta batería, protocolo, fechas y reglas de codificación. Las claves de API son secretos: nunca se documentan en un informe.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -174,32 +104,12 @@
    "label": "Caso práctico",
    "prompt": "El cliente pregunta si su mención en AI Mode «es un 16 %». ¿Qué respondes?",
    "options": [
-    {
-     "id": "a",
-     "text": "Es la mejor estimación, pero con esta muestra el valor real puede estar entre 11,5 y 22,2 %.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Sí, exactamente.",
-     "correct": false,
-     "why": "Ignora el margen."
-    },
-    {
-     "id": "c",
-     "text": "No se puede saber nada.",
-     "correct": false,
-     "why": "Sí se puede, con margen."
-    },
-    {
-     "id": "d",
-     "text": "Es un 22 %.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Es la mejor estimación, pero el valor real puede estar entre 11,5 y 22,2 %.", "correct": true},
+    {"id": "b", "text": "Sí: el 16 % es la cifra exacta y puede usarse como dato de referencia fijo.", "correct": false, "why": "Ignora el error de muestreo."},
+    {"id": "c", "text": "No: con una muestra así no se puede afirmar nada sobre la presencia real.", "correct": false, "why": "El intervalo sí descarta valores muy altos o muy bajos."},
+    {"id": "d", "text": "No: el dato correcto es el 22 %, porque siempre se informa el extremo alto.", "correct": false, "why": "El extremo superior no es la estimación."}
    ],
-   "explanation": "Lección 18.2.",
+   "explanation": "La tasa observada es el mejor valor único y el intervalo indica con qué valores reales es compatible. Comunicar ambos evita tratar como cambio una oscilación futura de pocos puntos.",
    "concepts": [
     "intervalo-wilson"
    ],
@@ -214,32 +124,12 @@
    "label": "Concepto",
    "prompt": "¿Qué hacer con una plataforma relevante sin API adecuada?",
    "options": [
-    {
-     "id": "a",
-     "text": "Medirla a mano con el mismo protocolo, documentando una muestra y un margen quizá mayores.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Excluirla sin decirlo.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Estimar a ojo.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Copiar la tasa de otra plataforma.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Medirla a mano con el mismo protocolo y documentar la muestra.", "correct": true},
+    {"id": "b", "text": "Excluirla del informe sin mencionarlo para no complicar la lectura.", "correct": false, "why": "Oculta una limitación relevante para el cliente."},
+    {"id": "c", "text": "Estimar su tasa a partir de la impresión del equipo consultor.", "correct": false, "why": "No es una medición ni se puede repetir."},
+    {"id": "d", "text": "Aplicarle la tasa obtenida en otra plataforma parecida.", "correct": false, "why": "Las plataformas usan fuentes y sistemas distintos."}
    ],
-   "explanation": "Lección 18.2.",
+   "explanation": "La medición manual es más lenta, pero válida si conserva batería, reglas y registro. Como la muestra suele ser menor, el margen será más ancho y debe decirse.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -253,32 +143,12 @@
    "label": "Detecta el error",
    "prompt": "Un auditor mide con una ejecución por prompt. ¿Qué problema hay?",
    "options": [
-    {
-     "id": "a",
-     "text": "La variabilidad entre ejecuciones invalida la medición.",
-     "correct": true,
-     "why": "S080."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Es demasiado caro.",
-     "correct": false,
-     "why": "Al revés."
-    },
-    {
-     "id": "d",
-     "text": "Ninguno si son 100 prompts.",
-     "correct": false,
-     "why": "Sigue faltando la repetición por prompt para estimar la variabilidad."
-    }
+    {"id": "a", "text": "No puede estimar la variabilidad entre ejecuciones.", "correct": true},
+    {"id": "b", "text": "Ninguno, siempre que use la batería completa y congelada.", "correct": false, "why": "Congelar la batería no elimina la variación de las respuestas."},
+    {"id": "c", "text": "Que el coste por prompt resulta demasiado alto para la agencia.", "correct": false, "why": "Una sola ejecución es la opción más barata."},
+    {"id": "d", "text": "Ninguno, si la batería tiene al menos cien prompts distintos.", "correct": false, "why": "Sigue sin saberse cuánto varía cada prompt."}
    ],
-   "explanation": "S080.",
+   "explanation": "El mismo prompt puede dar listas distintas en ejecuciones seguidas (S080). Sin repeticiones no se distingue un prompt con presencia estable de otro que apareció por azar.",
    "concepts": [
     "tasa-aparicion"
    ],

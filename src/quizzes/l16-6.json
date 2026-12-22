@@ -8,20 +8,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada capa de datos con su contenido.",
    "pairs": [
-    {
-     "left": "Bruta",
-     "right": "Petición sin claves, respuesta completa y versiones"
-    },
-    {
-     "left": "Codificada",
-     "right": "Un registro por ejecución con marcas y fuentes"
-    },
-    {
-     "left": "Agregada",
-     "right": "Tasas con intervalo por periodo"
-    }
+    {"left": "Bruta", "right": "Petición sin claves, respuesta completa y versiones"},
+    {"left": "Codificada", "right": "Un registro por ejecución con marcas y fuentes"},
+    {"left": "Agregada", "right": "Tasas con intervalo por periodo"}
    ],
-   "explanation": "Lección 16.6.",
+   "explanation": "Bruta guarda lo que ocurrió, codificada lo que se interpretó y agregada lo que se informa. Si una cifra sorprende, se puede bajar de capa hasta la respuesta original.",
    "concepts": [
     "json-lines"
    ],
@@ -35,32 +26,12 @@
    "label": "Concepto",
    "prompt": "¿Qué es JSON Lines?",
    "options": [
-    {
-     "id": "a",
-     "text": "Un formato con un objeto JSON completo por línea.",
-     "correct": true,
-     "why": "Glosario."
-    },
-    {
-     "id": "b",
-     "text": "Una base de datos.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Un formato de imagen.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Un lenguaje de consultas.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Un formato con un objeto JSON por línea.", "correct": true},
+    {"id": "b", "text": "Una base de datos relacional para JSON.", "correct": false, "why": "Es un simple archivo de texto."},
+    {"id": "c", "text": "Un formato de imagen con metadatos.", "correct": false, "why": "No guarda imágenes."},
+    {"id": "d", "text": "Un lenguaje para consultar documentos.", "correct": false, "why": "No es un lenguaje de consulta."}
    ],
-   "explanation": "Lección 16.6.",
+   "explanation": "Permite añadir registros al final sin reescribir el archivo y leerlo línea a línea. Si una línea se corrompe, las demás se conservan.",
    "concepts": [
     "json-lines"
    ],
@@ -74,32 +45,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué semana genera alerta y por qué?",
    "options": [
-    {
-     "id": "a",
-     "text": "La 48: su intervalo (39,0–53,4 %) no se solapa con el de la 47 (21,2–34,1 %).",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "La 46: sube 2,2 puntos.",
-     "correct": false,
-     "why": "Los intervalos se solapan."
-    },
-    {
-     "id": "c",
-     "text": "La 47: baja.",
-     "correct": false,
-     "why": "Se solapan."
-    },
-    {
-     "id": "d",
-     "text": "Ninguna.",
-     "correct": false,
-     "why": "La 48."
-    }
+    {"id": "a", "text": "La 48: su intervalo no se solapa con el de la 47.", "correct": true},
+    {"id": "b", "text": "La 46: sube 2,2 puntos respecto a la semana anterior.", "correct": false, "why": "Los intervalos se solapan."},
+    {"id": "c", "text": "La 47: es la única semana en la que baja la tasa.", "correct": false, "why": "La bajada está dentro del margen."},
+    {"id": "d", "text": "Ninguna: todos los intervalos se solapan entre sí.", "correct": false, "why": "Los de la 47 y la 48 no."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "La semana 48 va de 39,0 a 53,4 % y la 47, de 21,2 a 34,1 %. El salto pide revisar primero versiones y fallos; después se busca una causa.",
    "concepts": [
     "intervalo-wilson"
    ],
@@ -114,20 +65,10 @@
    "label": "Verdadero o falso",
    "prompt": "Que dos intervalos no se solapen es una prueba formal de significación.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: es un criterio conservador para señalar cambios; la comparación rigurosa usa la prueba de dos proporciones o un experimento."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: es un criterio conservador para señalar cambios; la comparación rigurosa usa la prueba de dos proporciones o un experimento."}
    ],
-   "explanation": "Lección 16.6.",
+   "explanation": "Es un criterio más estricto que la prueba habitual: puede haber diferencias significativas con intervalos que se solapan un poco. Sirve como alerta, no como análisis final.",
    "concepts": [
     "intervalo-wilson"
    ],
@@ -141,32 +82,12 @@
    "label": "Concepto",
    "prompt": "¿Qué requisito tiene el nodo de programación de n8n para ejecutarse?",
    "options": [
-    {
-     "id": "a",
-     "text": "El flujo debe estar guardado y publicado.",
-     "correct": true,
-     "why": "S231."
-    },
-    {
-     "id": "b",
-     "text": "Que el usuario tenga el navegador abierto.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Una API de pago.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí lo tiene."
-    }
+    {"id": "a", "text": "El flujo debe estar guardado y publicado.", "correct": true},
+    {"id": "b", "text": "El navegador del usuario debe seguir abierto.", "correct": false, "why": "Se ejecuta en el servidor."},
+    {"id": "c", "text": "Hay que contratar una API de pago.", "correct": false, "why": "El nodo no la necesita."},
+    {"id": "d", "text": "Ninguno: se activa al colocar el nodo.", "correct": false, "why": "Sin publicar no se ejecuta solo."}
    ],
-   "explanation": "S231.",
+   "explanation": "Un flujo en edición se puede probar a mano, pero el programador solo actúa sobre la versión activa. Es una causa frecuente de rondas que nunca se ejecutaron.",
    "concepts": [
     "pipeline-monitorizacion"
    ],
@@ -180,32 +101,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué los data stores de Make no son adecuados como archivo histórico de respuestas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Espacio limitado por plan y riesgo de perder datos al cambiar la estructura; sin restauración de borrados.",
-     "correct": true,
-     "why": "S232."
-    },
-    {
-     "id": "b",
-     "text": "Porque no admiten texto.",
-     "correct": false,
-     "why": "Sí admiten."
-    },
-    {
-     "id": "c",
-     "text": "Porque son ilegales.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Sí son adecuados.",
-     "correct": false,
-     "why": "No para ese uso."
-    }
+    {"id": "a", "text": "Espacio limitado y riesgo de perder registros.", "correct": true},
+    {"id": "b", "text": "No admiten campos de texto en los registros.", "correct": false, "why": "Sí los admiten."},
+    {"id": "c", "text": "La normativa europea prohíbe utilizarlos.", "correct": false, "why": "No existe tal prohibición."},
+    {"id": "d", "text": "Solo funcionan con hojas de cálculo de Google.", "correct": false, "why": "Son almacenes propios de Make."}
    ],
-   "explanation": "S232.",
+   "explanation": "La documentación advierte de límites por plan y de pérdidas al cambiar la estructura (S232). Sirven para estados pequeños, no como archivo de respuestas completas.",
    "concepts": [
     "json-lines"
    ],
@@ -219,32 +120,12 @@
    "label": "Caso práctico",
    "prompt": "La tasa salta en todas las marcas a la vez. ¿Qué compruebas primero?",
    "options": [
-    {
-     "id": "a",
-     "text": "Cambios de modelo o de protocolo en los metadatos de versión.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Las acciones del cliente.",
-     "correct": false,
-     "why": "Afectaría solo a su marca."
-    },
-    {
-     "id": "c",
-     "text": "Nada.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "El tema del cuadro de mando.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Cambios de modelo o protocolo en las versiones.", "correct": true},
+    {"id": "b", "text": "Las últimas acciones de contenido del cliente.", "correct": false, "why": "Afectarían solo a su marca."},
+    {"id": "c", "text": "Nada: una subida general es buena noticia.", "correct": false, "why": "Puede ser un artefacto."},
+    {"id": "d", "text": "El diseño visual del cuadro de mando.", "correct": false, "why": "No altera los datos."}
    ],
-   "explanation": "Lección 16.6.",
+   "explanation": "Lo que cambia para todos a la vez tiene una causa común: modelo, instrucciones, batería o reglas. Por eso cada ejecución guarda sus versiones.",
    "concepts": [
     "pipeline-monitorizacion"
    ],
@@ -259,32 +140,12 @@
    "label": "Detecta el error",
    "prompt": "Un equipo guarda solo las tasas semanales. ¿Qué no podrá hacer?",
    "options": [
-    {
-     "id": "a",
-     "text": "Auditar ni reprocesar con reglas nuevas.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Ver la serie.",
-     "correct": false,
-     "why": "Sí podría."
-    },
-    {
-     "id": "c",
-     "text": "Calcular la media.",
-     "correct": false,
-     "why": "Sí podría."
-    },
-    {
-     "id": "d",
-     "text": "Nada le falta.",
-     "correct": false,
-     "why": "Sí."
-    }
+    {"id": "a", "text": "Auditar ni reprocesar con otras reglas.", "correct": true},
+    {"id": "b", "text": "Ver la evolución semanal de la tasa.", "correct": false, "why": "Eso sí lo puede ver."},
+    {"id": "c", "text": "Calcular la media de varios meses.", "correct": false, "why": "Puede calcularla."},
+    {"id": "d", "text": "Nada: las tasas contienen todo.", "correct": false, "why": "Han perdido el detalle."}
    ],
-   "explanation": "Lección 16.6.",
+   "explanation": "Una tasa es un resumen irreversible. Si aparece un error de extracción o el cliente pide ejemplos, no habrá respuestas que revisar.",
    "concepts": [
     "pipeline-monitorizacion"
    ],

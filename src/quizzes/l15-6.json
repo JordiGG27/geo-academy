@@ -8,32 +8,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué ofrece el informe de IA generativa de Search Console? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Clics, impresiones y CTR en AI Overviews y AI Mode.",
-     "correct": true,
-     "why": "S068."
-    },
-    {
-     "id": "b",
-     "text": "Dimensiones de página, país, fecha y dispositivo.",
-     "correct": true,
-     "why": "S068."
-    },
-    {
-     "id": "c",
-     "text": "La posición dentro de la respuesta.",
-     "correct": false,
-     "why": "No la ofrece."
-    },
-    {
-     "id": "d",
-     "text": "El texto de la respuesta generada.",
-     "correct": false,
-     "why": "No lo ofrece."
-    }
+    {"id": "a", "text": "Clics, impresiones y CTR en AI Overviews y AI Mode.", "correct": true, "why": "S068."},
+    {"id": "b", "text": "Dimensiones de página, país, fecha y dispositivo.", "correct": true, "why": "S068."},
+    {"id": "c", "text": "La posición dentro de la respuesta.", "correct": false, "why": "No la ofrece."},
+    {"id": "d", "text": "El texto de la respuesta generada.", "correct": false, "why": "No lo ofrece."}
    ],
-   "explanation": "S068 (A).",
+   "explanation": "El informe da clics, impresiones y CTR con sus dimensiones. No dice en qué lugar de la respuesta aparecías ni qué decía: para eso hace falta la batería de prompts.",
    "concepts": [
     "cuota-citas"
    ],
@@ -47,20 +27,10 @@
    "label": "Verdadero o falso",
    "prompt": "En Search Console, dos resultados del mismo sitio en una función de IA cuentan como una sola impresión.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto (S068)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "No: la documentación dice que cuentan como una."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto (S068)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "No: la documentación dice que cuentan como una."}
    ],
-   "explanation": "S068.",
+   "explanation": "Las impresiones se cuentan por función mostrada, no por enlace. Dos páginas tuyas en la misma respuesta no duplican la cifra a nivel de propiedad.",
    "concepts": [
     "ctr"
    ],
@@ -74,32 +44,12 @@
    "label": "Concepto",
    "prompt": "¿Qué describe mejor la cuota de citas de Bing?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porcentaje de citas del sitio sobre todas las citas de la misma consulta de grounding; observacional.",
-     "correct": true,
-     "why": "S087."
-    },
-    {
-     "id": "b",
-     "text": "Porcentaje de clics desde Copilot.",
-     "correct": false,
-     "why": "No mide tráfico."
-    },
-    {
-     "id": "c",
-     "text": "Ranking de autoridad.",
-     "correct": false,
-     "why": "Microsoft dice que no lo es."
-    },
-    {
-     "id": "d",
-     "text": "Posición media.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "La parte de las citas de una consulta que lleva tu sitio.", "correct": true},
+    {"id": "b", "text": "La parte de los clics de Copilot que recibe tu sitio.", "correct": false, "why": "No mide clics."},
+    {"id": "c", "text": "La autoridad de tu sitio según el criterio de Bing.", "correct": false, "why": "Microsoft dice que no lo es."},
+    {"id": "d", "text": "La posición media de tu sitio en las respuestas.", "correct": false, "why": "No informa de posición."}
    ],
-   "explanation": "S087.",
+   "explanation": "Se refiere a la misma consulta de grounding y es observacional. Sirve para detectar temas donde te citan poco, no para explicar por qué.",
    "concepts": [
     "cuota-citas"
    ],
@@ -113,32 +63,12 @@
    "label": "Concepto",
    "prompt": "¿Qué indica una petición verificada de ChatGPT-User a una página?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que la página se pidió a petición de un usuario; es indicio de uso, no prueba de cita mostrada.",
-     "correct": true,
-     "why": "S002; D para la equivalencia."
-    },
-    {
-     "id": "b",
-     "text": "Que la página se citó en primera posición.",
-     "correct": false,
-     "why": "Sin evidencia."
-    },
-    {
-     "id": "c",
-     "text": "Que se usó para entrenar.",
-     "correct": false,
-     "why": "Es GPTBot."
-    },
-    {
-     "id": "d",
-     "text": "Nada.",
-     "correct": false,
-     "why": "Es un indicio útil."
-    }
+    {"id": "a", "text": "Que alguien preguntó algo que llevó a pedirla.", "correct": true},
+    {"id": "b", "text": "Que la página se citó en primera posición.", "correct": false, "why": "No informa de la respuesta."},
+    {"id": "c", "text": "Que la página se usó para entrenar el modelo.", "correct": false, "why": "Ese rastreo es de GPTBot."},
+    {"id": "d", "text": "Nada: es una petición sin ningún interés.", "correct": false, "why": "Es un indicio útil de uso."}
    ],
-   "explanation": "S002.",
+   "explanation": "OpenAI documenta ChatGPT-User para acciones iniciadas por usuarios (S002). Es un indicio de uso; que la página acabara citada no se puede deducir.",
    "concepts": [
     "fetcher-usuario"
    ],
@@ -152,32 +82,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué hay que verificar las IP antes de contar peticiones de agentes?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque los user agents se pueden falsificar.",
-     "correct": true,
-     "why": "S091, S106."
-    },
-    {
-     "id": "b",
-     "text": "Porque GA4 lo exige.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Por el RGPD.",
-     "correct": false,
-     "why": "No es el motivo."
-    },
-    {
-     "id": "d",
-     "text": "No hace falta.",
-     "correct": false,
-     "why": "Sí hace falta."
-    }
+    {"id": "a", "text": "Porque cualquiera puede falsificar el user agent.", "correct": true},
+    {"id": "b", "text": "Porque Google Analytics 4 exige esa verificación.", "correct": false, "why": "No interviene en los registros."},
+    {"id": "c", "text": "Porque el RGPD obliga a comprobar cada bot.", "correct": false, "why": "No es el motivo."},
+    {"id": "d", "text": "No hace falta: el user agent es suficiente.", "correct": false, "why": "Se puede imitar con facilidad."}
    ],
-   "explanation": "5.10.",
+   "explanation": "Muchos scrapers se identifican como bots conocidos. Se contrasta con las listas de IP publicadas o con DNS inverso, según documente cada empresa.",
    "concepts": [
     "dns-inverso"
    ],
@@ -191,24 +101,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada fuente con lo que no mide.",
    "pairs": [
-    {
-     "left": "Search Console (IA generativa)",
-     "right": "Posición y texto de la respuesta"
-    },
-    {
-     "left": "Bing AI Performance",
-     "right": "Dominios competidores y tráfico"
-    },
-    {
-     "left": "Registros (fetchers)",
-     "right": "Si la página se citó o se mostró"
-    },
-    {
-     "left": "GA4",
-     "right": "Visibilidad sin clic"
-    }
+    {"left": "Search Console (IA generativa)", "right": "Posición y texto de la respuesta"},
+    {"left": "Bing AI Performance", "right": "Dominios competidores y tráfico"},
+    {"left": "Registros (fetchers)", "right": "Si la página se citó o se mostró"},
+    {"left": "GA4", "right": "Visibilidad sin clic"}
    ],
-   "explanation": "Tabla de la lección.",
+   "explanation": "Conocer el punto ciego de cada fuente evita conclusiones falsas. Por ejemplo, sin sesiones en GA4 puede haber igualmente mucha visibilidad sin clic.",
    "concepts": [
     "registro-acceso"
    ],
@@ -222,32 +120,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué patrón muestra /guia-seleccion-valvulas/?",
    "options": [
-    {
-     "id": "a",
-     "text": "2.600 impresiones con CTR del 0,7 %, sin peticiones de ChatGPT-User en la muestra y 9 sesiones.",
-     "correct": true,
-     "why": "Salida del código."
-    },
-    {
-     "id": "b",
-     "text": "Es la página con más sesiones.",
-     "correct": false,
-     "why": "Es /valvulas-atex/."
-    },
-    {
-     "id": "c",
-     "text": "No tiene impresiones.",
-     "correct": false,
-     "why": "Tiene 2.600."
-    },
-    {
-     "id": "d",
-     "text": "Su CTR es el más alto.",
-     "correct": false,
-     "why": "Es /contacto/."
-    }
+    {"id": "a", "text": "Muchas impresiones (2.600) y un CTR bajo, del 0,7 %.", "correct": true},
+    {"id": "b", "text": "La mayor cantidad de sesiones de toda la tabla.", "correct": false, "why": "Solo tiene 9."},
+    {"id": "c", "text": "Ninguna impresión en las funciones de IA de Google.", "correct": false, "why": "Tiene 2.600."},
+    {"id": "d", "text": "El CTR más alto de todas las páginas analizadas.", "correct": false, "why": "Es bajo."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Se muestra a menudo, pero casi nadie entra. Conviene revisar si ofrece algo más allá de la respuesta: calculadora, ficha descargable, contacto técnico.",
    "concepts": [
     "ctr"
    ],
@@ -262,32 +140,12 @@
    "label": "Caso práctico",
    "prompt": "Un cliente activa el control de exclusión de IA generativa en Search Console. ¿Qué esperas en el informe?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que sus impresiones en AI Overviews y AI Mode caigan a cero; se anota en el registro de cambios.",
-     "correct": true,
-     "why": "S030."
-    },
-    {
-     "id": "b",
-     "text": "Que baje su ranking orgánico.",
-     "correct": false,
-     "why": "S030: no afecta al ranking."
-    },
-    {
-     "id": "c",
-     "text": "Nada.",
-     "correct": false,
-     "why": "Sí cambia."
-    },
-    {
-     "id": "d",
-     "text": "Que mejore el CTR.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Que sus impresiones en esas funciones caigan a cero.", "correct": true},
+    {"id": "b", "text": "Que su posición orgánica baje en pocas semanas.", "correct": false, "why": "Google indica que no afecta al ranking (S030)."},
+    {"id": "c", "text": "Nada: el control solo afecta al entrenamiento.", "correct": false, "why": "Afecta a la aparición."},
+    {"id": "d", "text": "Que mejore el CTR en AI Overviews y AI Mode.", "correct": false, "why": "Deja de aparecer en ellas."}
    ],
-   "explanation": "S030.",
+   "explanation": "La exclusión retira el sitio de AI Overviews y AI Mode. Anótala en el registro de cambios para que nadie interprete la caída como un problema.",
    "concepts": [
     "ai-overviews"
    ],

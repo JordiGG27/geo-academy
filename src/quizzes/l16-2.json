@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "En la Responses API de OpenAI, ¿dónde aparecen las URL citadas?",
    "options": [
-    {
-     "id": "a",
-     "text": "En anotaciones url_citation del mensaje de salida.",
-     "correct": true,
-     "why": "S222."
-    },
-    {
-     "id": "b",
-     "text": "En el encabezado HTTP.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Solo en el texto.",
-     "correct": false,
-     "why": "Están estructuradas."
-    },
-    {
-     "id": "d",
-     "text": "No se devuelven.",
-     "correct": false,
-     "why": "Sí."
-    }
+    {"id": "a", "text": "En anotaciones url_citation del mensaje.", "correct": true},
+    {"id": "b", "text": "En las cabeceras HTTP de la respuesta.", "correct": false, "why": "Llevan metadatos técnicos."},
+    {"id": "c", "text": "Solo dentro del texto, como enlaces.", "correct": false, "why": "Hay campos estructurados."},
+    {"id": "d", "text": "No se devuelven en ningún campo.", "correct": false, "why": "Sí se devuelven."}
    ],
-   "explanation": "S222.",
+   "explanation": "Las anotaciones indican URL y posición en el texto (S222). Leerlas es más fiable que buscar enlaces con expresiones regulares.",
    "concepts": [
     "api"
    ],
@@ -47,32 +27,12 @@
    "label": "Concepto",
    "prompt": "¿Qué diferencia hay entre fuentes consultadas y citadas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Las consultadas son todas las que el modelo leyó; las citadas, las que respaldan la respuesta; suelen ser menos.",
-     "correct": true,
-     "why": "S222."
-    },
-    {
-     "id": "b",
-     "text": "Son lo mismo.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Las citadas son más.",
-     "correct": false,
-     "why": "Al revés."
-    },
-    {
-     "id": "d",
-     "text": "Las consultadas son anuncios.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Se consultan muchas y se citan solo las que respaldan.", "correct": true},
+    {"id": "b", "text": "Son lo mismo con dos nombres distintos en cada API.", "correct": false, "why": "Son listas diferentes."},
+    {"id": "c", "text": "Las citadas siempre son más que las consultadas.", "correct": false, "why": "Es al revés."},
+    {"id": "d", "text": "Las consultadas son anuncios y las citadas, orgánicas.", "correct": false, "why": "No tiene que ver con publicidad."}
    ],
-   "explanation": "S222.",
+   "explanation": "La diferencia sirve para diagnosticar. Ser consultado y no citado indica que la página llega al sistema, pero otra respalda mejor la respuesta.",
    "concepts": [
     "grounding"
    ],
@@ -86,32 +46,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué dominios se consultan pero no se citan?",
    "options": [
-    {
-     "id": "a",
-     "text": "ejemplo.example y foro.example.",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "valvulas-delta.example.",
-     "correct": false,
-     "why": "Se cita."
-    },
-    {
-     "id": "c",
-     "text": "revista-industria.example.",
-     "correct": false,
-     "why": "Se cita."
-    },
-    {
-     "id": "d",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Hay dos."
-    }
+    {"id": "a", "text": "ejemplo.example y foro.example.", "correct": true},
+    {"id": "b", "text": "valvulas-delta.example y ejemplo.example.", "correct": false, "why": "El primero sí se cita."},
+    {"id": "c", "text": "revista-industria.example y foro.example.", "correct": false, "why": "El primero sí se cita."},
+    {"id": "d", "text": "Ninguno: todos los consultados se citan.", "correct": false, "why": "Hay dos que no."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "El fragmento resta los dominios citados de los consultados. Los dos restantes son los que el sistema leyó sin usarlos como respaldo.",
    "concepts": [
     "grounding"
    ],
@@ -126,20 +66,10 @@
    "label": "Verdadero o falso",
    "prompt": "Al medir visibilidad conviene usar filtros de dominios permitidos.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: alteran lo que se quiere observar, qué fuentes elige el sistema por sí mismo."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: alteran lo que se quiere observar, qué fuentes elige el sistema por sí mismo."}
    ],
-   "explanation": "Lección 16.2.",
+   "explanation": "Si limitas los dominios, eliges tú las fuentes y dejas de observar la selección del sistema. Los filtros son útiles en productos propios, no para medir visibilidad.",
    "concepts": [
     "api"
    ],
@@ -153,32 +83,12 @@
    "label": "Caso práctico",
    "prompt": "La web del cliente aparece como consultada en el 60 % de las ejecuciones y citada en el 10 %. ¿Dónde está el problema?",
    "options": [
-    {
-     "id": "a",
-     "text": "En la selección: el contenido no resulta el más citable; las acciones van al contenido.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "En el rastreo.",
-     "correct": false,
-     "why": "Se recupera."
-    },
-    {
-     "id": "c",
-     "text": "En la API.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "En la batería.",
-     "correct": false,
-     "why": "No necesariamente."
-    }
+    {"id": "a", "text": "En la selección: hay que hacer el contenido más citable.", "correct": true},
+    {"id": "b", "text": "En el rastreo: los bots no pueden acceder a la web.", "correct": false, "why": "Se consulta en el 60 %, así que hay acceso."},
+    {"id": "c", "text": "En la API: devuelve mal las citas de ese dominio.", "correct": false, "why": "Nada en los datos lo indica."},
+    {"id": "d", "text": "En la batería: los prompts no tratan de su sector.", "correct": false, "why": "La web se consulta para ellos."}
    ],
-   "explanation": "Lección 16.2.",
+   "explanation": "Hay recuperación, pero no citación. Conviene comparar los pasajes con los de las fuentes citadas: respuesta directa, datos, actualización.",
    "concepts": [
     "citacion"
    ],
@@ -193,32 +103,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué compone el coste de una ejecución con búsqueda? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Tokens de entrada, incluidos los resultados de búsqueda.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Tokens de salida.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "c",
-     "text": "Un cargo por búsqueda o por llamada a la herramienta.",
-     "correct": true,
-     "why": "S069, S085, S222."
-    },
-    {
-     "id": "d",
-     "text": "Una cuota por cada visitante de la web.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Tokens de entrada, incluidos los resultados de búsqueda.", "correct": true, "why": "Lección."},
+    {"id": "b", "text": "Tokens de salida.", "correct": true, "why": "Lección."},
+    {"id": "c", "text": "Un cargo por búsqueda o por llamada a la herramienta.", "correct": true, "why": "S069, S085, S222."},
+    {"id": "d", "text": "Una cuota por cada visitante de la web.", "correct": false, "why": "No."}
    ],
-   "explanation": "Lección 16.2.",
+   "explanation": "Los resultados de búsqueda entran como tokens y suelen pesar más que el prompt. Se añade la salida y, en muchas API, un cargo por búsqueda.",
    "concepts": [
     "api"
    ],
@@ -232,20 +122,10 @@
    "label": "Verdadero o falso",
    "prompt": "Con temperatura 0 la respuesta con búsqueda es siempre idéntica.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: la búsqueda y el sistema siguen variando; se mide con repeticiones."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: la búsqueda y el sistema siguen variando; se mide con repeticiones."}
    ],
-   "explanation": "Lección 16.2.",
+   "explanation": "La temperatura solo afecta a cómo se elige cada token. Los resultados de búsqueda cambian y la infraestructura introduce variaciones, así que hay que repetir igualmente.",
    "concepts": [
     "temperatura"
    ],
@@ -259,32 +139,12 @@
    "label": "Concepto",
    "prompt": "Según la documentación consultada, ¿qué ocurrió con Sonar Chat Completions de Perplexity?",
    "options": [
-    {
-     "id": "a",
-     "text": "Su soporte terminó el 27 de septiembre de 2026 y las peticiones pasan a la Agent API.",
-     "correct": true,
-     "why": "S225."
-    },
-    {
-     "id": "b",
-     "text": "Se lanzó en 2026.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Es gratuita sin límites.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "No devuelve citas.",
-     "correct": false,
-     "why": "Devuelve citations y search_results."
-    }
+    {"id": "a", "text": "Terminó su soporte y pasa a la Agent API.", "correct": true},
+    {"id": "b", "text": "Se lanzó en 2026 como servicio nuevo.", "correct": false, "why": "Es el servicio que se retira."},
+    {"id": "c", "text": "Pasó a ser gratuita y sin límites de uso.", "correct": false, "why": "No figura en la documentación."},
+    {"id": "d", "text": "Dejó de devolver citas en las respuestas.", "correct": false, "why": "Devolvía citations y search_results."}
    ],
-   "explanation": "S225.",
+   "explanation": "La documentación consultada fija el fin de soporte el 27 de septiembre de 2026. Es un ejemplo de por qué la fecha de consulta y una capa de abstracción son necesarias.",
    "concepts": [
     "api"
    ],

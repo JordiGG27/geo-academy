@@ -15,7 +15,7 @@
     "Análisis por diferencia en diferencias",
     "Decisión documentada"
    ],
-   "explanation": "Lección 17.6.",
+   "explanation": "El preregistro va antes del periodo base para que nadie adapte la hipótesis a los datos. La decisión se documenta aunque el resultado sea nulo.",
    "concepts": [
     "preregistro"
    ],
@@ -29,32 +29,12 @@
    "label": "Interpretación de datos",
    "prompt": "Tratamiento +16 puntos, control +6 puntos. ¿Efecto estimado?",
    "options": [
-    {
-     "id": "a",
-     "text": "+10 puntos.",
-     "correct": true,
-     "why": "(T₁ − T₀) − (C₁ − C₀)."
-    },
-    {
-     "id": "b",
-     "text": "+16 puntos.",
-     "correct": false,
-     "why": "Ignora el control."
-    },
-    {
-     "id": "c",
-     "text": "+22 puntos.",
-     "correct": false,
-     "why": "Suma."
-    },
-    {
-     "id": "d",
-     "text": "+6 puntos.",
-     "correct": false,
-     "why": "Es el control."
-    }
+    {"id": "a", "text": "+10 puntos.", "correct": true},
+    {"id": "b", "text": "+16 puntos.", "correct": false, "why": "Es la variación del tratamiento sin descontar."},
+    {"id": "c", "text": "+22 puntos.", "correct": false, "why": "Suma las dos variaciones."},
+    {"id": "d", "text": "+6 puntos.", "correct": false, "why": "Es la variación del control."}
    ],
-   "explanation": "Lección 17.6.",
+   "explanation": "El control subió 6 puntos sin recibir el cambio: esa parte se debe a otros factores. Lo atribuible es 16 − 6 = 10 puntos.",
    "concepts": [
     "diferencia-en-diferencias"
    ],
@@ -69,32 +49,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, el intervalo del efecto es de −4,0 a +24,0 puntos. ¿Qué se decide?",
    "options": [
-    {
-     "id": "a",
-     "text": "No concluyente: completar la muestra prevista antes de decidir.",
-     "correct": true,
-     "why": "El intervalo incluye el 0."
-    },
-    {
-     "id": "b",
-     "text": "Extender el cambio.",
-     "correct": false,
-     "why": "El intervalo incluye el 0."
-    },
-    {
-     "id": "c",
-     "text": "Descartar el cambio porque no funciona.",
-     "correct": false,
-     "why": "No concluyente no es no funciona."
-    },
-    {
-     "id": "d",
-     "text": "Cambiar la regla de decisión.",
-     "correct": false,
-     "why": "Invalida el preregistro."
-    }
+    {"id": "a", "text": "No es concluyente: hay que completar la muestra.", "correct": true},
+    {"id": "b", "text": "Extender el cambio, porque el centro es positivo.", "correct": false, "why": "El intervalo incluye el 0."},
+    {"id": "c", "text": "Descartarlo, porque queda claro que no funciona.", "correct": false, "why": "No concluyente no es ineficaz."},
+    {"id": "d", "text": "Cambiar la regla de decisión para poder extenderlo.", "correct": false, "why": "Anula el preregistro."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "El rango va de un ligero perjuicio a una mejora grande. Con esa incertidumbre, lo previsto era seguir midiendo hasta alcanzar la muestra calculada.",
    "concepts": [
     "diferencia-en-diferencias"
    ],
@@ -109,32 +69,12 @@
    "label": "Concepto",
    "prompt": "¿Qué supuesto clave tiene la diferencia en diferencias?",
    "options": [
-    {
-     "id": "a",
-     "text": "Tendencias paralelas: sin el cambio, ambos grupos habrían evolucionado igual.",
-     "correct": true,
-     "why": "Lección 17.6."
-    },
-    {
-     "id": "b",
-     "text": "Que el control no se mide.",
-     "correct": false,
-     "why": "Se mide."
-    },
-    {
-     "id": "c",
-     "text": "Que no hay variabilidad.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Que el efecto es grande.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Sin el cambio, ambos grupos habrían variado igual.", "correct": true},
+    {"id": "b", "text": "El grupo de control no necesita medirse.", "correct": false, "why": "Es imprescindible medirlo."},
+    {"id": "c", "text": "Las tasas no tienen variabilidad entre periodos.", "correct": false, "why": "La tienen, y por eso hay intervalo."},
+    {"id": "d", "text": "El efecto esperado tiene que ser grande.", "correct": false, "why": "El tamaño afecta a la muestra."}
    ],
-   "explanation": "Lección 17.6.",
+   "explanation": "Se llama supuesto de tendencias paralelas. No se puede demostrar, pero es más creíble si los grupos se sortearon y evolucionaron parecido en el periodo base.",
    "concepts": [
     "diferencia-en-diferencias"
    ],
@@ -148,20 +88,10 @@
    "label": "Verdadero o falso",
    "prompt": "Detener la medición en cuanto el resultado parece bueno es una buena práctica para ahorrar tiempo.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: mirar repetidamente y parar al primer resultado favorable aumenta los falsos positivos."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: mirar repetidamente y parar al primer resultado favorable aumenta los falsos positivos."}
    ],
-   "explanation": "Lección 17.6.",
+   "explanation": "Cada vistazo es una nueva oportunidad de encontrar un resultado casual. Si necesitas parar antes, hay que planificarlo con métodos secuenciales y umbrales ajustados.",
    "concepts": [
     "preregistro"
    ],
@@ -175,32 +105,12 @@
    "label": "Interpretación de datos",
    "prompt": "Con 3 comparaciones y α = 5 %, ¿qué nivel usa el diseñador para cada una?",
    "options": [
-    {
-     "id": "a",
-     "text": "Un 1,67 % (Bonferroni).",
-     "correct": true,
-     "why": "0,05 / 3."
-    },
-    {
-     "id": "b",
-     "text": "Un 5 %.",
-     "correct": false,
-     "why": "Sin corregir."
-    },
-    {
-     "id": "c",
-     "text": "Un 15 %.",
-     "correct": false,
-     "why": "Multiplica."
-    },
-    {
-     "id": "d",
-     "text": "Un 2,5 %.",
-     "correct": false,
-     "why": "Es la mitad de cola."
-    }
+    {"id": "a", "text": "Un 1,67 %.", "correct": true},
+    {"id": "b", "text": "Un 5 %.", "correct": false, "why": "No corrige por comparaciones."},
+    {"id": "c", "text": "Un 15 %.", "correct": false, "why": "Multiplica en lugar de dividir."},
+    {"id": "d", "text": "Un 2,5 %.", "correct": false, "why": "Es la mitad de cola de una sola prueba."}
    ],
-   "explanation": "Lección 17.6.",
+   "explanation": "5 % / 3 = 1,67 %. Repartir el nivel mantiene en torno al 5 % la probabilidad de alguna falsa alarma en el conjunto.",
    "concepts": [
     "comparaciones-multiples"
    ],
@@ -215,32 +125,12 @@
    "label": "Caso práctico",
    "prompt": "Tratamiento 24/120 → 48/120; control 26/120 → 30/120. ¿Qué concluyes?",
    "options": [
-    {
-     "id": "a",
-     "text": "Efecto ≈ +16,7 puntos con IC ≈ +1,1 a +32,2: compatible con una mejora, con mucha incertidumbre sobre su tamaño.",
-     "correct": true,
-     "why": "Ejercicio de la lección."
-    },
-    {
-     "id": "b",
-     "text": "No concluyente.",
-     "correct": false,
-     "why": "El intervalo excluye el 0."
-    },
-    {
-     "id": "c",
-     "text": "Efecto exacto de +20 puntos.",
-     "correct": false,
-     "why": "Ignora el control."
-    },
-    {
-     "id": "d",
-     "text": "Efecto negativo.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Efecto de +16,7 puntos (IC +1,1 a +32,2).", "correct": true},
+    {"id": "b", "text": "No concluyente, porque el control también sube.", "correct": false, "why": "El intervalo excluye el 0."},
+    {"id": "c", "text": "Efecto exacto de +20 puntos, sin incertidumbre.", "correct": false, "why": "No descuenta el control."},
+    {"id": "d", "text": "Efecto negativo, porque el control mejora más.", "correct": false, "why": "Mejora menos."}
    ],
-   "explanation": "Lección 17.6.",
+   "explanation": "Tratamiento +20,0 y control +3,3 dan +16,7. Al excluir el 0 es compatible con una mejora, pero la amplitud del intervalo impide afirmar su tamaño.",
    "concepts": [
     "diferencia-en-diferencias"
    ],
@@ -255,32 +145,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué incluye la ficha que genera el diseñador? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Hipótesis y cambio.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "b",
-     "text": "Muestra por grupo y semanas.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Plan de análisis y regla de decisión.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "d",
-     "text": "Los resultados del experimento.",
-     "correct": false,
-     "why": "La ficha se escribe antes de medir."
-    }
+    {"id": "a", "text": "Hipótesis y cambio.", "correct": true, "why": "Sí."},
+    {"id": "b", "text": "Muestra por grupo y semanas.", "correct": true, "why": "Sí."},
+    {"id": "c", "text": "Plan de análisis y regla de decisión.", "correct": true, "why": "Sí."},
+    {"id": "d", "text": "Los resultados del experimento.", "correct": false, "why": "La ficha se escribe antes de medir."}
    ],
-   "explanation": "Simulador.",
+   "explanation": "La ficha fija por adelantado qué se hará y cómo se decidirá. Incluir resultados sería imposible: se descarga antes de medir.",
    "concepts": [
     "preregistro"
    ],

@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué confirma Google sobre los enlaces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Tiene sistemas que analizan cómo se enlazan las páginas y PageRank sigue en sus sistemas principales.",
-     "correct": true,
-     "why": "S173."
-    },
-    {
-     "id": "b",
-     "text": "Ya no usa enlaces.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Solo cuenta enlaces de medios.",
-     "correct": false,
-     "why": "No lo dice."
-    },
-    {
-     "id": "d",
-     "text": "Publica el peso de cada enlace.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Analiza enlaces y mantiene PageRank en sus sistemas.", "correct": true},
+    {"id": "b", "text": "Ha dejado de usar los enlaces como señal.", "correct": false, "why": "Los sigue analizando."},
+    {"id": "c", "text": "Solo tiene en cuenta los enlaces de medios.", "correct": false, "why": "No lo dice."},
+    {"id": "d", "text": "Publica cuánto vale cada enlace recibido.", "correct": false, "why": "No publica pesos."}
    ],
-   "explanation": "S173.",
+   "explanation": "Está documentado que se usan, no cuánto pesan. Cualquier cifra de «peso del enlace» procede de terceros.",
    "concepts": [
     "pagerank"
    ],
@@ -47,32 +27,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Cuáles son spam de enlaces según las políticas de Google? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Comprar enlaces que transmiten señales de ranking.",
-     "correct": true,
-     "why": "S162."
-    },
-    {
-     "id": "b",
-     "text": "Artículos de invitado con anclas optimizadas que transmiten señales.",
-     "correct": true,
-     "why": "S162."
-    },
-    {
-     "id": "c",
-     "text": "Directorios de baja calidad.",
-     "correct": true,
-     "why": "S162."
-    },
-    {
-     "id": "d",
-     "text": "Un enlace pagado marcado con rel=\"sponsored\".",
-     "correct": false,
-     "why": "No infringe la política (S162, S176)."
-    }
+    {"id": "a", "text": "Comprar enlaces que transmiten señales de ranking.", "correct": true, "why": "S162."},
+    {"id": "b", "text": "Artículos de invitado con anclas optimizadas que transmiten señales.", "correct": true, "why": "S162."},
+    {"id": "c", "text": "Directorios de baja calidad.", "correct": true, "why": "S162."},
+    {"id": "d", "text": "Un enlace pagado marcado con rel=\"sponsored\".", "correct": false, "why": "No infringe la política (S162, S176)."}
    ],
-   "explanation": "S162.",
+   "explanation": "La política persigue los enlaces hechos para manipular posiciones. Un enlace pagado bien marcado es publicidad legítima (S162, S176).",
    "concepts": [
     "spam-enlaces"
    ],
@@ -86,20 +46,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada atributo con su uso.",
    "pairs": [
-    {
-     "left": "rel=\"sponsored\"",
-     "right": "Enlaces pagados o de anuncios"
-    },
-    {
-     "left": "rel=\"ugc\"",
-     "right": "Contenido generado por usuarios"
-    },
-    {
-     "left": "rel=\"nofollow\"",
-     "right": "Otros casos sin asociar el sitio al destino"
-    }
+    {"left": "rel=\"sponsored\"", "right": "Enlaces pagados o de anuncios"},
+    {"left": "rel=\"ugc\"", "right": "Contenido generado por usuarios"},
+    {"left": "rel=\"nofollow\"", "right": "Otros casos sin asociar el sitio al destino"}
    ],
-   "explanation": "S176.",
+   "explanation": "Los tres informan al buscador de la naturaleza del enlace. En un patrocinio, sponsored es lo indicado y nofollow también se acepta.",
    "concepts": [
     "spam-enlaces"
    ],
@@ -113,20 +64,10 @@
    "label": "Verdadero o falso",
    "prompt": "Google ha documentado que una mención sin enlace transmite autoridad igual que un enlace.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: no hay documentación oficial; afirmarlo es especulación (D)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: no hay documentación oficial; afirmarlo es especulación (D)."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Google no lo ha documentado, por lo que afirmarlo es especulación. Una mención puede ser valiosa por otros motivos, sin necesidad de inventar ese mecanismo.",
    "concepts": [
     "mencion-marca"
    ],
@@ -140,32 +81,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué puede importar una mención sin enlace en un motor generativo?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque si el motor recupera la página que menciona la marca, la marca puede aparecer en la respuesta aunque no haya enlace.",
-     "correct": true,
-     "why": "Recuperación."
-    },
-    {
-     "id": "b",
-     "text": "Porque los motores siguen los enlaces implícitos.",
-     "correct": false,
-     "why": "No existe."
-    },
-    {
-     "id": "c",
-     "text": "Porque transmite PageRank.",
-     "correct": false,
-     "why": "No documentado."
-    },
-    {
-     "id": "d",
-     "text": "No puede importar.",
-     "correct": false,
-     "why": "Sí puede."
-    }
+    {"id": "a", "text": "El motor puede leer esa página y nombrar la marca.", "correct": true},
+    {"id": "b", "text": "Los motores siguen enlaces implícitos entre marcas.", "correct": false, "why": "No está documentado."},
+    {"id": "c", "text": "La mención transmite PageRank al dominio propio.", "correct": false, "why": "No está documentado."},
+    {"id": "d", "text": "En ningún caso puede tener importancia.", "correct": false, "why": "Puede influir en la respuesta."}
    ],
-   "explanation": "Lección.",
+   "explanation": "La respuesta se construye con texto recuperado. Si ese texto recomienda la marca, da igual que el nombre lleve enlace o no.",
    "concepts": [
     "mencion-marca"
    ],
@@ -179,32 +100,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿cuántas de las seis apariciones no tienen enlace?",
    "options": [
-    {
-     "id": "a",
-     "text": "Tres.",
-     "correct": true,
-     "why": "Feria, foro y noticia."
-    },
-    {
-     "id": "b",
-     "text": "Una.",
-     "correct": false,
-     "why": "Lee la salida."
-    },
-    {
-     "id": "c",
-     "text": "Dos.",
-     "correct": false,
-     "why": "Lee la salida."
-    },
-    {
-     "id": "d",
-     "text": "Seis.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Tres.", "correct": true},
+    {"id": "b", "text": "Una.", "correct": false, "why": "Hay más."},
+    {"id": "c", "text": "Dos.", "correct": false, "why": "Falta una."},
+    {"id": "d", "text": "Seis.", "correct": false, "why": "Tres sí tienen enlace."}
    ],
-   "explanation": "Fragmento de código.",
+   "explanation": "Feria, foro y noticia mencionan la marca sin enlazarla. Se revisa en cuáles sería natural pedir el enlace y en cuáles es mejor no intervenir.",
    "concepts": [
     "mencion-marca"
    ],
@@ -219,32 +120,12 @@
    "label": "Detección de errores",
    "prompt": "El enlace patrocinado del fragmento usa rel=\"sponsored\" con el ancla «válvulas industriales». ¿Qué valoración es correcta?",
    "options": [
-    {
-     "id": "a",
-     "text": "Cumple la política al estar marcado, aunque conviene que el ancla sea el nombre de la marca.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Es spam.",
-     "correct": false,
-     "why": "Está marcado (S176)."
-    },
-    {
-     "id": "c",
-     "text": "Transmite PageRank completo.",
-     "correct": false,
-     "why": "Generalmente no se sigue."
-    },
-    {
-     "id": "d",
-     "text": "Debe eliminarse.",
-     "correct": false,
-     "why": "No es necesario."
-    }
+    {"id": "a", "text": "Cumple la política, aunque convendría otra ancla.", "correct": true},
+    {"id": "b", "text": "Es spam de enlaces y puede acarrear una sanción.", "correct": false, "why": "Está bien marcado."},
+    {"id": "c", "text": "Transmite todo el PageRank del blog al destino.", "correct": false, "why": "Al marcarlo, por lo general no."},
+    {"id": "d", "text": "Debe eliminarse porque es un enlace pagado.", "correct": false, "why": "Pagar está permitido si se marca."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "El atributo sponsored lo identifica correctamente. Usar el nombre de la marca como ancla resulta más natural que una palabra clave comercial.",
    "concepts": [
     "spam-enlaces"
    ],
@@ -259,32 +140,12 @@
    "label": "Caso práctico",
    "prompt": "Un blog de salud publicó un artículo pagado por una clínica con enlace sin marcar y ancla «fisioterapia barata Bilbao». ¿Qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Pedir que se añada rel=\"sponsored\" y la etiqueta de patrocinio.",
-     "correct": true,
-     "why": "S162, S176."
-    },
-    {
-     "id": "b",
-     "text": "Dejarlo: funciona.",
-     "correct": false,
-     "why": "Infringe la política."
-    },
-    {
-     "id": "c",
-     "text": "Pedir más artículos iguales.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Cambiar el ancla a otra keyword.",
-     "correct": false,
-     "why": "Sigue sin marcar."
-    }
+    {"id": "a", "text": "Pedir que marque el enlace y el patrocinio.", "correct": true},
+    {"id": "b", "text": "Dejarlo así mientras dé buen resultado.", "correct": false, "why": "Mantiene la infracción."},
+    {"id": "c", "text": "Encargar más artículos con el mismo formato.", "correct": false, "why": "La multiplica."},
+    {"id": "d", "text": "Cambiar el ancla por otra palabra clave.", "correct": false, "why": "No resuelve el pago oculto."}
    ],
-   "explanation": "Ejercicio.",
+   "explanation": "Se añade rel=\"sponsored\" para los buscadores y una etiqueta visible para los lectores. Son dos obligaciones diferentes.",
    "concepts": [
     "spam-enlaces"
    ],
@@ -305,7 +166,7 @@
     "Revisar riesgos (anclas, pagos sin marcar)",
     "Decidir acciones (pedir enlace, marcar, mantener)"
    ],
-   "explanation": "Lección.",
+   "explanation": "Primero se reúnen y limpian los datos, después se entienden y al final se actúa. Pedir enlaces antes de revisar riesgos puede agravar un problema existente.",
    "concepts": [
     "mencion-marca"
    ],

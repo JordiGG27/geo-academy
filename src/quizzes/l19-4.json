@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué reglas básicas debe cumplir una matriz RACI?",
    "options": [
-    {
-     "id": "a",
-     "text": "Exactamente un A y al menos un R por tarea.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Todos A.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Ningún C.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Un R por persona.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Exactamente un A y al menos un R por tarea.", "correct": true},
+    {"id": "b", "text": "Una persona distinta con A y otra con R en cada tarea.", "correct": false, "why": "Una misma persona puede tener ambas."},
+    {"id": "c", "text": "Ninguna C, para no retrasar las decisiones.", "correct": false, "why": "Consultar es útil en muchas tareas."},
+    {"id": "d", "text": "Un solo R por persona en toda la matriz.", "correct": false, "why": "Una persona puede ejecutar varias tareas."}
    ],
-   "explanation": "Lección 19.4.",
+   "explanation": "Una sola A deja claro quién responde del resultado y al menos una R asegura que alguien lo ejecuta. Lo demás se adapta al equipo.",
    "concepts": [
     "hallazgo-auditoria"
    ],
@@ -47,32 +27,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿qué problema tiene «Reescritura de guías»?",
    "options": [
-    {
-     "id": "a",
-     "text": "Dos responsables finales (A).",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "Nadie la ejecuta.",
-     "correct": false,
-     "why": "Es robots.txt."
-    },
-    {
-     "id": "c",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "d",
-     "text": "Falta el cliente.",
-     "correct": false,
-     "why": "Está, como A."
-    }
+    {"id": "a", "text": "Dos responsables finales (A).", "correct": true},
+    {"id": "b", "text": "Nadie tiene asignada la ejecución (R).", "correct": false, "why": "Sí hay quien la ejecuta."},
+    {"id": "c", "text": "Ninguno: la fila cumple las dos reglas.", "correct": false, "why": "Incumple la regla de una sola A."},
+    {"id": "d", "text": "Falta el cliente como consultado (C).", "correct": false, "why": "No es lo que detecta la comprobación."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Con dos responsables finales, cada uno puede suponer que decide el otro. Se corrige eligiendo a uno y pasando al segundo a consultado.",
    "concepts": [
     "hallazgo-auditoria"
    ],
@@ -87,20 +47,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada proceso con su frecuencia.",
    "pairs": [
-    {
-     "left": "Medición ligera",
-     "right": "Mensual"
-    },
-    {
-     "left": "Medición completa",
-     "right": "Trimestral"
-    },
-    {
-     "left": "Revisión del roadmap",
-     "right": "Trimestral con la medición"
-    }
+    {"left": "Medición ligera", "right": "Mensual"},
+    {"left": "Medición completa", "right": "Trimestral"},
+    {"left": "Revisión del roadmap", "right": "Trimestral con la medición"}
    ],
-   "explanation": "Lección 19.4.",
+   "explanation": "La frecuencia sigue al coste y a la velocidad de cambio: vigilancia ligera cada mes y medición completa cada trimestre, momento en que hay datos para revisar el roadmap.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -114,20 +65,10 @@
    "label": "Verdadero o falso",
    "prompt": "Si la agencia trata registros de servidor con IP del cliente, actúa como encargada del tratamiento y necesita contrato.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto (S230)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "Sí (S230)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto (S230)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Sí (S230)."}
    ],
-   "explanation": "S230.",
+   "explanation": "Una dirección IP puede ser un dato personal según el RGPD (S230). Al tratarla por cuenta del cliente, la agencia es encargada y necesita un contrato que fije finalidad, medidas y borrado.",
    "concepts": [
     "encargado-tratamiento"
    ],
@@ -141,32 +82,12 @@
    "label": "Concepto",
    "prompt": "¿Qué accesos se piden al cliente?",
    "options": [
-    {
-     "id": "a",
-     "text": "Nominales y de solo lectura salvo que la tarea requiera escritura.",
-     "correct": true,
-     "why": "Privilegio mínimo."
-    },
-    {
-     "id": "b",
-     "text": "Administrador en todo.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "La contraseña compartida.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Hacen falta."
-    }
+    {"id": "a", "text": "Nominales y de solo lectura, salvo necesidad.", "correct": true},
+    {"id": "b", "text": "De administrador en todas las herramientas.", "correct": false, "why": "Aumenta el daño posible de un error."},
+    {"id": "c", "text": "La contraseña compartida del equipo de marketing.", "correct": false, "why": "Impide saber quién hizo qué."},
+    {"id": "d", "text": "Ninguno: la auditoría usa solo datos públicos.", "correct": false, "why": "Limitaría mucho el análisis."}
    ],
-   "explanation": "Lección 19.4.",
+   "explanation": "El mínimo privilegio reduce riesgos y las cuentas nominales permiten trazar y retirar el acceso al terminar. La escritura se pide solo para la tarea que la necesite.",
    "concepts": [
     "privilegio-minimo"
    ],
@@ -180,32 +101,12 @@
    "label": "Concepto",
    "prompt": "¿Para qué sirve el diario de cambios del cliente?",
    "options": [
-    {
-     "id": "a",
-     "text": "Para relacionar la medición con lo que se cambió y cuándo.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Para facturar.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Para el SEO local.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "No sirve.",
-     "correct": false,
-     "why": "Sí."
-    }
+    {"id": "a", "text": "Para relacionar la medición con lo que cambió.", "correct": true},
+    {"id": "b", "text": "Para justificar las horas facturadas.", "correct": false, "why": "Para eso está el registro de horas."},
+    {"id": "c", "text": "Para actualizar las fichas del SEO local.", "correct": false, "why": "No es su función."},
+    {"id": "d", "text": "Para nada, si ya existe control de versiones.", "correct": false, "why": "No recoge campañas ni cambios de negocio."}
    ],
-   "explanation": "Lección 19.4.",
+   "explanation": "Cuando una tasa sube o baja, el diario permite ver qué ocurrió antes: un rediseño, una campaña o un cambio de precios. Sin él se atribuye al GEO cualquier movimiento.",
    "concepts": [
     "kpi"
    ],
@@ -219,32 +120,12 @@
    "label": "Detecta el error",
    "prompt": "Dos mediciones trimestrales usaron baterías distintas sin registrar la versión. ¿Problema?",
    "options": [
-    {
-     "id": "a",
-     "text": "No se puede saber si el cambio viene de la web o del método.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Que tardaron más.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Que faltan plataformas.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "No se sabe si cambió la web o el método.", "correct": true},
+    {"id": "b", "text": "Ninguno, si ambas tienen los mismos prompts en número.", "correct": false, "why": "Importa cuáles son, no solo cuántos."},
+    {"id": "c", "text": "Que la segunda medición tardó más tiempo.", "correct": false, "why": "No afecta a la comparación."},
+    {"id": "d", "text": "Que faltan plataformas en una de ellas.", "correct": false, "why": "El caso no dice eso."}
    ],
-   "explanation": "Lección 19.4.",
+   "explanation": "Si cambian a la vez los prompts y la web, la diferencia no se puede atribuir. Versionar la batería permite comparar solo el subconjunto común.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -259,32 +140,12 @@
    "label": "Caso práctico",
    "prompt": "En una agencia pequeña, una persona cubre varios roles. ¿Qué es imprescindible?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que cada responsabilidad tenga dueño.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Contratar más personas.",
-     "correct": false,
-     "why": "No necesariamente."
-    },
-    {
-     "id": "c",
-     "text": "Eliminar la RACI.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Nada.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Que cada responsabilidad tenga un dueño.", "correct": true},
+    {"id": "b", "text": "Contratar a una persona para cada rol.", "correct": false, "why": "No es necesario ni viable."},
+    {"id": "c", "text": "Prescindir de la matriz RACI.", "correct": false, "why": "En equipos pequeños también hay olvidos."},
+    {"id": "d", "text": "Repartir cada tarea entre todos.", "correct": false, "why": "Diluye la responsabilidad."}
    ],
-   "explanation": "Lección 19.4.",
+   "explanation": "Los roles describen funciones, no puestos. Una persona puede asumir varios, siempre que ninguna tarea quede sin nadie que responda de ella.",
    "concepts": [
     "hallazgo-auditoria"
    ],

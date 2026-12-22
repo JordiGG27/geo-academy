@@ -8,32 +8,12 @@
    "label": "Respuesta múltiple",
    "prompt": "Según OpenAI, ¿qué puede influir en las respuestas de ChatGPT? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Ubicación aproximada derivada de la IP.",
-     "correct": true,
-     "why": "S066."
-    },
-    {
-     "id": "b",
-     "text": "La VPN.",
-     "correct": true,
-     "why": "S066."
-    },
-    {
-     "id": "c",
-     "text": "La memoria guardada.",
-     "correct": true,
-     "why": "S066."
-    },
-    {
-     "id": "d",
-     "text": "El color del tema de la interfaz.",
-     "correct": false,
-     "why": "No documentado."
-    }
+    {"id": "a", "text": "Ubicación aproximada derivada de la IP.", "correct": true, "why": "S066."},
+    {"id": "b", "text": "La VPN.", "correct": true, "why": "S066."},
+    {"id": "c", "text": "La memoria guardada.", "correct": true, "why": "S066."},
+    {"id": "d", "text": "El color del tema de la interfaz.", "correct": false, "why": "No documentado."}
    ],
-   "explanation": "S066 (A).",
+   "explanation": "La IP y la VPN cambian la ubicación aproximada, y la memoria añade información del usuario. Por eso el protocolo fija perfil, ubicación y estado de la memoria.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -47,32 +27,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué el modo incógnito no garantiza respuestas sin personalización?",
    "options": [
-    {
-     "id": "a",
-     "text": "No cambia la IP (ubicación aproximada) ni controla lo que hace la plataforma con usuarios sin sesión.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Porque no funciona en móviles.",
-     "correct": false,
-     "why": "No es el motivo."
-    },
-    {
-     "id": "c",
-     "text": "Porque guarda cookies.",
-     "correct": false,
-     "why": "Precisamente no las guarda."
-    },
-    {
-     "id": "d",
-     "text": "Sí la garantiza.",
-     "correct": false,
-     "why": "Sin evidencia (D)."
-    }
+    {"id": "a", "text": "No cambia la IP ni lo que la plataforma hace sin sesión.", "correct": true},
+    {"id": "b", "text": "No funciona en los navegadores de los móviles.", "correct": false, "why": "Sí funciona."},
+    {"id": "c", "text": "Guarda las cookies y el historial entre ventanas.", "correct": false, "why": "Los elimina al cerrar."},
+    {"id": "d", "text": "Sí la garantiza: es para lo que se diseñó.", "correct": false, "why": "Solo limpia datos locales."}
    ],
-   "explanation": "S066.",
+   "explanation": "El modo incógnito elimina rastros en tu equipo. La ubicación aproximada sigue llegando por la IP y la plataforma puede ajustar respuestas durante la conversación.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -86,32 +46,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, la tasa global sube del 41 % al 69 % pero baja en cada contexto. ¿Qué fenómeno es?",
    "options": [
-    {
-     "id": "a",
-     "text": "Paradoja de Simpson por cambio en la mezcla de contextos.",
-     "correct": true,
-     "why": "Más ejecuciones con la cuenta con historial."
-    },
-    {
-     "id": "b",
-     "text": "Mejora real.",
-     "correct": false,
-     "why": "Dentro de cada contexto baja."
-    },
-    {
-     "id": "c",
-     "text": "Error de redondeo.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Sesgo del codificador.",
-     "correct": false,
-     "why": "No interviene."
-    }
+    {"id": "a", "text": "Paradoja de Simpson: cambió la mezcla de contextos.", "correct": true},
+    {"id": "b", "text": "Mejora real de la visibilidad en todos los casos.", "correct": false, "why": "Baja dentro de cada contexto."},
+    {"id": "c", "text": "Error de redondeo al calcular los porcentajes.", "correct": false, "why": "Una subida de 28 puntos no es redondeo."},
+    {"id": "d", "text": "Sesgo de la persona que codifica las respuestas.", "correct": false, "why": "No explica signos opuestos."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Se hicieron más ejecuciones con la cuenta con historial, donde la tasa es más alta. Eso eleva la media aunque cada contexto empeore. Se evita con pesos fijos.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -126,24 +66,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada sesgo con su ejemplo.",
    "pairs": [
-    {
-     "left": "Selección de prompts",
-     "right": "Batería ampliada con prompts que contienen la marca"
-    },
-    {
-     "left": "Codificador",
-     "right": "Ver recomendaciones donde solo hay menciones"
-    },
-    {
-     "left": "Efecto observador",
-     "right": "Personalización por ejecutar muchas veces con la misma cuenta"
-    },
-    {
-     "left": "Fuente de prompts",
-     "right": "Prompts del proveedor mayoritariamente en inglés"
-    }
+    {"left": "Selección de prompts", "right": "Batería ampliada con prompts que contienen la marca"},
+    {"left": "Codificador", "right": "Ver recomendaciones donde solo hay menciones"},
+    {"left": "Efecto observador", "right": "Personalización por ejecutar muchas veces con la misma cuenta"},
+    {"left": "Fuente de prompts", "right": "Prompts del proveedor mayoritariamente en inglés"}
    ],
-   "explanation": "Lección.",
+   "explanation": "Identificar el sesgo dice cómo corregirlo: batería fija, reglas de codificación, cuentas limpias o prompts propios en el idioma del cliente.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -157,32 +85,12 @@
    "label": "Caso práctico",
    "prompt": "La batería se amplía en noviembre con 20 prompts de marca y la tasa sube del 30 % al 48 %. ¿Cómo se compara correctamente?",
    "options": [
-    {
-     "id": "a",
-     "text": "Solo sobre los prompts comunes a ambos meses.",
-     "correct": true,
-     "why": "Así se elimina el sesgo de selección."
-    },
-    {
-     "id": "b",
-     "text": "Con la tasa global.",
-     "correct": false,
-     "why": "Incluye el sesgo."
-    },
-    {
-     "id": "c",
-     "text": "No se puede comparar nunca.",
-     "correct": false,
-     "why": "Sí, sobre los comunes."
-    },
-    {
-     "id": "d",
-     "text": "Eliminando octubre.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Solo con los prompts comunes a los dos meses.", "correct": true},
+    {"id": "b", "text": "Con la tasa global de cada uno de los meses.", "correct": false, "why": "Incluye los prompts añadidos."},
+    {"id": "c", "text": "De ninguna manera: la serie se ha roto.", "correct": false, "why": "Los comunes sí son comparables."},
+    {"id": "d", "text": "Eliminando octubre y empezando de nuevo.", "correct": false, "why": "Descarta datos útiles."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Un prompt que contiene la marca casi asegura su mención, así que ampliar con ellos sube la tasa. Los prompts nuevos se informan aparte desde noviembre.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -197,20 +105,10 @@
    "label": "Verdadero o falso",
    "prompt": "Las herramientas de seguimiento reflejan la personalización de cada usuario.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: Ahrefs declara que no la refleja (S211)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: Ahrefs declara que no la refleja (S211)."}
    ],
-   "explanation": "S211 (A).",
+   "explanation": "Ahrefs indica que sus datos no reflejan la personalización (S211). Las herramientas ejecutan en condiciones propias, que pueden no coincidir con las de tus clientes.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -229,7 +127,7 @@
     "Concentrar las ejecuciones en una ventana corta",
     "Registrar fecha, modo, contexto y respuesta completa"
    ],
-   "explanation": "Lección.",
+   "explanation": "Primero el entorno limpio, después ejecuciones idénticas y próximas en el tiempo, y al final el registro. Dispersarlas semanas mezclaría cambios de modelo.",
    "concepts": [
     "bateria-prompts"
    ],
@@ -243,32 +141,12 @@
    "label": "Concepto",
    "prompt": "Un negocio con cinco ciudades: ¿cómo calculas la tasa global?",
    "options": [
-    {
-     "id": "a",
-     "text": "Cada ciudad como estrato, con pesos fijos acordados entre meses.",
-     "correct": true,
-     "why": "Evita que cambie la media por el reparto de ejecuciones."
-    },
-    {
-     "id": "b",
-     "text": "Sumando todas las respuestas sin más.",
-     "correct": false,
-     "why": "Sensible a la mezcla."
-    },
-    {
-     "id": "c",
-     "text": "Solo la ciudad más grande.",
-     "correct": false,
-     "why": "Ignora el resto."
-    },
-    {
-     "id": "d",
-     "text": "Media de la ciudad mejor y la peor.",
-     "correct": false,
-     "why": "Arbitrario."
-    }
+    {"id": "a", "text": "Con cada ciudad como estrato y pesos fijos.", "correct": true},
+    {"id": "b", "text": "Sumando todas las respuestas sin ponderar.", "correct": false, "why": "Depende del reparto de ejecuciones."},
+    {"id": "c", "text": "Usando solo los datos de la ciudad mayor.", "correct": false, "why": "Ignora cuatro mercados."},
+    {"id": "d", "text": "Con la media entre la mejor y la peor.", "correct": false, "why": "Es arbitrario."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Los pesos se acuerdan una vez, por ejemplo según ventas, y no cambian entre meses. Así la tasa global solo se mueve si se mueven las ciudades.",
    "concepts": [
     "muestreo-estratificado"
    ],

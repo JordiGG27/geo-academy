@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué incluye y qué excluye el canal AI Assistant de GA4?",
    "options": [
-    {
-     "id": "a",
-     "text": "Incluye tráfico de asistentes como ChatGPT, Gemini, Copilot o Grok; excluye AI Overviews y AI Mode.",
-     "correct": true,
-     "why": "S190."
-    },
-    {
-     "id": "b",
-     "text": "Incluye AI Overviews.",
-     "correct": false,
-     "why": "Los excluye."
-    },
-    {
-     "id": "c",
-     "text": "Solo ChatGPT.",
-     "correct": false,
-     "why": "Más fuentes."
-    },
-    {
-     "id": "d",
-     "text": "Todo el tráfico directo.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Incluye asistentes; excluye AI Overviews y AI Mode.", "correct": true},
+    {"id": "b", "text": "Incluye todas las funciones de IA de Google.", "correct": false, "why": "Las excluye."},
+    {"id": "c", "text": "Incluye solo el tráfico procedente de ChatGPT.", "correct": false, "why": "Incluye varios asistentes."},
+    {"id": "d", "text": "Incluye todo el tráfico directo sin referente.", "correct": false, "why": "Ese va a «Directo»."}
    ],
-   "explanation": "S190.",
+   "explanation": "Las funciones de IA del buscador se cuentan como búsqueda orgánica. Para verlas hay que ir a Search Console, sin sumar ambas cifras.",
    "concepts": [
     "crm"
    ],
@@ -47,32 +27,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué no ve la analítica web? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Recomendaciones sin clic.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "b",
-     "text": "Clics sin referente.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Contactos por teléfono o en ferias.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "d",
-     "text": "Clics con referente de un asistente.",
-     "correct": false,
-     "why": "Esos sí los ve."
-    }
+    {"id": "a", "text": "Recomendaciones sin clic.", "correct": true, "why": "Sí."},
+    {"id": "b", "text": "Clics sin referente.", "correct": true, "why": "Sí."},
+    {"id": "c", "text": "Contactos por teléfono o en ferias.", "correct": true, "why": "Sí."},
+    {"id": "d", "text": "Clics con referente de un asistente.", "correct": false, "why": "Esos sí los ve."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Solo se registra lo que deja rastro en la web. En industria, gran parte del contacto ocurre por teléfono, correo o feria, y por eso se pregunta.",
    "concepts": [
     "atribucion-autodeclarada"
    ],
@@ -86,32 +46,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿cuántos leads se atribuyen a IA con cada definición?",
    "options": [
-    {
-     "id": "a",
-     "text": "2 según la analítica; 3 contando la respuesta autodeclarada.",
-     "correct": true,
-     "why": "Salida."
-    },
-    {
-     "id": "b",
-     "text": "3 y 2.",
-     "correct": false,
-     "why": "Al revés."
-    },
-    {
-     "id": "c",
-     "text": "7 y 7.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "0 y 3.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "2 por analítica y 3 con la declarada.", "correct": true},
+    {"id": "b", "text": "3 por analítica y 2 con la declarada.", "correct": false, "why": "Están intercambiados."},
+    {"id": "c", "text": "7 con cualquiera de las dos.", "correct": false, "why": "Es el total de leads."},
+    {"id": "d", "text": "0 por analítica y 3 con la declarada.", "correct": false, "why": "La analítica detecta 2."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "La pregunta de origen recupera un lead que la analítica clasificó de otra forma. Se muestran las dos cifras con su definición, sin elegir la más alta.",
    "concepts": [
     "atribucion-autodeclarada"
    ],
@@ -126,32 +66,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué el origen del contacto no debe sobrescribirse con visitas posteriores?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque en B2B el primer contacto suele ser el informativo y se perdería.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Porque GA4 lo prohíbe.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Por espacio.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "No importa.",
-     "correct": false,
-     "why": "Sí importa."
-    }
+    {"id": "a", "text": "Porque se perdería el primer contacto informativo.", "correct": true},
+    {"id": "b", "text": "Porque Google Analytics 4 prohíbe modificarlo.", "correct": false, "why": "El CRM es independiente."},
+    {"id": "c", "text": "Porque el CRM ocuparía demasiado espacio.", "correct": false, "why": "No es relevante."},
+    {"id": "d", "text": "En realidad da igual cuál de los dos se guarde.", "correct": false, "why": "Cambia las conclusiones."}
    ],
-   "explanation": "Lección.",
+   "explanation": "En ciclos largos, la última visita suele ser directa o de marca. Se guarda el origen inicial y, si interesa, el último en otro campo.",
    "concepts": [
     "crm"
    ],
@@ -165,20 +85,10 @@
    "label": "Verdadero o falso",
    "prompt": "La respuesta autodeclarada es un dato exacto de la influencia de los asistentes.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: tiene sesgos de memoria y de respuesta; es un indicador (C)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: tiene sesgos de memoria y de respuesta; es un indicador (C)."}
    ],
-   "explanation": "Lección.",
+   "explanation": "La gente olvida, simplifica o elige la primera opción. Es un indicador útil si se pregunta siempre igual y se acompaña del porcentaje de respuesta.",
    "concepts": [
     "atribucion-autodeclarada"
    ],
@@ -192,32 +102,12 @@
    "label": "Concepto",
    "prompt": "Con un ciclo medio de 9 meses, ¿cuándo verás el efecto comercial del trabajo GEO de este trimestre?",
    "options": [
-    {
-     "id": "a",
-     "text": "Dentro de varios trimestres; mientras, sigues indicadores adelantados.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "En una semana.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Nunca.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Al mes siguiente.",
-     "correct": false,
-     "why": "Poco probable."
-    }
+    {"id": "a", "text": "Dentro de varios trimestres.", "correct": true},
+    {"id": "b", "text": "En una semana, si se hace bien.", "correct": false, "why": "No hay tiempo para una compra."},
+    {"id": "c", "text": "Nunca se podrá observar.", "correct": false, "why": "Se puede, con plazo suficiente."},
+    {"id": "d", "text": "Al mes siguiente, como en SEM.", "correct": false, "why": "El ciclo lo impide."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Hay que sumar el tiempo de rastreo, el de cambio en las respuestas y los 9 meses de ciclo. Mientras tanto se siguen indicadores adelantados: menciones, leads y oportunidades.",
    "concepts": [
     "crm"
    ],
@@ -231,32 +121,12 @@
    "label": "Caso práctico",
    "prompt": "Un lead llega como «directo» y dice que se lo recomendó un asistente. ¿Cómo lo cuentas?",
    "options": [
-    {
-     "id": "a",
-     "text": "En IA-declarada; si se combinan definiciones, una sola vez.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "En IA-analítica.",
-     "correct": false,
-     "why": "La analítica dijo directo."
-    },
-    {
-     "id": "c",
-     "text": "No se cuenta.",
-     "correct": false,
-     "why": "Sí."
-    },
-    {
-     "id": "d",
-     "text": "Dos veces.",
-     "correct": false,
-     "why": "No duplicar."
-    }
+    {"id": "a", "text": "Como IA-declarada, y una sola vez al combinar.", "correct": true},
+    {"id": "b", "text": "Como IA-analítica, porque es la definición principal.", "correct": false, "why": "La analítica dijo «directo»."},
+    {"id": "c", "text": "No se cuenta, porque las dos fuentes se contradicen.", "correct": false, "why": "Se complementan."},
+    {"id": "d", "text": "Dos veces, una por cada definición disponible.", "correct": false, "why": "Duplicaría el lead."}
    ],
-   "explanation": "Lección.",
+   "explanation": "«Directo» solo indica que no había referente. La respuesta añade información, no la contradice, y se registra en la definición que le corresponde.",
    "concepts": [
     "atribucion-autodeclarada"
    ],
@@ -277,7 +147,7 @@
     "Oportunidad que hereda el origen",
     "Informe por origen"
    ],
-   "explanation": "Lección.",
+   "explanation": "El dato nace en la sesión, se captura en el formulario, se conserva en el CRM y viaja con la oportunidad. Si falta un paso, el informe final no puede reconstruirlo.",
    "concepts": [
     "crm"
    ],

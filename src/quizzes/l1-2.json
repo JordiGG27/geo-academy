@@ -8,30 +8,10 @@
    "label": "Interpretación de datos",
    "prompt": "En el motor experimental, la fuente sin optimizar tiene 19,3 en Position-Adjusted Word Count y Quotation Addition alcanza 27,2. ¿Cuál es la mejora relativa aproximada?",
    "options": [
-    {
-     "id": "a",
-     "text": "+7,9 %",
-     "correct": false,
-     "why": "7,9 es la diferencia absoluta en puntos, no la mejora relativa."
-    },
-    {
-     "id": "b",
-     "text": "+41 %",
-     "correct": true,
-     "why": "(27,2 − 19,3) ÷ 19,3 ≈ 0,41."
-    },
-    {
-     "id": "c",
-     "text": "+27,2 %",
-     "correct": false,
-     "why": "27,2 es el valor absoluto optimizado."
-    },
-    {
-     "id": "d",
-     "text": "+141 %",
-     "correct": false,
-     "why": "Sería el cociente 27,2 ÷ 19,3 expresado mal como mejora."
-    }
+    {"id": "a", "text": "+7,9 %", "correct": false, "why": "7,9 es la diferencia absoluta en puntos, no la mejora relativa."},
+    {"id": "b", "text": "+41 %", "correct": true, "why": "(27,2 − 19,3) ÷ 19,3 ≈ 0,41."},
+    {"id": "c", "text": "+27,2 %", "correct": false, "why": "27,2 es el valor absoluto optimizado."},
+    {"id": "d", "text": "+141 %", "correct": false, "why": "Sería el cociente 27,2 ÷ 19,3 expresado mal como mejora."}
    ],
    "explanation": "La mejora relativa es (optimizado − original) ÷ original. Revisa siempre los valores absolutos detrás de un porcentaje.",
    "concepts": [
@@ -48,32 +28,12 @@
    "prompt": "Según la Tabla 2 del estudio, ¿qué ocurrió con Cite Sources según la posición original de la fuente en Google?",
    "data": "| Posición original | Cambio de visibilidad con Cite Sources |\n|---|---|\n| 1.ª | −30,3 % |\n| 5.ª | +115,1 % |",
    "options": [
-    {
-     "id": "a",
-     "text": "Benefició por igual a todas las fuentes.",
-     "correct": false,
-     "why": "Los datos muestran efectos opuestos."
-    },
-    {
-     "id": "b",
-     "text": "Benefició mucho a la quinta fuente y perjudicó a la primera: redistribuye visibilidad entre fuentes.",
-     "correct": true,
-     "why": "Es la lectura correcta de la tabla."
-    },
-    {
-     "id": "c",
-     "text": "Demuestra que en ChatGPT las webs en quinta posición pueden duplicar su visibilidad.",
-     "correct": false,
-     "why": "El dato es del motor experimental; extrapolarlo a ChatGPT es nivel D."
-    },
-    {
-     "id": "d",
-     "text": "Indica un error en el estudio, porque una optimización no puede empeorar.",
-     "correct": false,
-     "why": "Si otras fuentes ganan espacio en la respuesta, la que ya dominaba puede perderlo."
-    }
+    {"id": "a", "text": "Benefició por igual a todas las fuentes.", "correct": false, "why": "Los datos muestran efectos opuestos."},
+    {"id": "b", "text": "Ayudó a la quinta fuente y perjudicó a la primera.", "correct": true},
+    {"id": "c", "text": "Prueba que en ChatGPT la quinta duplica su visibilidad.", "correct": false, "why": "El dato es del motor experimental."},
+    {"id": "d", "text": "Indica un error en el estudio, porque una optimización no puede empeorar.", "correct": false, "why": "Si otras fuentes ganan espacio en la respuesta, la que ya dominaba puede perderlo."}
    ],
-   "explanation": "La visibilidad dentro de una respuesta es un recurso limitado: lo que gana una fuente puede perderlo otra.",
+   "explanation": "El espacio de una respuesta es limitado: lo que gana una fuente lo pierde otra. Por eso el efecto depende de dónde partas.",
    "concepts": [
     "pawc",
     "citacion"
@@ -88,36 +48,11 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Cuáles son limitaciones del estudio que impiden extrapolar sus cifras a los motores comerciales actuales? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "La recuperación estaba fija: las cinco fuentes ya eran las primeras de Google.",
-     "correct": true,
-     "why": "No mide si una página optimizada llega a recuperarse."
-    },
-    {
-     "id": "b",
-     "text": "El 80 % de las consultas de GEO-bench son informacionales.",
-     "correct": true,
-     "why": "Las consultas comerciales y B2B están poco representadas."
-    },
-    {
-     "id": "c",
-     "text": "Se usaron modelos de 2023-2024.",
-     "correct": true,
-     "why": "Los motores actuales usan otros modelos e instrucciones."
-    },
-    {
-     "id": "d",
-     "text": "No se repitieron las generaciones.",
-     "correct": false,
-     "why": "Sí se repitieron: cinco respuestas por consulta y cinco semillas."
-    },
-    {
-     "id": "e",
-     "text": "No se evaluó el efecto en el ranking de Google.",
-     "correct": true,
-     "why": "Los autores lo reconocen como limitación."
-    }
+    {"id": "a", "text": "La recuperación estaba fija: las cinco fuentes ya eran las primeras de Google.", "correct": true, "why": "No mide si una página optimizada llega a recuperarse."},
+    {"id": "b", "text": "El 80 % de las consultas de GEO-bench son informacionales.", "correct": true, "why": "Las consultas comerciales y B2B están poco representadas."},
+    {"id": "c", "text": "Se usaron modelos de 2023-2024.", "correct": true, "why": "Los motores actuales usan otros modelos e instrucciones."},
+    {"id": "d", "text": "No se repitieron las generaciones.", "correct": false, "why": "Sí se repitieron: cinco respuestas por consulta y cinco semillas."},
+    {"id": "e", "text": "No se evaluó el efecto en el ranking de Google.", "correct": true, "why": "Los autores lo reconocen como limitación."}
    ],
    "explanation": "La validez interna del experimento es razonable; la externa (generalizar a otros motores, consultas y fechas) es limitada.",
    "concepts": [
@@ -134,18 +69,8 @@
    "label": "Verdadero o falso",
    "prompt": "«En el estudio, Keyword Stuffing empeoró la métrica de palabras ajustadas por posición tanto en el motor experimental como en Perplexity.»",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "17,7 frente a 19,3 en el motor experimental y 21,9 frente a 24,1 en Perplexity."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "Los datos de ambas tablas muestran un empeoramiento."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "17,7 frente a 19,3 en el motor experimental y 21,9 frente a 24,1 en Perplexity."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Los datos de ambas tablas muestran un empeoramiento."}
    ],
    "explanation": "Es uno de los hallazgos más consistentes del estudio, aunque se limita a esos entornos.",
    "concepts": [
@@ -162,26 +87,11 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada elemento del estudio con su descripción.",
    "pairs": [
-    {
-     "left": "GEO-bench",
-     "right": "10.000 consultas de nueve orígenes y 25 dominios"
-    },
-    {
-     "left": "Position-Adjusted Word Count",
-     "right": "Proporción de palabras de la respuesta atribuidas a la fuente, ponderada por posición"
-    },
-    {
-     "left": "Subjective Impression",
-     "right": "Valoración de siete criterios realizada por GPT-3.5"
-    },
-    {
-     "left": "Statistics Addition",
-     "right": "Sustituir afirmaciones cualitativas por datos cuantitativos"
-    },
-    {
-     "left": "Quotation Addition",
-     "right": "Añadir citas textuales de fuentes creíbles"
-    }
+    {"left": "GEO-bench", "right": "10.000 consultas de nueve orígenes y 25 dominios"},
+    {"left": "Position-Adjusted Word Count", "right": "Proporción de palabras de la respuesta atribuidas a la fuente, ponderada por posición"},
+    {"left": "Subjective Impression", "right": "Valoración de siete criterios realizada por GPT-3.5"},
+    {"left": "Statistics Addition", "right": "Sustituir afirmaciones cualitativas por datos cuantitativos"},
+    {"left": "Quotation Addition", "right": "Añadir citas textuales de fuentes creíbles"}
    ],
    "explanation": "Conocer qué mide cada métrica es imprescindible para interpretar los porcentajes.",
    "concepts": [
@@ -219,32 +129,12 @@
    "label": "Identificación de errores",
    "prompt": "Un proveedor afirma: «Está científicamente demostrado que añadir citas a tus páginas aumenta un 115 % tu visibilidad en los motores de IA». ¿Cuál es el error principal?",
    "options": [
-    {
-     "id": "a",
-     "text": "El estudio no midió citas.",
-     "correct": false,
-     "why": "Sí midió Cite Sources."
-    },
-    {
-     "id": "b",
-     "text": "Generaliza un dato del motor experimental, para fuentes en quinta posición, a todos los motores y posiciones.",
-     "correct": true,
-     "why": "El +115,1 % es para la quinta fuente; la primera perdió un 30,3 %."
-    },
-    {
-     "id": "c",
-     "text": "El dato correcto es un 41 %.",
-     "correct": false,
-     "why": "Ese porcentaje corresponde a otro método y otra lectura; el error es la generalización."
-    },
-    {
-     "id": "d",
-     "text": "Las citas solo funcionan en Perplexity.",
-     "correct": false,
-     "why": "El estudio no permite esa conclusión."
-    }
+    {"id": "a", "text": "El estudio no midió citas.", "correct": false, "why": "Sí midió Cite Sources."},
+    {"id": "b", "text": "Generaliza un dato de fuentes en quinta posición.", "correct": true},
+    {"id": "c", "text": "El dato correcto es un 41 %.", "correct": false, "why": "Ese porcentaje corresponde a otro método y otra lectura; el error es la generalización."},
+    {"id": "d", "text": "Las citas solo funcionan en Perplexity.", "correct": false, "why": "El estudio no permite esa conclusión."}
    ],
-   "explanation": "Al citar un estudio, indica siempre el entorno, la métrica y la condición a la que se refiere el dato.",
+   "explanation": "El +115,1 % es del motor experimental y para la quinta fuente; la primera perdió un 30,3 %. Al citar un estudio se indica entorno, métrica y condición.",
    "concepts": [
     "pawc"
    ],
@@ -259,32 +149,12 @@
    "label": "Caso práctico",
    "prompt": "Un cliente de maquinaria agrícola quiere aplicar «Statistics Addition» a sus fichas. ¿Qué enfoque es profesionalmente correcto?",
    "options": [
-    {
-     "id": "a",
-     "text": "Generar estadísticas plausibles con un LLM para todas las fichas.",
-     "correct": false,
-     "why": "Introduce datos no verificables: riesgo legal y reputacional."
-    },
-    {
-     "id": "b",
-     "text": "Añadir datos técnicos reales del cliente (capacidades, consumos, ensayos) con su fuente, y medir el efecto con un grupo de control.",
-     "correct": true,
-     "why": "Aplica la idea del método de forma honesta y comprobable."
-    },
-    {
-     "id": "c",
-     "text": "Repetir las cifras clave varias veces para que el modelo las vea.",
-     "correct": false,
-     "why": "Es una variante de keyword stuffing, el método que peor funcionó."
-    },
-    {
-     "id": "d",
-     "text": "No hacer nada: el estudio no sirve para nada.",
-     "correct": false,
-     "why": "Sus hallazgos son útiles como hipótesis y coinciden con buenas prácticas editoriales."
-    }
+    {"id": "a", "text": "Generar estadísticas plausibles con un LLM para todas las fichas.", "correct": false, "why": "Introduce datos no verificables: riesgo legal y reputacional."},
+    {"id": "b", "text": "Añadir datos reales con su fuente y medir el efecto.", "correct": true},
+    {"id": "c", "text": "Repetir varias veces las cifras clave en cada ficha.", "correct": false, "why": "Es parecido a keyword stuffing, que empeoró."},
+    {"id": "d", "text": "No hacer nada: el estudio no sirve para nada.", "correct": false, "why": "Sus hallazgos son útiles como hipótesis y coinciden con buenas prácticas editoriales."}
    ],
-   "explanation": "Los datos deben ser verdaderos y verificables; el efecto en motores reales se comprueba con experimentos.",
+   "explanation": "Capacidades, consumos o ensayos del cliente son verificables y útiles por sí mismos. El efecto en motores reales se comprueba con un grupo de control.",
    "concepts": [
     "geo"
    ],
@@ -299,18 +169,8 @@
    "label": "Verdadero o falso",
    "prompt": "«Subjective Impression es una métrica objetiva porque no depende de ningún modelo de lenguaje.»",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "La calcula GPT-3.5 como juez."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Depende de un LLM evaluador y hereda sus sesgos."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "La calcula GPT-3.5 como juez."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Depende de un LLM evaluador y hereda sus sesgos."}
    ],
    "explanation": "Las métricas basadas en LLM como juez son útiles pero no neutrales; esto también afecta a algunas herramientas comerciales.",
    "concepts": [

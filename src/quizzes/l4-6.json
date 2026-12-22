@@ -8,16 +8,10 @@
    "label": "Asociación de conceptos",
    "prompt": "Relaciona cada agente de Perplexity con lo documentado.",
    "pairs": [
-    {
-     "left": "PerplexityBot",
-     "right": "Muestra y enlaza sitios; no entrena modelos fundacionales"
-    },
-    {
-     "left": "Perplexity-User",
-     "right": "Visita a petición del usuario; generalmente ignora robots.txt"
-    }
+    {"left": "PerplexityBot", "right": "Muestra y enlaza sitios; no entrena modelos fundacionales"},
+    {"left": "Perplexity-User", "right": "Visita a petición del usuario; generalmente ignora robots.txt"}
    ],
-   "explanation": "S006, consulta 2026-12-21.",
+   "explanation": "Uno construye el índice y el otro actúa por encargo de una persona. Bloquear el primero en robots.txt no impide las visitas del segundo.",
    "concepts": [
     "rastreador-ia",
     "fetcher-usuario"
@@ -32,32 +26,12 @@
    "label": "Concepto",
    "prompt": "¿Qué nivel de evidencia corresponde a la acusación de Cloudflare sobre rastreo no declarado de Perplexity?",
    "options": [
-    {
-     "id": "a",
-     "text": "C: acusación de una parte interesada, negada por la otra, sin verificación independiente.",
-     "correct": true,
-     "why": "S071 y S072."
-    },
-    {
-     "id": "b",
-     "text": "A: está documentada oficialmente.",
-     "correct": false,
-     "why": "Ni Perplexity la reconoce."
-    },
-    {
-     "id": "c",
-     "text": "B: hay varios estudios independientes.",
-     "correct": false,
-     "why": "No los hemos encontrado."
-    },
-    {
-     "id": "d",
-     "text": "D: no existe tal acusación.",
-     "correct": false,
-     "why": "La acusación existe; lo que no está verificado es su contenido."
-    }
+    {"id": "a", "text": "C: la denuncia una parte y la niega la otra.", "correct": true},
+    {"id": "b", "text": "A: está documentada oficialmente.", "correct": false, "why": "Ni Perplexity la reconoce."},
+    {"id": "c", "text": "B: hay varios estudios independientes.", "correct": false, "why": "No los hemos encontrado."},
+    {"id": "d", "text": "D: no existe tal acusación.", "correct": false, "why": "La acusación existe; lo que no está verificado es su contenido."}
    ],
-   "explanation": "Presenta ambas versiones.",
+   "explanation": "La acusación existe, pero ambas empresas tienen intereses y no hemos encontrado una verificación independiente. Se presentan las dos versiones.",
    "concepts": [
     "rastreador-ia"
    ],
@@ -71,32 +45,12 @@
    "label": "Identificación de errores",
    "prompt": "Una visita con agente PerplexityBot llega desde una IP que no está en los rangos publicados. ¿Interpretación?",
    "options": [
-    {
-     "id": "a",
-     "text": "Suplantación probable, o copia de rangos desactualizada.",
-     "correct": true,
-     "why": "Verifica la copia antes de bloquear."
-    },
-    {
-     "id": "b",
-     "text": "Visita auténtica: el agente lo dice.",
-     "correct": false,
-     "why": "El agente se falsifica fácilmente."
-    },
-    {
-     "id": "c",
-     "text": "Es Perplexity-User.",
-     "correct": false,
-     "why": "El agente declarado es otro."
-    },
-    {
-     "id": "d",
-     "text": "Es tráfico humano.",
-     "correct": false,
-     "why": "No hay base para afirmarlo."
-    }
+    {"id": "a", "text": "Suplantación, o una lista de IP antigua.", "correct": true},
+    {"id": "b", "text": "Visita auténtica: el agente lo dice.", "correct": false, "why": "El agente se falsifica fácilmente."},
+    {"id": "c", "text": "Es Perplexity-User.", "correct": false, "why": "El agente declarado es otro."},
+    {"id": "d", "text": "Es tráfico humano.", "correct": false, "why": "No hay base para afirmarlo."}
    ],
-   "explanation": "Agente + IP publicada + comportamiento.",
+   "explanation": "El agente se falsifica con facilidad. Antes de bloquear hay que descargar otra vez la lista oficial, porque los rangos cambian.",
    "concepts": [
     "rastreador-ia"
    ],
@@ -111,20 +65,10 @@
    "label": "Verdadero o falso",
    "prompt": "Bloquear PerplexityBot en robots.txt impide también todas las visitas de Perplexity-User.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: Perplexity-User generalmente ignora robots.txt."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto (S006)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: Perplexity-User generalmente ignora robots.txt."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Son agentes con comportamientos distintos."}
    ],
-   "explanation": "Para impedir accesos hay que actuar en el servidor o el WAF.",
+   "explanation": "Perplexity-User generalmente no aplica robots.txt porque lo activa una persona. Si hay que impedirlo, se actúa en el servidor o en la CDN.",
    "concepts": [
     "fetcher-usuario"
    ],
@@ -138,32 +82,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el estudio del Tow Center (2025), ¿qué porcentaje de atribuciones erróneas tuvo Perplexity?",
    "options": [
-    {
-     "id": "a",
-     "text": "37 %",
-     "correct": true,
-     "why": "El menor de los ocho evaluados en esa tarea."
-    },
-    {
-     "id": "b",
-     "text": "94 %",
-     "correct": false,
-     "why": "Es el de Grok 3."
-    },
-    {
-     "id": "c",
-     "text": "51,5 %",
-     "correct": false,
-     "why": "Es otra cifra de otro estudio (S063)."
-    },
-    {
-     "id": "d",
-     "text": "0 %",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "37 %", "correct": true},
+    {"id": "b", "text": "94 %", "correct": false, "why": "Es el de Grok 3."},
+    {"id": "c", "text": "51,5 %", "correct": false, "why": "Es otra cifra de otro estudio (S063)."},
+    {"id": "d", "text": "0 %", "correct": false, "why": "Ninguno acertó siempre."}
    ],
-   "explanation": "Tarea concreta: identificar la noticia original.",
+   "explanation": "Fue el menor de los ocho, y aun así falló más de una de cada tres veces. La tarea era identificar la noticia original de un extracto.",
    "concepts": [
     "citacion"
    ],
@@ -178,30 +102,10 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué fuentes de medición hay para Perplexity? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Visitas verificadas de PerplexityBot y Perplexity-User en registros.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "b",
-     "text": "Referencias desde perplexity.ai en analítica.",
-     "correct": true,
-     "why": "Sí."
-    },
-    {
-     "id": "c",
-     "text": "Un informe oficial para editores.",
-     "correct": false,
-     "why": "No existe."
-    },
-    {
-     "id": "d",
-     "text": "Observación repetida de prompts.",
-     "correct": true,
-     "why": "Sí."
-    }
+    {"id": "a", "text": "Visitas verificadas de PerplexityBot y Perplexity-User en registros.", "correct": true, "why": "Sí."},
+    {"id": "b", "text": "Referencias desde perplexity.ai en analítica.", "correct": true, "why": "Sí."},
+    {"id": "c", "text": "Un informe oficial para editores.", "correct": false, "why": "No existe."},
+    {"id": "d", "text": "Observación repetida de prompts.", "correct": true, "why": "Sí."}
    ],
    "explanation": "Perplexity-User es un indicador indirecto de uso de una página para responder.",
    "concepts": [
@@ -217,20 +121,10 @@
    "label": "Verdadero o falso",
    "prompt": "Que Perplexity muestre fuentes garantiza que cada frase esté respaldada.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: las auditorías muestran frases no respaldadas."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto (S063, S065)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: las auditorías muestran frases no respaldadas."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Mostrar fuentes no es lo mismo que respaldar."}
    ],
-   "explanation": "Hay que auditar la calidad de las citas.",
+   "explanation": "Los estudios encuentran frases con cita que la página citada no dice. Hay que abrir la fuente y comparar, sobre todo si hablan del cliente.",
    "concepts": [
     "verificabilidad"
    ],
@@ -244,32 +138,12 @@
    "label": "Caso práctico",
    "prompt": "Un medio quiere impedir el acceso de Perplexity. ¿Qué es lo más completo?",
    "options": [
-    {
-     "id": "a",
-     "text": "Bloquear PerplexityBot en robots.txt y añadir reglas en el WAF para las IP publicadas, documentando que el tráfico genérico no es atribuible.",
-     "correct": true,
-     "why": "Combina lo documentado y sus límites."
-    },
-    {
-     "id": "b",
-     "text": "Solo robots.txt.",
-     "correct": false,
-     "why": "Perplexity-User lo ignora generalmente."
-    },
-    {
-     "id": "c",
-     "text": "Solo bloquear el agente de usuario genérico de Chrome.",
-     "correct": false,
-     "why": "Bloquearía usuarios reales."
-    },
-    {
-     "id": "d",
-     "text": "Nada: no se puede hacer.",
-     "correct": false,
-     "why": "Se puede limitar, con límites."
-    }
+    {"id": "a", "text": "Bloquear en robots.txt y en el WAF por IP.", "correct": true},
+    {"id": "b", "text": "Bloquearlo solamente en robots.txt.", "correct": false, "why": "Perplexity-User lo ignora generalmente."},
+    {"id": "c", "text": "Bloquear el agente genérico de Chrome.", "correct": false, "why": "Dejaría fuera a personas."},
+    {"id": "d", "text": "Nada: es imposible limitarlo.", "correct": false, "why": "Se puede limitar."}
    ],
-   "explanation": "Política coherente con la documentación.",
+   "explanation": "Combina la petición con el bloqueo efectivo de las IP publicadas. Hay que advertir de que el tráfico con agente genérico no se puede atribuir.",
    "concepts": [
     "rastreador-ia"
    ],

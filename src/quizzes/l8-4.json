@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué es un universo de prompts?",
    "options": [
-    {
-     "id": "a",
-     "text": "La población de preguntas relevantes para un negocio, ordenada por tema, intención, etapa y rol.",
-     "correct": true,
-     "why": "Definición."
-    },
-    {
-     "id": "b",
-     "text": "La batería que se ejecuta cada mes.",
-     "correct": false,
-     "why": "Eso es la muestra."
-    },
-    {
-     "id": "c",
-     "text": "La lista de palabras clave.",
-     "correct": false,
-     "why": "Es una entrada."
-    },
-    {
-     "id": "d",
-     "text": "Los prompts con más volumen.",
-     "correct": false,
-     "why": "No hay volúmenes fiables."
-    }
+    {"id": "a", "text": "La población de preguntas relevantes del negocio.", "correct": true},
+    {"id": "b", "text": "La batería que se ejecuta cada mes.", "correct": false, "why": "Es la muestra."},
+    {"id": "c", "text": "La lista de palabras clave del proyecto.", "correct": false, "why": "Es una de sus entradas."},
+    {"id": "d", "text": "Los prompts que tienen más volumen.", "correct": false, "why": "No hay volúmenes fiables."}
    ],
-   "explanation": "Definición.",
+   "explanation": "Se ordena por tema, intención, etapa y rol. De esa población se extrae después la muestra que se mide.",
    "concepts": [
     "universo-prompts"
    ],
@@ -47,32 +27,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué columnas mínimas debe tener cada prompt del universo? Marca todas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Tema",
-     "correct": true,
-     "why": "Correcto."
-    },
-    {
-     "id": "b",
-     "text": "Intención",
-     "correct": true,
-     "why": "Correcto."
-    },
-    {
-     "id": "c",
-     "text": "Fuente",
-     "correct": true,
-     "why": "Correcto."
-    },
-    {
-     "id": "d",
-     "text": "Volumen de la herramienta como columna obligatoria",
-     "correct": false,
-     "why": "No es fiable (S155)."
-    }
+    {"id": "a", "text": "Tema", "correct": true, "why": "Correcto."},
+    {"id": "b", "text": "Intención", "correct": true, "why": "Correcto."},
+    {"id": "c", "text": "Fuente", "correct": true, "why": "Correcto."},
+    {"id": "d", "text": "Volumen de la herramienta como columna obligatoria", "correct": false, "why": "No es fiable (S155)."}
    ],
-   "explanation": "Estructura.",
+   "explanation": "Tema e intención permiten agrupar, y la fuente dice de dónde salió la pregunta. El volumen puede anotarse, pero no es fiable ni obligatorio.",
    "concepts": [
     "universo-prompts"
    ],
@@ -86,32 +46,12 @@
    "label": "Interpretación de datos",
    "prompt": "El fragmento recibe 9 preguntas y obtiene 8 únicas. ¿Por qué?",
    "options": [
-    {
-     "id": "a",
-     "text": "«Qué es una válvula ATEX» llega por Search Console y por soporte y se normaliza como duplicado.",
-     "correct": true,
-     "why": "Lee el código."
-    },
-    {
-     "id": "b",
-     "text": "Porque una pregunta no tiene tema.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Por un error.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Porque se eliminan las de ventas.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Una pregunta llegó por dos vías distintas.", "correct": true},
+    {"id": "b", "text": "Una de ellas no tenía tema asignado.", "correct": false, "why": "No es el motivo."},
+    {"id": "c", "text": "El código ha perdido una por error.", "correct": false, "why": "Funciona como se espera."},
+    {"id": "d", "text": "Se han quitado las que vienen de ventas.", "correct": false, "why": "Se conservan."}
    ],
-   "explanation": "Lee el código.",
+   "explanation": "«Qué es una válvula ATEX» aparece en Search Console y en soporte. Al fusionarla conviene conservar las dos fuentes: que se repita es información.",
    "concepts": [
     "universo-prompts"
    ],
@@ -126,20 +66,10 @@
    "label": "Verdadero o falso",
    "prompt": "Dos formulaciones distintas de la misma necesidad («precio de implantes en Valencia» y «cuánto cuesta un implante en Valencia») son duplicados que hay que borrar.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: son variantes que se agrupan y se usan en la batería (8.6)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: son variantes que se agrupan y se usan en la batería (8.6)."}
    ],
-   "explanation": "Variantes.",
+   "explanation": "Son variantes de una misma necesidad. Se agrupan, porque las respuestas pueden cambiar con la formulación y eso interesa medirlo (lección 8.6).",
    "concepts": [
     "bateria-prompts"
    ],
@@ -153,32 +83,12 @@
    "label": "Concepto",
    "prompt": "¿Qué reglas aplicas a las plantillas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Que salgan de preguntas reales y que lo generado se revise a mano.",
-     "correct": true,
-     "why": "Evita frases artificiales."
-    },
-    {
-     "id": "b",
-     "text": "Cuantas más combinaciones, mejor.",
-     "correct": false,
-     "why": "Infla el universo."
-    },
-    {
-     "id": "c",
-     "text": "No revisar para no introducir sesgos.",
-     "correct": false,
-     "why": "Al contrario."
-    },
-    {
-     "id": "d",
-     "text": "Usar solo plantillas.",
-     "correct": false,
-     "why": "Faltan fuentes reales."
-    }
+    {"id": "a", "text": "Que nazcan de preguntas reales y se revisen.", "correct": true},
+    {"id": "b", "text": "Que produzcan el mayor número de combinaciones.", "correct": false, "why": "Genera ruido."},
+    {"id": "c", "text": "Que no se revisen, para no introducir sesgos.", "correct": false, "why": "Quedarían frases absurdas."},
+    {"id": "d", "text": "Que sustituyan a todas las demás fuentes.", "correct": false, "why": "Son un complemento."}
    ],
-   "explanation": "Plantillas.",
+   "explanation": "Una plantilla amplía lo que ya sabes que se pregunta. Sin revisión aparecen frases gramaticales que nadie escribiría.",
    "concepts": [
     "universo-prompts"
    ],
@@ -192,32 +102,12 @@
    "label": "Identificación de errores",
    "prompt": "¿Qué errores ves? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "2.000 prompts generados sin revisar.",
-     "correct": true,
-     "why": "Correcto."
-    },
-    {
-     "id": "b",
-     "text": "Sin columna de fuente.",
-     "correct": true,
-     "why": "Correcto."
-    },
-    {
-     "id": "c",
-     "text": "Cambiar el universo sin versionar.",
-     "correct": true,
-     "why": "Correcto."
-    },
-    {
-     "id": "d",
-     "text": "Comprobar la cobertura tema × intención.",
-     "correct": false,
-     "why": "Es correcto."
-    }
+    {"id": "a", "text": "2.000 prompts generados sin revisar.", "correct": true, "why": "Correcto."},
+    {"id": "b", "text": "Sin columna de fuente.", "correct": true, "why": "Correcto."},
+    {"id": "c", "text": "Cambiar el universo sin versionar.", "correct": true, "why": "Correcto."},
+    {"id": "d", "text": "Comprobar la cobertura tema × intención.", "correct": false, "why": "Es correcto."}
    ],
-   "explanation": "Errores.",
+   "explanation": "Volumen sin revisar, falta de fuente y cambios sin versión impiden confiar en el universo. Comprobar la cobertura es justo lo que hay que hacer.",
    "concepts": [
     "universo-prompts"
    ],
@@ -232,32 +122,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el simulador con el universo industrial, ¿cuántos prompts mencionan marca o competidor?",
    "options": [
-    {
-     "id": "a",
-     "text": "15 de 65 (23 %).",
-     "correct": true,
-     "why": "Valores por defecto."
-    },
-    {
-     "id": "b",
-     "text": "65 de 65.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "0.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "30.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "15 de 65 (23 %).", "correct": true},
+    {"id": "b", "text": "65 de 65 (100 %).", "correct": false, "why": "Mediría solo reputación."},
+    {"id": "c", "text": "0 de 65 (0 %).", "correct": false, "why": "Hay prompts con marca."},
+    {"id": "d", "text": "30 de 65 (46 %).", "correct": false, "why": "Es el doble de lo que hay."}
    ],
-   "explanation": "Simulador.",
+   "explanation": "Una parte pequeña con marca permite seguir la reputación. La mayoría sin marca mide si apareces cuando nadie te ha nombrado.",
    "concepts": [
     "universo-prompts"
    ],
@@ -272,32 +142,12 @@
    "label": "Caso práctico",
    "prompt": "La matriz de cobertura muestra que «Válvulas ATEX» no tiene preguntas de validación. ¿Qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "Añadir preguntas reales de validación desde objeciones del CRM o soporte.",
-     "correct": true,
-     "why": "Rellenar con datos."
-    },
-    {
-     "id": "b",
-     "text": "Nada.",
-     "correct": false,
-     "why": "Es un hueco."
-    },
-    {
-     "id": "c",
-     "text": "Inventar diez con una plantilla sin revisar.",
-     "correct": false,
-     "why": "Artificial."
-    },
-    {
-     "id": "d",
-     "text": "Eliminar el tema.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Buscar objeciones reales en CRM o soporte.", "correct": true},
+    {"id": "b", "text": "Nada: no todas las celdas deben estar llenas.", "correct": false, "why": "Aquí es una fase clave."},
+    {"id": "c", "text": "Generar diez con una plantilla sin revisarlas.", "correct": false, "why": "Llena la celda, no el hueco."},
+    {"id": "d", "text": "Eliminar el tema del universo completo.", "correct": false, "why": "Se pierde un tema valioso."}
    ],
-   "explanation": "Cobertura.",
+   "explanation": "En un producto con requisitos de seguridad, las dudas antes de comprar existen seguro. Ventas suele saberlas de memoria.",
    "concepts": [
     "universo-prompts"
    ],

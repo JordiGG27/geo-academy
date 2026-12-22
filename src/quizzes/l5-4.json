@@ -8,32 +8,12 @@
    "label": "Concepto",
    "prompt": "¿Qué recomienda Google cuando las URL de facetas no deben aparecer en la Búsqueda?",
    "options": [
-    {
-     "id": "a",
-     "text": "Bloquear su rastreo en robots.txt o usar fragmentos (#).",
-     "correct": true,
-     "why": "S097."
-    },
-    {
-     "id": "b",
-     "text": "Poner canonical a la categoría en todas.",
-     "correct": false,
-     "why": "Google lo considera menos eficaz para el rastreo."
-    },
-    {
-     "id": "c",
-     "text": "Añadir rel=next/prev.",
-     "correct": false,
-     "why": "Ya no se usa."
-    },
-    {
-     "id": "d",
-     "text": "Redirigirlas todas a la portada.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Bloquear su rastreo o usar fragmentos (#).", "correct": true},
+    {"id": "b", "text": "Poner en todas canonical a la categoría.", "correct": false, "why": "Es menos eficaz para el rastreo."},
+    {"id": "c", "text": "Añadir enlaces rel=next y rel=prev.", "correct": false, "why": "Google ya no los utiliza."},
+    {"id": "d", "text": "Redirigirlas todas hacia la portada.", "correct": false, "why": "Rompe la navegación."}
    ],
-   "explanation": "Bloquear rastreo es lo más eficaz.",
+   "explanation": "Así el buscador no pierde tiempo en miles de combinaciones. La canonical consolida señales, pero para leerla hay que rastrear la página.",
    "concepts": [
     "navegacion-facetada"
    ],
@@ -47,32 +27,12 @@
    "label": "Interpretación de datos",
    "prompt": "Cuatro facetas con 3, 5, 2 y 9 valores, cada una sin filtrar o con un valor. ¿Cuántas combinaciones?",
    "options": [
-    {
-     "id": "a",
-     "text": "4 × 6 × 3 × 10 = 720",
-     "correct": true,
-     "why": "Producto de (valores + 1)."
-    },
-    {
-     "id": "b",
-     "text": "3 × 5 × 2 × 9 = 270",
-     "correct": false,
-     "why": "Olvida la opción sin filtro."
-    },
-    {
-     "id": "c",
-     "text": "19",
-     "correct": false,
-     "why": "Suma, no producto."
-    },
-    {
-     "id": "d",
-     "text": "2^19",
-     "correct": false,
-     "why": "Eso sería con varios valores a la vez."
-    }
+    {"id": "a", "text": "720", "correct": true},
+    {"id": "b", "text": "270", "correct": false, "why": "Olvida la opción sin filtro."},
+    {"id": "c", "text": "19", "correct": false, "why": "Suma en lugar de multiplicar."},
+    {"id": "d", "text": "524.288", "correct": false, "why": "Es 2^19: varios valores a la vez."}
    ],
-   "explanation": "La explosión es multiplicativa.",
+   "explanation": "Se multiplica (valores + 1) de cada faceta: 4 × 6 × 3 × 10. Con pocas facetas se pasa de una categoría a cientos de URL.",
    "concepts": [
     "navegacion-facetada"
    ],
@@ -87,20 +47,10 @@
    "label": "Verdadero o falso",
    "prompt": "Google sigue usando rel=\"next\" y rel=\"prev\" para entender la paginación.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: ya no los usa."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto (S098)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: ya no los usa."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto (S098)."}
    ],
-   "explanation": "Enlaces `<a href>` secuenciales.",
+   "explanation": "Google confirmó que ya no los usa. Se recomienda que cada página tenga su URL y enlaces normales a las siguientes.",
    "concepts": [
     "navegacion-facetada"
    ],
@@ -114,32 +64,12 @@
    "label": "Identificación de errores",
    "prompt": "Una categoría paginada declara en todas sus páginas canonical a la página 1. ¿Qué problema causa?",
    "options": [
-    {
-     "id": "a",
-     "text": "Contradice la recomendación de Google y puede ocultar productos de páginas profundas.",
-     "correct": true,
-     "why": "S098."
-    },
-    {
-     "id": "b",
-     "text": "Ninguno: es la práctica recomendada.",
-     "correct": false,
-     "why": "Google la desaconseja."
-    },
-    {
-     "id": "c",
-     "text": "Provoca un 5xx.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Duplica el sitemap.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Puede dejar sin descubrir los productos más profundos.", "correct": true},
+    {"id": "b", "text": "Ninguno: es la práctica que recomienda Google.", "correct": false, "why": "Recomienda lo contrario."},
+    {"id": "c", "text": "Provoca un error 5xx en el servidor.", "correct": false, "why": "No tiene relación."},
+    {"id": "d", "text": "Duplica las entradas del sitemap.", "correct": false, "why": "No tiene relación."}
    ],
-   "explanation": "Cada página, su URL canónica.",
+   "explanation": "Le dices al buscador que la página 5 es una copia de la 1, y no lo es: contiene otros productos. Cada página debe ser canónica de sí misma.",
    "concepts": [
     "canonical"
    ],
@@ -154,32 +84,12 @@
    "label": "Concepto",
    "prompt": "¿Qué debe devolver una combinación de filtros sin resultados según Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "404",
-     "correct": true,
-     "why": "S097."
-    },
-    {
-     "id": "b",
-     "text": "200 con «sin resultados»",
-     "correct": false,
-     "why": "Soft 404."
-    },
-    {
-     "id": "c",
-     "text": "301 a la categoría",
-     "correct": false,
-     "why": "Google pide 404."
-    },
-    {
-     "id": "d",
-     "text": "503",
-     "correct": false,
-     "why": "No es un error temporal."
-    }
+    {"id": "a", "text": "404", "correct": true},
+    {"id": "b", "text": "200, con el texto «sin resultados»", "correct": false, "why": "Sería un soft 404."},
+    {"id": "c", "text": "301, hacia la categoría principal", "correct": false, "why": "No es un traslado."},
+    {"id": "d", "text": "503, de forma temporal", "correct": false, "why": "No es un fallo del servidor."}
    ],
-   "explanation": "No redirigir a una página de error genérica.",
+   "explanation": "Esa página no existe como recurso útil. Se puede mostrar un mensaje amable con alternativas, siempre que el código sea 404.",
    "concepts": [
     "soft-404"
    ],
@@ -193,32 +103,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Bloquea «Disallow: /*?*orden=» la URL /x/?reorden=1?",
    "options": [
-    {
-     "id": "a",
-     "text": "Sí, porque contiene «orden=» después de «?».",
-     "correct": true,
-     "why": "Cuidado con nombres solapados."
-    },
-    {
-     "id": "b",
-     "text": "No, porque el patrón exige empezar por orden.",
-     "correct": false,
-     "why": "* admite cualquier secuencia."
-    },
-    {
-     "id": "c",
-     "text": "Solo en Google.",
-     "correct": false,
-     "why": "Es la sintaxis estándar."
-    },
-    {
-     "id": "d",
-     "text": "No, los parámetros no se pueden bloquear.",
-     "correct": false,
-     "why": "Sí se puede."
-    }
+    {"id": "a", "text": "Sí, porque «reorden=» contiene «orden=».", "correct": true},
+    {"id": "b", "text": "No, porque el parámetro debe empezar igual.", "correct": false, "why": "* admite cualquier texto."},
+    {"id": "c", "text": "Solo en Google, por su sintaxis propia.", "correct": false, "why": "Es la sintaxis estándar."},
+    {"id": "d", "text": "No: los parámetros no se pueden bloquear.", "correct": false, "why": "Se pueden bloquear."}
    ],
-   "explanation": "Prueba las reglas antes de publicarlas.",
+   "explanation": "El asterisco acepta cualquier secuencia. Para evitarlo se escriben dos reglas: «/*?orden=» y «/*&orden=».",
    "concepts": [
     "robots-txt"
    ],
@@ -233,32 +123,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué criterios usarías para decidir si una faceta merece página indexable? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Demanda de búsqueda y preguntas conversacionales.",
-     "correct": true,
-     "why": "Lección 5.4."
-    },
-    {
-     "id": "b",
-     "text": "Productos suficientes.",
-     "correct": true,
-     "why": "Sin oferta, página vacía."
-    },
-    {
-     "id": "c",
-     "text": "Posibilidad de contenido propio útil.",
-     "correct": true,
-     "why": "Valor añadido."
-    },
-    {
-     "id": "d",
-     "text": "Que el CMS la genere automáticamente.",
-     "correct": false,
-     "why": "No es un criterio de valor."
-    }
+    {"id": "a", "text": "Demanda de búsqueda y preguntas conversacionales.", "correct": true, "why": "Lección 5.4."},
+    {"id": "b", "text": "Productos suficientes.", "correct": true, "why": "Sin oferta, página vacía."},
+    {"id": "c", "text": "Posibilidad de contenido propio útil.", "correct": true, "why": "Valor añadido."},
+    {"id": "d", "text": "Que el CMS la genere automáticamente.", "correct": false, "why": "No es un criterio de valor."}
    ],
-   "explanation": "Demanda, oferta, contenido, estabilidad.",
+   "explanation": "Demanda, oferta y contenido propio justifican una página. Que el CMS la cree sola explica por qué existe, no por qué debería indexarse.",
    "concepts": [
     "navegacion-facetada"
    ],
@@ -272,32 +142,12 @@
    "label": "Caso práctico",
    "prompt": "Una tienda usa scroll infinito sin URL por página. ¿Qué ve Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "Probablemente solo los productos cargados inicialmente, porque no desencadena el scroll.",
-     "correct": true,
-     "why": "S098: Google no hace acciones de usuario."
-    },
-    {
-     "id": "b",
-     "text": "Todos los productos.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Ninguno.",
-     "correct": false,
-     "why": "Ve la carga inicial."
-    },
-    {
-     "id": "d",
-     "text": "Depende de la velocidad.",
-     "correct": false,
-     "why": "No es la causa."
-    }
+    {"id": "a", "text": "Solo los productos de la carga inicial.", "correct": true},
+    {"id": "b", "text": "Todos los productos de la categoría.", "correct": false, "why": "No desplaza la página."},
+    {"id": "c", "text": "Ningún producto de la categoría.", "correct": false, "why": "Ve la carga inicial."},
+    {"id": "d", "text": "Depende de la velocidad del servidor.", "correct": false, "why": "No es la causa."}
    ],
-   "explanation": "Paginación rastreable por detrás.",
+   "explanation": "Google no realiza acciones de usuario (S098). Se mantiene el efecto visual, pero con páginas numeradas y enlazadas por detrás.",
    "concepts": [
     "navegacion-facetada"
    ],

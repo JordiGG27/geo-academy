@@ -8,32 +8,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué afirmó OpenAI en septiembre de 2025 sobre los resultados de producto en ChatGPT? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Son orgánicos y no patrocinados.",
-     "correct": true,
-     "why": "S200."
-    },
-    {
-     "id": "b",
-     "text": "Entre comercios del mismo producto considera disponibilidad, precio y calidad.",
-     "correct": true,
-     "why": "S200."
-    },
-    {
-     "id": "c",
-     "text": "Los productos con Instant Checkout no tienen preferencia.",
-     "correct": true,
-     "why": "S200."
-    },
-    {
-     "id": "d",
-     "text": "Se ordenan por la puja de cada comercio.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Son orgánicos y no patrocinados.", "correct": true, "why": "S200."},
+    {"id": "b", "text": "Entre comercios del mismo producto considera disponibilidad, precio y calidad.", "correct": true, "why": "S200."},
+    {"id": "c", "text": "Los productos con Instant Checkout no tienen preferencia.", "correct": true, "why": "S200."},
+    {"id": "d", "text": "Se ordenan por la puja de cada comercio.", "correct": false, "why": "No."}
    ],
-   "explanation": "S200.",
+   "explanation": "OpenAI describió resultados orgánicos ordenados por relevancia y criterios entre vendedores del mismo producto. No mencionó pujas; es una declaración con fecha y puede cambiar.",
    "concepts": [
     "feed-productos"
    ],
@@ -47,32 +27,12 @@
    "label": "Interpretación de datos",
    "prompt": "Según Google (mayo de 2025), ¿cuántas fichas tiene el Shopping Graph?",
    "options": [
-    {
-     "id": "a",
-     "text": "Más de 50.000 millones, con más de 2.000 millones actualizadas cada hora.",
-     "correct": true,
-     "why": "S205."
-    },
-    {
-     "id": "b",
-     "text": "5 millones.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "50.000.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "No lo publica.",
-     "correct": false,
-     "why": "Sí lo publicó."
-    }
+    {"id": "a", "text": "Más de 50.000 millones de fichas.", "correct": true},
+    {"id": "b", "text": "Unos 5 millones de fichas.", "correct": false, "why": "Muy por debajo del dato publicado."},
+    {"id": "c", "text": "Unas 50.000 fichas.", "correct": false, "why": "Confunde la unidad."},
+    {"id": "d", "text": "Google no publica esa cifra.", "correct": false, "why": "La publicó en mayo de 2025."}
    ],
-   "explanation": "S205.",
+   "explanation": "Google añadió que más de 2.000 millones se actualizan cada hora. La frecuencia explica la importancia de que precio y stock estén siempre al día.",
    "concepts": [
     "shopping-graph"
    ],
@@ -87,32 +47,12 @@
    "label": "Concepto",
    "prompt": "¿Qué hace AI Mode en una consulta de compra según Google?",
    "options": [
-    {
-     "id": "a",
-     "text": "Lanza un query fan-out con varias búsquedas simultáneas.",
-     "correct": true,
-     "why": "S205."
-    },
-    {
-     "id": "b",
-     "text": "Muestra solo anuncios.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Lee llms.txt.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Pregunta al comercio por teléfono.",
-     "correct": false,
-     "why": "No es lo documentado aquí."
-    }
+    {"id": "a", "text": "Lanza varias búsquedas a la vez (query fan-out).", "correct": true},
+    {"id": "b", "text": "Muestra únicamente los anuncios de Shopping.", "correct": false, "why": "No es lo que documenta."},
+    {"id": "c", "text": "Consulta el archivo llms.txt de cada tienda.", "correct": false, "why": "Google no lo utiliza."},
+    {"id": "d", "text": "Pregunta a cada comercio por teléfono.", "correct": false, "why": "No es lo que se describe aquí."}
    ],
-   "explanation": "S205.",
+   "explanation": "Divide la petición en subconsultas sobre características, precios y opiniones. Una ficha que solo cubre el nombre del producto pierde varias de esas oportunidades.",
    "concepts": [
     "query-fan-out"
    ],
@@ -126,32 +66,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento, ¿por qué queda fuera la Zapatilla Urbana?",
    "options": [
-    {
-     "id": "a",
-     "text": "Por datos ausentes de impermeabilidad y uso.",
-     "correct": true,
-     "why": "Fragmento."
-    },
-    {
-     "id": "b",
-     "text": "Por precio.",
-     "correct": false,
-     "why": "Cuesta 70 €."
-    },
-    {
-     "id": "c",
-     "text": "Por talla.",
-     "correct": false,
-     "why": "Tiene la 43."
-    },
-    {
-     "id": "d",
-     "text": "Porque no es impermeable.",
-     "correct": false,
-     "why": "No se sabe: el dato falta."
-    }
+    {"id": "a", "text": "Faltan sus datos de impermeabilidad y uso.", "correct": true},
+    {"id": "b", "text": "Su precio supera el máximo de la consulta.", "correct": false, "why": "No es la causa."},
+    {"id": "c", "text": "No tiene disponible la talla solicitada.", "correct": false, "why": "No es la causa."},
+    {"id": "d", "text": "No es impermeable, según su ficha técnica.", "correct": false, "why": "No se sabe: el dato falta."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "El filtro no puede confirmar la condición y la descarta. Puede que sea impermeable, pero nadie lo ha escrito en su ficha.",
    "concepts": [
     "feed-productos"
    ],
@@ -166,20 +86,10 @@
    "label": "Verdadero o falso",
    "prompt": "«Dato ausente» y «no cumple» tienen las mismas consecuencias para el comercio.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: el dato ausente excluye productos que sí cumplen sin que nadie lo detecte."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: el dato ausente excluye productos que sí cumplen sin que nadie lo detecte."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Un producto que no cumple queda fuera con razón. Uno al que le falta el dato queda fuera aunque cumpla, y la tienda no recibe ningún aviso.",
    "concepts": [
     "feed-productos"
    ],
@@ -193,24 +103,12 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada tipo de consulta con el dato que más necesita.",
    "pairs": [
-    {
-     "left": "Recomendación con restricciones",
-     "right": "Atributos y precio"
-    },
-    {
-     "left": "Comparación",
-     "right": "Diferencias explícitas"
-    },
-    {
-     "left": "Validación",
-     "right": "Uso real en reseñas"
-    },
-    {
-     "left": "Transaccional directa",
-     "right": "Stock, envío y devoluciones"
-    }
+    {"left": "Recomendación con restricciones", "right": "Atributos y precio"},
+    {"left": "Comparación", "right": "Diferencias explícitas"},
+    {"left": "Validación", "right": "Uso real en reseñas"},
+    {"left": "Transaccional directa", "right": "Stock, envío y devoluciones"}
    ],
-   "explanation": "Lección.",
+   "explanation": "Cada consulta falla por un hueco distinto. Revisar el catálogo por tipo de consulta permite decidir si faltan atributos, comparaciones, reseñas o condiciones de compra.",
    "concepts": [
     "intencion-conversacional"
    ],
@@ -224,32 +122,12 @@
    "label": "Concepto",
    "prompt": "¿Qué mostró el estudio de SparkToro y Gumshoe?",
    "options": [
-    {
-     "id": "a",
-     "text": "Las listas de marcas o productos casi nunca se repiten; la frecuencia de aparición es más estable que la posición.",
-     "correct": true,
-     "why": "S080 (B)."
-    },
-    {
-     "id": "b",
-     "text": "Que el orden es siempre el mismo.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Que los asistentes no recomiendan productos.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Que gana siempre el más barato.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Las listas casi nunca se repiten entre ejecuciones.", "correct": true},
+    {"id": "b", "text": "El orden de la lista es siempre el mismo.", "correct": false, "why": "Varía mucho."},
+    {"id": "c", "text": "Los asistentes no recomiendan productos.", "correct": false, "why": "Sí lo hacen."},
+    {"id": "d", "text": "Gana siempre el producto más barato.", "correct": false, "why": "No lo concluye."}
    ],
-   "explanation": "S080.",
+   "explanation": "La frecuencia de aparición resultó más estable que la posición (S080). Se mide en cuántas respuestas apareces, no en qué puesto.",
    "concepts": [
     "tasa-aparicion"
    ],
@@ -263,32 +141,12 @@
    "label": "Caso práctico",
    "prompt": "Una agencia propone insertar texto optimizado para modelos en las fichas. ¿Qué respondes?",
    "options": [
-    {
-     "id": "a",
-     "text": "Es una técnica adversaria estudiada en investigación (S210, S171); los proveedores la combaten y no es GEO legítimo.",
-     "correct": true,
-     "why": "Lección."
-    },
-    {
-     "id": "b",
-     "text": "Es la mejor práctica.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "Es obligatorio.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Solo funciona en Google.",
-     "correct": false,
-     "why": "No es el problema."
-    }
+    {"id": "a", "text": "Que es una técnica adversaria, no GEO legítimo.", "correct": true},
+    {"id": "b", "text": "Que es la mejor práctica disponible para fichas.", "correct": false, "why": "Es manipulación."},
+    {"id": "c", "text": "Que es un requisito obligatorio de Merchant Center.", "correct": false, "why": "No lo es."},
+    {"id": "d", "text": "Que solo da resultado en las respuestas de Google.", "correct": false, "why": "No es el problema de fondo."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Se ha estudiado como ataque en investigación (S210, S171) y los proveedores trabajan para neutralizarla. Arriesga la cuenta y la reputación del cliente.",
    "concepts": [
     "sobreoptimizacion"
    ],

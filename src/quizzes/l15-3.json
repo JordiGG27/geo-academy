@@ -8,32 +8,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Qué intervalo de Wilson al 95 % corresponde a 14 apariciones en 20 ejecuciones?",
    "options": [
-    {
-     "id": "a",
-     "text": "48,1 %–85,5 %.",
-     "correct": true,
-     "why": "Tabla de la lección."
-    },
-    {
-     "id": "b",
-     "text": "65 %–75 %.",
-     "correct": false,
-     "why": "Demasiado estrecho."
-    },
-    {
-     "id": "c",
-     "text": "70 %–70 %.",
-     "correct": false,
-     "why": "Sin incertidumbre."
-    },
-    {
-     "id": "d",
-     "text": "23,1 %–88,2 %.",
-     "correct": false,
-     "why": "Es el de 3 de 5."
-    }
+    {"id": "a", "text": "48,1 %–85,5 %.", "correct": true},
+    {"id": "b", "text": "65,0 %–75,0 %.", "correct": false, "why": "Demasiado estrecho para 20 casos."},
+    {"id": "c", "text": "70,0 %–70,0 %.", "correct": false, "why": "Ignora la incertidumbre."},
+    {"id": "d", "text": "23,1 %–88,2 %.", "correct": false, "why": "Corresponde a 3 de 5."}
    ],
-   "explanation": "S082.",
+   "explanation": "Aunque la tasa observada es del 70 %, con 20 ejecuciones el valor real podría estar entre casi la mitad y más del 85 %. Por eso una cifra suelta engaña.",
    "concepts": [
     "intervalo-wilson"
    ],
@@ -48,32 +28,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué se prefiere Wilson al intervalo normal simple con muestras pequeñas?",
    "options": [
-    {
-     "id": "a",
-     "text": "No sale de 0–100 % ni da amplitud cero con 0 o n éxitos.",
-     "correct": true,
-     "why": "S082."
-    },
-    {
-     "id": "b",
-     "text": "Porque siempre es más estrecho.",
-     "correct": false,
-     "why": "No es siempre más estrecho."
-    },
-    {
-     "id": "c",
-     "text": "Porque no necesita el número de ejecuciones.",
-     "correct": false,
-     "why": "Lo necesita."
-    },
-    {
-     "id": "d",
-     "text": "Porque lo exige Google.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Se mantiene entre 0 y 100 % y no colapsa con 0 éxitos.", "correct": true},
+    {"id": "b", "text": "Siempre da un intervalo más estrecho que el normal.", "correct": false, "why": "No siempre es más estrecho."},
+    {"id": "c", "text": "No necesita conocer el número de ejecuciones.", "correct": false, "why": "Lo necesita."},
+    {"id": "d", "text": "Lo exige Google para sus informes.", "correct": false, "why": "No existe esa exigencia."}
    ],
-   "explanation": "S082 (A).",
+   "explanation": "Con 0 de 10, el intervalo normal da 0 %–0 %, como si hubiera certeza absoluta. Wilson da 0 %–27,8 %, que refleja lo poco que se sabe.",
    "concepts": [
     "intervalo-wilson"
    ],
@@ -87,32 +47,12 @@
    "label": "Interpretación de datos",
    "prompt": "¿Cuántas ejecuciones hacen falta aproximadamente para ±10 puntos al 95 % con p = 0,5?",
    "options": [
-    {
-     "id": "a",
-     "text": "97.",
-     "correct": true,
-     "why": "1,96² × 0,25 / 0,01 ≈ 96,04 → 97."
-    },
-    {
-     "id": "b",
-     "text": "10.",
-     "correct": false,
-     "why": "Muy insuficiente."
-    },
-    {
-     "id": "c",
-     "text": "385.",
-     "correct": false,
-     "why": "Es para ±5."
-    },
-    {
-     "id": "d",
-     "text": "1.000.",
-     "correct": false,
-     "why": "Excesivo para ±10."
-    }
+    {"id": "a", "text": "97.", "correct": true},
+    {"id": "b", "text": "10.", "correct": false, "why": "Daría unos ±31 puntos."},
+    {"id": "c", "text": "385.", "correct": false, "why": "Es la muestra para ±5 puntos."},
+    {"id": "d", "text": "1.000.", "correct": false, "why": "Daría unos ±3 puntos."}
    ],
-   "explanation": "n ≈ z²·p(1 − p)/E².",
+   "explanation": "1,96² × 0,25 / 0,10² = 96,04, que se redondea hacia arriba. Se usa p = 0,5 cuando no se conoce la tasa, porque es el caso que más muestra pide.",
    "concepts": [
     "margen-error"
    ],
@@ -127,20 +67,10 @@
    "label": "Verdadero o falso",
    "prompt": "Reducir el margen de error a la mitad exige aproximadamente el doble de ejecuciones.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto: exige unas cuatro veces más, porque el margen está al cuadrado en el denominador."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto: exige unas cuatro veces más, porque el margen está al cuadrado en el denominador."}
    ],
-   "explanation": "Fórmula de tamaño de muestra.",
+   "explanation": "El margen está al cuadrado en el denominador, así que hacen falta unas cuatro veces más: de 97 para ±10 a 385 para ±5.",
    "concepts": [
     "margen-error"
    ],
@@ -154,32 +84,12 @@
    "label": "Caso práctico",
    "prompt": "La tasa pasa del 35 % (42/120) al 45 % (54/120). ¿Qué dices al cliente?",
    "options": [
-    {
-     "id": "a",
-     "text": "Tendencia positiva no concluyente al 5 % (p ≈ 0,11); seguimos midiendo.",
-     "correct": true,
-     "why": "Prueba de dos proporciones."
-    },
-    {
-     "id": "b",
-     "text": "Mejora de 10 puntos confirmada.",
-     "correct": false,
-     "why": "No es significativa."
-    },
-    {
-     "id": "c",
-     "text": "Empeoramiento.",
-     "correct": false,
-     "why": "Sube."
-    },
-    {
-     "id": "d",
-     "text": "Que no se puede saber nada nunca.",
-     "correct": false,
-     "why": "Se puede con más muestra o más meses."
-    }
+    {"id": "a", "text": "Tendencia positiva, pero no concluyente (p ≈ 0,11).", "correct": true},
+    {"id": "b", "text": "Mejora confirmada de 10 puntos en la visibilidad.", "correct": false, "why": "Puede deberse al azar."},
+    {"id": "c", "text": "Empeoramiento respecto al periodo anterior.", "correct": false, "why": "La tasa sube."},
+    {"id": "d", "text": "Que en este campo nunca se puede saber nada.", "correct": false, "why": "Con más muestra, sí."}
    ],
-   "explanation": "Fragmento.",
+   "explanation": "Con 120 ejecuciones por periodo, una diferencia así aparece por azar más de una vez de cada diez. Se sigue midiendo o se amplía la muestra.",
    "concepts": [
     "intervalo-confianza"
    ],
@@ -194,32 +104,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué puede incumplir el supuesto de independencia entre ejecuciones? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Ejecutar todas las repeticiones en la misma sesión.",
-     "correct": true,
-     "why": "Caché o memoria."
-    },
-    {
-     "id": "b",
-     "text": "Una actualización del modelo a mitad de la medición.",
-     "correct": true,
-     "why": "Cambia la probabilidad."
-    },
-    {
-     "id": "c",
-     "text": "Mezclar ubicaciones o cuentas.",
-     "correct": true,
-     "why": "Contextos distintos."
-    },
-    {
-     "id": "d",
-     "text": "Usar una hoja de cálculo para registrar.",
-     "correct": false,
-     "why": "No afecta."
-    }
+    {"id": "a", "text": "Ejecutar todas las repeticiones en la misma sesión.", "correct": true, "why": "Caché o memoria."},
+    {"id": "b", "text": "Una actualización del modelo a mitad de la medición.", "correct": true, "why": "Cambia la probabilidad."},
+    {"id": "c", "text": "Mezclar ubicaciones o cuentas.", "correct": true, "why": "Contextos distintos."},
+    {"id": "d", "text": "Usar una hoja de cálculo para registrar.", "correct": false, "why": "No afecta."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Las ejecuciones relacionadas aportan menos información que las independientes, y mezclar condiciones añade variación ajena a la marca. La herramienta de registro no influye.",
    "concepts": [
     "intervalo-confianza"
    ],
@@ -238,7 +128,7 @@
     "Calcular las ejecuciones con la fórmula",
     "Repartirlas entre prompts y repeticiones"
    ],
-   "explanation": "Diagrama de la lección.",
+   "explanation": "Se empieza por la decisión: sin saber qué cambio importa, no se puede elegir el margen ni calcular la muestra. El reparto entre prompts es lo último.",
    "concepts": [
     "margen-error"
    ],
@@ -252,32 +142,12 @@
    "label": "Concepto",
    "prompt": "En una batería estratificada donde un tema se sobrerrepresentó a propósito, ¿cómo se calcula la tasa global?",
    "options": [
-    {
-     "id": "a",
-     "text": "Ponderando cada estrato por su peso en el universo.",
-     "correct": true,
-     "why": "S160."
-    },
-    {
-     "id": "b",
-     "text": "Media simple de todas las respuestas.",
-     "correct": false,
-     "why": "Sesga hacia el tema sobrerrepresentado."
-    },
-    {
-     "id": "c",
-     "text": "Solo con el tema más grande.",
-     "correct": false,
-     "why": "Ignora el resto."
-    },
-    {
-     "id": "d",
-     "text": "No se puede calcular.",
-     "correct": false,
-     "why": "Sí, ponderando."
-    }
+    {"id": "a", "text": "Ponderando cada tema por su peso en el universo.", "correct": true},
+    {"id": "b", "text": "Con la media simple de todas las respuestas.", "correct": false, "why": "Favorece el tema sobrerrepresentado."},
+    {"id": "c", "text": "Usando solo los datos del tema más grande.", "correct": false, "why": "Descarta información."},
+    {"id": "d", "text": "No se puede calcular con ese diseño.", "correct": false, "why": "Se puede, con pesos."}
    ],
-   "explanation": "Lección.",
+   "explanation": "Sobrerrepresentar un tema ayuda a medirlo con precisión, pero hay que deshacerlo al sumar. Los pesos devuelven a cada tema su importancia real.",
    "concepts": [
     "muestreo-estratificado"
    ],

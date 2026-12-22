@@ -8,38 +8,13 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Cuáles son criterios de admisión de un elemento en Wikidata según su política (S117)? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "Tener un enlace válido a una página de un proyecto Wikimedia.",
-     "correct": true,
-     "why": "Criterio 1."
-    },
-    {
-     "id": "b",
-     "text": "Ser una entidad claramente identificable descrita con referencias serias y públicas.",
-     "correct": true,
-     "why": "Criterio 2."
-    },
-    {
-     "id": "c",
-     "text": "Cubrir una necesidad estructural.",
-     "correct": true,
-     "why": "Criterio 3."
-    },
-    {
-     "id": "d",
-     "text": "Tener una web con más de cien páginas.",
-     "correct": false,
-     "why": "No es un criterio."
-    },
-    {
-     "id": "e",
-     "text": "Tener perfil de empresa en Google.",
-     "correct": false,
-     "why": "No es un criterio."
-    }
+    {"id": "a", "text": "Tener un enlace válido a una página de un proyecto Wikimedia.", "correct": true, "why": "Criterio 1."},
+    {"id": "b", "text": "Ser una entidad claramente identificable descrita con referencias serias y públicas.", "correct": true, "why": "Criterio 2."},
+    {"id": "c", "text": "Cubrir una necesidad estructural.", "correct": true, "why": "Criterio 3."},
+    {"id": "d", "text": "Tener una web con más de cien páginas.", "correct": false, "why": "No es un criterio."},
+    {"id": "e", "text": "Tener perfil de empresa en Google.", "correct": false, "why": "No es un criterio."}
    ],
-   "explanation": "Basta con cumplir uno.",
+   "explanation": "Basta con cumplir uno de los tres (S117). Ni el tamaño de la web ni el perfil de Google cuentan: la referencia debe permitir identificar y describir la entidad.",
    "concepts": [
     "wikidata"
    ],
@@ -53,22 +28,10 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada pieza del modelo de Wikidata con su ejemplo.",
    "pairs": [
-    {
-     "left": "Elemento",
-     "right": "Válvulas Ejemplo (Q…)"
-    },
-    {
-     "left": "Propiedad",
-     "right": "fecha de fundación (P…)"
-    },
-    {
-     "left": "Referencia",
-     "right": "URL del registro mercantil"
-    },
-    {
-     "left": "Calificador",
-     "right": "desde 2019"
-    }
+    {"left": "Elemento", "right": "Válvulas Ejemplo (Q…)"},
+    {"left": "Propiedad", "right": "fecha de fundación (P…)"},
+    {"left": "Referencia", "right": "URL del registro mercantil"},
+    {"left": "Calificador", "right": "desde 2019"}
    ],
    "explanation": "Declaración = elemento + propiedad + valor, con calificadores y referencias.",
    "concepts": [
@@ -84,20 +47,10 @@
    "label": "Verdadero o falso",
    "prompt": "Una agencia que edita la entrada de Wikipedia de su cliente debe declarar la relación porque los Términos de Uso de Wikimedia lo exigen para las contribuciones remuneradas.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto (S118)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "Sí lo exigen (S118)."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto (S118)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "Sí lo exigen (S118)."}
    ],
-   "explanation": "Además, la guía desaconseja muy firmemente la edición directa.",
+   "explanation": "Los Términos de Uso obligan a declarar las contribuciones remuneradas (S118). Además se desaconseja la edición directa: lo adecuado es proponer cambios en la discusión.",
    "concepts": [
     "wikidata"
    ],
@@ -111,32 +64,12 @@
    "label": "Caso práctico",
    "prompt": "Una clínica de 2 años con web, perfil de empresa y reseñas, sin cobertura en medios, pide «salir en Wikidata». ¿Qué recomiendas?",
    "options": [
-    {
-     "id": "a",
-     "text": "No crear el elemento ahora y trabajar Entity Home, perfiles oficiales y cobertura independiente.",
-     "correct": true,
-     "why": "No cumple con claridad ningún criterio."
-    },
-    {
-     "id": "b",
-     "text": "Crear el elemento con referencias a su propia web.",
-     "correct": false,
-     "why": "Referencias propias no bastan para el criterio 2."
-    },
-    {
-     "id": "c",
-     "text": "Crear un artículo en Wikipedia para cumplir el criterio 1.",
-     "correct": false,
-     "why": "Sería conflicto de interés y probablemente se borraría."
-    },
-    {
-     "id": "d",
-     "text": "Pedir a empleados que creen el elemento desde cuentas personales sin declararlo.",
-     "correct": false,
-     "why": "Incumple las normas de transparencia."
-    }
+    {"id": "a", "text": "No crearlo aún y trabajar su identidad y cobertura.", "correct": true},
+    {"id": "b", "text": "Crearlo con referencias a su propia web.", "correct": false, "why": "Son referencias propias, no independientes."},
+    {"id": "c", "text": "Crear antes un artículo en Wikipedia.", "correct": false, "why": "Conflicto de interés y probable borrado."},
+    {"id": "d", "text": "Pedir a empleados que lo creen sin avisar.", "correct": false, "why": "Oculta la relación."}
    ],
-   "explanation": "A veces la recomendación correcta es no intentarlo.",
+   "explanation": "No cumple con claridad ningún criterio. La página de entidad, los perfiles oficiales y la prensa local son útiles por sí mismos y preparan el terreno.",
    "concepts": [
     "wikidata"
    ],
@@ -151,32 +84,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el fragmento de código, «número de empleados: 140» aparece como «SIN REFERENCIA». ¿Qué haces?",
    "options": [
-    {
-     "id": "a",
-     "text": "No proponer la declaración hasta tener una fuente pública que lo respalde.",
-     "correct": true,
-     "why": "Una declaración sin referencia es frágil."
-    },
-    {
-     "id": "b",
-     "text": "Proponerla igualmente: es un dato cierto.",
-     "correct": false,
-     "why": "Otros editores no pueden comprobarlo."
-    },
-    {
-     "id": "c",
-     "text": "Citar la nota interna de RR. HH.",
-     "correct": false,
-     "why": "No es pública."
-    },
-    {
-     "id": "d",
-     "text": "Redondear a 150 para que parezca más fiable.",
-     "correct": false,
-     "why": "Es inventar un dato."
-    }
+    {"id": "a", "text": "No proponerla hasta tener una fuente pública.", "correct": true},
+    {"id": "b", "text": "Proponerla igualmente, porque el dato es cierto.", "correct": false, "why": "Nadie puede comprobarlo."},
+    {"id": "c", "text": "Citar como referencia una nota interna de RR. HH.", "correct": false, "why": "No es pública."},
+    {"id": "d", "text": "Redondear a 150 para que parezca más fiable.", "correct": false, "why": "Es inventar un dato."}
    ],
-   "explanation": "Referencias serias y públicas.",
+   "explanation": "Una declaración sin referencia es frágil y puede retirarse. Las cuentas anuales depositadas en el registro suelen incluir la plantilla media.",
    "concepts": [
     "wikidata"
    ],
@@ -191,20 +104,10 @@
    "label": "Verdadero o falso",
    "prompt": "Hay estudios publicados que miden cuánto aumentan las menciones en motores generativos tras crear un elemento de Wikidata.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No se conocen tales estudios (D)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No se conocen tales estudios (D)."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto."}
    ],
-   "explanation": "No prometas ese efecto.",
+   "explanation": "No conocemos ningún estudio que lo mida (D). Crear un elemento puede justificarse por identificación y datos abiertos, no por un aumento prometido.",
    "concepts": [
     "wikidata"
    ],
@@ -218,32 +121,12 @@
    "label": "Concepto",
    "prompt": "¿Por qué Wikidata importa para el entity linking?",
    "options": [
-    {
-     "id": "a",
-     "text": "Porque los diccionarios de candidatos suelen construirse con nombres, alias y enlaces de Wikipedia y Wikidata.",
-     "correct": true,
-     "why": "S124."
-    },
-    {
-     "id": "b",
-     "text": "Porque Wikidata decide qué páginas posicionan.",
-     "correct": false,
-     "why": "No es un factor documentado."
-    },
-    {
-     "id": "c",
-     "text": "Porque el entity linking solo funciona con Wikidata.",
-     "correct": false,
-     "why": "Hay otras bases."
-    },
-    {
-     "id": "d",
-     "text": "Porque Wikidata impide la ambigüedad en cualquier texto.",
-     "correct": false,
-     "why": "El contexto sigue decidiendo."
-    }
+    {"id": "a", "text": "Porque aporta nombres y alias de candidatos.", "correct": true},
+    {"id": "b", "text": "Porque decide qué páginas posicionan mejor.", "correct": false, "why": "No es un factor documentado."},
+    {"id": "c", "text": "Porque es la única base que se puede utilizar.", "correct": false, "why": "Existen otras."},
+    {"id": "d", "text": "Porque elimina la ambigüedad en cualquier texto.", "correct": false, "why": "El contexto sigue decidiendo."}
    ],
-   "explanation": "Sin estar en la base, lo mejor posible es NIL.",
+   "explanation": "Muchos sistemas construyen sus listas con Wikipedia y Wikidata. Si la entidad no está, el mejor resultado posible es que no la enlacen con nadie.",
    "concepts": [
     "wikidata",
     "entity-linking"
@@ -258,32 +141,12 @@
    "label": "Identificación de errores",
    "prompt": "Un proveedor ofrece «artículo garantizado en Wikipedia en 30 días». ¿Cuál es el problema principal?",
    "options": [
-    {
-     "id": "a",
-     "text": "Nadie puede garantizar que un artículo se mantenga; si es edición remunerada sin declarar incumple los Términos de Uso, y sin relevancia se borra.",
-     "correct": true,
-     "why": "S118."
-    },
-    {
-     "id": "b",
-     "text": "El plazo es demasiado largo.",
-     "correct": false,
-     "why": "No es el problema."
-    },
-    {
-     "id": "c",
-     "text": "Wikipedia no admite empresas.",
-     "correct": false,
-     "why": "Las admite si son relevantes."
-    },
-    {
-     "id": "d",
-     "text": "Solo es un problema si el artículo está en inglés.",
-     "correct": false,
-     "why": "La obligación de declarar es común."
-    }
+    {"id": "a", "text": "Nadie puede garantizar que el artículo se mantenga.", "correct": true},
+    {"id": "b", "text": "El plazo de treinta días resulta demasiado largo.", "correct": false, "why": "No es el problema."},
+    {"id": "c", "text": "Wikipedia no admite artículos sobre empresas.", "correct": false, "why": "Los admite si son relevantes."},
+    {"id": "d", "text": "Solo sería un problema en la versión inglesa.", "correct": false, "why": "La obligación es común."}
    ],
-   "explanation": "Señal de alerta clásica.",
+   "explanation": "Lo decide la comunidad. Si además es un encargo sin declarar, incumple los Términos de Uso, y sin cobertura independiente se borrará.",
    "concepts": [
     "wikidata"
    ],

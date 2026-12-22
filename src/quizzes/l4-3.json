@@ -8,30 +8,10 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué requisitos documenta Google para que una página sea apta como enlace de apoyo en sus funciones de IA generativa? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Estar indexada.",
-     "correct": true,
-     "why": "S004."
-    },
-    {
-     "id": "b",
-     "text": "Ser apta para mostrarse con fragmento.",
-     "correct": true,
-     "why": "S004."
-    },
-    {
-     "id": "c",
-     "text": "Que el sitio esté incluido en el control de IA generativa de Search Console.",
-     "correct": true,
-     "why": "Incluido por defecto (S030)."
-    },
-    {
-     "id": "d",
-     "text": "Tener un archivo llms.txt.",
-     "correct": false,
-     "why": "Google dice que no hace falta."
-    }
+    {"id": "a", "text": "Estar indexada.", "correct": true, "why": "S004."},
+    {"id": "b", "text": "Ser apta para mostrarse con fragmento.", "correct": true, "why": "S004."},
+    {"id": "c", "text": "Que el sitio esté incluido en el control de IA generativa de Search Console.", "correct": true, "why": "Incluido por defecto (S030)."},
+    {"id": "d", "text": "Tener un archivo llms.txt.", "correct": false, "why": "Google dice que no hace falta."}
    ],
    "explanation": "Cumplirlos hace la página apta, no seleccionada.",
    "concepts": [
@@ -48,32 +28,12 @@
    "label": "Caso práctico",
    "prompt": "Un cliente quiere salir de AI Overviews y AI Mode sin afectar al resto de la Búsqueda. ¿Qué recomiendas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Excluir el sitio con el control de IA generativa de Search Console.",
-     "correct": true,
-     "why": "No es señal de ranking ni de inclusión en otras partes (S030)."
-    },
-    {
-     "id": "b",
-     "text": "Bloquear Google-Extended.",
-     "correct": false,
-     "why": "No controla la Búsqueda (S005)."
-    },
-    {
-     "id": "c",
-     "text": "Añadir noindex.",
-     "correct": false,
-     "why": "Saca la página de Google."
-    },
-    {
-     "id": "d",
-     "text": "Bloquear Googlebot.",
-     "correct": false,
-     "why": "Saca la web de la Búsqueda."
-    }
+    {"id": "a", "text": "Usar el control de IA generativa de Search Console.", "correct": true},
+    {"id": "b", "text": "Bloquear Google-Extended en el archivo robots.txt.", "correct": false, "why": "No controla la Búsqueda (S005)."},
+    {"id": "c", "text": "Añadir noindex a todas las páginas del sitio.", "correct": false, "why": "Saca la página de Google."},
+    {"id": "d", "text": "Bloquear Googlebot.", "correct": false, "why": "Saca la web de la Búsqueda."}
    ],
-   "explanation": "El control de Search Console se desplegó a todos los sitios el 31 de agosto de 2026.",
+   "explanation": "Excluye el sitio de esas funciones sin afectar al resto de la Búsqueda (S030). Los otros controles actúan sobre otra cosa o tienen un coste mucho mayor.",
    "concepts": [
     "ai-overviews",
     "google-extended"
@@ -89,20 +49,10 @@
    "label": "Verdadero o falso",
    "prompt": "nosnippet impide que el contenido se use como entrada directa de AI Overviews y AI Mode.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto según la especificación de robots meta (S083)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "No: Google lo documenta expresamente."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto según la especificación de robots meta (S083)."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "No: Google lo documenta expresamente."}
    ],
-   "explanation": "Coste: también elimina el fragmento en resultados clásicos.",
+   "explanation": "Lo documenta la especificación de robots meta (S083). El coste es que también desaparece el fragmento en los resultados clásicos, lo que suele reducir clics.",
    "concepts": [
     "ai-overviews",
     "featured-snippet"
@@ -117,32 +67,12 @@
    "label": "Concepto",
    "prompt": "¿Cómo define Google el query fan-out?",
    "options": [
-    {
-     "id": "a",
-     "text": "Un conjunto de consultas relacionadas y simultáneas generadas por el modelo para obtener más información.",
-     "correct": true,
-     "why": "S004."
-    },
-    {
-     "id": "b",
-     "text": "La traducción de la consulta a varios idiomas.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "c",
-     "text": "La creación de una página por cada variante de consulta.",
-     "correct": false,
-     "why": "Google advierte contra eso."
-    },
-    {
-     "id": "d",
-     "text": "El reparto de clics entre los enlaces de apoyo.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Varias consultas relacionadas que genera el modelo.", "correct": true},
+    {"id": "b", "text": "La traducción de la consulta a varios idiomas.", "correct": false, "why": "No es la definición."},
+    {"id": "c", "text": "Crear una página por cada variante de consulta.", "correct": false, "why": "Google advierte contra eso."},
+    {"id": "d", "text": "El reparto de clics entre los enlaces de apoyo.", "correct": false, "why": "Se refiere a consultas."}
    ],
-   "explanation": "Consecuencia: importa la cobertura temática.",
+   "explanation": "Se lanzan a la vez para reunir más información. Una página puede entrar por una subpregunta que nadie ha escrito, así que cuenta cubrir bien el tema.",
    "concepts": [
     "query-fan-out"
    ],
@@ -156,32 +86,12 @@
    "label": "Interpretación de datos",
    "prompt": "En el informe de IA generativa de Search Console, dos resultados del mismo sitio en una función de IA cuentan como…",
    "options": [
-    {
-     "id": "a",
-     "text": "Una sola impresión en el gráfico.",
-     "correct": true,
-     "why": "S068."
-    },
-    {
-     "id": "b",
-     "text": "Dos impresiones.",
-     "correct": false,
-     "why": "No según la ayuda."
-    },
-    {
-     "id": "c",
-     "text": "Una impresión por página y ninguna por sitio.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Un clic.",
-     "correct": false,
-     "why": "Clics e impresiones son métricas distintas."
-    }
+    {"id": "a", "text": "Una sola impresión en el gráfico.", "correct": true},
+    {"id": "b", "text": "Dos impresiones.", "correct": false, "why": "No según la ayuda."},
+    {"id": "c", "text": "Una por página y ninguna por sitio.", "correct": false, "why": "No es la regla del informe."},
+    {"id": "d", "text": "Un clic.", "correct": false, "why": "Clics e impresiones son métricas distintas."}
    ],
-   "explanation": "Lee las reglas de recuento antes de comparar informes.",
+   "explanation": "Se cuenta una vez por función mostrada. Cada informe tiene sus reglas de recuento y hay que leerlas antes de comparar cifras.",
    "concepts": [
     "ai-overviews"
    ],
@@ -196,22 +106,10 @@
    "label": "Asociación de conceptos",
    "prompt": "Relaciona cada objetivo con el control adecuado.",
    "pairs": [
-    {
-     "left": "Excluir solo un bloque de texto",
-     "right": "data-nosnippet"
-    },
-    {
-     "left": "Limitar cuánto texto se usa",
-     "right": "max-snippet"
-    },
-    {
-     "left": "No entrenar Gemini",
-     "right": "Google-Extended"
-    },
-    {
-     "left": "Salir de AI Overviews sin tocar la Búsqueda",
-     "right": "Control de IA generativa de Search Console"
-    }
+    {"left": "Excluir solo un bloque de texto", "right": "data-nosnippet"},
+    {"left": "Limitar cuánto texto se usa", "right": "max-snippet"},
+    {"left": "No entrenar Gemini", "right": "Google-Extended"},
+    {"left": "Salir de AI Overviews sin tocar la Búsqueda", "right": "Control de IA generativa de Search Console"}
    ],
    "explanation": "Cada control tiene un ámbito y un coste distintos.",
    "concepts": [
@@ -228,32 +126,12 @@
    "label": "Interpretación de datos",
    "prompt": "Según el ejemplo de la lección, la guía de fugas tiene 6.100 impresiones en IA y 12.000 en el informe general. La razón IA / web es…",
    "options": [
-    {
-     "id": "a",
-     "text": "50,8 %",
-     "correct": true,
-     "why": "6.100 / 12.000 = 0,508."
-    },
-    {
-     "id": "b",
-     "text": "28,9 %",
-     "correct": false,
-     "why": "Es la de la guía de válvulas."
-    },
-    {
-     "id": "c",
-     "text": "0,4 %",
-     "correct": false,
-     "why": "Es el CTR en IA."
-    },
-    {
-     "id": "d",
-     "text": "196 %",
-     "correct": false,
-     "why": "Cálculo invertido."
-    }
+    {"id": "a", "text": "50,8 %", "correct": true},
+    {"id": "b", "text": "28,9 %", "correct": false, "why": "Es la de la guía de válvulas."},
+    {"id": "c", "text": "0,4 %", "correct": false, "why": "Es el CTR en IA."},
+    {"id": "d", "text": "196 %", "correct": false, "why": "Divide al revés."}
    ],
-   "explanation": "La razón sirve para comparar páginas, no como proporción exacta.",
+   "explanation": "Sirve para ver qué páginas aparecen más en funciones de IA respecto a su presencia normal. Los dos informes cuentan distinto, así que no es una proporción exacta.",
    "concepts": [
     "ai-overviews"
    ],
@@ -268,20 +146,10 @@
    "label": "Verdadero o falso",
    "prompt": "Los estudios independientes coinciden en que, cuando aparece un AI Overview, el CTR orgánico tiende a bajar.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": true,
-     "why": "Correcto: Pew, Ahrefs y Seer coinciden en la dirección con magnitudes distintas."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": false,
-     "why": "No: hay varios estudios independientes en la misma dirección."
-    }
+    {"id": "v", "text": "Verdadero", "correct": true, "why": "Correcto: Pew, Ahrefs y Seer coinciden en la dirección con magnitudes distintas."},
+    {"id": "f", "text": "Falso", "correct": false, "why": "No: hay varios estudios independientes en la misma dirección."}
    ],
-   "explanation": "Nivel B para la dirección, no para una cifra concreta.",
+   "explanation": "Pew, Ahrefs y Seer coinciden en que baja, pero no en cuánto. La dirección es de nivel B; una cifra concreta solo vale para la muestra de cada estudio.",
    "concepts": [
     "zero-click",
     "ctr"

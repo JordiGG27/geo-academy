@@ -11,32 +11,12 @@
    "label": "Caso práctico",
    "prompt": "Con este robots.txt, ¿puede Claude-SearchBot rastrear /tienda/fichas/valvula.pdf?\n\n```text\nUser-agent: *\nDisallow: /tienda/\nAllow: /tienda/fichas/\nDisallow: /*.pdf$\n\nUser-agent: OAI-SearchBot\nDisallow: /tienda/carrito/\n```",
    "options": [
-    {
-     "id": "a",
-     "text": "Sí: aplica el grupo *, y Allow: /tienda/fichas/ es la regla coincidente más larga.",
-     "correct": true,
-     "why": "Regla más específica (más larga) gana (S092); comprobado con el simulador."
-    },
-    {
-     "id": "b",
-     "text": "No: Disallow: /*.pdf$ prevalece sobre Allow.",
-     "correct": false,
-     "why": "Su patrón es más corto."
-    },
-    {
-     "id": "c",
-     "text": "No: Disallow: /tienda/ aparece antes.",
-     "correct": false,
-     "why": "El orden no cuenta en Google y RFC 9309."
-    },
-    {
-     "id": "d",
-     "text": "Depende del grupo de OAI-SearchBot.",
-     "correct": false,
-     "why": "Claude-SearchBot no tiene grupo propio."
-    }
+    {"id": "a", "text": "Sí: se aplica la regla coincidente más larga.", "correct": true},
+    {"id": "b", "text": "No: la regla de los PDF prevalece sobre Allow.", "correct": false, "why": "Su patrón es más corto."},
+    {"id": "c", "text": "No: «Disallow: /tienda/» está escrita antes.", "correct": false, "why": "El orden no cuenta."},
+    {"id": "d", "text": "Depende del grupo de OAI-SearchBot.", "correct": false, "why": "Ese grupo no le afecta."}
    ],
-   "explanation": "Lección 5.2.",
+   "explanation": "Claude-SearchBot no tiene grupo propio y usa «*». «/tienda/fichas/» es más larga que «/*.pdf$» y que «/tienda/», así que gana Allow (S092).",
    "concepts": [
     "robots-txt"
    ],
@@ -51,32 +31,12 @@
    "label": "Identificación de errores",
    "prompt": "En el mismo archivo, ¿puede OAI-SearchBot rastrear /tienda/ofertas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Sí: su grupo propio sustituye al general y solo excluye /tienda/carrito/.",
-     "correct": true,
-     "why": "Comprobado con el simulador."
-    },
-    {
-     "id": "b",
-     "text": "No: hereda Disallow: /tienda/ del grupo *.",
-     "correct": false,
-     "why": "Los grupos no se combinan."
-    },
-    {
-     "id": "c",
-     "text": "No: OAI-SearchBot no respeta robots.txt.",
-     "correct": false,
-     "why": "Lo respeta (S002)."
-    },
-    {
-     "id": "d",
-     "text": "Solo si la URL termina en .pdf.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Sí: su grupo solo excluye el carrito.", "correct": true},
+    {"id": "b", "text": "No: hereda el bloqueo de /tienda/.", "correct": false, "why": "Los grupos no se combinan."},
+    {"id": "c", "text": "No: no respeta robots.txt.", "correct": false, "why": "OpenAI documenta que sí."},
+    {"id": "d", "text": "Solo si la URL acaba en .pdf.", "correct": false, "why": "No hay esa condición."}
    ],
-   "explanation": "Repite las exclusiones en cada grupo propio.",
+   "explanation": "Al tener grupo propio, deja de aplicarse el general. Si el cliente quería proteger /tienda/, debe repetir la exclusión en ese grupo.",
    "concepts": [
     "robots-txt"
    ],
@@ -92,32 +52,12 @@
    "label": "Concepto",
    "prompt": "Si robots.txt devuelve 503 de forma continuada, ¿qué hace Google según su documentación?",
    "options": [
-    {
-     "id": "a",
-     "text": "Deja de rastrear 12 horas y después puede usar la última copia en caché hasta 30 días.",
-     "correct": true,
-     "why": "S092."
-    },
-    {
-     "id": "b",
-     "text": "Rastrea todo sin restricciones.",
-     "correct": false,
-     "why": "Eso ocurre con 4xx."
-    },
-    {
-     "id": "c",
-     "text": "Elimina el sitio del índice al instante.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Ignora el error.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Se detiene 12 horas y luego usa la copia guardada.", "correct": true},
+    {"id": "b", "text": "Rastrea todo el sitio sin restricciones.", "correct": false, "why": "Ocurre con los 4xx."},
+    {"id": "c", "text": "Elimina el sitio del índice al instante.", "correct": false, "why": "No es inmediato."},
+    {"id": "d", "text": "Ignora el error y sigue como siempre.", "correct": false, "why": "Frena el rastreo."}
    ],
-   "explanation": "4xx = sin restricciones; 5xx = precaución.",
+   "explanation": "Puede usar la última copia válida hasta 30 días. Un 503 en robots.txt afecta a todo el sitio, así que merece una alerta propia.",
    "concepts": [
     "robots-txt"
    ],
@@ -131,32 +71,12 @@
    "label": "Cálculo",
    "prompt": "Una categoría tiene tres filtros: material (5 valores), diámetro (8) y presión (3). Si cada filtro admite un valor o ninguno, ¿cuántas URL filtradas genera cada categoría y cuántas con 20 categorías?",
    "options": [
-    {
-     "id": "a",
-     "text": "215 por categoría; 4.300 en total",
-     "correct": true,
-     "why": "(5+1)(8+1)(3+1) − 1 = 215; × 20 = 4.300."
-    },
-    {
-     "id": "b",
-     "text": "120; 2.400",
-     "correct": false,
-     "why": "Es 5×8×3, sin contar los filtros sin seleccionar."
-    },
-    {
-     "id": "c",
-     "text": "216; 4.320",
-     "correct": false,
-     "why": "Incluye la página sin filtros."
-    },
-    {
-     "id": "d",
-     "text": "16; 320",
-     "correct": false,
-     "why": "Suma de valores."
-    }
+    {"id": "a", "text": "215 por categoría y 4.300 en total", "correct": true},
+    {"id": "b", "text": "120 por categoría y 2.400 en total", "correct": false, "why": "Olvida la opción sin filtrar."},
+    {"id": "c", "text": "216 por categoría y 4.320 en total", "correct": false, "why": "Incluye la página sin filtros."},
+    {"id": "d", "text": "16 por categoría y 320 en total", "correct": false, "why": "Suma en lugar de multiplicar."}
    ],
-   "explanation": "Lección 5.4.",
+   "explanation": "(5+1)(8+1)(3+1) = 216; se resta la página sin filtros y quedan 215. Con 20 categorías, 4.300 URL que casi nadie busca.",
    "concepts": [
     "navegacion-facetada"
    ],
@@ -171,32 +91,12 @@
    "label": "Concepto",
    "prompt": "¿Qué recomienda Google para las páginas de un listado paginado?",
    "options": [
-    {
-     "id": "a",
-     "text": "URL única por página, enlaces secuenciales con `<a href>` y no canonicalizar todas a la primera.",
-     "correct": true,
-     "why": "S098."
-    },
-    {
-     "id": "b",
-     "text": "rel=next y rel=prev obligatorios.",
-     "correct": false,
-     "why": "Google ya no los usa."
-    },
-    {
-     "id": "c",
-     "text": "Canonical de todas a la página 1.",
-     "correct": false,
-     "why": "No recomendado."
-    },
-    {
-     "id": "d",
-     "text": "Fragmentos #pagina=2.",
-     "correct": false,
-     "why": "No recomendado."
-    }
+    {"id": "a", "text": "Una URL por página, con enlaces entre ellas.", "correct": true},
+    {"id": "b", "text": "Los atributos rel=next y rel=prev en todas.", "correct": false, "why": "Google ya no los usa."},
+    {"id": "c", "text": "Canonical de todas hacia la primera página.", "correct": false, "why": "No son copias."},
+    {"id": "d", "text": "Fragmentos del tipo #pagina=2 en la URL.", "correct": false, "why": "No crean páginas distintas."}
    ],
-   "explanation": "Lección 5.4.",
+   "explanation": "Cada página es canónica de sí misma y se llega con enlaces `<a href>`. Así se pueden descubrir también los productos del final.",
    "concepts": [
     "canonical"
    ],
@@ -210,20 +110,10 @@
    "label": "Verdadero o falso",
    "prompt": "Según el estudio de Vercel (2024), los rastreadores de OpenAI y Anthropic ejecutaban JavaScript igual que Googlebot.",
    "options": [
-    {
-     "id": "v",
-     "text": "Verdadero",
-     "correct": false,
-     "why": "No: descargaban archivos JS sin ejecutarlos; Gemini (infraestructura de Googlebot) y AppleBot sí renderizaban (S100, B)."
-    },
-    {
-     "id": "f",
-     "text": "Falso",
-     "correct": true,
-     "why": "Correcto."
-    }
+    {"id": "v", "text": "Verdadero", "correct": false, "why": "No: descargaban archivos JS sin ejecutarlos; Gemini (infraestructura de Googlebot) y AppleBot sí renderizaban (S100, B)."},
+    {"id": "f", "text": "Falso", "correct": true, "why": "Correcto."}
    ],
-   "explanation": "Contenido crítico en el HTML inicial.",
+   "explanation": "Descargaban los archivos sin ejecutarlos; quienes sí renderizaban eran Gemini y AppleBot (S100, B). Lo importante debe estar en el HTML inicial.",
    "concepts": [
     "renderizado-js"
    ],
@@ -237,32 +127,12 @@
    "label": "Respuesta múltiple",
    "prompt": "¿Qué prácticas de HTML semántico respalda la documentación de accesibilidad del W3C? Marca todas las correctas.",
    "options": [
-    {
-     "id": "a",
-     "text": "Regiones con header, nav, main y footer.",
-     "correct": true,
-     "why": "S111."
-    },
-    {
-     "id": "b",
-     "text": "Encabezados anidados de forma lógica.",
-     "correct": true,
-     "why": "S111."
-    },
-    {
-     "id": "c",
-     "text": "Tablas con elementos de tabla y encabezados.",
-     "correct": true,
-     "why": "Elementos con significado (S111)."
-    },
-    {
-     "id": "d",
-     "text": "Usar div con clase «titulo» en lugar de h2.",
-     "correct": false,
-     "why": "Pierde significado."
-    }
+    {"id": "a", "text": "Regiones con header, nav, main y footer.", "correct": true, "why": "S111."},
+    {"id": "b", "text": "Encabezados anidados de forma lógica.", "correct": true, "why": "S111."},
+    {"id": "c", "text": "Tablas con elementos de tabla y encabezados.", "correct": true, "why": "Elementos con significado (S111)."},
+    {"id": "d", "text": "Usar div con clase «titulo» en lugar de h2.", "correct": false, "why": "Pierde significado."}
    ],
-   "explanation": "Efecto en extracción para IA: C.",
+   "explanation": "Regiones, encabezados y tablas con su marcado expresan qué es cada cosa (S111). Un div con clase «titulo» solo cambia el aspecto.",
    "concepts": [
     "html-semantico"
    ],
@@ -276,32 +146,12 @@
    "label": "Identificación de errores",
    "prompt": "Una web tiene /es/ y /pt/ con hreflang, pero /pt/ no enlaza de vuelta a /es/. ¿Qué ocurre?",
    "options": [
-    {
-     "id": "a",
-     "text": "Las anotaciones sin retorno pueden ignorarse: hreflang debe ser recíproco.",
-     "correct": true,
-     "why": "S101."
-    },
-    {
-     "id": "b",
-     "text": "Nada: basta con un sentido.",
-     "correct": false,
-     "why": "Debe ser recíproco."
-    },
-    {
-     "id": "c",
-     "text": "Google desindexa /pt/.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Se aplica x-default.",
-     "correct": false,
-     "why": "No es consecuencia de la falta de retorno."
-    }
+    {"id": "a", "text": "Google puede ignorar las dos anotaciones.", "correct": true},
+    {"id": "b", "text": "Nada: es suficiente con que lo haga una.", "correct": false, "why": "Debe ser recíproco."},
+    {"id": "c", "text": "Google elimina /pt/ de su índice.", "correct": false, "why": "No la desindexa."},
+    {"id": "d", "text": "Google aplica x-default en su lugar.", "correct": false, "why": "No es la consecuencia."}
    ],
-   "explanation": "Lección 5.7.",
+   "explanation": "Sin retorno no hay confirmación. Se corrige generando las anotaciones de todas las versiones desde la misma lista.",
    "concepts": [
     "hreflang"
    ],
@@ -322,7 +172,7 @@
     "DNS directo del nombre",
     "Comprobar que devuelve la misma IP"
    ],
-   "explanation": "S106.",
+   "explanation": "Se va de la IP al nombre y se vuelve del nombre a la IP. Comprobar solo el dominio no basta, porque el DNS inverso se puede falsear.",
    "concepts": [
     "dns-inverso"
    ],
@@ -337,22 +187,10 @@
    "label": "Asociación de conceptos",
    "prompt": "Asocia cada agente con su función (consulta 2026-12-21).",
    "pairs": [
-    {
-     "left": "Claude-SearchBot",
-     "right": "Búsqueda"
-    },
-    {
-     "left": "ClaudeBot",
-     "right": "Entrenamiento"
-    },
-    {
-     "left": "Perplexity-User",
-     "right": "Visita iniciada por un usuario"
-    },
-    {
-     "left": "Applebot-Extended",
-     "right": "Token de control sin rastreo propio"
-    }
+    {"left": "Claude-SearchBot", "right": "Búsqueda"},
+    {"left": "ClaudeBot", "right": "Entrenamiento"},
+    {"left": "Perplexity-User", "right": "Visita iniciada por un usuario"},
+    {"left": "Applebot-Extended", "right": "Token de control sin rastreo propio"}
    ],
    "explanation": "S003, S006, S105.",
    "concepts": [
@@ -368,32 +206,12 @@
    "label": "Interpretación de datos",
    "prompt": "Un registro muestra 2.000 peticiones con agente «Googlebot» desde IP que no están en los rangos de Google ni resuelven a googlebot.com. ¿Cómo las tratas?",
    "options": [
-    {
-     "id": "a",
-     "text": "Como suplantaciones: se excluyen de las métricas de Googlebot y pueden bloquearse por IP no verificada.",
-     "correct": true,
-     "why": "S091."
-    },
-    {
-     "id": "b",
-     "text": "Como Googlebot: el agente lo indica.",
-     "correct": false,
-     "why": "Se falsifica."
-    },
-    {
-     "id": "c",
-     "text": "Como peticiones de AI Overviews.",
-     "correct": false,
-     "why": "No hay base."
-    },
-    {
-     "id": "d",
-     "text": "Se suman a Bingbot.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Como suplantaciones, fuera de las métricas.", "correct": true},
+    {"id": "b", "text": "Como Googlebot, porque lo dice el agente.", "correct": false, "why": "Es falsificable."},
+    {"id": "c", "text": "Como peticiones de AI Overviews.", "correct": false, "why": "No hay un agente propio."},
+    {"id": "d", "text": "Como peticiones de Bingbot.", "correct": false, "why": "Es otro rastreador."}
    ],
-   "explanation": "Lección 5.10.",
+   "explanation": "No superan ninguna de las dos comprobaciones. Se pueden bloquear por IP sin afectar al auténtico y se anotan aparte en el informe.",
    "concepts": [
     "registro-acceso",
     "dns-inverso"
@@ -409,32 +227,12 @@
    "label": "Concepto",
    "prompt": "¿Qué nivel de evidencia tiene «publicar llms.txt mejora las citaciones en motores generativos»?",
    "options": [
-    {
-     "id": "a",
-     "text": "D: sin documentación de proveedores ni estudios que lo demuestren.",
-     "correct": true,
-     "why": "S004 indica que Google no lo usa; S007 y S112 muestran escasa lectura y adopción de plantilla."
-    },
-    {
-     "id": "b",
-     "text": "A",
-     "correct": false,
-     "why": "Ningún proveedor lo documenta."
-    },
-    {
-     "id": "c",
-     "text": "B",
-     "correct": false,
-     "why": "Los estudios miden adopción y peticiones, no citaciones."
-    },
-    {
-     "id": "d",
-     "text": "C",
-     "correct": false,
-     "why": "No es una hipótesis con base técnica documentada."
-    }
+    {"id": "a", "text": "D: sin documentación ni estudios.", "correct": true},
+    {"id": "b", "text": "A: lo documentan los proveedores.", "correct": false, "why": "Ninguno lo hace."},
+    {"id": "c", "text": "B: lo demuestran los estudios.", "correct": false, "why": "Miden adopción, no citas."},
+    {"id": "d", "text": "C: tiene base técnica documentada.", "correct": false, "why": "No la tiene."}
    ],
-   "explanation": "Lección 5.11.",
+   "explanation": "Google dice que no lo usa (S004) y los estudios muestran muy poca lectura (S007, S112). Puede tener otros usos, pero no se vende como mejora de citas.",
    "concepts": [
     "llms-txt"
    ],
@@ -448,32 +246,12 @@
    "label": "Cálculo",
    "prompt": "Un p75 de INP de 260 ms se clasifica como…",
    "options": [
-    {
-     "id": "a",
-     "text": "Necesita mejorar",
-     "correct": true,
-     "why": "Entre 200 y 500 ms (S109)."
-    },
-    {
-     "id": "b",
-     "text": "Bueno",
-     "correct": false,
-     "why": "Supera 200 ms."
-    },
-    {
-     "id": "c",
-     "text": "Malo",
-     "correct": false,
-     "why": "No supera 500 ms."
-    },
-    {
-     "id": "d",
-     "text": "No aplica a móvil",
-     "correct": false,
-     "why": "Se mide en móvil y escritorio."
-    }
+    {"id": "a", "text": "Necesita mejorar", "correct": true},
+    {"id": "b", "text": "Bueno", "correct": false, "why": "Supera 200 ms."},
+    {"id": "c", "text": "Malo", "correct": false, "why": "No supera 500 ms."},
+    {"id": "d", "text": "No aplica a móvil", "correct": false, "why": "Se mide en móvil y escritorio."}
    ],
-   "explanation": "Lección 5.12.",
+   "explanation": "El intervalo intermedio va de 200 a 500 ms (S109). Mide cuánto tarda la página en responder a una interacción, en móvil y en escritorio.",
    "concepts": [
     "core-web-vitals"
    ],
@@ -488,32 +266,12 @@
    "label": "Concepto",
    "prompt": "¿Qué afirmación sobre MCP es correcta?",
    "options": [
-    {
-     "id": "a",
-     "text": "Es un protocolo de integración que solo se usa si una aplicación lo conecta, con consentimiento del usuario.",
-     "correct": true,
-     "why": "S108."
-    },
-    {
-     "id": "b",
-     "text": "Los buscadores rastrean servidores MCP para mejorar la visibilidad.",
-     "correct": false,
-     "why": "No documentado."
-    },
-    {
-     "id": "c",
-     "text": "Sustituye a la web HTML.",
-     "correct": false,
-     "why": "No."
-    },
-    {
-     "id": "d",
-     "text": "Es obligatorio para aparecer en ChatGPT.",
-     "correct": false,
-     "why": "No."
-    }
+    {"id": "a", "text": "Solo se usa si una aplicación lo conecta.", "correct": true},
+    {"id": "b", "text": "Los buscadores lo rastrean para dar visibilidad.", "correct": false, "why": "No está documentado."},
+    {"id": "c", "text": "Sustituye a la web en HTML.", "correct": false, "why": "Tiene otra función."},
+    {"id": "d", "text": "Es obligatorio para salir en ChatGPT.", "correct": false, "why": "No lo es."}
    ],
-   "explanation": "Lección 5.12.",
+   "explanation": "Requiere además el consentimiento del usuario. Es una vía de integración con clientes o distribuidores, no de descubrimiento.",
    "concepts": [
     "mcp"
    ],
@@ -527,32 +285,12 @@
    "label": "Respuesta múltiple",
    "prompt": "En una auditoría, ¿qué hallazgos son bloqueos que deben ir primero? Marca todos los correctos.",
    "options": [
-    {
-     "id": "a",
-     "text": "WAF que responde 403 a OAI-SearchBot cuando el cliente quiere aparecer en ChatGPT.",
-     "correct": true,
-     "why": "Acceso."
-    },
-    {
-     "id": "b",
-     "text": "Fichas cuya tabla técnica solo existe tras ejecutar JavaScript.",
-     "correct": true,
-     "why": "Renderizado (S100)."
-    },
-    {
-     "id": "c",
-     "text": "Plantilla de producto con noindex por error.",
-     "correct": true,
-     "why": "Indexación."
-    },
-    {
-     "id": "d",
-     "text": "CLS de 0,14 en móvil.",
-     "correct": false,
-     "why": "Rendimiento, no bloqueo."
-    }
+    {"id": "a", "text": "WAF que responde 403 a OAI-SearchBot cuando el cliente quiere aparecer en ChatGPT.", "correct": true, "why": "Acceso."},
+    {"id": "b", "text": "Fichas cuya tabla técnica solo existe tras ejecutar JavaScript.", "correct": true, "why": "Renderizado (S100)."},
+    {"id": "c", "text": "Plantilla de producto con noindex por error.", "correct": true, "why": "Indexación."},
+    {"id": "d", "text": "CLS de 0,14 en móvil.", "correct": false, "why": "Rendimiento, no bloqueo."}
    ],
-   "explanation": "Lección 5.13.",
+   "explanation": "Acceso denegado, contenido que no se ve y noindex impiden cualquier resultado. Un CLS de 0,14 es mejorable, pero la página se puede leer.",
    "concepts": [
     "waf",
     "renderizado-js"

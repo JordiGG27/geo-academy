@@ -658,7 +658,7 @@ Consultadas el 2026-12-21 durante el diseño del programa (en algunos casos medi
 - **Autores:** Perplexity Team
 - **Organización:** Perplexity
 - **Fecha:** 2025-08-04
-- **URL:** https://hub-prod.perplexity.ai/hub/blog/agents-or-bots-making-sense-of-ai-on-the-open-web
+- **URL:** https://www.perplexity.ai/hub/blog/agents-or-bots-making-sense-of-ai-on-the-open-web
 - **Respalda:** Perplexity sostiene que los agentes que actúan a petición de un usuario no son rastreadores, los compara con los fetchers activados por usuarios de Google y atribuye el tráfico de 3–6 millones de peticiones diarias a un servicio de navegador en la nube de terceros (BrowserBase), que dice usar para menos de 45.000 peticiones diarias.
 - **Limitaciones:** Parte interesada; sin verificación independiente; URL del espacio de blog de Perplexity tal como se consultó.
 - **Nivel:** C (fuente comercial o parte interesada). **Consulta:** 2026-12-21.
