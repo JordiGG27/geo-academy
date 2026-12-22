@@ -1,4 +1,4 @@
-/* GEO Academy: página de cuenta (acceso, perfil, preferencias y datos personales). */
+/* GEOmez Academy: página de cuenta (acceso, perfil, preferencias y datos personales). */
 (function () {
   "use strict";
   var P = window.GeoProgreso, N = window.GeoNube, root = window.GEO.root, html = document.documentElement;
@@ -90,7 +90,7 @@
     var b = this; b.disabled = true;
     P.refrescar(true).then(function () { return N.yo(); }).then(function (u) {
       var a = document.createElement("a"), url = URL.createObjectURL(new Blob([JSON.stringify({ exportado: new Date().toISOString(), cuenta: { nombre: u.nombre, correo: u.correo, alta: u.alta }, progreso: P.datos(), leyenda: { lecciones: window.GEO_CURSO.lessons.map(function (l) { return { id: l.id, titulo: l.c + " " + l.t }; }) } }, null, 2)], { type: "application/json" }));
-      a.href = url; a.download = "geo-academy-mis-datos.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      a.href = url; a.download = "geomez-academy-mis-datos.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     }).catch(function (e) { P.aviso(e.message); }).then(function () { b.disabled = false; });
   });
   formulario("f-eliminar", "Eliminando…", function () {

@@ -1,4 +1,4 @@
-/* Componentes interactivos de las lecciones — GEO Academy.
+/* Componentes interactivos de las lecciones — GEOmez Academy.
    Tipos: timeline, classifier, bars, compare, estimator.
    Los datos llegan en <script type="application/json" id="wdata-ID">. No guarda nada. */
 (function () {

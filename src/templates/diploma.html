@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ root }}assets/css/diploma.css?v={{ v }}">{% endblock %}
+{% block main %}
+<div class="page-wrap ancho">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li><a href="{{ root }}diplomas/">Diplomas</a></li><li aria-current="page">Tu diploma</li></ol></nav>
+  <h1 class="visually-hidden">Tu diploma</h1>
+  <p class="solo-invitado">Entra en tu cuenta para ver tus diplomas. <a href="{{ root }}cuenta/#entrar" data-guardar-vuelta>Entrar</a></p>
+  <p id="ver-estado" class="panel-estado solo-sesion" role="status">Cargando tu diploma…</p>
+  <div id="ver" class="solo-sesion" hidden>
+    <div class="hoja-marco"><article class="hoja" aria-label="Diploma">
+      <header class="hoja-marca"><span class="brand">{% include "_logo.html" %}<span>GEOmez Academy</span></span></header>
+      <div class="hoja-cuerpo">
+        <p class="hoja-intro">Diploma de aprovechamiento para</p>
+        <p class="hoja-nombre" id="v-nombre"></p>
+        <p class="hoja-texto">por completar la formación</p>
+        <p class="hoja-titulo" id="v-titulo"></p>
+      </div>
+      <dl class="hoja-datos">
+        <div><dt>Estudio estimado</dt><dd id="v-horas"></dd></div>
+        <div><dt>Nota</dt><dd id="v-nota"></dd></div>
+        <div><dt>Fecha</dt><dd id="v-fecha"></dd></div>
+        <div><dt>Código</dt><dd id="v-codigo"></dd></div>
+      </dl>
+      <footer class="hoja-pie">
+        <p><strong>Jordi Gómez</strong><br>Autor de la formación. jordigomez.es</p>
+        <p>Se verifica en geo.jordigomez.es/diplomas/verificar<br>Formación no oficial, con evaluaciones sin supervisión.</p>
+      </footer>
+      <div class="hoja-sello" aria-hidden="true">{% include "_logo.html" %}</div>
+    </article></div>
+    <p class="hero-actions"><button type="button" class="btn btn-primary" id="v-imprimir">{{ icon('printer')|safe }}Imprimir o guardar en PDF</button><button type="button" class="btn btn-secondary" id="v-copiar">{{ icon('copy')|safe }}Copiar enlace de verificación</button></p>
+    <p class="muted">Para guardarlo en PDF, elige «Guardar como PDF» en la ventana de impresión. ¿El nombre no es correcto? <a href="{{ root }}diplomas/">Corrígelo en Diplomas</a>.</p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}assets/js/diplomas.js?v={{ v }}" defer></script>{% endblock %}

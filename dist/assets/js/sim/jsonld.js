@@ -1,4 +1,4 @@
-/* Generador de JSON-LD — GEO Academy (simplificación educativa). Construye un @graph con @id estables para
+/* Generador de JSON-LD — GEOmez Academy (simplificación educativa). Construye un @graph con @id estables para
    organización, negocio local, producto, servicio o artículo, y lo valida con el núcleo local.
    Nada se envía ni se guarda: el resultado se copia a mano. Depende de jsonld-core.js y graph-core.js. */
 (function () {

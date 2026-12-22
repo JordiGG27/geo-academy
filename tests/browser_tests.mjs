@@ -124,7 +124,7 @@ await page.fill("#ia-question", "¿Por qué BM25 satura la frecuencia?");
 await page.click("#ia-generate");
 const prompt = await page.inputValue("#ia-output");
 ok("Profundizar con IA: el prompt incluye curso, módulo, lección, objetivos, conceptos y pregunta",
-  ["GEO Academy", "Módulo 3", "Lección 3.2", "Objetivos", "Conceptos estudiados", "¿Por qué BM25 satura", "fuentes"].every(s => prompt.includes(s)));
+  ["GEOmez Academy", "Módulo 3", "Lección 3.2", "Objetivos", "Conceptos estudiados", "¿Por qué BM25 satura", "fuentes"].every(s => prompt.includes(s)));
 
 }
 

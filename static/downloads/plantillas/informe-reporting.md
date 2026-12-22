@@ -1,6 +1,6 @@
 # Informe [mensual | trimestral] GEO · [Cliente] · [Periodo]
 
-> Plantilla de GEO Academy (lecciones 15.8 y 19.6). Una página para dirección; el detalle va en anexos o en el cuadro de mando.
+> Plantilla de GEOmez Academy (lecciones 15.8 y 19.6). Una página para dirección; el detalle va en anexos o en el cuadro de mando.
 
 ## Conclusión
 [Dos frases: qué ha cambiado por encima del margen y qué decisión se propone.]

@@ -1,4 +1,4 @@
-/* GEO Academy: preferencias de lectura y pista de sesión, antes de pintar la página (evita parpadeos).
+/* GEOmez Academy: preferencias de lectura y pista de sesión, antes de pintar la página (evita parpadeos).
    Las preferencias se guardan en este navegador; con sesión iniciada, también en la cuenta. */
 (function () {
   "use strict";

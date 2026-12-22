@@ -1,4 +1,4 @@
-/* GEO Academy: motor de evaluaciones.
+/* GEOmez Academy: motor de evaluaciones.
    Las respuestas viven en memoria. Al ver el resultado con todas las preguntas comprobadas se emite
    el evento geo:resultado; progress.js lo guarda en el historial si hay una sesión iniciada. */
 (function () {

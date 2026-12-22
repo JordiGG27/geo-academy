@@ -1,4 +1,4 @@
-/* Comparador de HTML inicial frente a DOM renderizado — GEO Academy (simplificación educativa).
+/* Comparador de HTML inicial frente a DOM renderizado — GEOmez Academy (simplificación educativa).
    Analiza dos documentos con DOMParser (que no ejecuta scripts) y compara lo que vería un rastreador
    que solo lee el HTML del servidor con lo que vería uno que renderiza JavaScript.
    Los ejemplos son ficticios. No descarga ni envía nada. No guarda datos. */

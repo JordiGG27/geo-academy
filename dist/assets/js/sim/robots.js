@@ -1,4 +1,4 @@
-/* Analizador y generador de robots.txt — GEO Academy (simplificación educativa).
+/* Analizador y generador de robots.txt — GEOmez Academy (simplificación educativa).
    Lógica: RFC 9309 (S086) con la interpretación documentada por Google (S092):
    - grupos por user-agent (sin distinguir mayúsculas); varios grupos con el mismo agente se combinan;
    - si no hay grupo propio se usa la cadena de reserva documentada (p. ej. Applebot → Googlebot, S105) y después «*»;
@@ -115,7 +115,7 @@
   function generate(dec, priv, sitemap) {
     priv = (priv || []).map(function (p) { return p.trim(); }).filter(Boolean);
     var blocked = AGENTS.filter(function (a) { return dec[a.t] === "block"; }).map(function (a) { return a.t; });
-    var out = ["# Generado con el simulador de GEO Academy (simplificación educativa). Revísalo antes de publicarlo."];
+    var out = ["# Generado con el simulador de GEOmez Academy (simplificación educativa). Revísalo antes de publicarlo."];
     if (blocked.length) {
       out.push("");
       blocked.forEach(function (t) { out.push("User-agent: " + t); });

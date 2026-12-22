@@ -1,4 +1,4 @@
-# Fuente única del programa GEO Academy. Genera GEO_CURRICULUM (tablas) y CONTENT_STATUS.
+# Fuente única del programa GEOmez Academy. Genera GEO_CURRICULUM (tablas) y CONTENT_STATUS.
 # Lección: (título, horas_teoría, horas_práctica, nivel, temas, componente_interactivo)
 # Nivel: I = Intermedio, A = Avanzado, E = Experto
 

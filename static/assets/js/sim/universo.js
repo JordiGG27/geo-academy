@@ -1,4 +1,4 @@
-/* Constructor de universos de prompts — GEO Academy (simplificación educativa).
+/* Constructor de universos de prompts — GEOmez Academy (simplificación educativa).
    Combina temas, plantillas por intención y etapa, roles y lugares; elimina duplicados, agrupa por tema e intención
    y exporta a CSV. Incluye universos de ejemplo de seis sectores con marcas ficticias. Nada se envía ni se guarda. */
 (function () {

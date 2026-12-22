@@ -1,4 +1,4 @@
-/* Checklist técnico GEO interactivo — GEO Academy.
+/* Checklist técnico GEO interactivo — GEOmez Academy.
    Cada punto indica qué revisar, cómo detectarlo, cómo validarlo, su nivel de evidencia y la lección de referencia.
    Las marcas existen solo mientras la página está abierta: no se guardan (ni localStorage ni cookies).
    El informe se puede copiar o descargar como Markdown generado en el navegador. */
@@ -40,7 +40,7 @@
   var PRIOS = ["Crítica", "Alta", "Media", "Baja"];
 
   function report(items, done) {
-    var lines = ["# Checklist técnico GEO", "", "Generado en GEO Academy. Marcados: " + items.filter(function (i) { return done[i[0]]; }).length + " de " + items.length + ".", ""];
+    var lines = ["# Checklist técnico GEO", "", "Generado en GEOmez Academy. Marcados: " + items.filter(function (i) { return done[i[0]]; }).length + " de " + items.length + ".", ""];
     CATS.forEach(function (c) {
       var its = items.filter(function (i) { return i[1] === c; }); if (!its.length) return;
       lines.push("## " + c, "");

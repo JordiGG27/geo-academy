@@ -1,5 +1,16 @@
 # CHANGELOG.md
 
+## [2.1.0] — 2026-12-22 — GEOmez Academy, marca propia y diplomas
+### Añadido
+- Diplomas por bloque y por el curso completo: requisitos con el estado de cada uno, emisión comprobada en el servidor, vista imprimible en A4 apaisado (PDF desde el navegador), corrección del nombre y página pública para verificarlos por código. Aparecen también en «Mi aprendizaje» y en la descarga de datos. Tabla `diplomas`, que se crea sola.
+- `data/diplomas.json` y las pruebas correspondientes de la API y del navegador.
+### Cambiado
+- La plataforma se llama **GEOmez Academy** en todas las páginas, correos, plantillas y documentos vigentes. Las entradas anteriores de este historial y los informes ya cerrados conservan el nombre de su momento.
+- Identidad alineada con jordigomez.es: azul marino y turquesa del logotipo, isotipo «G» con cursor, Outfit en titulares e Inter en la interfaz (sustituyen a Schibsted Grotesk), portada con líneas guía y modo oscuro azul marino.
+- «Privacidad» explica qué guarda un diploma y qué ve quien tiene su código.
+### Sin cambios
+- Lecciones, preguntas, glosario, biblioteca e identificadores, salvo el nombre de la academia donde aparecía. Las cuentas y el progreso de la 2.0.0 se conservan. Sigue `noindex`.
+
 ## [2.0.0] — 2026-12-22 — Cuentas, progreso y rediseño
 ### Añadido
 - Cuentas opcionales con correo y contraseña: crear, entrar, salir, recuperar el acceso por correo, cambiar la contraseña, cerrar sesión en todos los dispositivos, descargar los datos y eliminar la cuenta. API propia en PHP y MySQL (`server/api/index.php`), sin dependencias ni servicios externos.

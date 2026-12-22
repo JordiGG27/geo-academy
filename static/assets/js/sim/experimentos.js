@@ -1,4 +1,4 @@
-/* Diseñador de experimentos GEO — GEO Academy (simplificación educativa).
+/* Diseñador de experimentos GEO — GEOmez Academy (simplificación educativa).
    1) Plan: tamaño de muestra por grupo (prueba de dos proporciones, aproximación normal) con corrección de
       Bonferroni opcional, duración según capacidad y ficha descargable en Markdown.
    2) Análisis: diferencia en diferencias (tratamiento y control, antes y después) con intervalo aproximado.
@@ -42,7 +42,7 @@
     return { dT: dT, dC: dC, effect: e, lo: e - 1.96 * se, hi: e + 1.96 * se, conclusive: (e - 1.96 * se) > 0 || (e + 1.96 * se) < 0 };
   }
   function toMarkdown(o, r) {
-    return ["# Ficha de experimento GEO", "", "Generada con el diseñador de GEO Academy (simplificación educativa).", "",
+    return ["# Ficha de experimento GEO", "", "Generada con el diseñador de GEOmez Academy (simplificación educativa).", "",
       "## Hipótesis", "", o.hypothesis || "(por completar)", "",
       "## Diseño", "", "- Cambio (variable independiente): " + (o.change || "(por completar)"), "- Métrica principal: " + o.metric,
       "- Grupos: tratamiento y control con asignación aleatoria estratificada (semilla registrada)", "- Protocolo de medición: fijo (idioma, ubicación, sesión, modo, conversación nueva)", "",

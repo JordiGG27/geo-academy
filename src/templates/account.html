@@ -24,7 +24,7 @@
       <p>Es gratuita y solo sirve para guardar tu progreso. No recibirás publicidad.</p>
       <form id="f-crear" method="post" novalidate>
         <p class="form-error" role="alert" hidden></p>
-        {{ campo('c-nombre', 'Nombre (opcional)', 'text', 'name', 'Solo lo ves tú.', 'maxlength="80"') }}
+        {{ campo('c-nombre', 'Nombre (opcional)', 'text', 'name', 'Solo lo ves tú. En los diplomas podrás escribir otro.', 'maxlength="80"') }}
         {{ campo('c-correo', 'Correo electrónico', 'email', 'username', 'Lo usarás para entrar y para recuperar el acceso. Compruébalo bien.', 'required maxlength="254" inputmode="email"') }}
         {{ clave('c-clave', 'Contraseña', 'new-password', 'Al menos 10 caracteres. Funciona muy bien usar tres o cuatro palabras seguidas.') }}
         <label class="ver-clave"><input type="checkbox" data-ver="c-clave"> Mostrar la contraseña</label>
@@ -95,7 +95,7 @@
     <p><button type="button" class="btn btn-secondary" id="b-exportar">{{ icon('download')|safe }}Descargar mis datos (JSON)</button></p>
     <details class="plegable peligro"><summary>Eliminar mi cuenta</summary>
       <form id="f-eliminar" method="post" novalidate>
-        <p>Se borran al momento tu cuenta, tu progreso, tus notas y tus marcadores. No se puede deshacer.</p>
+        <p>Se borran al momento tu cuenta, tu progreso, tus notas, tus marcadores y tus diplomas, que dejarán de poder verificarse. No se puede deshacer.</p>
         <p class="form-error" role="alert" hidden></p>
         {{ clave('x-clave', 'Escribe tu contraseña para confirmar', 'current-password') }}
         <div class="form-fin"><button class="btn btn-peligro" type="submit">Eliminar cuenta y datos</button></div>

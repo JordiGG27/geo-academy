@@ -1,6 +1,6 @@
 # Propuesta de servicio GEO · [Cliente]
 
-> Plantilla de GEO Academy (lección 19.5). Antes de enviarla, revisa que no contenga garantías, posiciones prometidas, acuerdos con plataformas ni cifras de mejora comprometidas.
+> Plantilla de GEOmez Academy (lección 19.5). Antes de enviarla, revisa que no contenga garantías, posiciones prometidas, acuerdos con plataformas ni cifras de mejora comprometidas.
 
 ## 1. Situación
 ## 2. Objetivo del servicio

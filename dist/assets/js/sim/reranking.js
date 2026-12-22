@@ -1,4 +1,4 @@
-/* Simulador de reranking en dos fases — GEO Academy (simulación educativa).
+/* Simulador de reranking en dos fases — GEOmez Academy (simulación educativa).
    Fase 1: búsqueda híbrida real (BM25 + coseno + RRF con k = 60) sobre el corpus ficticio de ir-core.js.
    Fase 2: un «cross-encoder» simulado. Las puntuaciones de relevancia consulta-documento están asignadas a mano
    por el autor para imitar lo que hace un modelo que lee consulta y pasaje juntos (Nogueira y Cho, 2019);

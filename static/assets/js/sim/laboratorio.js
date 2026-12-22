@@ -1,4 +1,4 @@
-/* Laboratorio GEO manual — GEO Academy (simplificación educativa).
+/* Laboratorio GEO manual — GEOmez Academy (simplificación educativa).
    1) Registro manual de ejecuciones de un prompt (aparece / no aparece) con intervalo de Wilson acumulado.
    2) Intervalo de una tasa: Wilson frente a normal simple.
    3) Ejecuciones necesarias para un margen de error.

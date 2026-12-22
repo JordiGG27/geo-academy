@@ -1,4 +1,4 @@
-/* Calculadora de Share of Voice — GEO Academy (simplificación educativa).
+/* Calculadora de Share of Voice — GEOmez Academy (simplificación educativa).
    Calcula la cuota de menciones, la cuota de respuestas con presencia, la cuota de primeras menciones y una
    cuota ponderada por posición (1/posición, convención didáctica) para el conjunto competitivo elegido.
    Permite quitar o añadir marcas del conjunto para ver cómo cambia el resultado. Datos ficticios. Nada se guarda. */

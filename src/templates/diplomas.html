@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block description %}Diplomas de GEOmez Academy: requisitos, obtención y verificación.{% endblock %}
+{% block main %}
+<div class="page-wrap ancho">
+  <h1>Diplomas</h1>
+  <p class="lead">Obtienes uno por cada bloque y otro por el curso completo. Puedes imprimirlos, guardarlos en PDF y compartir un código para que cualquiera los verifique.</p>
+  <p class="solo-invitado">Para conseguirlos necesitas una cuenta, que es donde se guarda tu progreso. <a href="{{ root }}cuenta/#crear" data-guardar-vuelta>Crear cuenta</a> o <a href="{{ root }}cuenta/#entrar" data-guardar-vuelta>entrar</a>.</p>
+  <p class="panel-estado solo-sesion" id="dip-estado" role="status">Cargando tu progreso…</p>
+  <ul class="dips">
+    {% for d in S.diplomas %}
+    <li class="dip" data-dip="{{ d.id }}">
+      <div>
+        <h2 id="dip-{{ d.id }}">{{ d.nombre }}</h2>
+        <p class="dip-req">{{ d.lecciones|length }} lecciones, {{ d.horas }} horas de estudio y {{ d.prueba }} con un {{ (S.dip_minimo / 10)|round(1)|string|replace('.', ',') }} o más{% if d.proyecto %}, y los {{ S.project|length }} entregables del proyecto final{% endif %}.</p>
+        <div class="dip-detalle solo-sesion"></div>
+      </div>
+      <div class="dip-accion solo-sesion"></div>
+    </li>
+    {% endfor %}
+  </ul>
+  <h2>Qué acredita un diploma</h2>
+  <p>Que la cuenta del alumno registra las lecciones completadas y las evaluaciones superadas. Los exámenes se hacen sin supervisión y el nombre lo escribe cada alumno, así que no es un título oficial ni acredita la identidad.</p>
+  <p><a href="{{ root }}diplomas/verificar/">Verificar un diploma con su código</a></p>
+</div>
+<dialog class="dialogo" id="dip-dialogo" aria-labelledby="dip-dialogo-t">
+  <h2 id="dip-dialogo-t">Nombre del diploma</h2>
+  <form id="f-dip" method="post" novalidate>
+    <p class="form-error" role="alert" hidden></p>
+    <div class="campo"><label for="d-nombre">Nombre y apellidos</label><input class="input" id="d-nombre" type="text" autocomplete="name" maxlength="80" required aria-describedby="d-ayuda"><p class="ayuda" id="d-ayuda">Aparecerá tal como lo escribas, también al verificarlo. Podrás corregirlo.</p></div>
+    <div class="form-fin"><button class="btn btn-primary" type="submit">Obtener diploma</button><button class="btn btn-secondary" type="button" id="d-cancelar">Cancelar</button></div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}assets/js/diplomas.js?v={{ v }}" defer></script>{% endblock %}

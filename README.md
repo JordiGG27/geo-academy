@@ -1,8 +1,8 @@
-# GEO Academy
+# GEOmez Academy
 
 Plataforma educativa sobre Generative Engine Optimization. Destino: https://geo.jordigomez.es
 
-Estado: versión 2.0.0. Contenido abierto y completo, con cuentas opcionales que guardan el progreso. Arquitectura en `docs/ARQUITECTURA.md` y sistema de diseño en `docs/DISENO.md`. Los 20 módulos (158 lecciones) están publicados, cada uno con su evaluación, más la evaluación inicial, las de los Bloques 1 a 4, el examen final, 36 simuladores, 17 plantillas descargables y el proyecto final con rúbrica interactiva. Detalle en `PROJECT_STATUS.md` y `CONTENT_STATUS.md`. Paquete publicable: `sh src/devtools/package.sh` (instrucciones en `publicacion/README.md`).
+Estado: versión 2.1.0. Contenido abierto y completo, con cuentas opcionales que guardan el progreso y emiten diplomas verificables. Un proyecto de [Jordi Gómez](https://jordigomez.es). Arquitectura en `docs/ARQUITECTURA.md` y sistema de diseño en `docs/DISENO.md`. Los 20 módulos (158 lecciones) están publicados, cada uno con su evaluación, más la evaluación inicial, las de los Bloques 1 a 4, el examen final, 36 simuladores, 17 plantillas descargables y el proyecto final con rúbrica interactiva. Detalle en `PROJECT_STATUS.md` y `CONTENT_STATUS.md`. Paquete publicable: `sh src/devtools/package.sh` (instrucciones en `publicacion/README.md`).
 
 ## Ver la plataforma en local
 La carpeta `dist/` ya está generada en el repositorio.
@@ -28,7 +28,7 @@ Mientras `data/site.json` tenga `"noindex": true`:
 **Para permitir la indexación:** cambia `"noindex": true` por `"noindex": false` en `data/site.json`, ejecuta `python3 src/build.py` y vuelve a publicar `dist/`. El build quita la meta etiqueta y la cabecera `noindex` de `.htaccess`.
 
 ## Privacidad
-El curso se puede seguir sin cuenta y sin que se guarde nada en el servidor. Con cuenta se guardan correo, nombre opcional, hash de la contraseña y progreso, en el alojamiento de Jordi. Una sola cookie propia, la de sesión; la red de Hostinger puede añadir la suya, `hcdn`, al comprobar que la visita no es automática. Sin analítica, publicidad ni recursos de otros dominios (la política de seguridad de contenido lo impide). El detalle para los alumnos está en la página `privacidad/`.
+El curso se puede seguir sin cuenta y sin que se guarde nada en el servidor. Con cuenta se guardan correo, nombre opcional, hash de la contraseña, progreso y diplomas solicitados, en el alojamiento de Jordi. Una sola cookie propia, la de sesión; la red de Hostinger puede añadir la suya, `hcdn`, al comprobar que la visita no es automática. Sin analítica, publicidad ni recursos de otros dominios (la política de seguridad de contenido lo impide). El detalle para los alumnos está en la página `privacidad/`.
 
 ## Desarrollo
 Requisitos solo en el equipo de desarrollo: Python 3.10+ y `pip install -r requirements-dev.txt`.
@@ -44,6 +44,6 @@ sh tests/cuentas.sh <node_modules>    # prueba la API y las cuentas (PHP y MySQL
 Añadir contenido no obliga a rehacer la plataforma: una lección nueva es un archivo Markdown en `src/content/lessons/`, sus preguntas un JSON en `src/quizzes/` y, después, se vuelve a ejecutar el build. Instrucciones completas en `CLAUDE.md`. Pruebas en `TESTING.md`.
 
 ## Licencias de terceros
-- Schibsted Grotesk, Literata y JetBrains Mono: SIL Open Font License 1.1 (`assets/fonts/`).
+- Outfit, Inter, Literata y JetBrains Mono: SIL Open Font License 1.1 (`assets/fonts/`).
 - Lucide (iconos): ISC (`assets/icons/`).
 - Chart.js 4.6.3: MIT (`assets/vendor/`).

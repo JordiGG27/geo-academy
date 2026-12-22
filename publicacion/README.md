@@ -1,6 +1,6 @@
-# GEO Academy: instrucciones de publicación
+# GEOmez Academy: instrucciones de publicación
 
-Versión del paquete: **2.0.0** (2026-12-22).
+Versión del paquete: **2.1.0** (2026-12-22).
 
 El curso son archivos estáticos que se copian al directorio público del subdominio. Las cuentas de alumno usan un archivo PHP incluido (`api/index.php`) y una base de datos MySQL del mismo alojamiento. No hay servicios externos ni nada que pagar aparte.
 
@@ -23,7 +23,7 @@ evaluaciones/     exámenes
 simuladores/      simuladores interactivos
 downloads/        plantillas descargables (CSV, Markdown, JSON)
 api/              cuentas y progreso (PHP 8.1 o superior con pdo_mysql)
-mi-aprendizaje/, cuenta/, sobre-mi/, privacidad/
+mi-aprendizaje/, diplomas/, cuenta/, sobre-mi/, privacidad/
 bloques/, programa/, glosario/, biblioteca/, plantillas/, proyecto-final/, acerca/
 README.md         este archivo
 ```
@@ -85,6 +85,7 @@ Abre https://geo.jordigomez.es en el navegador. Si ves una versión antigua, rec
 - **Examen final**: Evaluaciones › Examen final.
 - **Móvil**: abre la web en el teléfono y comprueba el menú.
 - **Cuenta**: crea una, marca una lección como completada, entra desde otro dispositivo y comprueba que aparece en «Mi aprendizaje». Prueba «He olvidado mi contraseña».
+- **Diplomas**: con sesión iniciada, la página muestra los requisitos de cada uno. En Diplomas › Verificar, un código inventado debe dar error.
 - **Consola del navegador** (F12): no debe haber errores.
 
 ## 9. Actualizar los contenidos posteriormente
@@ -110,7 +111,7 @@ Mantén `noindex` hasta que hayas revisado la web publicada. Cuando quieras que 
 **Manual, sobre los archivos publicados:**
 
 1. En `.htaccess`, borra la línea `Header set X-Robots-Tag`.
-2. En las 257 páginas `.html`, elimina esta línea exacta con una herramienta de «buscar y reemplazar en archivos» (VS Code, Notepad++ o similar) antes de subirlas:
+2. En las 260 páginas `.html`, elimina esta línea exacta con una herramienta de «buscar y reemplazar en archivos» (VS Code, Notepad++ o similar) antes de subirlas:
    ```html
    <meta name="robots" content="noindex, nofollow">
    ```

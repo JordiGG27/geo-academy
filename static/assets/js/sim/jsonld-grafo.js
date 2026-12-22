@@ -1,4 +1,4 @@
-/* Visor de grafo JSON-LD — GEO Academy (simplificación educativa). Dibuja nodos y referencias @id de un bloque JSON-LD.
+/* Visor de grafo JSON-LD — GEOmez Academy (simplificación educativa). Dibuja nodos y referencias @id de un bloque JSON-LD.
    Nada se envía ni se guarda. Depende de graph-core.js y jsonld-core.js. */
 (function () {
   "use strict";

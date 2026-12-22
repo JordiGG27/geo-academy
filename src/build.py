@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generador estático de GEO Academy (solo se ejecuta en desarrollo).
+Generador estático de GEOmez Academy (solo se ejecuta en desarrollo).
 
 Uso:  python3 src/build.py            -> genera dist/
 Requisitos de desarrollo: Python 3.10+, Jinja2, Markdown, PyYAML, Pygments.
@@ -532,6 +532,8 @@ def main() -> int:
         render(b["url"], "block.html", b["title"], "block", block=b,
                search={"t": f"Bloque {b['num']}. {b['title']}", "k": "Bloque", "x": " ".join(m["title"] for m in b["modules"])})
 
+    load_diplomas(s)
+
     # --- páginas generales
     render("", "home.html", s.site["name"], "home", search={"t": "Inicio", "k": "Página", "x": s.site["subtitle"]})
     render("programa/", "program.html", "Programa formativo", "program", search={"t": "Programa formativo", "k": "Página", "x": "programa horas módulos lecciones itinerario"})
@@ -576,6 +578,9 @@ def main() -> int:
     render("acerca/", "about.html", "Metodología y evidencia", "about", search={"t": "Metodología y evidencia", "k": "Página", "x": "privacidad noindex evidencia metodología"})
 
     render("sobre-mi/", "author.html", "Sobre mí", "author", author=load_json("author.json"), search={"t": "Sobre mí: Jordi Gómez García", "k": "Página", "x": "autor Jordi Gómez García consultor SEO GEO contacto experiencia"})
+    render("diplomas/", "diplomas.html", "Diplomas", "diplomas", search={"t": "Diplomas", "k": "Página", "x": "diploma certificado requisitos verificar código"})
+    render("diplomas/ver/", "diploma.html", "Tu diploma", "diplomas")
+    render("diplomas/verificar/", "verify.html", "Verificar un diploma", "diplomas", search={"t": "Verificar un diploma", "k": "Página", "x": "comprobar código diploma certificado"})
     render("mi-aprendizaje/", "dashboard.html", "Mi aprendizaje", "dashboard")
     render("cuenta/", "account.html", "Cuenta y ajustes", "account")
     render("privacidad/", "privacy.html", "Privacidad", "privacy", search={"t": "Privacidad", "k": "Página", "x": "privacidad datos personales cuenta borrar exportar cookies"})
@@ -589,12 +594,17 @@ def main() -> int:
         "terms": {g["id"]: g["term"] for g in s.glossary.values()},
         "sources": {x["id"]: x["title"] for x in s.sources.values()},
         "project": s.project,
+        "dipMinimo": s.dip_minimo,
+        "diplomas": [{k: d[k] for k in ("id", "nombre", "examenes", "lecciones", "proyecto")} for d in s.diplomas],
     }
     js = DIST / "assets" / "js"
     (js / "course.js").write_text("window.GEO_CURSO=" + json.dumps(course, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 
     # --- API de cuentas (PHP): se publica junto a la web; sus credenciales nunca pasan por aquí
     shutil.copytree(ROOT / "server" / "api", DIST / "api")
+    req = {"minimo": s.dip_minimo, "diplomas": {d["id"]: {"titulo": d["nombre"], "horas": d["horas"], "lecciones": d["lecciones"], "examenes": d["examenes"],
+                                                           "proyecto": [x["id"] for x in s.project] if d["proyecto"] else []} for d in s.diplomas}}
+    (DIST / "api" / "diplomas.php").write_text("<?php\n// Generado por src/build.py a partir de data/diplomas.json\nreturn " + php(req) + ";\n", encoding="utf-8")
 
     # --- índice de búsqueda (JS, para que funcione también abriendo los archivos en local)
     for p in s.pages:
@@ -603,7 +613,7 @@ def main() -> int:
     (DIST / "assets" / "js" / "search-index.js").write_text("window.GEO_SEARCH_INDEX=" + idx + ";\n", encoding="utf-8")
 
     # robots.txt (permitir rastreo para que se vea el noindex)
-    robots = "# GEO Academy\n# El rastreo se permite para que los buscadores puedan leer la etiqueta noindex.\nUser-agent: *\nAllow: /\n"
+    robots = "# GEOmez Academy\n# El rastreo se permite para que los buscadores puedan leer la etiqueta noindex.\nUser-agent: *\nAllow: /\n"
     (DIST / "robots.txt").write_text(robots, encoding="utf-8")
     if not s.site.get("noindex"):
         ht = DIST / ".htaccess"
@@ -613,6 +623,34 @@ def main() -> int:
         print("AVISO:", w)
     print(f"Construido: {len(s.pages)} entradas de búsqueda, {s.avail_count} lecciones disponibles, {len(WARNINGS)} avisos.")
     return 1 if WARNINGS and "--strict" in sys.argv else 0
+
+
+def php(v) -> str:
+    """Literal PHP de un valor JSON sencillo."""
+    if isinstance(v, dict):
+        return "[" + ", ".join(f"{php(k)} => {php(x)}" for k, x in v.items()) + "]"
+    if isinstance(v, list):
+        return "[" + ", ".join(php(x) for x in v) + "]"
+    return str(v) if isinstance(v, int) else "'" + str(v).replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+
+def load_diplomas(s) -> None:
+    """Requisitos de cada diploma: lecciones, exámenes y, en el del curso, los entregables."""
+    data = load_json("diplomas.json")
+    s.dip_minimo = data["minimo"]
+    s.diplomas = []
+    for d in data["diplomas"]:
+        b = next((b for b in s.blocks if b["num"] == d.get("bloque")), None)
+        ls = [l for l in s.lessons if l["available"] and (b is None or l["block"] is b)]
+        for e in d["examenes"]:
+            if e not in s.exams:
+                warn(f"Diploma {d['id']}: no existe el examen {e}")
+            elif b and s.exams[e].get("kind") != "block" and not any(m["exam"] is s.exams[e] for m in b["modules"]):
+                warn(f"Diploma {d['id']}: el examen {e} es de otro bloque")
+        n = len(d["examenes"])
+        s.diplomas.append({"id": d["id"], "nombre": d.get("titulo") or b["title"], "lecciones": [l["id"] for l in ls], "examenes": d["examenes"],
+                           "horas": round((b["minutes"] if b else s.total_minutes) / 60), "proyecto": bool(d.get("proyecto")),
+                           "prueba": "el examen final" if "final" in d["examenes"] else "la evaluación del bloque" if n == 1 else f"los {n} exámenes de sus módulos"})
 
 
 def fm_required_sections() -> list[str]:

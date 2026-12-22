@@ -1,11 +1,11 @@
-# Arquitectura de GEO Academy 2.0
+# Arquitectura de GEOmez Academy 2.1
 
 ## Visión general
 
 ```
 Navegador ── HTML, CSS y JS estáticos (dist/)            contenido abierto, funciona sin cuenta
     │
-    └── POST api/?a=<acción> ── api/index.php ── MySQL    solo con cuenta: progreso, notas, marcadores
+    └── POST api/?a=<acción> ── api/index.php ── MySQL    solo con cuenta: progreso, notas, marcadores, diplomas
                                      │
                                      └── geo-config.php   credenciales, fuera de public_html
 ```
@@ -24,6 +24,8 @@ El contenido no depende de la API: si el servidor de cuentas falla, el curso se 
 | `static/assets/js/cloud.js` | Único archivo que hace peticiones de red |
 | `static/assets/js/progress.js` | Copia local, cola, sincronización y marcas de progreso en todas las páginas |
 | `static/assets/js/panel.js`, `cuenta.js` | «Mi aprendizaje» y «Cuenta y ajustes» |
+| `static/assets/js/diplomas.js` | Lista de diplomas, vista imprimible y verificación |
+| `data/diplomas.json` | Requisitos de cada diploma. El build genera con él `dist/api/diplomas.php`, que es lo que comprueba el servidor |
 | `data/ids.json` | Identificador estable de cada lección (`l001`…). **Nunca se reutiliza ni se cambia uno** |
 | `data/project.json` | Entregables del proyecto (`e01`…`e17`), también estables |
 
@@ -37,6 +39,7 @@ Las tablas se crean solas en la primera petición. Todas las que contienen datos
 | `sesiones` | SHA-256 del token de la cookie y caducidad (180 días, se renueva con el uso) |
 | `codigos` | HMAC del código de recuperación, 30 minutos y 5 intentos |
 | `progreso` | una fila por elemento: `(usuario_id, grupo, clave) → valor` JSON |
+| `diplomas` | `(usuario_id, clave)`, código único, nombre, título, horas, nota y fecha |
 | `limites` | contadores de uso con huella HMAC de IP o correo |
 
 Grupos de `progreso`:
@@ -58,7 +61,25 @@ Cálculo del progreso: el porcentaje del curso es la suma de minutos de las lecc
 
 `POST api/?a=<acción>` con JSON, cabecera `X-Geo: 1` y `Origin` igual a `origen` en la configuración. Respuesta: `{"ok": true, …}` o `{"error": código, "mensaje": texto}`.
 
-Acciones: `registrar`, `entrar`, `salir`, `salir-todas`, `pedir-codigo`, `usar-codigo`, `yo`, `nombre`, `cambiar-clave`, `eliminar`, `leer`, `guardar`.
+Acciones: `registrar`, `entrar`, `salir`, `salir-todas`, `pedir-codigo`, `usar-codigo`, `yo`, `nombre`, `cambiar-clave`, `eliminar`, `leer`, `guardar`, `diploma` y `verificar` (la única que lee datos sin sesión, y solo con el código exacto).
+
+## Diplomas
+
+| Diploma | Requisitos |
+|---|---|
+| Bloques 1 a 4 | Todas las lecciones del bloque y su evaluación acumulativa con un 7 o más |
+| Bloque 5 | Todas sus lecciones y los exámenes de los módulos 18 y 19 con un 7 o más (el bloque no tiene evaluación propia) |
+| Curso completo | Las 158 lecciones, el examen final con un 7 o más y los 17 entregables del proyecto marcados como hechos |
+
+1. El alumno lo pide y escribe el nombre que debe figurar. El servidor comprueba los requisitos con el progreso guardado; el navegador no puede escribir diplomas.
+2. Se guarda con código aleatorio de 10 caracteres (unos 49 bits), título, horas, nota y fecha. Pedirlo otra vez solo corrige el nombre.
+3. Una vez emitido se conserva aunque el progreso cambie después. Se borra con la cuenta.
+4. El PDF lo crea el navegador al imprimir `diplomas/ver/`. No hay librerías ni archivos en el servidor.
+5. `diplomas/verificar/#CÓDIGO` muestra nombre, título, horas, nota y fecha. El código viaja en el fragmento y en el cuerpo de la petición, así que no queda en los registros del servidor. Límite: 60 consultas por hora e IP.
+
+**Qué no garantiza.** Los exámenes se corrigen en el navegador y no hay supervisión: alguien con conocimientos técnicos puede enviar a su cuenta un progreso que no ha hecho. Por eso el diploma y la página de verificación dicen que no es oficial. Corregir en el servidor obligaría a quitar las soluciones de las páginas, que hoy funcionan sin cuenta.
+
+**Cambiar los requisitos:** edita `data/diplomas.json` y vuelve a generar. Los ya emitidos no cambian. No cambies los `id`.
 
 ## Sincronización
 
@@ -93,7 +114,7 @@ El progreso de un alumno que complete el curso ocupa unos cientos de kilobytes c
 
 ## Copia de seguridad y migración
 
-- **Copia:** en hPanel, Bases de datos › phpMyAdmin › Exportar la base de GEO Academy, o las copias automáticas del plan. Guarda también `geo-config.php`.
+- **Copia:** en hPanel, Bases de datos › phpMyAdmin › Exportar la base de GEOmez Academy, o las copias automáticas del plan. Guarda también `geo-config.php`.
 - **Cambio de alojamiento:** importa el SQL en MySQL 5.7+ o MariaDB 10.3+, sube `dist/`, coloca `geo-config.php` con las credenciales nuevas y el mismo `secreto`. Las sesiones y contraseñas siguen valiendo.
 - **Otro proveedor:** reescribe `static/assets/js/cloud.js` con la misma interfaz. Los hashes de contraseña son estándar (formato PHC).
 - **Datos de un alumno:** cada uno puede descargar los suyos en JSON desde Cuenta y ajustes.

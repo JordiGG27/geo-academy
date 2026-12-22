@@ -10,7 +10,8 @@
 <title>{% if section == 'home' %}{{ site.name }}: {{ site.subtitle }}{% else %}{{ title }} | {{ site.name }}{% endif %}</title>
 <meta name="description" content="{% block description %}{{ site.subtitle }}{% endblock %}">
 <link rel="icon" href="{{ root }}assets/images/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{{ root }}assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="{{ root }}assets/js/boot.js?v={{ v }}"></script>
 <link rel="stylesheet" href="{{ root }}assets/css/main.css?v={{ v }}">
 <link rel="stylesheet" href="{{ root }}assets/css/highlight.css?v={{ v }}">
@@ -22,7 +23,7 @@
 <div class="app{% block layoutclass %}{% endblock %}">
   <header class="topbar">
     <button type="button" class="icon-btn nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">{{ icon('menu')|safe }}</button>
-    <a class="brand brand-top" href="{{ root }}" aria-label="GEO Academy, inicio">{% include "_logo.html" %}<span class="brand-name">GEO Academy</span></a>
+    <a class="brand brand-top" href="{{ root }}" aria-label="GEOmez Academy, inicio">{% include "_logo.html" %}<span class="brand-name">GEOmez Academy</span></a>
     <button type="button" class="search-trigger" aria-haspopup="dialog" aria-controls="search-dialog">{{ icon('search')|safe }}<span class="search-trigger-text">Buscar en la formación</span><kbd aria-hidden="true">/</kbd></button>
     <div class="topbar-fin">
       {% if section == 'lesson' %}<button type="button" class="icon-btn foco-toggle" aria-pressed="false" aria-label="Activar modo lectura"><span class="foco-no">{{ icon('maximize-2')|safe }}</span><span class="foco-si">{{ icon('minimize-2')|safe }}</span></button>{% endif %}
@@ -35,6 +36,7 @@
           <p class="sync" data-s="ok" role="status"><span>Progreso guardado</span></p>
           <ul>
             <li><a href="{{ root }}mi-aprendizaje/">{{ icon('layout-dashboard')|safe }}Mi aprendizaje</a></li>
+            <li><a href="{{ root }}diplomas/">{{ icon('award')|safe }}Diplomas</a></li>
             <li><a href="{{ root }}cuenta/">{{ icon('settings')|safe }}Cuenta y ajustes</a></li>
             <li><button type="button" data-salir>{{ icon('log-out')|safe }}Cerrar sesión</button></li>
           </ul>
@@ -47,7 +49,7 @@
   <main id="contenido" class="main" tabindex="-1">
     {% block main %}{% endblock %}
     <footer class="site-footer">
-      <p>GEO Academy, {{ site.subtitle|lower|replace('generative engine optimization', 'Generative Engine Optimization') }}. Creada por <a href="{{ root }}sobre-mi/">Jordi Gómez García</a>. El contenido es abierto y gratuito; la cuenta es opcional y solo sirve para guardar tu progreso.</p>
+      <p>GEOmez Academy, {{ site.subtitle|lower|replace('generative engine optimization', 'Generative Engine Optimization') }}. Un proyecto de <a href="{{ root }}sobre-mi/">Jordi Gómez</a>, consultor SEO y GEO en <a href="https://jordigomez.es">jordigomez.es</a>. El contenido es abierto y gratuito; la cuenta es opcional y solo sirve para guardar tu progreso.</p>
       <ul>
         <li><a href="{{ root }}acerca/">Metodología y evidencia</a></li>
         <li><a href="{{ root }}sobre-mi/">Sobre mí</a></li>
@@ -74,7 +76,7 @@
 </div>
 <script src="{{ root }}assets/js/core.js?v={{ v }}" defer></script>
 <script src="{{ root }}assets/js/cloud.js?v={{ v }}" defer></script>
-{% if section in ('home', 'dashboard', 'account') %}<script src="{{ root }}assets/js/course.js?v={{ v }}" defer></script>{% endif %}
+{% if section in ('home', 'dashboard', 'account', 'diplomas') %}<script src="{{ root }}assets/js/course.js?v={{ v }}" defer></script>{% endif %}
 <script src="{{ root }}assets/js/progress.js?v={{ v }}" defer></script>
 {% block scripts %}{% endblock %}
 </body>

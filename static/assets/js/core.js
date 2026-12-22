@@ -1,4 +1,4 @@
-/* GEO Academy: funciones comunes (tema, menú, modo lectura, copiar, índice lateral y buscador).
+/* GEOmez Academy: funciones comunes (tema, menú, modo lectura, copiar, índice lateral y buscador).
    No hace peticiones de red salvo cargar archivos del propio sitio. */
 (function () {
   "use strict";

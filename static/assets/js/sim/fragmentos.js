@@ -1,4 +1,4 @@
-/* Analizador de fragmentos citables (antes y después) — GEO Academy (simplificación educativa).
+/* Analizador de fragmentos citables (antes y después) — GEOmez Academy (simplificación educativa).
    Divide un texto en secciones (por encabezados Markdown «#» o, si no hay, por párrafos), aplica heurísticas
    transparentes de redacción (respuesta al principio, dependencia del contexto anterior, datos, atribución,
    adjetivos promocionales, cobertura de la consulta) y calcula BM25 de cada sección frente a una consulta

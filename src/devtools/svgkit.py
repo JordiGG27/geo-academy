@@ -1,4 +1,4 @@
-"""Generador de diagramas SVG accesibles para GEO Academy (solo desarrollo).
+"""Generador de diagramas SVG accesibles para GEOmez Academy (solo desarrollo).
 
 Los SVG usan las clases .dg-* de main.css, así que se adaptan al tema claro y oscuro.
 Uso desde un script de módulo:  from svgkit import flow, stack, save

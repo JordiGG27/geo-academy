@@ -1,4 +1,4 @@
-/* Reconocimiento de entidades y desambiguación (entity linking) — GEO Academy (simplificación educativa).
+/* Reconocimiento de entidades y desambiguación (entity linking) — GEOmez Academy (simplificación educativa).
    Sigue el esquema clásico descrito por Shen, Wang y Han (S124): detección de menciones con un diccionario de nombres,
    generación de candidatos, puntuación por popularidad previa, similitud de contexto y coherencia, y NIL por umbral.
    La base de conocimiento es pequeña y en parte ficticia (empresas .example). No se envía ni se guarda nada. */

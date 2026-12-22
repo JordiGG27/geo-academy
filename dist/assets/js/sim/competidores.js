@@ -1,4 +1,4 @@
-/* Matriz competitiva GEO — GEO Academy (simplificación educativa).
+/* Matriz competitiva GEO — GEOmez Academy (simplificación educativa).
    1) Matriz de marcas × dimensiones (0–100) con pesos editables: índice ponderado y distancia al mejor competidor.
    2) Oportunidades por grupo de prompts: valor × hueco × viabilidad, con la etiqueta atacar, defender o vigilar.
    Fórmulas y umbrales son convenciones didácticas. Marcas y datos ficticios. Nada se envía ni se guarda. */

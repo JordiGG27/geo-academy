@@ -1,5 +1,5 @@
 <?php
-/* GEO Academy: API de cuentas y progreso (PHP 8.1+ y MySQL/MariaDB, sin dependencias).
+/* GEOmez Academy: API de cuentas y progreso (PHP 8.1+ y MySQL/MariaDB, sin dependencias).
    Una sola entrada: POST api/?a=<acción> con cuerpo JSON. Documentación en docs/ARQUITECTURA.md.
    Las credenciales están en geo-config.php, fuera de la carpeta pública. */
 declare(strict_types=1);
@@ -62,6 +62,18 @@ const ESQUEMA = [
         valor VARCHAR(500) NOT NULL,
         PRIMARY KEY (usuario_id, grupo, clave),
         CONSTRAINT p_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+    "CREATE TABLE IF NOT EXISTS diplomas (
+        usuario_id INT UNSIGNED NOT NULL,
+        clave VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+        codigo CHAR(10) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+        nombre VARCHAR(80) NOT NULL,
+        titulo VARCHAR(160) NOT NULL,
+        horas SMALLINT UNSIGNED NOT NULL,
+        nota TINYINT UNSIGNED NOT NULL,
+        emitido DATETIME NOT NULL,
+        PRIMARY KEY (usuario_id, clave),
+        CONSTRAINT d_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
     "CREATE TABLE IF NOT EXISTS limites (
         huella BINARY(32) NOT NULL PRIMARY KEY,
@@ -158,7 +170,7 @@ function validarClave(mixed $c, string $correo): string
         throw new Fallo(422, 'clave', 'La contraseña es demasiado larga (72 bytes como máximo).');
     }
     $b = mb_strtolower($c);
-    $facil = preg_match('/^(.)\1+$/u', $b) || preg_match('/^(0123456789|1234567890|12345678910|qwertyuiop|contrase[nñ]a\d*|password\d*|administrador\d*|geoacademy\d*)$/u', $b);
+    $facil = preg_match('/^(.)\1+$/u', $b) || preg_match('/^(0123456789|1234567890|12345678910|qwertyuiop|contrase[nñ]a\d*|password\d*|administrador\d*|geo(mez)?academy\d*)$/u', $b);
     if ($facil || $b === $correo || $b === strstr($correo, '@', true)) {
         throw new Fallo(422, 'clave', 'Esa contraseña es demasiado fácil de adivinar. Prueba con varias palabras seguidas.');
     }
@@ -248,6 +260,7 @@ function leerProgreso(int $id): array
         $v = json_decode($f['valor'], true);
         if ($f['grupo'] === 'ultima') { $d['ultima'] = $v; } else { $d[$f['grupo']][$f['clave']] = $v; }
     }
+    foreach (sql('SELECT * FROM diplomas WHERE usuario_id = ?', [$id]) as $f) { $d['diplomas'][$f['clave']] = fichaDiploma($f); }
     return $d;
 }
 
@@ -293,15 +306,55 @@ function guardarProgreso(int $id, mixed $ops): void
     bd()->commit();
 }
 
+/* ------------------------------------------------------------------ diplomas */
+const LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';   // sin caracteres que se confundan al copiarlos
+
+function fichaDiploma(array $f): array
+{
+    return ['n' => $f['nombre'], 't' => $f['titulo'], 'h' => (int) $f['horas'], 'm' => (int) $f['nota'],
+        'c' => 'GM-' . substr($f['codigo'], 0, 5) . '-' . substr($f['codigo'], 5), 'f' => strtotime($f['emitido'] . ' UTC') * 1000];
+}
+
+/** Emite el diploma si el progreso guardado cumple los requisitos, o corrige el nombre de uno ya emitido. */
+function emitirDiploma(int $id, mixed $clave, mixed $nombre): array
+{
+    $req = require __DIR__ . '/diplomas.php';   // lo genera el build a partir de data/diplomas.json
+    if (!is_string($clave) || !isset($req['diplomas'][$clave])) {
+        throw new Fallo(404, 'diploma', 'Ese diploma no existe.');
+    }
+    $nombre = validarNombre($nombre);
+    if (mb_strlen($nombre) < 2) {
+        throw new Fallo(422, 'nombre', 'Escribe el nombre que quieres que aparezca.');
+    }
+    $buscar = fn() => sql('SELECT * FROM diplomas WHERE usuario_id = ? AND clave = ?', [$id, $clave])->fetch();
+    if ($buscar()) {
+        sql('UPDATE diplomas SET nombre = ? WHERE usuario_id = ? AND clave = ?', [$nombre, $id, $clave]);
+        return fichaDiploma($buscar());
+    }
+    $q = $req['diplomas'][$clave];
+    $p = leerProgreso($id);
+    $faltan = array_diff($q['lecciones'], array_keys($p['lecciones'] ?? []));
+    $notas = array_map(fn($e) => $p['evaluaciones'][$e]['m'] ?? 0, $q['examenes']);
+    $entregables = array_filter($q['proyecto'], fn($e) => ($p['proyecto'][$e]['s'] ?? '') !== 'hecho');
+    if ($faltan || min($notas) < $req['minimo'] || $entregables) {
+        throw new Fallo(409, 'requisitos', 'Todavía no cumples todos los requisitos de este diploma.');
+    }
+    $codigo = '';
+    for ($i = 0; $i < 10; $i++) { $codigo .= LETRAS[random_int(0, strlen(LETRAS) - 1)]; }
+    sql('INSERT IGNORE INTO diplomas (usuario_id, clave, codigo, nombre, titulo, horas, nota, emitido) VALUES (?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())',
+        [$id, $clave, $codigo, $nombre, $q['titulo'], $q['horas'], (int) round(array_sum($notas) / count($notas))]);
+    return fichaDiploma($buscar() ?: throw new Fallo(500, 'interno', 'No se ha podido emitir. Inténtalo de nuevo.'));
+}
+
 /* ------------------------------------------------------------------ correo */
 function enviarCodigo(string $correo, string $codigo): bool
 {
     global $cfg;
-    $asunto = '=?UTF-8?B?' . base64_encode('Tu código para recuperar el acceso a GEO Academy') . '?=';
-    $texto = "Hola:\r\n\r\nTu código para elegir una contraseña nueva en GEO Academy es:\r\n\r\n    $codigo\r\n\r\n"
+    $asunto = '=?UTF-8?B?' . base64_encode('Tu código para recuperar el acceso a GEOmez Academy') . '?=';
+    $texto = "Hola:\r\n\r\nTu código para elegir una contraseña nueva en GEOmez Academy es:\r\n\r\n    $codigo\r\n\r\n"
         . "Escríbelo en {$cfg['origen']}/cuenta/#recuperar. Caduca en 30 minutos.\r\n\r\n"
-        . "Si no lo has pedido tú, no hagas nada: tu contraseña no cambia.\r\n\r\nGEO Academy\r\n{$cfg['origen']}\r\n";
-    $cab = "From: GEO Academy <{$cfg['correo']}>\r\nReply-To: {$cfg['correo']}\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\nAuto-Submitted: auto-generated";
+        . "Si no lo has pedido tú, no hagas nada: tu contraseña no cambia.\r\n\r\nGEOmez Academy\r\n{$cfg['origen']}\r\n";
+    $cab = "From: GEOmez Academy <{$cfg['correo']}>\r\nReply-To: {$cfg['correo']}\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\nAuto-Submitted: auto-generated";
     if (!empty($cfg['buzon_pruebas'])) {   // solo desarrollo: escribe el correo en un archivo
         return (bool) file_put_contents($cfg['buzon_pruebas'], json_encode(['para' => $correo, 'codigo' => $codigo, 'texto' => $texto]) . "\n", FILE_APPEND);
     }
@@ -380,7 +433,7 @@ function atender(string $accion, array $d): array
                 $codigo = str_pad((string) random_int(0, 99999999), 8, '0', STR_PAD_LEFT);
                 sql('REPLACE INTO codigos (usuario_id, huella, caduca, intentos) VALUES (?, ?, UTC_TIMESTAMP() + INTERVAL 30 MINUTE, 0)', [$id, firma("codigo|$id|$codigo")]);
                 if (!enviarCodigo($correo, $codigo)) {
-                    error_log('GEO Academy: mail() ha devuelto false');
+                    error_log('GEOmez Academy: mail() ha devuelto false');
                 }
             }
             return [];   // la misma respuesta exista o no la cuenta
@@ -434,6 +487,20 @@ function atender(string $accion, array $d): array
             limitar('guardar', (string) $u['id'], 1200, 3600);
             guardarProgreso((int) $u['id'], $d['ops'] ?? null);
             return [];
+
+        case 'diploma':
+            $u = usuario(); mismoUsuario($u, $d);
+            limitar('diploma', (string) $u['id'], 30, 3600);
+            return ['diploma' => emitirDiploma((int) $u['id'], $d['id'] ?? null, $d['nombre'] ?? null)];
+
+        case 'verificar':   // pública: solo responde a quien ya tiene el código
+            limitar('verificar', ip(), 60, 3600);
+            $c = preg_replace(['/[^A-Z0-9]/', '/^GM(?=.{10}$)/'], '', strtoupper(is_string($d['codigo'] ?? null) ? substr($d['codigo'], 0, 40) : ''));
+            $f = strlen($c) === 10 ? sql('SELECT * FROM diplomas WHERE codigo = ?', [$c])->fetch() : false;
+            if (!$f) {
+                throw new Fallo(404, 'codigo', 'No hay ningún diploma con ese código. Comprueba que lo has escrito igual que en el documento.');
+            }
+            return ['diploma' => fichaDiploma($f)];
     }
     throw new Fallo(404, 'accion', 'Acción desconocida.');
 }
@@ -468,6 +535,6 @@ try {
     if ($e->http === 401) { ponerCookie('', 1); }
     responder($e->http, ['error' => $e->codigo, 'mensaje' => $e->getMessage()]);
 } catch (Throwable $e) {
-    error_log('GEO Academy: ' . get_class($e) . ' ' . $e->getCode() . ' en la línea ' . $e->getLine());   // sin datos personales
+    error_log('GEOmez Academy: ' . get_class($e) . ' ' . $e->getCode() . ' en la línea ' . $e->getLine());   // sin datos personales
     responder(500, ['error' => 'interno', 'mensaje' => 'Algo ha fallado en el servidor. Inténtalo de nuevo en unos minutos.']);
 }

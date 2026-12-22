@@ -1,4 +1,4 @@
-/* GEO Academy: progreso del alumno.
+/* GEOmez Academy: progreso del alumno.
    - Sin sesión no se guarda nada de forma permanente: la acción queda en espera en esta pestaña
      (sessionStorage) y se añade a la cuenta si el alumno inicia sesión.
    - Con sesión, cada cambio se aplica al momento sobre una copia local y se envía al servidor elemento a elemento.

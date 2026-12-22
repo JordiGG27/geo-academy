@@ -1,4 +1,4 @@
-/* Núcleo de recuperación compartido por los simuladores del módulo 3 — GEO Academy (simulación educativa).
+/* Núcleo de recuperación compartido por los simuladores del módulo 3 — GEOmez Academy (simulación educativa).
    Contiene: análisis de texto simplificado, BM25 (IDF de Lucene), similitud coseno, fusión RRF y combinación lineal,
    métricas (recall@k, nDCG@k) y un corpus ficticio de 9 pasajes sobre válvulas industriales con vectores «densos»
    hechos a mano (7 dimensiones interpretables). Los dominios .example y las marcas son ficticios. No guarda datos. */

@@ -1,6 +1,6 @@
 # Auditoría GEO de [Cliente]
 
-> Plantilla de GEO Academy (módulo 18). Sustituye todo lo que está entre corchetes. Marca como «hipotético» cualquier dato que no proceda del cliente o de una medición propia.
+> Plantilla de GEOmez Academy (módulo 18). Sustituye todo lo que está entre corchetes. Marca como «hipotético» cualquier dato que no proceda del cliente o de una medición propia.
 
 ## 1. Resumen ejecutivo (una página)
 - Conclusión en dos frases:

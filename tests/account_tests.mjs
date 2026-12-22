@@ -17,7 +17,8 @@ const errores = [];
 async function disp(o = {}) {
   const c = await b.newContext({ viewport: { width: 1360, height: 860 }, bypassCSP: !!o.axe, ...o.ctx }), p = await c.newPage(); c.setDefaultTimeout(8000);
   p.on("pageerror", e => errores.push(e.message));
-  p.on("console", m => { if (m.type() === "error" && !/status of (401|403|409|422|429)|ERR_INTERNET|ERR_FAILED/.test(m.text())) errores.push(p.url() + " " + m.text()); });
+  const esperado = m => /status of (401|403|409|422|429)|ERR_INTERNET|ERR_FAILED/.test(m.text()) || (/status of 404/.test(m.text()) && m.location().url.includes("/api/"));
+  p.on("console", m => { if (m.type() === "error" && !esperado(m)) errores.push(p.url() + " " + m.text()); });
   return { c, p };
 }
 const ir = async (p, u) => { await p.goto(BASE + u, { waitUntil: "load" }); };
@@ -26,10 +27,10 @@ const datos = p => p.evaluate(() => GeoProgreso.datos());
 const orden = o => JSON.stringify(o, (k, v) => v && typeof v === "object" ? Object.fromEntries(Object.entries(v).sort()) : v);
 const s = Date.now().toString(36), CA = `ana-${s}@ejemplo.test`, CB = `blas-${s}@ejemplo.test`, K = "caballo grapa correcto";
 async function entrar(p, correo, clave) { await ir(p, "cuenta/#entrar"); await p.fill("#e-correo", correo); await p.fill("#e-clave", clave); await p.press("#e-clave", "Enter"); await p.waitForURL(/mi-aprendizaje/); await p.waitForSelector("#panel-datos:not([hidden])"); }
-async function axe(p, n) {
+async function axe(p, n, zona = "html") {
   await p.addScriptTag({ content: AXE });
   for (const t of ["light", "dark"]) {
-    const v = await p.evaluate(async t => { document.documentElement.setAttribute("data-theme", t); return (await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] })).violations.map(x => x.id + ": " + x.nodes.slice(0, 2).map(n => n.target.join(" ")).join(" | ")); }, t);
+    const v = await p.evaluate(async ([t, zona]) => { document.documentElement.setAttribute("data-theme", t); return (await axe.run(zona, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] })).violations.map(x => x.id + ": " + x.nodes.slice(0, 2).map(n => n.target.join(" ")).join(" | ")); }, [t, zona]);
     ok(`axe ${n} (${t})`, !v.length, v.join("; "));
   }
   for (const w of [320, 768, 1360]) { await p.setViewportSize({ width: w, height: 800 }); const x = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(`${n} sin desbordamiento a ${w} px`, x <= 1, x); }
@@ -167,8 +168,26 @@ await q.click(".foco-toggle");
 /* 11. Accesibilidad y adaptación con la sesión iniciada */
 const X = await disp({ axe: true }), x = X.p; await axeInvitado(); await entrar(x, CA, K); await axe(x, "panel con datos");
 await ir(x, "cuenta/"); await axe(x, "cuenta con sesión"); await ir(x, L12); await axe(x, "lección con sesión");
-await x.setViewportSize({ width: 1360, height: 860 }); await x.click(".cuenta summary"); await axe(x, "menú de cuenta"); await ir(x, "proyecto-final/"); await axe(x, "proyecto con sesión");
+await x.setViewportSize({ width: 1360, height: 860 }); await x.click(".cuenta summary"); await axe(x, "menú de cuenta", ".topbar"); await ir(x, "proyecto-final/"); await axe(x, "proyecto con sesión");
 async function axeInvitado() { await ir(x, "cuenta/#crear"); await x.click("#f-crear [type=submit]"); await axe(x, "crear cuenta con error"); await ir(x, "programa/"); await ir(x, "cuenta/#recuperar"); await axe(x, "recuperar"); await ir(x, "mi-aprendizaje/"); await axe(x, "panel de invitado"); await x.setViewportSize({ width: 1360, height: 860 }); }
+
+/* 12. Diplomas: requisitos, emisión, impresión, corrección y verificación */
+await ir(x, "diplomas/"); await x.waitForSelector(".dip-falta");
+ok("diplomas: enseña lo que falta y no ofrece obtenerlo", (await x.textContent('[data-dip="bloque-1"]')).includes("de 35 lecciones") && !(await x.$("[data-pedir]")));
+await axe(x, "diplomas con requisitos");
+await x.evaluate(() => GeoProgreso.guardar(GEO_CURSO.diplomas[0].lecciones.map(l => ({ p: ["lecciones", l], v: { t: 1 } })).concat({ p: ["evaluaciones", "bloque-01"], v: { m: 85 } })));
+await x.click('[data-pedir="bloque-1"]'); ok("el diálogo recibe el foco", await x.evaluate(() => document.getElementById("dip-dialogo").contains(document.activeElement)));
+await x.fill("#d-nombre", ""); await x.click("#f-dip [type=submit]"); ok("diploma: pide el nombre", (await x.textContent("#f-dip .form-error")).includes("Escribe el nombre")); await axe(x, "diálogo del diploma");
+await x.setViewportSize({ width: 1360, height: 860 }); await x.fill("#d-nombre", "Ana <b>Pérez</b>"); await x.press("#d-nombre", "Enter"); await x.waitForURL(/diplomas\/ver/); await x.waitForSelector("#ver:not([hidden])");
+const codigo = await x.textContent("#v-codigo"); ok("diploma emitido con el nombre como texto", (await x.textContent("#v-nombre")) === "Ana <b>Pérez</b>" && /^GM-/.test(codigo));
+await axe(x, "diploma");
+const pdf = (await x.pdf({ preferCSSPageSize: true, printBackground: true })).toString("latin1"); ok("se imprime en una página A4 apaisada", (pdf.match(/\/Type\s*\/Page\b/g) || []).length === 1 && /MediaBox\s*\[0 0 84[12][\d.]* 59[45]/.test(pdf));
+await x.setViewportSize({ width: 1360, height: 860 }); await ir(x, "diplomas/"); await x.click('[data-pedir="bloque-1"]'); await x.fill("#d-nombre", "Ana Pérez Gil"); await x.click("#f-dip [type=submit]"); await x.waitForSelector("text=a nombre de Ana Pérez Gil"); ok("corrige el nombre", true);
+await axe(x, "diplomas con uno emitido"); await ir(x, "mi-aprendizaje/"); await x.waitForSelector("#p-dip a[href*='ver/#bloque-1']"); ok("el diploma aparece en el panel", true);
+const V = await disp({ axe: true }), v = V.p; await ir(v, "diplomas/verificar/#" + codigo); await v.waitForSelector(".verif");
+ok("cualquiera puede verificarlo sin cuenta", (await v.textContent(".verif")).includes("Ana Pérez Gil")); await axe(v, "verificación");
+await v.fill("#w-codigo", "GM-AAAAA-AAAAA"); await v.click("#f-verificar [type=submit]"); await v.waitForSelector("#f-verificar .form-error:not([hidden])"); ok("código falso: lo explica", !(await v.$(".verif")));
+await ir(v, "diplomas/"); ok("diplomas de invitado: propone crear cuenta", await v.isVisible(".main >> text=Crear cuenta") && !(await v.isVisible("#dip-estado"))); await axe(v, "diplomas de invitado");
 
 await ir(q, "cuenta/"); await q.click("text=Eliminar mi cuenta"); await q.fill("#x-clave", K); await q.click("#f-eliminar [type=submit]"); await q.waitForSelector("text=Tu cuenta y tus datos se han eliminado");
 ok("elimina la cuenta", await q.evaluate(([c, k]) => GeoNube.entrar(c, k).then(() => "entra", e => e.code), [CA, K]) === "credenciales");

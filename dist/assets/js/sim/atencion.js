@@ -1,4 +1,4 @@
-/* Visualizador de atención — GEO Academy (simulación educativa).
+/* Visualizador de atención — GEOmez Academy (simulación educativa).
    Calcula atención por producto escalar escalado, softmax(q·k / √d), con máscara causal opcional,
    sobre vectores de 4 dimensiones diseñados a mano. Las cifras son reales para esos vectores,
    pero los vectores no proceden de ningún modelo entrenado. No guarda datos. */

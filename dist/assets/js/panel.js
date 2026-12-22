@@ -1,4 +1,4 @@
-/* GEO Academy: panel «Mi aprendizaje». Pinta los datos de progress.js; no hace peticiones propias. */
+/* GEOmez Academy: panel «Mi aprendizaje». Pinta los datos de progress.js; no hace peticiones propias. */
 (function () {
   "use strict";
   var P = window.GeoProgreso, C = window.GEO_CURSO, root = window.GEO.root;
@@ -53,6 +53,13 @@
     pon("p-eval", [el("div", { "class": "table-wrap", tabindex: "0", role: "region", "aria-label": "Historial de notas" }, [el("table", {}, [el("thead", {}, [el("tr", {}, ["Evaluación", "Última nota", "Mejor nota", "Último intento"].map(function (t, i) { return el("th", i ? { scope: "col", "class": "num", text: t } : { scope: "col", text: t }); }))]), cuerpo])])]);
   }
 
+  function diplomas(d) {
+    var D = d.diplomas || {}, mios = C.diplomas.filter(function (q) { return D[q.id]; });
+    var enlace = el("p", {}, [el("a", { href: root + "diplomas/", text: mios.length ? "Ver todos los diplomas y sus requisitos" : "Ver los requisitos" })]);
+    if (!mios.length) return pon("p-dip", [el("p", { "class": "vacio", text: "Obtendrás uno al terminar cada bloque y aprobar su examen, y otro por el curso completo." }), enlace]);
+    pon("p-dip", [el("ul", { "class": "lista-marc" }, mios.map(function (q) { return el("li", {}, [el("div", {}, [el("a", { href: root + "diplomas/ver/#" + q.id, text: q.nombre }), el("small", { text: "Emitido el " + fecha(D[q.id].f) })])]); })), enlace]);
+  }
+
   function marcador(k) {   // l001 | l001#sección | g:término | s:fuente
     var p = k.split("#"), l = L[p[0]], id = k.slice(2);
     if (l) return { t: l.c + " " + l.t, s: p[1] ? "Sección: " + p[1].replace(/-/g, " ") : "Lección", u: l.u + (p[1] ? "#" + p[1] : "") };
@@ -89,7 +96,7 @@
   function pintar() {
     var d = P.datos(); if (!P.sesion() || !d) return;
     est.hidden = true; datos.hidden = false;
-    continuar(d, d.lecciones || {}); evaluaciones(d); marcadores(d); trabajos(d);
+    continuar(d, d.lecciones || {}); diplomas(d); evaluaciones(d); marcadores(d); trabajos(d);
   }
   function cargar() {
     if (!P.sesion() || P.datos()) return;

@@ -1,4 +1,4 @@
-/* Núcleo de grafos para los simuladores del módulo 6 — GEO Academy.
+/* Núcleo de grafos para los simuladores del módulo 6 — GEOmez Academy.
    Disposición por fuerzas determinista (Fruchterman-Reingold simplificado, sin aleatoriedad) y dibujo en SVG.
    Los colores dependen de clases CSS (g-t-<tipo>); no se usan estilos en línea (CSP). */
 (function () {

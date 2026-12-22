@@ -1,4 +1,4 @@
-/* Analizador de registros (logs) de acceso para rastreadores — GEO Academy (simplificación educativa).
+/* Analizador de registros (logs) de acceso para rastreadores — GEOmez Academy (simplificación educativa).
    Lee líneas en formato «combined» de Apache/Nginx, identifica agentes por su token en el user-agent,
    comprueba la IP contra una lista de rangos CIDR y resume peticiones, códigos y rutas.
    El registro de ejemplo es ficticio: usa direcciones de documentación (RFC 5737) y rangos SIMULADOS,

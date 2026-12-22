@@ -3,6 +3,7 @@
 {% block main %}
 <div class="page-wrap ancho home">
   <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-texto">
     <h1 id="hero-title">Aprende cómo los motores generativos eligen qué citar</h1>
     <p class="lead">Formación técnica de unas {{ (S.total_minutes / 60)|round|int }} horas para profesionales SEO. Estudia cómo ChatGPT, Google AI Overviews, Gemini, Claude, Perplexity y Copilot recuperan información y construyen respuestas, y aprende a auditar, optimizar y medir proyectos reales.</p>
     <div class="hero-actions">
@@ -10,6 +11,8 @@
       <a class="btn btn-secondary" href="{{ root }}programa/">Ver el programa</a>
     </div>
     <p class="small muted solo-invitado">Todo el contenido es abierto. <a href="{{ root }}cuenta/#crear">Crea una cuenta</a> si quieres guardar tu progreso y seguir en otro dispositivo.</p>
+    </div>
+    <div class="hero-marca" aria-hidden="true">{% include "_logo.html" %}</div>
   </section>
 
   <section aria-labelledby="h-mapa">
@@ -39,6 +42,7 @@
       <li><a href="{{ root }}simuladores/">Simuladores</a><span>{{ S.sims|length }} modelos educativos que funcionan en tu navegador: BM25, RAG, similitud semántica, robots.txt, métricas GEO.</span></li>
       <li><a href="{{ root }}evaluaciones/">Evaluaciones</a><span>{{ S.exams|length }} exámenes y preguntas en cada lección, con el motivo de cada respuesta. Puedes repetirlas sin límite.</span></li>
       <li><a href="{{ root }}proyecto-final/">Proyecto final</a><span>La metodología completa aplicada a una empresa real, con {{ S.project|length }} entregables y una rúbrica.</span></li>
+      <li><a href="{{ root }}diplomas/">Diplomas</a><span>Uno por bloque y otro por el curso completo, cuando terminas las lecciones y apruebas el examen. Necesitas una cuenta.</span></li>
       <li><a href="{{ root }}plantillas/">Plantillas</a><span>Auditoría, investigación de prompts, medición, roadmap y propuestas, en formatos abiertos.</span></li>
       <li><a href="{{ root }}biblioteca/">Biblioteca</a><span>{{ S.sources|length }} fuentes con lo que respaldan, sus limitaciones y su fecha de consulta.</span></li>
       <li><a href="{{ root }}glosario/">Glosario</a><span>{{ S.glossary|length }} términos con definición sencilla, explicación técnica y ejemplo.</span></li>

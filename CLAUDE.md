@@ -1,13 +1,13 @@
-# CLAUDE.md: instrucciones permanentes de GEO Academy
+# CLAUDE.md: instrucciones permanentes de GEOmez Academy
 
 Lee este archivo al empezar cada sesión. Después lee `PROJECT_STATUS.md` y `CONTENT_STATUS.md`.
 
 ## Proyecto
-Plataforma educativa **GEO Academy** (https://geo.jordigomez.es): formación profesional avanzada en Generative Engine Optimization, 80–120 h (diseño actual ≈ 119 h), en castellano, para un profesional SEO de agencia. Repositorio: https://github.com/JordiGG27/geo-academy (rama `main`).
+Plataforma educativa **GEOmez Academy** (https://geo.jordigomez.es): formación profesional avanzada en Generative Engine Optimization, 80–120 h (diseño actual ≈ 119 h), en castellano, para un profesional SEO de agencia. Repositorio: https://github.com/JordiGG27/geo-academy (rama `main`).
 
 ## Restricciones técnicas (obligatorias)
 - El contenido (`dist/`) es HTML5, CSS, JavaScript, SVG y JSON locales, abierto y utilizable sin cuenta. Librerías libres incluidas en el proyecto con su licencia. Nada de CDN.
-- **Fase 2 (Jordi, 2026-12-22):** se permiten autenticación, base de datos y guardado del progreso, solo para eso. La única parte de servidor es `server/api/index.php` (PHP + MySQL en su Hostinger). Coste adicional: 0 €.
+- **Fase 2 (Jordi, 2026-12-22):** se permiten autenticación, base de datos, guardado del progreso y diplomas, solo para eso. La única parte de servidor es `server/api/index.php` (PHP + MySQL en su Hostinger). Coste adicional: 0 €.
 - Sigue prohibido: APIs de IA, SaaS de pago, servicios externos en tiempo de ejecución, publicidad, seguimiento, analítica externa y cookies que no sean la de sesión.
 - Solo se recogen los datos imprescindibles. Contraseñas solo como hash; credenciales solo en `geo-config.php`, fuera de `public_html` y del repositorio; cada acceso a datos se filtra por el usuario de la sesión.
 - El navegador solo guarda las claves `geo:*` (preferencias, copia local del progreso con sesión y cambios en espera).
@@ -22,10 +22,10 @@ Plataforma educativa **GEO Academy** (https://geo.jordigomez.es): formación pro
 - **Cuentas y progreso:** `docs/ARQUITECTURA.md`. **Sistema de diseño:** `docs/DISENO.md`. Léelos antes de tocar esas partes.
 - **`data/ids.json`: identificador estable de cada lección, del que cuelga el progreso de los alumnos.** Una lección nueva recibe un id nuevo; uno retirado pasa a `retired`; nunca se cambia ni se reutiliza. Lo mismo con los ids de `data/project.json`, los de examen y los `id` de las secciones.
 - Datos incrustados en cada página como `<script type="application/json">` (términos del glosario, contexto de «Profundizar con IA», preguntas). El índice de búsqueda es `assets/js/search-index.js` (se carga al abrir el buscador).
-- JS en `static/assets/js/`: `boot.js` (preferencias antes de pintar), `core.js` (tema, menú, modo lectura, copiar, índice lateral, buscador), `cloud.js` (cliente de la API), `progress.js` (progreso y sincronización), `panel.js`, `cuenta.js`, `glossary-tips.js`, `filter.js`, `ai-prompt.js`, `quiz.js`, `sim/<id>.js` (un archivo por simulador). Un simulador puede declarar `deps` en `data/simulators.json` (p. ej. `["ir-core"]`, núcleo de recuperación compartido por los del M03); el build carga las dependencias antes. Cada simulador expone una API `window.Geo*` antes de comprobar si hay montajes, para probarlo en node y en las pruebas de navegador.
+- JS en `static/assets/js/`: `boot.js` (preferencias antes de pintar), `core.js` (tema, menú, modo lectura, copiar, índice lateral, buscador), `cloud.js` (cliente de la API), `progress.js` (progreso y sincronización), `panel.js`, `cuenta.js`, `diplomas.js`, `glossary-tips.js`, `filter.js`, `ai-prompt.js`, `quiz.js`, `sim/<id>.js` (un archivo por simulador). Un simulador puede declarar `deps` en `data/simulators.json` (p. ej. `["ir-core"]`, núcleo de recuperación compartido por los del M03); el build carga las dependencias antes. Cada simulador expone una API `window.Geo*` antes de comprobar si hay montajes, para probarlo en node y en las pruebas de navegador.
 - Iconos: sprite Lucide en `static/assets/icons/sprite.svg`, incrustado en cada página. Para añadir iconos: `python3 src/devtools/make_sprite.py <carpeta lucide-static/icons> static/assets/icons/sprite.svg <nombres…>` (lista completa de nombres, sustituye el sprite).
 - Los CSS y JS se enlazan con `?v=<huella>` para que una publicación nueva no se mezcle con archivos en caché.
-- Fuentes Schibsted Grotesk, Literata y JetBrains Mono (OFL) y Chart.js 4.6.3 (MIT) en `static/assets/`.
+- Fuentes Outfit, Inter, Literata y JetBrains Mono (OFL) y Chart.js 4.6.3 (MIT) en `static/assets/`.
 
 ## Comandos
 ```bash
@@ -79,6 +79,7 @@ Las pruebas de navegador necesitan `playwright-core` y `axe-core` en una carpeta
 ## Estado de las decisiones
 - Programa formativo y especificaciones visuales/funcionales: recibidos (2026-12-21).
 - Tema claro por defecto; desde la 2.0.0 se recuerda la elección.
+- Versión 2.1.0 (2026-12-22): Jordi cambió el nombre a GEOmez Academy, pidió la identidad de su marca personal (jordigomez.es) y diplomas en el perfil. Requisitos en `data/diplomas.json` (no cambies los `id`). El diploma dice siempre que no es oficial y no lleva firma simulada.
 - Versión 2.0.0 (2026-12-22): cuentas en el Hostinger de Jordi (se descartó Firebase: pidió algo que se pudiera hacer sin él, sencillo y sin riesgo para su web), rediseño completo, «Sobre mí» y privacidad. Contacto público: hola@jordigomez.es. Acceso con Google pendiente de que lo pida.
 - «Sobre mí» solo contiene datos publicados por Jordi en jordigomez.es o en su perfil de LinkedIn: no añadir cargos, años ni títulos que no estén ahí.
 - Versión 1.1.0 (2026-12-22): auditoría independiente (`AUDITORIA.md`). Pendiente: 113 fuentes sin volver a comprobar y preguntas propias para el examen final.

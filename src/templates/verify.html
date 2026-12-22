@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block description %}Comprueba un diploma de GEOmez Academy con su código.{% endblock %}
+{% block main %}
+<div class="page-wrap estrecha">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}">Inicio</a></li><li><a href="{{ root }}diplomas/">Diplomas</a></li><li aria-current="page">Verificar</li></ol></nav>
+  <h1>Verificar un diploma</h1>
+  <p>Escribe el código que aparece en el diploma para comprobar que lo emitió GEOmez Academy.</p>
+  <noscript><p>Esta página necesita JavaScript.</p></noscript>
+  <form id="f-verificar" method="post" novalidate>
+    <p class="form-error" role="alert" hidden></p>
+    <div class="campo"><label for="w-codigo">Código del diploma</label><input class="input" id="w-codigo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required aria-describedby="w-ayuda"><p class="ayuda" id="w-ayuda">Por ejemplo, GM-XXXXX-XXXXX.</p></div>
+    <div class="form-fin"><button class="btn btn-primary" type="submit">Verificar</button></div>
+  </form>
+  <div id="w-resultado" role="status"></div>
+  <p class="muted">La verificación confirma que el diploma existe y a qué nombre se emitió. No acredita la identidad de quien lo presenta. Si el alumno elimina su cuenta, el diploma deja de poder verificarse.</p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}assets/js/diplomas.js?v={{ v }}" defer></script>{% endblock %}

@@ -1,4 +1,4 @@
-/* Maqueta de cuadro de mando GEO — GEO Academy (simplificación educativa).
+/* Maqueta de cuadro de mando GEO — GEOmez Academy (simplificación educativa).
    Dibuja con Chart.js (incluido en el proyecto, licencia MIT) series de tasa de mención con bandas de Wilson,
    Share of Voice y sesiones del canal de asistentes, con DATOS FICTICIOS. Marca si la variación del último mes
    es concluyente (prueba z de dos proporciones). No conecta con ningún servicio. Nada se envía ni se guarda. */

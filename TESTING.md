@@ -1,5 +1,19 @@
 # TESTING.md: pruebas realizadas
 
+## 2026-12-22: versión 2.1.0 (GEOmez Academy, marca y diplomas)
+
+Mismo entorno local que la 2.0.0.
+
+- `python3 src/build.py --strict`: 0 avisos, 158 lecciones, 679 entradas de búsqueda.
+- `python3 tests/check_links.py`: 260 páginas y 76.980 enlaces internos correctos.
+- `sh tests/run_all.sh`: **1.933 de 1.933** (axe en claro y oscuro con la paleta nueva, 360 px, claves de respuesta, simuladores y consola). Después solo cambió la altura mínima de los enlaces del índice lateral (25 px); se repitieron build, enlaces y cuentas.
+- `sh tests/cuentas.sh`: API **92 de 92** y cuentas en el navegador **120 de 120**. Casos nuevos de diplomas: nota de 69 y 70 %, una lección pendiente, un entregable pendiente, los dos exámenes del bloque 5, nombre vacío o con HTML, corrección del nombre, conservación tras desmarcar una lección, intento de escribirlo desde el cliente, acceso desde otra cuenta, código con otro formato, falso o malicioso, límite de consultas, borrado con la cuenta, impresión en una sola página A4 y axe en las tres páginas nuevas y el diálogo.
+- Error encontrado y corregido: un código pegado con un espacio delante no se reconocía.
+- `node tests/sim_tests.cjs`: 46 de 46.
+- Contenido comparado con la 1.1.0, sin contar el nombre de la academia: 158 lecciones, 25 exámenes, 187 términos, 237 fuentes y 17 plantillas sin diferencias.
+- Revisión visual de portada, panel, lección, cuenta, «Sobre mí», diplomas y PDF, en claro, oscuro y 390 px.
+- No probado: Safari, Firefox, dispositivos reales, impresión en papel ni lectores de pantalla.
+
 ## 2026-12-22: versión 2.0.0 (cuentas, progreso y rediseño)
 
 Entorno local: PHP con servidor integrado, MariaDB, Chromium con Playwright y axe-core.

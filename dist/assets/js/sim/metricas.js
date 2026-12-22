@@ -1,4 +1,4 @@
-/* Calculadora de métricas GEO — GEO Academy (simplificación educativa).
+/* Calculadora de métricas GEO — GEOmez Academy (simplificación educativa).
    Calcula tasa de mención, de citación y de recomendación con intervalo de Wilson (95 %), cobertura de prompts
    y desglose por plataforma a partir de una tabla de respuestas codificadas. Datos de ejemplo ficticios (.example).
    Nada se envía ni se guarda. */

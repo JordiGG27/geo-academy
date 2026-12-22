@@ -1,4 +1,4 @@
-/* GEO Academy: cliente de la API de cuentas (api/index.php). Es el único archivo que hace peticiones de red.
+/* GEOmez Academy: cliente de la API de cuentas (api/index.php). Es el único archivo que hace peticiones de red.
    La sesión viaja en una cookie que JavaScript no puede leer. Para cambiar de proveedor basta con
    reescribir este archivo con la misma interfaz. */
 (function () {
@@ -30,6 +30,8 @@
     cambiarClave: function (uid, actual, clave) { return pedir("cambiar-clave", { uid: uid, actual: actual, clave: clave }); },
     eliminarCuenta: function (uid, actual) { return pedir("eliminar", { uid: uid, actual: actual }); },
     leer: function (uid) { return pedir("leer", { uid: uid }).then(function (j) { return j.datos; }); },
-    guardar: function (uid, ops) { return pedir("guardar", { uid: uid, ops: ops }, true); }
+    guardar: function (uid, ops) { return pedir("guardar", { uid: uid, ops: ops }, true); },
+    emitirDiploma: function (uid, id, nombre) { return pedir("diploma", { uid: uid, id: id, nombre: nombre }); },
+    verificarDiploma: function (codigo) { return pedir("verificar", { codigo: codigo }).then(function (j) { return j.diploma; }); }
   };
 })();

@@ -1,4 +1,4 @@
-/* Probador de regex de referentes — GEO Academy (simplificación educativa).
+/* Probador de regex de referentes — GEOmez Academy (simplificación educativa).
    Prueba una expresión regular contra una lista de valores de «fuente de la sesión» como lo haría una condición de
    un grupo de canales de GA4: coincidencia completa y sin distinguir mayúsculas (ambas opciones se pueden cambiar).
    Usa el motor de JavaScript, no RE2: avisa de construcciones que RE2 no admite. Nada se envía ni se guarda. */

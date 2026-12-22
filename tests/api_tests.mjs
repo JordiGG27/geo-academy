@@ -76,6 +76,42 @@ t("cambiar clave", (await A.pedir("cambiar-clave", { uid: ua, actual: K, clave: 
 t("cierra las otras sesiones y conserva esta", (await A2.pedir("yo")).s === 401 && (await A.pedir("yo")).s === 200);
 t("la clave vieja ya no vale", (await A2.pedir("entrar", { correo: ca, clave: K })).s === 403);
 
+// diplomas: el servidor comprueba los requisitos con el progreso guardado
+const curso = JSON.parse(fs.readFileSync("dist/assets/js/course.js", "utf8").replace(/^[^{]*/, "").replace(/;\s*$/, ""));
+const req = i => curso.diplomas.find(d => d.id === i), b1 = req("bloque-1"), dip = (c, u, id, nombre = "Ana Pérez") => c.pedir("diploma", { uid: u, id, nombre });
+const lecciones = async (c, u, ids) => { for (let i = 0; i < ids.length; i += 40) t("guardar lecciones", (await c.pedir("guardar", { uid: u, ops: ids.slice(i, i + 40).map(l => op(["lecciones", l], { t: 1 })) })).s === 200); };
+t("diploma sin sesión", (await X.pedir("diploma", { uid: ua, id: "bloque-1", nombre: "X Y" })).s === 401);
+t("diploma sin requisitos", (await dip(A, ua, "bloque-1")).error === "requisitos");
+t("diploma que no existe", (await dip(A, ua, "bloque-9")).s === 404 && (await dip(A, ua, ["a"])).s === 404);
+await lecciones(A, ua, b1.lecciones);
+await A.pedir("guardar", { uid: ua, ops: [op(["evaluaciones", "bloque-01"], { m: 69 })] });
+t("con 69 % no se emite", (await dip(A, ua, "bloque-1")).error === "requisitos");
+await A.pedir("guardar", { uid: ua, ops: [op(["evaluaciones", "bloque-01"], { m: 70 }), op(["lecciones", b1.lecciones[3]])] });
+t("con una lección pendiente no se emite", (await dip(A, ua, "bloque-1")).error === "requisitos");
+await lecciones(A, ua, [b1.lecciones[3]]);
+t("el diploma exige nombre", (await dip(A, ua, "bloque-1", " ")).error === "nombre");
+r = await dip(A, ua, "bloque-1"); const d1 = r.diploma;
+t("se emite con 70 %", r.s === 200 && /^GM-[A-HJKMNP-Z2-9]{5}-[A-HJKMNP-Z2-9]{5}$/.test(d1.c) && d1.m === 70 && d1.h === 26 && Math.abs(Date.now() - d1.f) < 60000, r);
+r = await dip(A, ua, "bloque-1", "Ana <i>Pérez</i> Gil");
+t("corregir el nombre conserva código y fecha", r.diploma.n === "Ana <i>Pérez</i> Gil" && r.diploma.c === d1.c && r.diploma.f === d1.f, r);
+await A.pedir("guardar", { uid: ua, ops: [op(["lecciones", b1.lecciones[0]])] });
+t("un diploma emitido se conserva", (await A.pedir("leer", { uid: ua })).datos.diplomas["bloque-1"].c === d1.c && (await dip(A, ua, "bloque-1")).s === 200);
+t("el cliente no puede escribir diplomas", !(await A.pedir("guardar", { uid: ua, ops: [op(["diplomas", "curso"], { n: "Falso" })] })).ok?.length && !(await A.pedir("leer", { uid: ua })).datos.diplomas.curso);
+t("B no ve ni obtiene los diplomas de A", !(await B.pedir("leer", { uid: ub })).datos.diplomas && (await dip(B, ua, "bloque-1")).s !== 200 && (await dip(B, ub, "bloque-1")).error === "requisitos");
+r = await X.pedir("verificar", { codigo: " " + d1.c.toLowerCase().replaceAll("-", " ") });
+t("verificar sin cuenta y con otro formato", r.diploma?.c === d1.c && !JSON.stringify(r).includes("ejemplo.test") && Object.keys(r.diploma).sort().join() === "c,f,h,m,n,t", r);
+t("código falso", (await X.pedir("verificar", { codigo: "GM-AAAAA-AAAAA" })).s === 404 && (await X.pedir("verificar", { codigo: ["x"] })).s === 404 && (await X.pedir("verificar", { codigo: "' OR 1=1" })).s === 404);
+const cur = req("curso"), pro = curso.project.map(x => op(["proyecto", x.id], { s: "hecho", t: 1 }));
+await lecciones(A, ua, cur.lecciones);
+await A.pedir("guardar", { uid: ua, ops: [...pro.slice(1), op(["proyecto", curso.project[0].id], { s: "curso", t: 1 }), op(["evaluaciones", "final"], { m: 90 })] });
+t("el del curso exige todos los entregables", (await dip(A, ua, "curso")).error === "requisitos");
+await A.pedir("guardar", { uid: ua, ops: [pro[0]] });
+r = await dip(A, ua, "curso"); t("diploma del curso", r.diploma?.m === 90 && r.diploma.h === 119, r);
+await A.pedir("guardar", { uid: ua, ops: [op(["evaluaciones", "modulo-18"], { m: 100 })] });
+t("bloque 5 exige sus dos exámenes", (await dip(A, ua, "bloque-5")).error === "requisitos");
+await A.pedir("guardar", { uid: ua, ops: [op(["evaluaciones", "modulo-19"], { m: 81 })] });
+t("bloque 5: nota media de los dos", (await dip(A, ua, "bloque-5")).diploma?.m === 91);
+
 // recuperación
 const correos = () => (fs.existsSync(BUZON) ? fs.readFileSync(BUZON, "utf8").trim().split("\n").filter(Boolean).map(JSON.parse) : []);
 const n0 = correos().length;
@@ -99,9 +135,12 @@ t("salir de todas", (await X.pedir("salir-todas")).s === 200 && (await X.pedir("
 await A.pedir("entrar", { correo: ca, clave: K + "4" });
 t("eliminar pide la contraseña", (await A.pedir("eliminar", { uid: ua, actual: "no" })).error === "clave_actual");
 t("eliminar", (await A.pedir("eliminar", { uid: ua, actual: K + "4" })).s === 200 && (await A.pedir("entrar", { correo: ca, clave: K + "4" })).s === 403);
+t("al eliminar la cuenta el diploma deja de verificarse", (await X.pedir("verificar", { codigo: d1.c })).s === 404);
 r = await A.pedir("registrar", { correo: ca, clave: K }); t("la cuenta nueva con el mismo correo empieza vacía", r.usuario.uid !== ua && JSON.stringify((await A.pedir("leer", { uid: r.usuario.uid })).datos) === '{"v":1}');
 await A.pedir("eliminar", { uid: r.usuario.uid, actual: K });
 t("B no se ha visto afectada", (await B.pedir("yo")).s === 200);
+let uv; for (let i = 0; i < 61; i++) uv = await X.pedir("verificar", { codigo: "GM-AAAAA-AAAAA" });
+t("límite de verificaciones", uv.s === 429);
 let ult; for (let i = 0; i < 11; i++) ult = await X.pedir("entrar", { correo: cb, clave: "mala mala mala" });
 t("límite de intentos de entrada", ult.s === 429);
 await B.pedir("eliminar", { uid: ub, actual: K + "2" });

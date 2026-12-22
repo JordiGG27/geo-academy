@@ -1,4 +1,4 @@
-/* Núcleo JSON-LD de GEO Academy (simplificación educativa): analizador JSON con mensajes en castellano,
+/* Núcleo JSON-LD de GEOmez Academy (simplificación educativa): analizador JSON con mensajes en castellano,
    extracción de nodos y referencias de un documento JSON-LD con vocabulario schema.org, vocabulario reducido
    y comprobaciones de requisitos documentados por Google. No usa ningún servicio externo ni guarda nada.
    Lo usan los simuladores jsonld-grafo, jsonld-validador y jsonld (generador). */

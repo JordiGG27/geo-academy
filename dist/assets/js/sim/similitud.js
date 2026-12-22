@@ -1,4 +1,4 @@
-/* Similitud semántica y espacio de embeddings — GEO Academy (simulación educativa).
+/* Similitud semántica y espacio de embeddings — GEOmez Academy (simulación educativa).
    Vectores de 5 dimensiones interpretables, escritos a mano. Similitud coseno real y proyección 2D por
    análisis de componentes principales (PCA) calculada en el navegador. Los embeddings reales tienen
    cientos o miles de dimensiones no interpretables. No guarda datos. */

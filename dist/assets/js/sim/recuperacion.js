@@ -1,4 +1,4 @@
-/* Simulador de búsqueda léxica, densa e híbrida — GEO Academy (simulación educativa).
+/* Simulador de búsqueda léxica, densa e híbrida — GEOmez Academy (simulación educativa).
    Léxica: BM25 real (k1 = 1,2; b = 0,75) sobre el corpus ficticio de ir-core.js.
    Densa: similitud coseno entre vectores de 7 dimensiones hechos a mano (simplificación: un embedding real
    tiene cientos o miles de dimensiones sin significado individual).

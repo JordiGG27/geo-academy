@@ -1,4 +1,4 @@
-/* Validador sintáctico local de JSON-LD — GEO Academy (simplificación educativa).
+/* Validador sintáctico local de JSON-LD — GEOmez Academy (simplificación educativa).
    Comprueba sintaxis JSON, estructura JSON-LD, un vocabulario reducido de schema.org y requisitos documentados por Google.
    No sustituye al validador de schema.org ni a la prueba de resultados enriquecidos. Nada se envía ni se guarda. */
 (function () {
